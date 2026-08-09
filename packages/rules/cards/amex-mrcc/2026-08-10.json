@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "cardId": "amex-mrcc",
+  "issuer": "American Express",
+  "productName": "Membership Rewards Credit Card",
+  "networks": ["amex"],
+  "status": "active",
+  "effectiveFrom": "2026-08-10",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/",
+        "title": "American Express Membership Rewards Credit Card product page",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+        "title": "American Express India Schedule of Fees and Charges",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Earn rate, exclusions, both monthly bonuses, fees and the HPCL fuel benefit come from Amex's own product page. The 3.5% currency conversion markup comes from the Schedule of Fees and Charges.",
+    "openQuestions": [
+      "What a Membership Rewards Point is actually worth. The product page lists e-voucher redemptions ranging from 18,000 to 24,000 points for vouchers worth Rs.6,000 to Rs.14,000, which spans roughly 33 to 58 paise per point depending on which voucher is taken. The default here is the conservative end. Until the redemption table is read properly, every rupee figure on this card carries that uncertainty.",
+      "The date the current terms took effect is unknown, so effectiveFrom is the date the product page was read rather than a stated change.",
+      "Whether the two monthly bonuses can both be earned in the same calendar month, and whether spend on excluded categories still counts toward either threshold.",
+      "Whether points accrue on a part-block of Rs.50 or only on completed blocks; floor-blocks is assumed."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 100000,
+    "annualPaise": 450000,
+    "annualFeeWaiverSpendPaise": 15000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "MR Point",
+    "displayName": "Membership Rewards Points",
+    "valuations": [
+      {
+        "id": "voucher-conservative",
+        "label": "E-voucher redemption, conservative end of the range",
+        "paisePerUnit": 33,
+        "basis": "observed",
+        "note": "Derived from the least generous published pairing, 18,000 points for a Rs.6,000 voucher. Chosen as the default so the card is not oversold."
+      },
+      {
+        "id": "voucher-best",
+        "label": "E-voucher redemption, best published pairing",
+        "paisePerUnit": 58,
+        "basis": "observed",
+        "note": "Derived from 24,000 points for a Rs.14,000 voucher. Only reachable on specific vouchers, so it is not a general rate."
+      }
+    ],
+    "defaultValuationId": "voucher-conservative"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1 Membership Rewards Point per Rs.50 spent",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": { "kind": "per-block", "units": 1, "perPaise": 5000, "rounding": "floor-blocks" }
+    }
+  ],
+  "caps": [],
+  "milestones": [
+    {
+      "id": "four-transactions-monthly",
+      "label": "1,000 bonus points for 4 transactions of Rs.1,500 or more in a calendar month",
+      "period": "calendar-month",
+      "repeatable": false,
+      "when": {},
+      "threshold": { "kind": "transaction-count", "count": 4, "minTxnPaise": 150000 },
+      "reward": { "kind": "reward-units", "units": 1000 }
+    },
+    {
+      "id": "twenty-thousand-monthly",
+      "label": "1,000 bonus points for spending Rs.20,000 or more in a calendar month",
+      "period": "calendar-month",
+      "repeatable": false,
+      "when": {},
+      "threshold": { "kind": "spend", "paise": 2000000 },
+      "reward": { "kind": "reward-units", "units": 1000 }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel earns no Membership Rewards Points",
+      "when": { "categories": { "include": ["fuel"] } },
+      "effects": ["no-earn"],
+      "note": "The HPCL convenience-fee benefit is separate and is modelled as an adjustment."
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance earns no Membership Rewards Points",
+      "when": { "categories": { "include": ["insurance"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "utilities",
+      "label": "Utilities earn no Membership Rewards Points",
+      "when": { "categories": { "include": ["utilities"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash transactions earn no Membership Rewards Points",
+      "when": { "categories": { "include": ["cash-advance"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "emi",
+      "label": "EMI conversion at point of sale earns no Membership Rewards Points",
+      "when": { "categories": { "include": ["emi"] } },
+      "effects": ["no-earn"]
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "hpcl-convenience-fee-waiver",
+      "label": "No convenience fee on fuel at HPCL below Rs.5,000",
+      "direction": "saving",
+      "when": {
+        "categories": { "include": ["fuel"] },
+        "merchants": { "include": ["hpcl"] }
+      },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "maxTxnPaise": 499999,
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "The fuel benefit is narrower than most cards in the set: it applies only at HPCL and only below Rs.5,000, so a fill at any other pump earns nothing and saves nothing.",
+    "NOT MODELLED: the tiered annual fee waiver. Amex waives the fee fully at Rs.1,50,000 of annual spend and halves it between Rs.90,000 and Rs.1,49,999. The schema carries a single waiver threshold, so only the full waiver is represented and the 50% band is lost.",
+    "NOT MODELLED: the 4,000 point welcome gift and the 5,000 points on first-year renewal, both being one-off rather than per-transaction.",
+    "The renewal fee is 4.5 times the first-year fee, so ranking this card on transaction value alone flatters it. Annual fee against annual spend matters more here than on any other card in the set so far.",
+    "Both monthly bonuses are worth 1,000 points each, which at the conservative valuation is Rs.330. On a Rs.20,000 monthly spend that is a larger share of the return than the base earn, so a portfolio view that ignores milestones will understate this card badly."
+  ]
+}

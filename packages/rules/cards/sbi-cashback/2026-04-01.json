@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "cardId": "sbi-cashback",
+  "issuer": "SBI Card",
+  "productName": "CASHBACK SBI Card",
+  "networks": ["visa"],
+  "status": "active",
+  "effectiveFrom": "2026-04-01",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf",
+        "title": "Revision in the benefits of CASHBACK SBI Card, with effect from 1 April 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-tnc-booklet.pdf",
+        "title": "CASHBACK SBI Card Terms & Conditions booklet",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html",
+        "title": "Cashback SBI Card benefits and features",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Rates, the three statement-cycle caps and the added exclusions come from SBI's dated revision notice effective 1 April 2026. The T&C booklet still describes the superseded single Rs.5,000 cap and was used only for the mechanics of the statement cycle.",
+    "openQuestions": [
+      "The annual fee is modelled at Rs.999 and the waiver at Rs.2,00,000 of annual spend, neither of which was confirmed from an SBI document. The fee does not affect per-transaction evaluation, but it should not be shown as fact until checked.",
+      "Whether international spend counts as online for the 5% rate. It is modelled as taking the 1% base rate, which is the conservative reading.",
+      "Whether the card is issued on networks other than Visa. The T&C booklet's boilerplate lists four networks while its FAQ describes Visa throughout.",
+      "The pre-April-2026 version of this card, which carried a single Rs.5,000 aggregate cycle cap and none of the gaming, toll or government exclusions, has not been modelled because its start date is unknown. Transactions before 1 April 2026 will correctly report a version mismatch rather than being valued under the wrong rules."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 99900,
+    "annualPaise": 99900,
+    "annualFeeWaiverSpendPaise": 20000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "cashback",
+    "unit": "paise",
+    "displayName": "cashback",
+    "valuations": [
+      {
+        "id": "statement-credit",
+        "label": "Cashback credited to the statement",
+        "paisePerUnit": 1,
+        "basis": "contractual",
+        "note": "Credited automatically to the statement, so there is no redemption assumption at all. Rare among the cards in this set."
+      }
+    ],
+    "defaultValuationId": "statement-credit"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1% cashback on offline and other spends",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": { "kind": "rate", "rateBps": 100, "rounding": "floor" },
+      "capIds": ["offline-cycle"]
+    },
+    {
+      "id": "online",
+      "label": "5% cashback on online spends",
+      "when": { "channels": ["online"] },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "rate", "rateBps": 500, "rounding": "floor" },
+      "capIds": ["online-cycle"]
+    }
+  ],
+  "caps": [
+    {
+      "id": "online-cycle",
+      "label": "Online cashback capped at Rs.2,000 a statement cycle",
+      "basis": "reward-units",
+      "limitUnits": 200000,
+      "period": "statement-cycle",
+      "appliesTo": ["online"],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "offline-cycle",
+      "label": "Offline cashback capped at Rs.2,000 a statement cycle",
+      "basis": "reward-units",
+      "limitUnits": 200000,
+      "period": "statement-cycle",
+      "appliesTo": ["base"],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "total-cycle",
+      "label": "Total cashback capped at Rs.4,000 a statement cycle",
+      "basis": "reward-units",
+      "limitUnits": 400000,
+      "period": "statement-cycle",
+      "appliesTo": "card",
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel earns no cashback",
+      "when": { "categories": { "include": ["fuel"] } },
+      "effects": ["no-earn"],
+      "note": "The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "utilities",
+      "label": "Utility payments earn no cashback",
+      "when": { "categories": { "include": ["utilities"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance earns no cashback",
+      "when": { "categories": { "include": ["insurance"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "rent",
+      "label": "Rent earns no cashback",
+      "when": { "categories": { "include": ["rent"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no cashback",
+      "when": { "categories": { "include": ["wallet-load"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "education",
+      "label": "School and educational services earn no cashback",
+      "when": { "categories": { "include": ["education"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "jewellery",
+      "label": "Jewellery earns no cashback",
+      "when": { "categories": { "include": ["jewellery"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "emi",
+      "label": "Merchant EMI and Flexipay EMI earn no cashback",
+      "when": { "categories": { "include": ["emi"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "government",
+      "label": "Government-related transactions earn no cashback",
+      "when": { "categories": { "include": ["government"] } },
+      "effects": ["no-earn"],
+      "note": "Added by the revision effective 1 April 2026. MCCs 9222, 9311 and 9402."
+    },
+    {
+      "id": "digital-gaming",
+      "label": "Digital gaming platforms earn no cashback",
+      "when": { "mcc": { "include": ["7993", "7994", "5816"] } },
+      "effects": ["no-earn"],
+      "note": "Added by the revision effective 1 April 2026."
+    },
+    {
+      "id": "tolls",
+      "label": "Tolls earn no cashback",
+      "when": { "mcc": { "include": ["4784"] } },
+      "effects": ["no-earn"],
+      "note": "Added by the revision effective 1 April 2026."
+    },
+    {
+      "id": "railways",
+      "label": "Railway bookings earn no cashback",
+      "when": { "mcc": { "include": ["4011", "4112"] } },
+      "effects": ["no-earn"]
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver at all petrol pumps",
+      "direction": "saving",
+      "when": { "categories": { "include": ["fuel"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "minTxnPaise": 50000,
+      "maxTxnPaise": 300000,
+      "periodCap": { "limitPaise": 10000, "period": "statement-cycle" },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "Cashback is credited straight to the statement, so a unit is a paisa and there is no redemption assumption anywhere in this card. Its rupee figures are the most trustworthy in the set for that reason alone.",
+    "Three caps operate at once: Rs.2,000 on online, Rs.2,000 on offline, and Rs.4,000 across the card, all on the statement cycle. The aggregate is not merely the sum, because a cardholder who only spends online is stopped at Rs.2,000 rather than Rs.4,000.",
+    "All three caps reset on the billing cycle, so none of them can be resolved without the cardholder's statement day.",
+    "The fuel surcharge waiver starts at Rs.500 here rather than the Rs.400 common elsewhere, and is capped at Rs.100 per statement rather than the Rs.250 most cards allow.",
+    "This card previously carried a single Rs.5,000 aggregate cap. The 1 April 2026 revision split it into three tighter caps and added three exclusions, which is a material reduction in value that a snapshot taken before that date would completely miss."
+  ]
+}

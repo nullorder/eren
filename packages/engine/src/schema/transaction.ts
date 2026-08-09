@@ -40,6 +40,7 @@ export const zCardInstance = z
     network: zNetwork.optional(),
     statementDay: z.number().int().min(1).max(31).optional(),
     openedOn: zIsoDate.optional(),
+    traits: z.array(z.string().min(1)).optional(),
   })
   .strict();
 

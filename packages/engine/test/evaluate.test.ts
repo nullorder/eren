@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { evaluate } from "../src/core/evaluate.js";
 import type { Transaction } from "../src/types.js";
+import { parseCard } from "../src/schema/card.js";
 import { MapLedger, cashbackCard, cycleCard, pointsCard, rupees } from "./fixtures.js";
 
 const WEDNESDAY = "2026-08-05";
@@ -260,6 +261,79 @@ describe("unknown transaction details", () => {
       txn({ category: undefined, merchantId: "cornershop" }),
     );
     expect(result.unresolved.map((u) => u.id)).not.toContain("accelerated");
+  });
+});
+
+describe("cardholder traits", () => {
+  // Some rates depend on who holds the card rather than what was bought — a
+  // subscription tier, a banking relationship. Unknown is not the same as absent.
+  const traitCard = parseCard({
+    schemaVersion: 1,
+    cardId: "fixture-traits",
+    issuer: "Fixture Bank",
+    productName: "Trait Card",
+    networks: ["visa"],
+    status: "active",
+    effectiveFrom: "2026-01-01",
+    effectiveTo: null,
+    asOf: "2026-08-01",
+    provenance: { sources: [], verification: "statement-verified" },
+    fees: { joiningPaise: 0, annualPaise: 0, annualFeeWaiverSpendPaise: null, forexMarkupBps: 0 },
+    rewardCurrency: {
+      kind: "cashback",
+      unit: "paise",
+      displayName: "cashback",
+      valuations: [{ id: "cash", label: "Cashback", paisePerUnit: 1, basis: "contractual" }],
+      defaultValuationId: "cash",
+    },
+    baseRuleId: "base",
+    earnRules: [
+      {
+        id: "base",
+        label: "1% base",
+        when: {},
+        stacking: "replace",
+        priority: 0,
+        earn: { kind: "rate", rateBps: 100, rounding: "floor" },
+      },
+      {
+        id: "subscriber",
+        label: "5% for subscribers",
+        when: { traits: { include: ["subscriber"] } },
+        stacking: "replace",
+        priority: 10,
+        earn: { kind: "rate", rateBps: 500, rounding: "floor" },
+      },
+    ],
+  });
+
+  const purchase = txn({ amountPaise: rupees(1000) });
+
+  it("applies the trait rate when the holder has the trait", () => {
+    const result = evaluate(traitCard, purchase, {
+      instance: { cardId: "fixture-traits", traits: ["subscriber"] },
+    });
+    expect(result.units).toBe(rupees(50));
+    expect(result.breakdown[0]?.ruleId).toBe("subscriber");
+  });
+
+  it("falls to base when the holder positively has no traits", () => {
+    const result = evaluate(traitCard, purchase, {
+      instance: { cardId: "fixture-traits", traits: [] },
+    });
+    expect(result.units).toBe(rupees(10));
+    expect(result.unresolved).toEqual([]);
+  });
+
+  it("reports the rule as undecidable when traits were never supplied", () => {
+    const result = evaluate(traitCard, purchase, {
+      instance: { cardId: "fixture-traits" },
+    });
+    // An empty trait list is an answer; a missing one is not, and the engine
+    // must not read the absence of a trait as the absence of the benefit.
+    expect(result.units).toBe(rupees(10));
+    expect(result.unresolved.map((u) => u.id)).toEqual(["subscriber"]);
+    expect(result.unresolved[0]?.missing).toEqual(["traits"]);
   });
 });
 

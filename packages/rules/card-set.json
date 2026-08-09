@@ -1,0 +1,62 @@
+{
+  "$comment": "The target card set for v0.1. Every file under cards/ must appear here, and this list is what 'top 50 cards' actually means. Status is derived from the publish gate at test time, not stored here.",
+  "asOf": "2026-08-09",
+  "issuerNotes": {
+    "citi": "Citi has no consumer card portfolio in India. Axis Bank acquired it and completed the migration on 15 July 2024, replacing nine Citi cards with seven Axis variants. Any Citi card a user still names maps to its Axis successor."
+  },
+  "cards": [
+    { "cardId": "hdfc-millennia", "issuer": "HDFC Bank", "productName": "Millennia", "tier": "mass" },
+    { "cardId": "hdfc-infinia", "issuer": "HDFC Bank", "productName": "Infinia Metal", "tier": "super-premium" },
+    { "cardId": "hdfc-diners-black", "issuer": "HDFC Bank", "productName": "Diners Club Black Metal", "tier": "super-premium" },
+    { "cardId": "hdfc-regalia-gold", "issuer": "HDFC Bank", "productName": "Regalia Gold", "tier": "premium" },
+    { "cardId": "hdfc-swiggy", "issuer": "HDFC Bank", "productName": "Swiggy HDFC Bank", "tier": "co-brand" },
+    { "cardId": "hdfc-tata-neu-infinity", "issuer": "HDFC Bank", "productName": "Tata Neu Infinity", "tier": "co-brand" },
+    { "cardId": "hdfc-moneyback-plus", "issuer": "HDFC Bank", "productName": "MoneyBack+", "tier": "entry" },
+    { "cardId": "hdfc-indianoil", "issuer": "HDFC Bank", "productName": "IndianOil HDFC Bank", "tier": "co-brand" },
+
+    { "cardId": "axis-ace", "issuer": "Axis Bank", "productName": "ACE", "tier": "mass" },
+    { "cardId": "axis-atlas", "issuer": "Axis Bank", "productName": "Atlas", "tier": "premium" },
+    { "cardId": "axis-magnus", "issuer": "Axis Bank", "productName": "Magnus", "tier": "super-premium" },
+    { "cardId": "axis-reserve", "issuer": "Axis Bank", "productName": "Reserve", "tier": "super-premium" },
+    { "cardId": "axis-flipkart", "issuer": "Axis Bank", "productName": "Flipkart Axis Bank", "tier": "co-brand" },
+    { "cardId": "axis-airtel", "issuer": "Axis Bank", "productName": "Airtel Axis Bank", "tier": "co-brand" },
+    { "cardId": "axis-myzone", "issuer": "Axis Bank", "productName": "MyZone", "tier": "entry" },
+    { "cardId": "axis-horizon", "issuer": "Axis Bank", "productName": "Horizon", "tier": "premium" },
+    { "cardId": "axis-select", "issuer": "Axis Bank", "productName": "Select", "tier": "premium", "note": "Citi Prestige successor" },
+    { "cardId": "axis-rewards", "issuer": "Axis Bank", "productName": "Rewards", "tier": "mass", "note": "Citi Rewards successor" },
+
+    { "cardId": "icici-amazon-pay", "issuer": "ICICI Bank", "productName": "Amazon Pay ICICI Bank", "tier": "co-brand" },
+    { "cardId": "icici-emeralde-private", "issuer": "ICICI Bank", "productName": "Emeralde Private Metal", "tier": "super-premium" },
+    { "cardId": "icici-sapphiro", "issuer": "ICICI Bank", "productName": "Sapphiro", "tier": "premium" },
+    { "cardId": "icici-rubyx", "issuer": "ICICI Bank", "productName": "Rubyx", "tier": "premium" },
+    { "cardId": "icici-coral", "issuer": "ICICI Bank", "productName": "Coral", "tier": "entry" },
+    { "cardId": "icici-hpcl-super-saver", "issuer": "ICICI Bank", "productName": "HPCL Super Saver", "tier": "co-brand" },
+    { "cardId": "icici-makemytrip", "issuer": "ICICI Bank", "productName": "MakeMyTrip ICICI Bank", "tier": "co-brand" },
+
+    { "cardId": "amex-mrcc", "issuer": "American Express", "productName": "Membership Rewards Credit Card", "tier": "mass" },
+    { "cardId": "amex-smartearn", "issuer": "American Express", "productName": "SmartEarn", "tier": "entry" },
+    { "cardId": "amex-platinum-travel", "issuer": "American Express", "productName": "Platinum Travel", "tier": "premium" },
+    { "cardId": "amex-gold-charge", "issuer": "American Express", "productName": "Gold Charge", "tier": "premium" },
+    { "cardId": "amex-platinum-charge", "issuer": "American Express", "productName": "Platinum Charge", "tier": "super-premium" },
+
+    { "cardId": "sbi-cashback", "issuer": "SBI Card", "productName": "Cashback SBI Card", "tier": "mass" },
+    { "cardId": "sbi-simplyclick", "issuer": "SBI Card", "productName": "SimplyCLICK", "tier": "entry" },
+    { "cardId": "sbi-simplysave", "issuer": "SBI Card", "productName": "SimplySAVE", "tier": "entry" },
+    { "cardId": "sbi-prime", "issuer": "SBI Card", "productName": "PRIME", "tier": "premium" },
+    { "cardId": "sbi-elite", "issuer": "SBI Card", "productName": "ELITE", "tier": "premium" },
+    { "cardId": "sbi-bpcl-octane", "issuer": "SBI Card", "productName": "BPCL SBI Card OCTANE", "tier": "co-brand" },
+    { "cardId": "sbi-irctc", "issuer": "SBI Card", "productName": "IRCTC SBI Card Premier", "tier": "co-brand" },
+
+    { "cardId": "kotak-811-dreamdifferent", "issuer": "Kotak Mahindra Bank", "productName": "811 #DreamDifferent", "tier": "entry" },
+    { "cardId": "kotak-league", "issuer": "Kotak Mahindra Bank", "productName": "League", "tier": "mass" },
+    { "cardId": "kotak-zen", "issuer": "Kotak Mahindra Bank", "productName": "Zen Signature", "tier": "premium" },
+    { "cardId": "kotak-myntra", "issuer": "Kotak Mahindra Bank", "productName": "Myntra Kotak", "tier": "co-brand" },
+    { "cardId": "kotak-indianoil", "issuer": "Kotak Mahindra Bank", "productName": "IndianOil Kotak", "tier": "co-brand" },
+    { "cardId": "kotak-white", "issuer": "Kotak Mahindra Bank", "productName": "White Reserve", "tier": "super-premium" },
+    { "cardId": "kotak-solitaire", "issuer": "Kotak Mahindra Bank", "productName": "Solitaire", "tier": "premium" },
+
+    { "cardId": "scapia-federal", "issuer": "Federal Bank", "productName": "Scapia Federal", "tier": "co-brand", "note": "Fintech-fronted, issued by Federal Bank. Zero forex markup makes it the clearest test of ranking on net value rather than reward rate." },
+    { "cardId": "jupiter-edge-csb", "issuer": "CSB Bank", "productName": "Jupiter Edge CSB Bank RuPay", "tier": "co-brand", "note": "Fintech-fronted, issued by CSB Bank in partnership with Europa Neo Marketing. A RuPay credit card usable on UPI, so it exercises the upi-rupay-cc payment mode." },
+    { "cardId": "jupiter-edge-plus-csb", "issuer": "CSB Bank", "productName": "Jupiter Edge+ CSB Bank RuPay", "tier": "co-brand", "note": "Also CSB Bank, not Federal. Its reward structure was restated with effect from 1 June 2026, so it needs two effective-dated versions." }
+  ]
+}

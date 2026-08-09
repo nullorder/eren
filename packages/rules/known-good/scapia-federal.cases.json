@@ -1,0 +1,142 @@
+{
+  "cardId": "scapia-federal",
+  "effectiveFrom": "2026-08-10",
+  "cases": [
+    {
+      "id": "visa-everyday-10pct-coins",
+      "description": "Rs.1,000 on the Visa variant earns 100 Scapia Coins, which is Rs.20 — 2% in real value, not 10%.",
+      "basis": "issuer-terms",
+      "source": "Federal Bank Scapia product page: '10% reward on every eligible online and offline spend on VISA' and '5 Scapia coins = Rs.1'",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-10",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "instance": { "cardId": "scapia-federal", "network": "visa" },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 2000,
+        "netValuePaise": 2000,
+        "effectiveRateBps": 200,
+        "appliedRuleIds": ["visa-everyday"]
+      }
+    },
+    {
+      "id": "rupay-upi-5pct-coins",
+      "description": "Rs.1,000 paid by UPI on the RuPay variant earns 50 coins, or Rs.10.",
+      "basis": "issuer-terms",
+      "source": "Federal Bank Scapia product page: '5% reward on all eligible UPI, online and offline spend of Rs.500 or more on Rupay'",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-10",
+        "channel": "offline",
+        "paymentMode": "upi-rupay-cc",
+        "category": "groceries",
+        "merchantId": "a-kirana"
+      },
+      "instance": { "cardId": "scapia-federal", "network": "rupay" },
+      "expect": {
+        "units": 50,
+        "rupeeValuePaise": 1000,
+        "effectiveRateBps": 100,
+        "appliedRuleIds": ["rupay-everyday"]
+      }
+    },
+    {
+      "id": "rupay-below-minimum-earns-nothing",
+      "description": "A Rs.400 RuPay transaction is under the Rs.500 floor and earns no coins at all.",
+      "basis": "issuer-terms",
+      "source": "Federal Bank Scapia product page: RuPay reward applies to spend 'of Rs.500 or more'",
+      "transaction": {
+        "amountPaise": 40000,
+        "date": "2026-08-10",
+        "channel": "offline",
+        "paymentMode": "upi-rupay-cc",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "instance": { "cardId": "scapia-federal", "network": "rupay" },
+      "expect": { "units": 0, "netValuePaise": 0, "appliedRuleIds": [] }
+    },
+    {
+      "id": "rupay-exactly-at-minimum-earns",
+      "description": "Exactly Rs.500 qualifies, since the floor is inclusive.",
+      "basis": "issuer-terms",
+      "source": "Federal Bank Scapia product page: 'Rs.500 or more'",
+      "transaction": {
+        "amountPaise": 50000,
+        "date": "2026-08-10",
+        "channel": "online",
+        "paymentMode": "upi-rupay-cc",
+        "category": "ecommerce",
+        "merchantId": "a-shop"
+      },
+      "instance": { "cardId": "scapia-federal", "network": "rupay" },
+      "expect": { "units": 25, "rupeeValuePaise": 500 }
+    },
+    {
+      "id": "in-app-travel-20pct-coins",
+      "description": "Rs.10,000 of travel booked in the Scapia app earns 2,000 coins, or Rs.400 — 4% in real value.",
+      "basis": "issuer-terms",
+      "source": "Scapia: bookings for flights, hotels, trains, buses and experiences in the Scapia app earn up to 20% Scapia Coins",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-10",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-airline",
+        "merchantId": "scapia-app"
+      },
+      "instance": { "cardId": "scapia-federal", "network": "visa" },
+      "expect": {
+        "units": 2000,
+        "rupeeValuePaise": 40000,
+        "effectiveRateBps": 400,
+        "appliedRuleIds": ["scapia-app-travel"]
+      }
+    },
+    {
+      "id": "zero-forex-abroad",
+      "description": "Rs.50,000 spent abroad on Visa earns 2% and costs nothing, because the card levies no forex markup.",
+      "basis": "issuer-terms",
+      "source": "Federal Bank Scapia product page: 'Zero forex markup on all international transactions'",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-08-10",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "travel-hotel",
+        "merchantId": "an-overseas-hotel"
+      },
+      "instance": { "cardId": "scapia-federal", "network": "visa" },
+      "expect": {
+        "units": 5000,
+        "rupeeValuePaise": 100000,
+        "adjustmentNetPaise": 0,
+        "netValuePaise": 100000
+      }
+    },
+    {
+      "id": "network-unknown-is-unresolved",
+      "description": "The product exists on two networks at different rates, so without knowing which card is in hand neither rate can be applied.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-10",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": {
+        "units": 0,
+        "appliedRuleIds": [],
+        "unresolvedIds": ["rupay-everyday", "visa-everyday"]
+      }
+    }
+  ]
+}

@@ -33,7 +33,12 @@ export const zEarnSpec = z.discriminatedUnion("kind", [
       kind: z.literal("rate"),
       /** Percentage of spend, in basis points. 5% cashback is 500. */
       rateBps: zBps,
-      rounding: z.enum(["floor", "nearest"]),
+      /**
+       * `nearest-rupee` rounds the award itself to whole rupees per
+       * transaction, which some cashback issuers do explicitly: 1.5% of
+       * Rs.1,150 credits Rs.17, not Rs.17.25.
+       */
+      rounding: z.enum(["floor", "nearest", "nearest-rupee"]),
     })
     .strict(),
   z
@@ -202,6 +207,13 @@ export const zProvenance = z
     verification: z.enum(["unverified", "desk-checked", "statement-verified"]),
     verifiedBy: z.string().optional(),
     notes: z.string().optional(),
+    /**
+     * Material facts known to be missing or unresolved. Partly-verified data is
+     * its own state: a card whose rates are confirmed but whose exclusion list
+     * could not be retrieved will overstate itself, so anything listed here
+     * blocks publication until it is answered.
+     */
+    openQuestions: z.array(z.string().min(1)).default([]),
   })
   .strict();
 

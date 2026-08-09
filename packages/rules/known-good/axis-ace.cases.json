@@ -1,123 +1,200 @@
 {
   "cardId": "axis-ace",
-  "effectiveFrom": "2026-01-01",
+  "effectiveFrom": "2024-04-20",
   "cases": [
     {
-      "id": "base-rate-cashback",
-      "description": "₹1,000 at an ordinary merchant earns the flat base rate as direct cashback.",
-      "basis": "engine-behaviour",
+      "id": "tnc-example-gpay-bills-leg",
+      "description": "The Rs.5,000 Google Pay recharge and utility leg of the issuer's worked example earns Rs.250.",
+      "basis": "issuer-terms",
+      "source": "Axis ACE cashback T&C worked example: '5% of Rs. 5,000 = Rs. 250'",
       "transaction": {
-        "amountPaise": 100000,
-        "date": "2026-08-05",
-        "channel": "offline",
-        "paymentMode": "card-swipe",
-        "category": "other",
-        "merchantId": "cornershop"
-      },
-      "expect": {
-        "units": 1500,
-        "rupeeValuePaise": 1500,
-        "netValuePaise": 1500,
-        "effectiveRateBps": 150,
-        "appliedRuleIds": ["base"]
-      }
-    },
-    {
-      "id": "bill-payment-accelerated",
-      "description": "A ₹3,000 utility bill through the partner app earns the 5% tier.",
-      "basis": "engine-behaviour",
-      "transaction": {
-        "amountPaise": 300000,
+        "amountPaise": 500000,
         "date": "2026-08-05",
         "channel": "online",
         "paymentMode": "card-online",
+        "mcc": "4900",
         "category": "utilities",
-        "merchantId": "google-pay-bills"
+        "merchantId": "google-pay"
       },
-      "expect": {
-        "units": 15000,
-        "rupeeValuePaise": 15000,
-        "appliedRuleIds": ["bill-payments"]
-      }
+      "expect": { "units": 25000, "rupeeValuePaise": 25000, "appliedRuleIds": ["bills-via-google-pay"] }
     },
     {
-      "id": "food-delivery-accelerated",
-      "description": "₹1,500 on food delivery earns the 4% tier.",
-      "basis": "engine-behaviour",
+      "id": "tnc-example-food-and-cabs-leg",
+      "description": "The Rs.10,000 Swiggy, Zomato and Ola leg earns Rs.400.",
+      "basis": "issuer-terms",
+      "source": "Axis ACE cashback T&C worked example: '4% of Rs. 10,000 = Rs. 400'",
       "transaction": {
-        "amountPaise": 150000,
+        "amountPaise": 1000000,
         "date": "2026-08-05",
         "channel": "online",
         "paymentMode": "card-online",
         "category": "dining",
         "merchantId": "swiggy"
       },
-      "expect": {
-        "units": 6000,
-        "rupeeValuePaise": 6000,
-        "appliedRuleIds": ["food-and-cabs"]
-      }
+      "expect": { "units": 40000, "appliedRuleIds": ["food-and-cabs"] }
     },
     {
-      "id": "shared-cap-overflow-to-base",
-      "description": "A ₹15,000 bill exhausts the shared monthly accelerated cap at ₹10,000 of spend; the remaining ₹5,000 earns the base rate.",
-      "basis": "engine-behaviour",
+      "id": "tnc-example-other-spends-leg",
+      "description": "The Rs.15,000 of eligible other spends earns Rs.225 at the base rate.",
+      "basis": "issuer-terms",
+      "source": "Axis ACE cashback T&C worked example: '1.5% of Rs. 15,000 = Rs. 225'",
       "transaction": {
         "amountPaise": 1500000,
         "date": "2026-08-05",
-        "channel": "online",
-        "paymentMode": "card-online",
-        "category": "utilities",
-        "merchantId": "google-pay-bills"
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-shop"
       },
-      "ledger": {
-        "caps": [{ "capId": "bonus-monthly", "periodKey": "2026-08", "consumed": 0 }]
-      },
-      "expect": {
-        "units": 57500,
-        "rupeeValuePaise": 57500,
-        "appliedRuleIds": ["bill-payments", "base"],
-        "cappedBy": ["bonus-monthly"]
-      }
+      "expect": { "units": 22500, "appliedRuleIds": ["base"] }
     },
     {
-      "id": "accelerated-cap-already-spent",
-      "description": "With the monthly accelerated cap already used up, a partner transaction earns only the base rate.",
-      "basis": "engine-behaviour",
+      "id": "tnc-example-cap-credits-500-not-650",
+      "description": "With Rs.250 of accelerated cashback already earned, a Rs.10,000 Swiggy spend worth Rs.400 is cut to the Rs.250 that remains, giving the Rs.500 the issuer's example credits rather than Rs.650.",
+      "basis": "issuer-terms",
+      "source": "Axis ACE cashback T&C worked example: 'Since the combined cashback earned on 5% and 4% category eligible transactions is capped at Rs.500, the cashback credited for these categories will be Rs. 500 and not Rs.650'",
       "transaction": {
-        "amountPaise": 200000,
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "dining",
+        "merchantId": "swiggy"
+      },
+      "instance": { "cardId": "axis-ace", "statementDay": 15 },
+      "ledger": {
+        "caps": [{ "capId": "accelerated-cap", "periodKey": "cycle:2026-08-15", "consumed": 25000 }]
+      },
+      "expect": { "units": 25000, "cappedBy": ["accelerated-cap"] }
+    },
+    {
+      "id": "capped-spend-does-not-fall-back-to-base",
+      "description": "Once the combined cap is exhausted, accelerated spend earns nothing at all rather than dropping to 1.5%.",
+      "basis": "issuer-terms",
+      "source": "Axis ACE cashback T&C: the Rs.500 cap credits Rs.500 and not Rs.650, so the excess is forfeited rather than re-earned at the base rate",
+      "transaction": {
+        "amountPaise": 1000000,
         "date": "2026-08-05",
         "channel": "online",
         "paymentMode": "card-online",
         "category": "dining",
         "merchantId": "zomato"
       },
+      "instance": { "cardId": "axis-ace", "statementDay": 15 },
       "ledger": {
-        "caps": [{ "capId": "bonus-monthly", "periodKey": "2026-08", "consumed": 50000 }]
+        "caps": [{ "capId": "accelerated-cap", "periodKey": "cycle:2026-08-15", "consumed": 50000 }]
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "appliedRuleIds": ["food-and-cabs"] }
+    },
+    {
+      "id": "tnc-rounding-1150-credits-17",
+      "description": "1.5% of Rs.1,150 is Rs.17.25 and credits Rs.17.",
+      "basis": "issuer-terms",
+      "source": "Axis ACE cashback T&C: 'for a transaction of Rs. 1150 ... 1150 * 1.5% = Rs. 17.25. Rs. 17 will be credited'",
+      "transaction": {
+        "amountPaise": 115000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 1700, "rupeeValuePaise": 1700 }
+    },
+    {
+      "id": "tnc-rounding-1250-credits-19",
+      "description": "1.5% of Rs.1,250 is Rs.18.75 and credits Rs.19, rounding up rather than down.",
+      "basis": "issuer-terms",
+      "source": "Axis ACE cashback T&C: 'for a transaction of Rs. 1,250 ... 1250 * 1.5% = Rs. 18.75. Rs. 19 will be credited'",
+      "transaction": {
+        "amountPaise": 125000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 1900, "rupeeValuePaise": 1900 }
+    },
+    {
+      "id": "utility-outside-google-pay-earns-nothing",
+      "description": "The same electricity bill paid anywhere other than Google Pay earns nothing at all.",
+      "basis": "issuer-terms",
+      "source": "Axis ACE cashback T&C: 'cashback shall not be eligible for Utility spends done on any other platform except Google Pay (transactions made on MCC - 4814, 4816, 4899, 4900)'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4900",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
       },
       "expect": {
-        "units": 3000,
-        "appliedRuleIds": ["food-and-cabs", "base"]
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": ["utilities-outside-google-pay"]
       }
     },
     {
-      "id": "fuel-earns-nothing-but-waiver-still-applies",
-      "description": "Fuel earns no cashback, but the surcharge waiver is still worth having.",
+      "id": "utility-platform-unknown-is-unresolved",
+      "description": "Without knowing which platform paid the bill, the exclusion cannot be decided and is reported rather than assumed either way.",
       "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4900",
+        "category": "utilities"
+      },
+      "expect": { "unresolvedIds": ["bills-via-google-pay", "food-and-cabs", "utilities-outside-google-pay"] }
+    },
+    {
+      "id": "jewellery-earns-nothing",
+      "description": "Jewellery is excluded by MCC on this card.",
+      "basis": "issuer-terms",
+      "source": "Axis ACE cashback T&C excluded MCC table: 5944, Clock, Jewelry, Watch & Silverware Stores",
+      "transaction": {
+        "amountPaise": 3000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5944",
+        "merchantId": "a-jeweller"
+      },
+      "expect": { "units": 0, "exclusionIds": ["jewellery"] }
+    },
+    {
+      "id": "fuel-earns-nothing-but-keeps-the-waiver",
+      "description": "Fuel is excluded by MCC yet still saves the 1% surcharge.",
+      "basis": "issuer-terms",
+      "source": "Axis ACE cashback T&C excluded MCCs 5541, 5542, 5983; product page: 1% fuel surcharge waiver between Rs.400 and Rs.4,000, maximum Rs.500 per month",
       "transaction": {
         "amountPaise": 200000,
         "date": "2026-08-05",
         "channel": "offline",
         "paymentMode": "card-swipe",
+        "mcc": "5541",
         "category": "fuel",
-        "merchantId": "hpcl"
+        "merchantId": "a-fuel-station"
       },
-      "expect": {
-        "units": 0,
-        "adjustmentNetPaise": 2360,
-        "netValuePaise": 2360,
-        "exclusionIds": ["fuel"]
-      }
+      "expect": { "units": 0, "adjustmentNetPaise": 2360, "netValuePaise": 2360 }
+    },
+    {
+      "id": "international-markup",
+      "description": "Rs.10,000 abroad earns 1.5% and pays the markup plus GST.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": { "units": 15000, "adjustmentNetPaise": -41300, "netValuePaise": -26300 }
     }
   ]
 }

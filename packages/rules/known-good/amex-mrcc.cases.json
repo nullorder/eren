@@ -1,0 +1,206 @@
+{
+  "cardId": "amex-mrcc",
+  "effectiveFrom": "2026-08-10",
+  "cases": [
+    {
+      "id": "base-earn-per-50",
+      "description": "Rs.5,000 earns 100 points, one for each completed Rs.50.",
+      "basis": "issuer-terms",
+      "source": "Amex product page: 'Earn 1 Membership Rewards Point for every Rs. 50 spent'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-10",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 100, "rupeeValuePaise": 3300, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "part-block-earns-nothing-extra",
+      "description": "Rs.5,049 still earns 100 points, because the last Rs.49 does not complete a block.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 504900,
+        "date": "2026-08-10",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 100 }
+    },
+    {
+      "id": "utilities-earn-nothing",
+      "description": "A utility bill earns no points at all on this card.",
+      "basis": "issuer-terms",
+      "source": "Amex product page: earn applies 'except for spend on Fuel, Insurance, Utilities, Cash Transactions and EMI conversion at Point of Sale'",
+      "transaction": {
+        "amountPaise": 400000,
+        "date": "2026-08-10",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["utilities"] }
+    },
+    {
+      "id": "insurance-earns-nothing",
+      "description": "An insurance premium earns no points, unusually among the cards in this set.",
+      "basis": "issuer-terms",
+      "source": "Amex product page exclusion list: Insurance",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-08-10",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "insurance",
+        "merchantId": "an-insurer"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["insurance"] }
+    },
+    {
+      "id": "fuel-at-hpcl-below-5000",
+      "description": "Fuel at HPCL below Rs.5,000 earns no points but saves the convenience fee.",
+      "basis": "issuer-terms",
+      "source": "Amex product page: '0% Convenience fee on fuel purchase at HPCL for transactions less than Rs. 5,000'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-10",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "hpcl"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": 2360, "netValuePaise": 2360 }
+    },
+    {
+      "id": "fuel-at-another-pump-is-worth-nothing",
+      "description": "The same fill at a different pump earns nothing and saves nothing.",
+      "basis": "issuer-terms",
+      "source": "Amex product page: the convenience-fee benefit is specific to HPCL",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-10",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "another-fuel-station"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": 0, "netValuePaise": 0 }
+    },
+    {
+      "id": "fourth-qualifying-transaction-pays-the-bonus",
+      "description": "The fourth transaction of Rs.1,500 or more in a month triggers the 1,000 point bonus.",
+      "basis": "issuer-terms",
+      "source": "Amex product page: 'Earn 1,000 Bonus Membership Rewards Points for simply using your card 4 times on transactions of Rs. 1,500 or above in a calendar month'",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-20",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "four-transactions-monthly",
+            "periodKey": "2026-08",
+            "txnCount": 3,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": { "units": 30, "netValuePaise": 33990 }
+    },
+    {
+      "id": "small-transactions-do-not-count-toward-the-bonus",
+      "description": "A Rs.1,499 transaction is below the threshold and does not advance the count.",
+      "basis": "issuer-terms",
+      "source": "Amex product page: transactions of 'Rs. 1,500 or above'",
+      "transaction": {
+        "amountPaise": 149900,
+        "date": "2026-08-20",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "four-transactions-monthly",
+            "periodKey": "2026-08",
+            "txnCount": 3,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": { "units": 29, "netValuePaise": 957 }
+    },
+    {
+      "id": "crossing-twenty-thousand-monthly-spend",
+      "description": "Crossing Rs.20,000 of spend in a calendar month pays a second 1,000 point bonus.",
+      "basis": "issuer-terms",
+      "source": "Amex product page: 'Earn an additional 1,000 Membership Rewards points simply by spending INR 20,000 or more in a calendar month'",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-08-25",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-shop"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "twenty-thousand-monthly",
+            "periodKey": "2026-08",
+            "spendPaise": 1800000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": { "units": 60, "netValuePaise": 34980 }
+    },
+    {
+      "id": "best-case-valuation-changes-the-answer",
+      "description": "The same 100 points are worth Rs.58 rather than Rs.33 on the most generous published voucher.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-10",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "valuationId": "voucher-best",
+      "expect": { "units": 100, "rupeeValuePaise": 5800 }
+    },
+    {
+      "id": "international-markup",
+      "description": "Rs.10,000 abroad earns 200 points worth Rs.66 and costs Rs.413 in markup and GST.",
+      "basis": "issuer-terms",
+      "source": "American Express India Schedule of Fees and Charges: 3.5% foreign currency conversion markup",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-10",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 200,
+        "rupeeValuePaise": 6600,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -34700
+      }
+    }
+  ]
+}

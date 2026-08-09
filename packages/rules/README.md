@@ -19,6 +19,40 @@ close the previous one with `effectiveTo` — you never edit a published version
 A transaction from last March then still evaluates under March's rules, and the
 CDN can cache every version forever.
 
+## Tools
+
+```bash
+just status
+```
+
+Every modelled card with its publish-gate result, plus coverage against
+`card-set.json` — the single list of what is in scope.
+
+```bash
+just cards new sbi-cashback --from=2026-01-15
+```
+
+Scaffolds a card file and a case file from the target-set entry. The skeleton
+parses but is deliberately blocked by the gate: unverified, no sources, no
+evidenced cases. Filling it in is the work.
+
+```bash
+just cards eval hdfc-millennia --amount=2000 --merchant=swiggy --category=dining --channel=online --mode=card-online
+```
+
+Evaluates one transaction and prints the breakdown, caps, exclusions,
+unresolved rules and confidence. Faster than writing a case to check a rule.
+
+```bash
+just cards diff hdfc-millennia 2024-09-01 2026-03-01
+```
+
+What changed between two versions of an issuer's terms — the rule, cap or fee
+that moved, not the JSON line. Immaterial changes (an `asOf` bump, a reworded
+label) are dimmed and counted separately, so a review can go straight to what
+costs a cardholder money. `just cards validate` loads everything and reports
+faults with file paths.
+
 ## Adding a card
 
 1. `mkdir cards/<card-id>` and create `<effective-from>.json`. The filename must
@@ -64,10 +98,23 @@ was in a hurry.
 
 ## Current state
 
-Both seeded cards are **drafts and are correctly blocked**. Their structures
-were sketched from general familiarity with the products, not read from any
-issuer document, and every rate, cap and exclusion needs checking against
-current terms before publication. `provenance.verification` is `unverified`,
-`sources` is empty, and each file lists what specifically needs confirming.
+**`hdfc-millennia` is desk-checked and clears the gate.** Every rate, cap,
+exclusion and fee was read from HDFC's own FAQ (dated 06 Feb 2026) and T&C
+(published 27 Feb 2026), both cited in `provenance.sources`. Its cases are
+built from the twelve worked examples the issuer publishes in FAQ Q12, so the
+suite fails if HDFC's stated arithmetic and ours ever diverge. It is not yet
+`statement-verified`, and the gate still warns about that.
 
-They are here to exercise the pipeline, not to be believed.
+**`axis-ace` is still an unverified draft and is correctly blocked.** Its
+structure was sketched from general familiarity with the product, not read from
+any issuer document. It is here to exercise the pipeline, not to be believed.
+
+Two things learned while verifying the first card, both worth expecting again:
+
+- HDFC still serves a marketing PDF describing the pre-2021 structure (5% on
+  PayZapp and SmartBuy, 2.5% online). Issuer collateral goes stale in place, so
+  prefer dated documents and record the date in `asOf`.
+- A card's reward unit decides how its rate is modelled. A CashPoint is worth
+  ₹1, so 5% is five points per completed ₹100 block — not a `rate` in basis
+  points of paise, which would overstate by 100×. Check any percentage against a
+  published worked example before believing it.

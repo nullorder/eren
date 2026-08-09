@@ -56,6 +56,11 @@ describe("known-good cases", () => {
           if (want.exclusionIds !== undefined) {
             expect(result.exclusionsHit.map((e) => e.exclusionId)).toEqual(want.exclusionIds);
           }
+          if (want.unresolvedIds !== undefined) {
+            expect(result.unresolved.map((u) => u.id).sort()).toEqual(
+              [...want.unresolvedIds].sort(),
+            );
+          }
           if (want.cappedBy !== undefined) {
             const capped = [...new Set(result.breakdown.flatMap((l) => l.cappedBy))].sort();
             expect(capped).toEqual([...want.cappedBy].sort());

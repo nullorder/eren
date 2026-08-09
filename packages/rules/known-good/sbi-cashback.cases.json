@@ -1,0 +1,221 @@
+{
+  "cardId": "sbi-cashback",
+  "effectiveFrom": "2026-04-01",
+  "cases": [
+    {
+      "id": "online-5pct",
+      "description": "Rs.1,000 online earns Rs.50, with no merchant restriction of any kind.",
+      "basis": "issuer-terms",
+      "source": "Revision notice effective 1 April 2026: Online spend type, 5% cashback",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "ecommerce",
+        "merchantId": "any-website"
+      },
+      "expect": {
+        "units": 5000,
+        "rupeeValuePaise": 5000,
+        "effectiveRateBps": 500,
+        "appliedRuleIds": ["online"]
+      }
+    },
+    {
+      "id": "offline-1pct",
+      "description": "The same Rs.1,000 at a shop earns Rs.10.",
+      "basis": "issuer-terms",
+      "source": "Revision notice effective 1 April 2026: Offline (POS at Merchant Outlets), 1% cashback",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "groceries",
+        "merchantId": "a-shop"
+      },
+      "expect": { "units": 1000, "effectiveRateBps": 100, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "online-cap-stops-at-2000",
+      "description": "Rs.1,00,000 of online spend in one cycle earns Rs.2,000, not Rs.5,000, and the excess earns nothing.",
+      "basis": "issuer-terms",
+      "source": "Revision notice effective 1 April 2026: maximum cashback on online spend is Rs.2,000 per statement cycle",
+      "transaction": {
+        "amountPaise": 10000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "ecommerce",
+        "merchantId": "any-website"
+      },
+      "instance": { "cardId": "sbi-cashback", "statementDay": 11 },
+      "ledger": {
+        "caps": [{ "capId": "online-cycle", "periodKey": "cycle:2026-08-11", "consumed": 0 }]
+      },
+      "expect": {
+        "units": 200000,
+        "rupeeValuePaise": 200000,
+        "cappedBy": ["online-cycle"]
+      }
+    },
+    {
+      "id": "aggregate-cap-binds-before-the-online-cap",
+      "description": "With Rs.3,500 of cashback already earned this cycle, only Rs.500 of the Rs.4,000 total remains, which binds tighter than the online cap.",
+      "basis": "issuer-terms",
+      "source": "Revision notice effective 1 April 2026: maximum cashback per statement cycle Rs.4,000",
+      "transaction": {
+        "amountPaise": 10000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "ecommerce",
+        "merchantId": "any-website"
+      },
+      "instance": { "cardId": "sbi-cashback", "statementDay": 11 },
+      "ledger": {
+        "caps": [
+          { "capId": "online-cycle", "periodKey": "cycle:2026-08-11", "consumed": 0 },
+          { "capId": "total-cycle", "periodKey": "cycle:2026-08-11", "consumed": 350000 }
+        ]
+      },
+      "expect": { "units": 50000, "cappedBy": ["online-cycle", "total-cycle"] }
+    },
+    {
+      "id": "caps-untracked-without-a-statement-day",
+      "description": "All three caps reset on the billing cycle, so without the cardholder's statement day none of them can be applied.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 10000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "ecommerce",
+        "merchantId": "any-website"
+      },
+      "expect": { "units": 500000, "cappedBy": [] }
+    },
+    {
+      "id": "utilities-earn-nothing",
+      "description": "A utility bill earns no cashback even though it is an online transaction.",
+      "basis": "issuer-terms",
+      "source": "T&C booklet: cashback not applicable on Utility, insurance, Fuel, Rent, Wallet, School & Educational Services, Jewelry, Railways",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["utilities"] }
+    },
+    {
+      "id": "digital-gaming-excluded-from-april-2026",
+      "description": "A digital gaming platform earns nothing under the exclusions added on 1 April 2026.",
+      "basis": "issuer-terms",
+      "source": "Revision notice effective 1 April 2026: Digital Gaming Platforms/Merchants, MCCs 7993, 7994, 5816",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "7994",
+        "merchantId": "a-gaming-platform"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["digital-gaming"] }
+    },
+    {
+      "id": "tolls-excluded-from-april-2026",
+      "description": "A toll payment earns nothing under the same revision.",
+      "basis": "issuer-terms",
+      "source": "Revision notice effective 1 April 2026: Tolls, MCC 4784",
+      "transaction": {
+        "amountPaise": 20000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-tap",
+        "mcc": "4784",
+        "merchantId": "a-toll-plaza"
+      },
+      "expect": { "units": 0, "exclusionIds": ["tolls"] }
+    },
+    {
+      "id": "fuel-waiver-applies-above-500",
+      "description": "Rs.2,000 of fuel earns no cashback but saves the 1% surcharge plus GST.",
+      "basis": "issuer-terms",
+      "source": "SBI Card: 1% fuel surcharge waiver across all petrol pumps on transactions from Rs.500 to Rs.3,000, maximum Rs.100 per billing statement",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": 2360, "netValuePaise": 2360 }
+    },
+    {
+      "id": "fuel-waiver-floor-is-500-not-400",
+      "description": "A Rs.450 fill is below this card's Rs.500 floor and gets no waiver, where most cards in the set start at Rs.400.",
+      "basis": "issuer-terms",
+      "source": "SBI Card: fuel transaction amounts ranging from Rs.500 to Rs.3,000",
+      "transaction": {
+        "amountPaise": 45000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": 0, "netValuePaise": 0 }
+    },
+    {
+      "id": "fuel-waiver-capped-at-100-per-statement",
+      "description": "With Rs.94 of waiver already used this cycle, only Rs.6 remains.",
+      "basis": "issuer-terms",
+      "source": "SBI Card: maximum surcharge waiver of Rs.100 per billing statement",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "instance": { "cardId": "sbi-cashback", "statementDay": 11 },
+      "ledger": {
+        "adjustments": [
+          {
+            "adjustmentId": "fuel-surcharge-waiver",
+            "periodKey": "cycle:2026-08-11",
+            "consumed": 9400
+          }
+        ]
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": 708 }
+    },
+    {
+      "id": "international-takes-the-base-rate-and-the-markup",
+      "description": "Rs.10,000 abroad earns the 1% base rate and pays 3.5% plus GST.",
+      "basis": "issuer-terms",
+      "source": "SBI Card: 3.5% foreign currency markup on all cards except Aurum, Elite and Miles variants",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 10000,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -31300,
+        "appliedRuleIds": ["base"]
+      }
+    }
+  ]
+}

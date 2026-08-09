@@ -13,6 +13,21 @@ const dataRoot = fileURLToPath(new URL("../", import.meta.url));
 export const CARDS_DIR = join(dataRoot, "cards");
 export const CASES_DIR = join(dataRoot, "known-good");
 export const MCC_FILE = join(dataRoot, "mcc", "mcc-categories.json");
+export const CARD_SET_FILE = join(dataRoot, "card-set.json");
+
+export interface CardSetEntry {
+  cardId: string;
+  issuer: string;
+  productName: string;
+  tier: string;
+  note?: string;
+}
+
+/** The target set: what "the 50 cards" actually means, and what is left to do. */
+export function loadCardSet(file: string = CARD_SET_FILE): CardSetEntry[] {
+  const raw = JSON.parse(readFileSync(file, "utf8")) as { cards: CardSetEntry[] };
+  return raw.cards;
+}
 
 export interface LoadedCard {
   card: Card;

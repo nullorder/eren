@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "cardId": "scapia-federal",
+  "issuer": "Federal Bank",
+  "productName": "Scapia Federal Credit Card",
+  "networks": ["visa", "rupay"],
+  "status": "active",
+  "effectiveFrom": "2026-08-10",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.federal.bank.in/scapia",
+        "title": "Federal Bank Scapia Credit Card product page",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Earn rates, coin value, fees, forex and lounge terms are taken from Federal Bank's own product page. The Most Important Terms and Conditions (v10, 27 Feb 2026) and the Key Fact Sheet (v4, 21 Apr 2025) both sit behind a bot-detection gate and could not be read, so the exclusion list is unconfirmed.",
+    "openQuestions": [
+      "The list of transaction categories ineligible for Scapia Coins could not be retrieved. Fuel and bills/utilities are widely reported as excluded but are not confirmed from an issuer document, so this ruleset currently earns coins on everything and will overstate those categories.",
+      "The date the current terms took effect is unknown, so effectiveFrom is the date the product page was read rather than a stated change. Transactions before that date will correctly report a version mismatch.",
+      "Whether the 20% in-app booking tier replaces or stacks with the 10% Visa rate, and whether it applies to the RuPay variant.",
+      "Rounding on a part-block spend is unknown; floor-blocks is assumed."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 0,
+    "annualPaise": 0,
+    "annualFeeWaiverSpendPaise": null,
+    "forexMarkupBps": 0
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "Scapia Coin",
+    "displayName": "Scapia Coins",
+    "valuations": [
+      {
+        "id": "scapia-app-booking",
+        "label": "Flights, hotels and buses in the Scapia app",
+        "paisePerUnit": 20,
+        "basis": "contractual",
+        "note": "Federal Bank states a fixed 5 Scapia Coins = Rs.1, with no minimum redemption and no cap. Coins are spendable only on Scapia app bookings, where they can cover up to 100% of a booking, so the value is real but not fungible."
+      }
+    ],
+    "defaultValuationId": "scapia-app-booking"
+  },
+  "baseRuleId": "visa-everyday",
+  "earnRules": [
+    {
+      "id": "visa-everyday",
+      "label": "10% Scapia Coins on Visa spends",
+      "when": { "networks": ["visa"] },
+      "stacking": "replace",
+      "priority": 0,
+      "earn": { "kind": "per-block", "units": 10, "perPaise": 10000, "rounding": "floor-blocks" }
+    },
+    {
+      "id": "rupay-everyday",
+      "label": "5% Scapia Coins on RuPay spends of Rs.500 or more",
+      "when": {
+        "networks": ["rupay"],
+        "amountPaise": { "min": 50000 }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "per-block", "units": 5, "perPaise": 10000, "rounding": "floor-blocks" }
+    },
+    {
+      "id": "scapia-app-travel",
+      "label": "20% Scapia Coins on travel booked in the Scapia app",
+      "when": { "merchants": { "include": ["scapia-app"] } },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": { "kind": "per-block", "units": 20, "perPaise": 10000, "rounding": "floor-blocks" }
+    }
+  ],
+  "caps": [],
+  "milestones": [],
+  "exclusions": [],
+  "adjustments": [],
+  "notes": [
+    "A Scapia Coin is worth 20 paise, so the headline percentages are five times the rupee value: 10% coins on Visa is 2% back, 5% on RuPay is 1%, and 20% on in-app travel is 4%. Ranking on netValuePaise handles this correctly, but any surface that shows a headline rate will mislead.",
+    "The Visa and RuPay variants are one product on two networks with different rates, so the rules are keyed on network. A caller that does not set instance.network gets both reported as unresolved rather than a guess.",
+    "The RuPay variant is usable on UPI, which is why its rule carries a Rs.500 minimum. It is the first card in the set where upi-rupay-cc is the normal path rather than an edge case.",
+    "Zero forex markup with zero annual fee makes this the clearest case in the set for ranking on net value: a card paying a higher headline rate still loses to this one abroad once markup and GST are counted.",
+    "Coins redeem only against Scapia app bookings. The valuation is contractual at 20 paise but is not cash, and a cardholder who never books travel in the app realises none of it. The schema cannot express a redemption restriction, so it is recorded here."
+  ]
+}

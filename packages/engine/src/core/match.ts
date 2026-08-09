@@ -23,12 +23,15 @@ export interface NormalizedTransaction {
   readonly categorySource: "explicit" | "mcc" | "unknown";
   readonly network: Network | null;
   readonly dow: number;
+  /** Null when the caller did not say; an empty array asserts none. */
+  readonly traits: readonly string[] | null;
 }
 
 export interface NormalizeInput {
   transaction: Transaction;
   cardNetworks: readonly Network[];
   instanceNetwork?: Network | undefined;
+  instanceTraits?: readonly string[] | undefined;
   mccCategories?: ReadonlyMap<string, Category> | undefined;
 }
 
@@ -73,6 +76,7 @@ export function normalize(input: NormalizeInput): NormalizedTransaction {
     categorySource,
     network,
     dow: dayOfWeek(date),
+    traits: input.instanceTraits ?? null,
   };
 }
 
@@ -127,6 +131,20 @@ export function matches(cond: Conditions, t: NormalizedTransaction): MatchResult
       const { include, exclude } = cond.merchants;
       if (exclude?.includes(t.merchantId)) return noMatch();
       if (include && !include.includes(t.merchantId)) return noMatch();
+    }
+  }
+
+  if (cond.traits) {
+    if (t.traits === null) {
+      need("traits");
+    } else {
+      const { include, exclude } = cond.traits;
+      if (exclude?.some((trait) => (t.traits as readonly string[]).includes(trait))) {
+        return noMatch();
+      }
+      if (include && !include.some((trait) => (t.traits as readonly string[]).includes(trait))) {
+        return noMatch();
+      }
     }
   }
 

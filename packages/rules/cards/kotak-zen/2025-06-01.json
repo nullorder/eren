@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "cardId": "kotak-zen",
+  "issuer": "Kotak Mahindra Bank",
+  "productName": "Zen Signature Credit Card",
+  "networks": ["visa"],
+  "status": "active",
+  "effectiveFrom": "2025-06-01",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/zen-signature-credit-card/features.html",
+        "title": "Kotak Zen Signature Credit Card features",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/zen-signature-credit-card/fees-and-charges.html",
+        "title": "Kotak Zen Signature Credit Card fees and charges",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Earn rates, the per-cycle cap, the exclusions effective 1 June 2025, both annual milestones, the fuel waiver and the fee structure come from Kotak's own product pages. The MITC, which the fees page points to for anything further, was not read.",
+    "openQuestions": [
+      "What a Zen Point is worth. Kotak publishes no rupee conversion on either page, saying only that points redeem for 'rewards'. The 25 paise used here is an assumption, so every rupee figure this card produces is provisional.",
+      "The forex markup. Kotak documents 3.5% for its debit cards, which is not the same product and has not been carried across. The 3.5% here is a placeholder and needs the MITC.",
+      "Education, insurance, utilities and government transactions are described as facing earning caps rather than exclusions, but the cap amounts are not published. They currently earn the uncapped base rate here, which overstates them.",
+      "Whether the Rs.3 lakh and Rs.6 lakh milestones run on the card anniversary or the calendar year. Modelled as the anniversary, so without an opening date they report as untracked rather than guessing.",
+      "Whether 'Lifestyle goods' in the shopping category maps to anything the category enum can express. Only apparel, departmental stores and jewellery are modelled."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 150000,
+    "annualPaise": 150000,
+    "annualFeeWaiverSpendPaise": 15000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "Zen Point",
+    "displayName": "Zen Points",
+    "valuations": [
+      {
+        "id": "assumed-catalogue",
+        "label": "Rewards catalogue, assumed rate",
+        "paisePerUnit": 25,
+        "basis": "assumed",
+        "note": "Kotak publishes no conversion rate for Zen Points on the product pages. 25 paise is a placeholder pending the MITC and is the single largest source of error on this card."
+      }
+    ],
+    "defaultValuationId": "assumed-catalogue"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "5 Zen Points per Rs.150 on all other spends",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": { "kind": "per-block", "units": 5, "perPaise": 15000, "rounding": "floor-blocks" },
+      "capIds": ["cycle-cap"]
+    },
+    {
+      "id": "shopping",
+      "label": "10 Zen Points per Rs.150 on shopping",
+      "when": {
+        "categories": { "include": ["apparel", "departmental-store", "jewellery"] }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "per-block", "units": 10, "perPaise": 15000, "rounding": "floor-blocks" },
+      "capIds": ["cycle-cap"]
+    }
+  ],
+  "caps": [
+    {
+      "id": "cycle-cap",
+      "label": "6,500 Zen Points per billing cycle across the card",
+      "basis": "reward-units",
+      "limitUnits": 6500,
+      "period": "statement-cycle",
+      "appliesTo": "card",
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "three-lakh-annual",
+      "label": "7,500 bonus Zen Points on Rs.3 lakh of annual spend",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": { "kind": "spend", "paise": 30000000 },
+      "reward": { "kind": "reward-units", "units": 7500 }
+    },
+    {
+      "id": "six-lakh-annual",
+      "label": "A further 7,500 bonus Zen Points on Rs.6 lakh of annual spend",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": { "kind": "spend", "paise": 60000000 },
+      "reward": { "kind": "reward-units", "units": 7500 }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel earns no Zen Points",
+      "when": { "categories": { "include": ["fuel"] } },
+      "effects": ["no-earn"],
+      "note": "Effective 1 June 2025. The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "rent",
+      "label": "Rent earns no Zen Points",
+      "when": { "categories": { "include": ["rent"] } },
+      "effects": ["no-earn"],
+      "note": "Effective 1 June 2025."
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no Zen Points",
+      "when": { "categories": { "include": ["wallet-load"] } },
+      "effects": ["no-earn"],
+      "note": "Effective 1 June 2025."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver",
+      "direction": "saving",
+      "when": { "categories": { "include": ["fuel"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "minTxnPaise": 50000,
+      "maxTxnPaise": 500000,
+      "periodCap": { "limitPaise": 350000, "period": "calendar-year" },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "The shopping accelerator is only twice the base rate, so the gap between categories on this card is narrower than on most. What moves the answer is the pair of annual milestones, worth 15,000 points between them.",
+    "The 6,500 point cycle cap binds early: at the shopping rate it is reached on roughly Rs.97,500 of spend in a cycle, and at the base rate on about Rs.195,000.",
+    "Online skill-based gaming also stopped earning on 1 June 2025. The category enum has no member for it, so it is recorded here rather than modelled.",
+    "The fuel waiver window is Rs.500 to Rs.5,000 with a Rs.3,500 ceiling across the year, which is far more generous per year than the per-cycle ceilings other cards use, but it caps on a year rather than a cycle.",
+    "The joining fee includes 1,500 welcome points, which the schema has no way to represent since it is a one-off rather than a per-transaction earn."
+  ]
+}

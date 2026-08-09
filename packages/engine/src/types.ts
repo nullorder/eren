@@ -35,6 +35,12 @@ export interface CardInstance {
   statementDay?: number | undefined;
   /** ISO date the card was opened, for membership-year periods. */
   openedOn?: string | undefined;
+  /**
+   * Cardholder attributes that change the earn rate, e.g. "amazon-prime" or a
+   * banking relationship tier. Omitted means unknown, which leaves any rule
+   * that depends on one unresolved; an empty array positively asserts none.
+   */
+  traits?: readonly string[] | undefined;
 }
 
 /**

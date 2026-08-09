@@ -33,6 +33,14 @@ export function publishIssues(
     );
   }
 
+  if (card.provenance.openQuestions.length > 0) {
+    add(
+      "blocking",
+      "open-questions",
+      `Known gaps in this ruleset: ${card.provenance.openQuestions.join(" ")}`,
+    );
+  }
+
   if (card.provenance.sources.length === 0) {
     add(
       "blocking",

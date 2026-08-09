@@ -54,6 +54,22 @@ describe("rate earn", () => {
     expect(computeEarn(nearest, 33_333, nearest).units).toBe(1_667);
   });
 
+  it("rounds the award to whole rupees when the issuer says it does", () => {
+    // Axis states this explicitly for the ACE card: 1.5% of Rs.1,150 is
+    // Rs.17.25 and credits Rs.17, while Rs.1,250 gives Rs.18.75 and credits
+    // Rs.19. Half rounds up.
+    const rate: EarnSpec = { kind: "rate", rateBps: 150, rounding: "nearest-rupee" };
+    expect(computeEarn(rate, 115_000, rate).units).toBe(1_700);
+    expect(computeEarn(rate, 125_000, rate).units).toBe(1_900);
+    // The unrounded figure is still reported, so the loss is visible.
+    expect(computeEarn(rate, 115_000, rate).unitsExact).toBe(1_725);
+  });
+
+  it("keeps a whole-rupee award untouched", () => {
+    const rate: EarnSpec = { kind: "rate", rateBps: 150, rounding: "nearest-rupee" };
+    expect(computeEarn(rate, 100_000, rate).units).toBe(1_500);
+  });
+
   it("stays exact across a large transaction", () => {
     // ₹10,00,000 at 1.5% — the kind of figure where float drift would show up.
     const rate: EarnSpec = { kind: "rate", rateBps: 150, rounding: "floor" };

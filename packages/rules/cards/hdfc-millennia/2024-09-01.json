@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "cardId": "hdfc-millennia",
+  "issuer": "HDFC Bank",
+  "productName": "Millennia Credit Card",
+  "networks": ["visa", "mastercard"],
+  "status": "active",
+  "effectiveFrom": "2024-09-01",
+  "effectiveTo": null,
+  "asOf": "2026-08-09",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/faq-millennia.pdf",
+        "title": "HDFC Bank Millennia Credit Card FAQs, dated 06 Feb 2026",
+        "retrievedAt": "2026-08-09"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/Terms-and-Conditions-Millennia-Credit-Card.pdf",
+        "title": "Terms & Conditions - HDFC Bank Millennia Credit Card, published 27 Feb 2026",
+        "retrievedAt": "2026-08-09"
+      },
+      {
+        "url": "https://www.hdfcbank.com/personal/pay/cards/millennia-cards/millennia-cc-new/fees-and-charges",
+        "title": "Millennia Credit Card Fees & Charges",
+        "retrievedAt": "2026-08-09"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Read from HDFC's own FAQ (06 Feb 2026) and T&C (published 27 Feb 2026). Not yet confirmed against a real statement, so rounding behaviour and the wallet/education edge cases below are inferred from the wording rather than observed."
+  },
+  "fees": {
+    "joiningPaise": 100000,
+    "annualPaise": 100000,
+    "annualFeeWaiverSpendPaise": 10000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "CashPoint",
+    "displayName": "CashPoints",
+    "valuations": [
+      {
+        "id": "statement-credit",
+        "label": "CashBack against the statement",
+        "paisePerUnit": 100,
+        "basis": "contractual",
+        "note": "T&C: 1 CashPoint = Rs.1 against the statement. Minimum 500 CashPoints per redemption, and cashback redemption is capped at 3,000 points per calendar month."
+      },
+      {
+        "id": "smartbuy-flights-hotels",
+        "label": "SmartBuy flight and hotel bookings",
+        "paisePerUnit": 100,
+        "basis": "contractual",
+        "note": "FAQ: 1 Reward Point = Rs.1 on flights and hotels. Points can cover at most 50% of the booking value, and redemption is capped at 50,000 points per calendar month."
+      },
+      {
+        "id": "smartbuy-catalogue",
+        "label": "SmartBuy rewards catalogue",
+        "paisePerUnit": 30,
+        "basis": "assumed",
+        "note": "T&C says 'up to Rs.0.30' per point, so 0.30 is the ceiling rather than a guaranteed rate. Points can cover at most 70% of a voucher or product."
+      }
+    ],
+    "defaultValuationId": "statement-credit"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1% CashBack on other spends",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": { "kind": "per-block", "units": 1, "perPaise": 10000, "rounding": "floor-blocks" },
+      "capIds": ["other-spends-monthly"]
+    },
+    {
+      "id": "partners",
+      "label": "5% CashBack at the 10 online merchants",
+      "when": {
+        "merchants": {
+          "include": [
+            "amazon",
+            "bookmyshow",
+            "cult-fit",
+            "flipkart",
+            "myntra",
+            "sony-liv",
+            "swiggy",
+            "tata-cliq",
+            "zomato"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "per-block", "units": 5, "perPaise": 10000, "rounding": "floor-blocks" },
+      "capIds": ["online-merchants-monthly"]
+    },
+    {
+      "id": "partners-uber",
+      "label": "5% CashBack on Uber travel and commute",
+      "when": {
+        "merchants": { "include": ["uber"] },
+        "mcc": { "include": ["4121"] }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "per-block", "units": 5, "perPaise": 10000, "rounding": "floor-blocks" },
+      "capIds": ["online-merchants-monthly"]
+    }
+  ],
+  "caps": [
+    {
+      "id": "online-merchants-monthly",
+      "label": "5% category capped at 1,000 CashPoints a calendar month",
+      "basis": "reward-units",
+      "limitUnits": 1000,
+      "period": "calendar-month",
+      "appliesTo": ["partners", "partners-uber"],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "other-spends-monthly",
+      "label": "1% category capped at 1,000 CashPoints a calendar month",
+      "basis": "reward-units",
+      "limitUnits": 1000,
+      "period": "calendar-month",
+      "appliesTo": ["base"],
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "quarterly-voucher",
+      "label": "Rs.1,000 gift voucher on Rs.1,00,000 net spend in a calendar quarter",
+      "period": "calendar-quarter",
+      "repeatable": false,
+      "when": { "categories": { "exclude": ["fees-and-charges"] } },
+      "threshold": { "kind": "spend", "paise": 10000000 },
+      "reward": {
+        "kind": "voucher",
+        "valuePaise": 100000,
+        "description": "Rs.1,000 gift voucher, redeemable against a listed brand"
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel spends earn no CashPoints",
+      "when": { "categories": { "include": ["fuel"] } },
+      "effects": ["no-earn"],
+      "note": "The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "rent",
+      "label": "Rent payments earn no CashPoints",
+      "when": { "categories": { "include": ["rent"] } },
+      "effects": ["no-earn"],
+      "note": "Effective 1 January 2023."
+    },
+    {
+      "id": "government",
+      "label": "Government and tax payments earn no CashPoints",
+      "when": { "categories": { "include": ["government"] } },
+      "effects": ["no-earn"],
+      "note": "Effective 1 January 2023."
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no CashPoints",
+      "when": { "categories": { "include": ["wallet-load"] } },
+      "effects": ["no-earn"],
+      "note": "Effective 1 September 2024."
+    },
+    {
+      "id": "prepaid-and-gift-loads",
+      "label": "Prepaid, gift card and voucher loads earn no CashPoints",
+      "when": { "mcc": { "include": ["6540"] } },
+      "effects": ["no-earn"],
+      "note": "MCC 6540 is the wallet and prepaid load code named in the T&C."
+    },
+    {
+      "id": "emi",
+      "label": "EMI transactions earn no CashPoints",
+      "when": { "categories": { "include": ["emi"] } },
+      "effects": ["no-earn"],
+      "note": "All EMI including SmartEMI and Dial an EMI, even if preclosed, and including EMI at the 10 online merchants."
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances earn no CashPoints",
+      "when": { "categories": { "include": ["cash-advance"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Card fees and charges earn no CashPoints",
+      "when": { "categories": { "include": ["fees-and-charges"] } },
+      "effects": ["no-earn", "no-milestone-credit"],
+      "note": "Fees and charges are also excluded from the quarterly milestone target."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver",
+      "direction": "saving",
+      "when": { "categories": { "include": ["fuel"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 500000,
+      "periodCap": { "limitPaise": 25000, "period": "statement-cycle" },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "Effective-from is set to 1 September 2024, the date of the most recent feature change stated in the T&C (wallet loading and EMI ceasing to earn).",
+    "Routing matters: a purchase at one of the 10 merchants made through SmartBuy or PayZapp earns 1%, not 5%. Callers should set merchantId to 'smartbuy' or 'payzapp' in that case rather than to the underlying merchant.",
+    "Uber earns 5% only on MCC 4121. The rule requires that MCC, so an Uber transaction with no MCC is reported as unresolved rather than assumed to qualify.",
+    "NOT MODELLED: education payments through third-party apps stopped earning on 1 September 2024 while payments direct to a school or its POS still earn, across MCCs 8211, 8220, 8241, 8244, 8249 and 8299. Nothing in the transaction distinguishes the two, so this is a known gap rather than a rule.",
+    "NOT MODELLED: redemption-side limits. Cashback redemption is capped at 3,000 points per calendar month, flight and hotel redemption at 50,000, points cover at most 50% of a booking and 70% of a voucher, and points expire two years after accrual. The schema has no concept of redemption constraints yet.",
+    "NOT MODELLED: the 1,000 CashPoint welcome benefit on paying the joining fee, being one-off rather than per-transaction. Domestic lounge access was withdrawn on 1 December 2023 and is correctly absent.",
+    "A CashPoint is worth Rs.1, so the earn is modelled per completed Rs.100 block rather than as a percentage of paise. All twelve worked examples in FAQ Q12 reproduce exactly under this reading.",
+    "Every issuer example divides cleanly into Rs.100, so nothing published shows what happens to a part block. floor-blocks is the conservative reading and needs a statement to confirm.",
+    "Reversals reduce the month's CashPoints and can claw back points in a later month. The engine evaluates single transactions and does not model refunds."
+  ]
+}

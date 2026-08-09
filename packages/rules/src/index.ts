@@ -25,3 +25,6 @@ export {
   UNUSABLE_AFTER_DAYS,
   type PublishIssue,
 } from "./publish.js";
+
+export { diffCards, isMaterial, type DiffEntry } from "./diff.js";
+export { loadCardSet, CARD_SET_FILE, type CardSetEntry } from "./load.js";

@@ -1,0 +1,282 @@
+{
+  "cardId": "kotak-zen",
+  "effectiveFrom": "2025-06-01",
+  "cases": [
+    {
+      "id": "shopping-10-per-150",
+      "description": "Rs.1,500 on apparel earns 100 Zen Points, ten completed blocks at ten points each.",
+      "basis": "issuer-terms",
+      "source": "Kotak Zen Signature features: 'Earn 10 Zen Points for every Rs.150 spent' on Apparels, Lifestyle goods, Departmental Stores and Jewellery",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-clothing-store"
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 2500,
+        "appliedRuleIds": [
+          "shopping"
+        ]
+      }
+    },
+    {
+      "id": "other-spends-5-per-150",
+      "description": "The same Rs.1,500 on dining earns half as much.",
+      "basis": "issuer-terms",
+      "source": "Kotak Zen Signature features: 'Earn 5 Zen Points for every Rs.150 on all other spends'",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": {
+        "units": 50,
+        "rupeeValuePaise": 1250,
+        "appliedRuleIds": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "part-block-earns-nothing",
+      "description": "Rs.149 completes no Rs.150 block and earns nothing at all.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 14900,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0
+      }
+    },
+    {
+      "id": "jewellery-takes-the-shopping-rate",
+      "description": "Jewellery is inside the shopping category on this card, where several other cards exclude it entirely.",
+      "basis": "issuer-terms",
+      "source": "Kotak Zen Signature features: shopping category covers Apparels, Lifestyle goods, Departmental Stores and Jewellery",
+      "transaction": {
+        "amountPaise": 3000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "jewellery",
+        "merchantId": "a-jeweller"
+      },
+      "expect": {
+        "units": 2000,
+        "appliedRuleIds": [
+          "shopping"
+        ]
+      }
+    },
+    {
+      "id": "rent-earns-nothing-since-june-2025",
+      "description": "Rent stopped earning on 1 June 2025.",
+      "basis": "issuer-terms",
+      "source": "Kotak Zen Signature features: wallet loads, fuel, rent and online skill-based gaming no longer earn points as of 1 June 2025",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": [
+          "rent"
+        ]
+      }
+    },
+    {
+      "id": "wallet-load-earns-nothing-since-june-2025",
+      "description": "Wallet loads stopped earning under the same change.",
+      "basis": "issuer-terms",
+      "source": "Kotak Zen Signature features: exclusions effective 1 June 2025",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "wallet-load",
+        "merchantId": "a-wallet"
+      },
+      "expect": {
+        "units": 0,
+        "exclusionIds": [
+          "wallet-load"
+        ]
+      }
+    },
+    {
+      "id": "fuel-earns-nothing-but-keeps-the-waiver",
+      "description": "Rs.2,000 of fuel earns no points and still saves the 1% surcharge plus GST.",
+      "basis": "issuer-terms",
+      "source": "Kotak Zen Signature features: '1% fuel surcharge waiver is applicable on transactions that range between Rs.500 and Rs.5000'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2360,
+        "netValuePaise": 2360
+      }
+    },
+    {
+      "id": "fuel-waiver-below-500-does-not-apply",
+      "description": "A Rs.450 fill is below the Rs.500 floor.",
+      "basis": "issuer-terms",
+      "source": "Kotak Zen Signature features: waiver applies between Rs.500 and Rs.5,000",
+      "transaction": {
+        "amountPaise": 45000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 0,
+        "netValuePaise": 0
+      }
+    },
+    {
+      "id": "cycle-cap-binds",
+      "description": "With 6,000 of the 6,500 cycle points already earned, a large shopping spend is clamped to the remaining 500.",
+      "basis": "issuer-terms",
+      "source": "Kotak Zen Signature features: 'The reward points earned on all transactions will be capped at 6,500 points per billing cycle'",
+      "transaction": {
+        "amountPaise": 10000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-clothing-store"
+      },
+      "instance": {
+        "cardId": "kotak-zen",
+        "statementDay": 5
+      },
+      "ledger": {
+        "caps": [
+          {
+            "capId": "cycle-cap",
+            "periodKey": "cycle:2026-08-05",
+            "consumed": 6000
+          }
+        ]
+      },
+      "expect": {
+        "units": 500,
+        "cappedBy": [
+          "cycle-cap"
+        ]
+      }
+    },
+    {
+      "id": "cycle-cap-untracked-without-statement-day",
+      "description": "The cap resets on the billing cycle, so without a statement day the full uncapped figure is shown and flagged.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 10000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-clothing-store"
+      },
+      "expect": {
+        "units": 6660,
+        "cappedBy": []
+      }
+    },
+    {
+      "id": "three-lakh-milestone",
+      "description": "Crossing Rs.3 lakh within the card year pays 7,500 bonus points.",
+      "basis": "issuer-terms",
+      "source": "Kotak Zen Signature features: Rs.3 lakh annual spend earns 7,500 bonus points",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-05-01",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "instance": {
+        "cardId": "kotak-zen",
+        "openedOn": "2025-06-01"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "three-lakh-annual",
+            "periodKey": "member:2025-06-01",
+            "spendPaise": 29900000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": {
+        "units": 665,
+        "netValuePaise": 204125
+      }
+    },
+    {
+      "id": "milestones-untracked-without-an-opening-date",
+      "description": "Both milestones run on the card anniversary, so without an opening date neither can be resolved.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-05-01",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": {
+        "units": 665,
+        "netValuePaise": 16625
+      }
+    },
+    {
+      "id": "international-markup",
+      "description": "Rs.10,000 abroad earns 330 points worth Rs.82.50 and pays 3.5% plus GST.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 330,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -33050
+      }
+    }
+  ]
+}

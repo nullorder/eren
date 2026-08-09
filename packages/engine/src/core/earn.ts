@@ -52,10 +52,17 @@ function atRate(
   eligiblePaise: number,
 ): EarnAmount {
   const product = eligiblePaise * spec.rateBps;
-  return {
-    units: spec.rounding === "floor" ? Math.floor(product / BPS) : Math.round(product / BPS),
-    unitsExact: product / BPS,
-  };
+  const exact = product / BPS;
+  switch (spec.rounding) {
+    case "floor":
+      return { units: Math.floor(exact), unitsExact: exact };
+    case "nearest":
+      return { units: Math.round(exact), unitsExact: exact };
+    case "nearest-rupee":
+      // Units are paise, so rounding to whole rupees means rounding the
+      // hundreds. Half rounds up, matching the issuer examples this models.
+      return { units: Math.round(exact / 100) * 100, unitsExact: exact };
+  }
 }
 
 /**

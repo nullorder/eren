@@ -1,7 +1,13 @@
 import { parseCard } from "@eren/engine";
 import { describe, expect, it } from "vitest";
 import { isPublishable, publishIssues } from "../src/publish.js";
-import { loadCardFiles, loadCaseFiles, loadMccCategories, loadRepository } from "../src/load.js";
+import {
+  loadCardFiles,
+  loadCardSet,
+  loadCaseFiles,
+  loadMccCategories,
+  loadRepository,
+} from "../src/load.js";
 
 const TODAY = "2026-08-09";
 
@@ -33,6 +39,21 @@ describe("rules repository integrity", () => {
     expect(map.size).toBeGreaterThan(50);
   });
 
+  it("models only cards that are in the target set", () => {
+    // card-set.json is the single list of what is in scope, so a card file
+    // that is not in it is either a typo or scope that nobody agreed to.
+    const inSet = new Set(loadCardSet().map((entry) => entry.cardId));
+    const stray = loadCardFiles()
+      .map(({ card }) => card.cardId)
+      .filter((cardId) => !inSet.has(cardId));
+    expect(stray).toEqual([]);
+  });
+
+  it("gives every card in the set a unique id", () => {
+    const ids = loadCardSet().map((entry) => entry.cardId);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
   it("has a case file for every card", () => {
     const cardIds = new Set(loadRepository().cardIds);
     const covered = new Set(loadCaseFiles().map((c) => c.file.cardId));
@@ -43,17 +64,59 @@ describe("rules repository integrity", () => {
 describe("publish gate", () => {
   const cases = loadCaseFiles();
 
-  it("blocks every card currently in the repository, because all of them are drafts", () => {
+  const issuesFor = (cardId: string) => {
+    const card = loadCardFiles().find((c) => c.card.cardId === cardId)?.card;
+    if (!card) throw new Error(`no card ${cardId}`);
+    const cardCases = cases.find((c) => c.file.cardId === cardId)?.file.cases ?? [];
+    return publishIssues(card, cardCases, TODAY);
+  };
+
+  /**
+   * Asserted as an explicit list rather than derived, so that adding a card
+   * forces a deliberate decision about whether it may ship.
+   */
+  it("clears exactly the cards that have been checked against the issuer", () => {
+    const publishable = loadCardFiles()
+      .map(({ card }) => card.cardId)
+      .filter((cardId) => isPublishable(issuesFor(cardId)));
+    expect(publishable).toEqual(["hdfc-millennia", "icici-amazon-pay"]);
+  });
+
+  it("blocks any card whose terms nobody has checked", () => {
     for (const { card } of loadCardFiles()) {
-      const cardCases = cases.find((c) => c.file.cardId === card.cardId)?.file.cases ?? [];
-      const issues = publishIssues(card, cardCases, TODAY);
-      expect(isPublishable(issues), `${card.cardId} should not be publishable yet`).toBe(false);
-      expect(issues.map((i) => i.code)).toContain("unverified");
-      expect(issues.map((i) => i.code)).toContain("no-sources");
-      // Their cases only restate the engine's own arithmetic, which is not
-      // evidence that the rules match the issuer's terms.
-      expect(issues.map((i) => i.code)).toContain("no-evidenced-cases");
+      if (card.provenance.verification !== "unverified") continue;
+      const codes = issuesFor(card.cardId).map((i) => i.code);
+      expect(isPublishable(issuesFor(card.cardId))).toBe(false);
+      expect(codes).toContain("unverified");
+      expect(codes).toContain("no-sources");
+      // Cases that only restate the engine's arithmetic are not evidence that
+      // the rules match the issuer's terms.
+      expect(codes).toContain("no-evidenced-cases");
     }
+  });
+
+  it("blocks a card that names its own gaps, however well sourced the rest is", () => {
+    // Partly-verified is its own state. Scapia's rates come from the issuer,
+    // but its exclusion list could not be retrieved, so publishing it would
+    // overstate every category it should exclude.
+    const codes = issuesFor("scapia-federal").map((i) => i.code);
+    expect(codes).toContain("open-questions");
+    expect(isPublishable(issuesFor("scapia-federal"))).toBe(false);
+  });
+
+  it("clears the same card once its open questions are answered", () => {
+    const card = loadCardFiles().find((c) => c.card.cardId === "scapia-federal")?.card;
+    const answered = parseCard({
+      ...JSON.parse(JSON.stringify(card)),
+      provenance: { ...JSON.parse(JSON.stringify(card?.provenance)), openQuestions: [] },
+    });
+    const cardCases = cases.find((c) => c.file.cardId === "scapia-federal")?.file.cases ?? [];
+    expect(isPublishable(publishIssues(answered, cardCases, TODAY))).toBe(true);
+  });
+
+  it("still warns that a desk-checked card has never met a real statement", () => {
+    const codes = issuesFor("hdfc-millennia").map((i) => i.code);
+    expect(codes).toContain("not-statement-verified");
   });
 
   it("passes a card whose terms are cited and evidenced", () => {

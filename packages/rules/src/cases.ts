@@ -62,6 +62,8 @@ export const zCase = z
         effectiveRateBps: z.number().optional(),
         appliedRuleIds: z.array(z.string()).optional(),
         exclusionIds: z.array(z.string()).optional(),
+        /** Rules the engine could not decide from the details given. */
+        unresolvedIds: z.array(z.string()).optional(),
         cappedBy: z.array(z.string()).optional(),
         confidenceLevel: z.enum(["high", "medium", "low"]).optional(),
         adjustmentNetPaise: z.number().optional(),

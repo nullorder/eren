@@ -40,6 +40,8 @@ export const zConditions = z
     categories: zCategorySet.optional(),
     /** Canonical merchant or platform ids, e.g. "smartbuy", "amazon-in". */
     merchants: zStringSet.optional(),
+    /** Cardholder attributes, e.g. "amazon-prime" or a relationship tier. */
+    traits: zStringSet.optional(),
     channels: z.array(zChannel).nonempty().optional(),
     paymentModes: z.array(zPaymentMode).nonempty().optional(),
     networks: z.array(zNetwork).nonempty().optional(),

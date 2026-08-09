@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "cardId": "icici-amazon-pay",
+  "issuer": "ICICI Bank",
+  "productName": "Amazon Pay ICICI Bank Credit Card",
+  "networks": ["visa"],
+  "status": "active",
+  "effectiveFrom": "2026-01-15",
+  "effectiveTo": null,
+  "asOf": "2026-08-09",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card/terms-conditions",
+        "title": "Amazon Pay ICICI Bank Credit Card - Most Important Terms and Conditions, last updated 10 July 2026",
+        "retrievedAt": "2026-08-09"
+      },
+      {
+        "url": "https://www.icicibank.com/revamp/personal-banking/cards/credit-card/amazon-pay-credit-card/faqs",
+        "title": "Amazon Pay ICICI Bank Credit Card FAQs",
+        "retrievedAt": "2026-08-09"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Fees and the transaction-level charges come from the MITC dated 10 July 2026. Earn rates come from ICICI's own FAQ. Not confirmed against a statement."
+  },
+  "fees": {
+    "joiningPaise": 0,
+    "annualPaise": 0,
+    "annualFeeWaiverSpendPaise": null,
+    "forexMarkupBps": 199
+  },
+  "rewardCurrency": {
+    "kind": "cashback",
+    "unit": "paise",
+    "displayName": "Amazon Pay balance",
+    "valuations": [
+      {
+        "id": "amazon-pay-balance",
+        "label": "Amazon Pay balance",
+        "paisePerUnit": 1,
+        "basis": "contractual",
+        "note": "Credited as Amazon Pay balance at the end of each billing cycle. No cap and no expiry, but it is spendable only where Amazon Pay is accepted."
+      }
+    ],
+    "defaultValuationId": "amazon-pay-balance"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1% back on all other payments",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": { "kind": "rate", "rateBps": 100, "rounding": "floor" }
+    },
+    {
+      "id": "amazon-pay-partners",
+      "label": "2% back at Amazon Pay partner merchants",
+      "when": { "merchants": { "include": ["amazon-pay-partner"] } },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "rate", "rateBps": 200, "rounding": "floor" }
+    },
+    {
+      "id": "amazon-non-prime",
+      "label": "3% back on Amazon.in without Prime",
+      "when": {
+        "merchants": { "include": ["amazon"] },
+        "traits": { "exclude": ["amazon-prime"] }
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": { "kind": "rate", "rateBps": 300, "rounding": "floor" }
+    },
+    {
+      "id": "amazon-prime",
+      "label": "5% back on Amazon.in with Prime",
+      "when": {
+        "merchants": { "include": ["amazon"] },
+        "traits": { "include": ["amazon-prime"] }
+      },
+      "stacking": "replace",
+      "priority": 30,
+      "earn": { "kind": "rate", "rateBps": 500, "rounding": "floor" }
+    }
+  ],
+  "caps": [],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel earns no rewards",
+      "when": { "categories": { "include": ["fuel"] } },
+      "effects": ["no-earn"],
+      "note": "The 1% surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "rent",
+      "label": "Rent earns no rewards",
+      "when": { "categories": { "include": ["rent"] } },
+      "effects": ["no-earn"],
+      "note": "MITC: 'No reward point will be extended for the transaction routed through rent payment Merchant Category Codes.'"
+    },
+    {
+      "id": "government",
+      "label": "Tax and government payments earn no rewards",
+      "when": { "categories": { "include": ["government"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "jewellery",
+      "label": "Gold, silver and precious metals earn no rewards",
+      "when": { "categories": { "include": ["jewellery"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "emi",
+      "label": "EMI purchases earn no rewards",
+      "when": { "categories": { "include": ["emi"] } },
+      "effects": ["no-earn"]
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver at all petrol pumps",
+      "direction": "saving",
+      "when": { "categories": { "include": ["fuel"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "gstApplicable": true
+    },
+    {
+      "id": "rent-fee",
+      "label": "1% fee on rent payments",
+      "direction": "cost",
+      "when": { "categories": { "include": ["rent"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "gstApplicable": true
+    },
+    {
+      "id": "fuel-fee-above-10k",
+      "label": "1% fee on fuel transactions above Rs.10,000",
+      "direction": "cost",
+      "when": { "categories": { "include": ["fuel"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "minTxnPaise": 1000001,
+      "gstApplicable": true
+    },
+    {
+      "id": "utility-fee-above-50k",
+      "label": "1% fee on utility payments above Rs.50,000",
+      "direction": "cost",
+      "when": { "categories": { "include": ["utilities"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "minTxnPaise": 5000001,
+      "gstApplicable": true
+    },
+    {
+      "id": "wallet-load-fee",
+      "label": "1% fee on wallet loads of Rs.5,000 or more",
+      "direction": "cost",
+      "when": { "categories": { "include": ["wallet-load"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "minTxnPaise": 500000,
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "Effective-from is 15 January 2026, the most recent dated change in the MITC (wallet load fee, transportation fee and dynamic currency conversion).",
+    "The forex markup is set to 1.99%, effective 1 October 2025. The MITC dated 10 July 2026 confusingly still lists 3.50% in its 'Current Charges' column beside a 1.99% rate effective from a date ten months earlier. The dated rate is taken as authoritative; this is worth confirming on a statement.",
+    "The Prime and non-Prime rates depend on a cardholder attribute rather than the transaction, so they are keyed off the 'amazon-prime' trait on the card instance. A caller who does not supply traits gets both Amazon rules reported as unresolved rather than a guess.",
+    "Amazon Pay partner merchants are represented by the single id 'amazon-pay-partner'. The real list runs past a hundred merchants and belongs in the merchant mapping layer, not in this file.",
+    "NOT MODELLED: the 2% tier on digital products, gift cards, e-books, Amazon Pay load, bill payments and recharges, which applies regardless of Prime status. Nothing in a transaction distinguishes a digital Amazon purchase from a physical one.",
+    "NOT MODELLED: the 1% fee on education payments through third-party apps, the 1% fee on transportation above Rs.50,000, and the 2% fee on skill-based gaming. The first cannot be detected, and the other two need category signals the MCC map does not yet carry.",
+    "Rewards have no cap and no expiry, so this card has no caps at all. That is unusual and worth preserving accurately."
+  ]
+}

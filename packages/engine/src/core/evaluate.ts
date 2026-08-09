@@ -37,6 +37,7 @@ export function evaluate(
     transaction,
     cardNetworks: card.networks,
     instanceNetwork: options.instance?.network,
+    instanceTraits: options.instance?.traits,
     mccCategories: options.mccCategories,
   });
 
