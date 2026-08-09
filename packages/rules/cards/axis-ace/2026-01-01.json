@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "cardId": "axis-ace",
+  "issuer": "Axis Bank",
+  "productName": "ACE Credit Card",
+  "networks": ["visa"],
+  "status": "active",
+  "effectiveFrom": "2026-01-01",
+  "effectiveTo": null,
+  "asOf": "2026-08-09",
+  "provenance": {
+    "sources": [],
+    "verification": "unverified",
+    "notes": "DRAFT. Structure sketched from general familiarity with the product, not read from any issuer document. Every rate, cap and exclusion below must be checked against Axis Bank's current ACE terms and cited in sources before this card can be published."
+  },
+  "fees": {
+    "joiningPaise": 49900,
+    "annualPaise": 49900,
+    "annualFeeWaiverSpendPaise": 20000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "cashback",
+    "unit": "paise",
+    "displayName": "cashback",
+    "valuations": [
+      {
+        "id": "cash",
+        "label": "Direct cashback",
+        "paisePerUnit": 1,
+        "basis": "contractual",
+        "note": "Cashback is credited in rupees, so one reward unit is one paisa and no redemption assumption is involved."
+      }
+    ],
+    "defaultValuationId": "cash"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1.5% cashback on other spends",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": { "kind": "rate", "rateBps": 150, "rounding": "floor" }
+    },
+    {
+      "id": "bill-payments",
+      "label": "5% cashback on bill payments and recharges",
+      "when": { "merchants": { "include": ["google-pay-bills"] } },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": { "kind": "rate", "rateBps": 500, "rounding": "floor" },
+      "capIds": ["bonus-monthly"]
+    },
+    {
+      "id": "food-and-cabs",
+      "label": "4% cashback on food delivery and cabs",
+      "when": { "merchants": { "include": ["swiggy", "zomato", "ola"] } },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "rate", "rateBps": 400, "rounding": "floor" },
+      "capIds": ["bonus-monthly"]
+    }
+  ],
+  "caps": [
+    {
+      "id": "bonus-monthly",
+      "label": "Accelerated cashback capped each calendar month",
+      "basis": "reward-units",
+      "limitUnits": 50000,
+      "period": "calendar-month",
+      "appliesTo": ["bill-payments", "food-and-cabs"],
+      "overflow": "base-rate"
+    }
+  ],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel spends earn no cashback",
+      "when": { "categories": { "include": ["fuel"] } },
+      "effects": ["no-earn"],
+      "note": "The 1% fuel surcharge waiver still applies and is modelled separately."
+    },
+    {
+      "id": "rent",
+      "label": "Rent payments earn no cashback",
+      "when": { "categories": { "include": ["rent"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no cashback",
+      "when": { "categories": { "include": ["wallet-load"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "government",
+      "label": "Government and tax payments earn no cashback",
+      "when": { "categories": { "include": ["government"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "jewellery",
+      "label": "Gold and jewellery purchases earn no cashback",
+      "when": { "categories": { "include": ["jewellery"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "emi",
+      "label": "EMI transactions earn no cashback",
+      "when": { "categories": { "include": ["emi"] } },
+      "effects": ["no-earn"]
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver",
+      "direction": "saving",
+      "when": { "categories": { "include": ["fuel"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 400000,
+      "periodCap": { "limitPaise": 50000, "period": "statement-cycle" },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "DRAFT DATA — NOT PUBLISHABLE. asOf records when this file was written, not when any issuer document was consulted.",
+    "To verify: the base rate, which has been revised since launch.",
+    "To verify: whether the 5% and 4% tiers share one monthly cap or hold separate ones, and the cap amounts.",
+    "To verify: that bill payments earn the top rate only through the specific partner app, and how that surfaces in transaction data at all — this rule currently keys off a merchant id the app would have to supply."
+  ]
+}

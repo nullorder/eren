@@ -1,0 +1,123 @@
+{
+  "cardId": "hdfc-millennia",
+  "effectiveFrom": "2026-01-01",
+  "cases": [
+    {
+      "id": "base-earn-offline",
+      "description": "₹1,000 at an ordinary merchant earns 1 CashPoint per completed ₹100.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "other",
+        "merchantId": "cornershop"
+      },
+      "expect": {
+        "units": 10,
+        "rupeeValuePaise": 1000,
+        "netValuePaise": 1000,
+        "appliedRuleIds": ["base"]
+      }
+    },
+    {
+      "id": "partner-merchant-accelerated",
+      "description": "₹2,000 at a partner merchant earns the 5% tier instead of the base rate.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "dining",
+        "merchantId": "swiggy"
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 10000,
+        "appliedRuleIds": ["partners"]
+      }
+    },
+    {
+      "id": "partner-cap-overflow-to-base",
+      "description": "₹30,000 at a partner merchant exhausts the monthly partner cap at ₹20,000 of spend; the remaining ₹10,000 falls back to the base rate.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 3000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "ecommerce",
+        "merchantId": "amazon-in"
+      },
+      "ledger": {
+        "caps": [{ "capId": "partner-monthly", "periodKey": "2026-08", "consumed": 0 }]
+      },
+      "expect": {
+        "units": 1100,
+        "rupeeValuePaise": 110000,
+        "appliedRuleIds": ["partners", "base"],
+        "cappedBy": ["partner-monthly"]
+      }
+    },
+    {
+      "id": "fuel-earns-nothing-but-waiver-still-applies",
+      "description": "Fuel is excluded from earning, yet the 1% surcharge waiver and the GST on it are still real money saved.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "indian-oil"
+      },
+      "expect": {
+        "units": 0,
+        "rupeeValuePaise": 0,
+        "adjustmentNetPaise": 2360,
+        "netValuePaise": 2360,
+        "exclusionIds": ["fuel"]
+      }
+    },
+    {
+      "id": "rent-earns-nothing",
+      "description": "Rent earns nothing at all, and the result says so rather than showing a blank.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "rent",
+        "merchantId": "rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": ["rent"]
+      }
+    },
+    {
+      "id": "international-markup-outweighs-rewards",
+      "description": "₹10,000 abroad earns ₹100 of CashPoints and costs ₹413 in markup and GST — a net loss.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "overseas-shop"
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 10000,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -31300
+      }
+    }
+  ]
+}

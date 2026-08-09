@@ -1,0 +1,123 @@
+{
+  "cardId": "axis-ace",
+  "effectiveFrom": "2026-01-01",
+  "cases": [
+    {
+      "id": "base-rate-cashback",
+      "description": "₹1,000 at an ordinary merchant earns the flat base rate as direct cashback.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "other",
+        "merchantId": "cornershop"
+      },
+      "expect": {
+        "units": 1500,
+        "rupeeValuePaise": 1500,
+        "netValuePaise": 1500,
+        "effectiveRateBps": 150,
+        "appliedRuleIds": ["base"]
+      }
+    },
+    {
+      "id": "bill-payment-accelerated",
+      "description": "A ₹3,000 utility bill through the partner app earns the 5% tier.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "google-pay-bills"
+      },
+      "expect": {
+        "units": 15000,
+        "rupeeValuePaise": 15000,
+        "appliedRuleIds": ["bill-payments"]
+      }
+    },
+    {
+      "id": "food-delivery-accelerated",
+      "description": "₹1,500 on food delivery earns the 4% tier.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "dining",
+        "merchantId": "swiggy"
+      },
+      "expect": {
+        "units": 6000,
+        "rupeeValuePaise": 6000,
+        "appliedRuleIds": ["food-and-cabs"]
+      }
+    },
+    {
+      "id": "shared-cap-overflow-to-base",
+      "description": "A ₹15,000 bill exhausts the shared monthly accelerated cap at ₹10,000 of spend; the remaining ₹5,000 earns the base rate.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 1500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "google-pay-bills"
+      },
+      "ledger": {
+        "caps": [{ "capId": "bonus-monthly", "periodKey": "2026-08", "consumed": 0 }]
+      },
+      "expect": {
+        "units": 57500,
+        "rupeeValuePaise": 57500,
+        "appliedRuleIds": ["bill-payments", "base"],
+        "cappedBy": ["bonus-monthly"]
+      }
+    },
+    {
+      "id": "accelerated-cap-already-spent",
+      "description": "With the monthly accelerated cap already used up, a partner transaction earns only the base rate.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "dining",
+        "merchantId": "zomato"
+      },
+      "ledger": {
+        "caps": [{ "capId": "bonus-monthly", "periodKey": "2026-08", "consumed": 50000 }]
+      },
+      "expect": {
+        "units": 3000,
+        "appliedRuleIds": ["food-and-cabs", "base"]
+      }
+    },
+    {
+      "id": "fuel-earns-nothing-but-waiver-still-applies",
+      "description": "Fuel earns no cashback, but the surcharge waiver is still worth having.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "hpcl"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2360,
+        "netValuePaise": 2360,
+        "exclusionIds": ["fuel"]
+      }
+    }
+  ]
+}
