@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "cardId": "amex-platinum-charge",
+  "issuer": "American Express",
+  "productName": "Platinum Card",
+  "networks": [
+    "amex"
+  ],
+  "status": "active",
+  "effectiveFrom": "2026-08-10",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.americanexpress.com/in/charge-cards/platinum-card/",
+        "title": "American Express Platinum Card product page (base earn rate of 1 point per INR 40, 3X on overseas spend, INR 66,000 fee, INR 20 lakh renewal benefit)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.americanexpress.com/in/benefits/membership-rewards/",
+        "title": "American Express India Membership Rewards benefits page, per-product earning terms: 'For The American Express Platinum Card ... with effect from 1st March 2015'",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.americanexpress.com/content/dam/amex/in/legal/mitc/charge-english-mitc.pdf",
+        "title": "American Express Charge Card Most Important Terms and Conditions, updated as on 31 March 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+        "title": "American Express India Schedule of Fees and Charges, updated as on 31 August 2025",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.americanexpress.com/in/charge-cards/gold-card/",
+        "title": "American Express Gold Card product page, 18 and 24 Karat Gold Collection redemption table (the only published points-to-rupees pairing Amex India shows)",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "The base rate, the 3X overseas multiplier, the fee and the INR 20 lakh renewal benefit come from Amex's own product page. The fuel, insurance and utility earning treatment comes from the per-product paragraph on Amex's Membership Rewards benefits page, which is dated 'with effect from 1st March 2015'. Fees, the 3.5% currency conversion markup and the fuel convenience-fee schedule come from the Charge Card MITC dated 31 March 2026. This is by some distance the thinnest documentation of the four Amex products checked: unlike the Gold Card and the Platinum Travel Credit Card, Amex publishes no product terms PDF for the Platinum Card, and the product page carries almost no rewards footnotes. Not confirmed against a real statement.",
+    "openQuestions": [
+      "What a Membership Rewards Point is actually worth. The only points-to-rupees table Amex India publishes is the Gold Collection: 18,000 points buys a voucher worth Rs.6,000 to Rs.9,000 and 24,000 points buys one worth Rs.8,000 to Rs.14,000, roughly 33 to 58 paise per point. The Platinum Card page advertises 'over 500 options' with no prices at all. The default here is the conservative end of the Gold Collection range, and this card earns 2.5 points per Rs.100 domestically, so the 76% spread between the two valuations moves every figure it produces.",
+      "The renewal benefit is stated as 'vouchers upto INR 35,000' on spends of INR 20 Lakhs. 'Upto' makes Rs.35,000 a ceiling and Amex publishes no catalogue, so the milestone as modelled is the best case rather than the expected case and will overstate anyone who cannot use the most valuable voucher.",
+      "The renewal benefit is also conditional on 'payment of renewal fee', which the schema cannot express as a milestone condition. As modelled, reaching Rs.20 lakh of spend awards the voucher regardless.",
+      "Whether cash transactions earn points. Amex states a cash exclusion for the Gold Card and for its credit cards but the Platinum Card paragraph names only insurance and utilities. A no-earn exclusion is modelled anyway, marked in its own note as inferred rather than read, because the alternative is to credit a cash advance at 2.5 points per Rs.100.",
+      "Whether card fees and charges earn points, and whether they count toward the Rs.20 lakh renewal threshold. Nothing addresses either, so the Rs.66,000 renewal fee is currently credited at the base rate and counted toward the threshold, both of which are unlikely to be right.",
+      "Whether a fuel purchase made abroad earns the reduced fuel rate or the 3X overseas rate. As modelled the overseas rule wins, on the grounds that the fuel wording refers to Indian Oil Marketing Companies.",
+      "Whether EMI conversions earn points on this card, as they do not on the Amex credit cards. Nothing states it either way and no EMI exclusion is modelled.",
+      "The date the current terms took effect is unknown. The only dated statement about earning on this card is 'with effect from 1st March 2015' for the fuel, insurance and utility treatment, which plainly predates the current Rs.66,000 fee, so effectiveFrom is the date the pages were read rather than a stated change.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 6600000,
+    "annualPaise": 6600000,
+    "annualFeeWaiverSpendPaise": null,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "MR Point",
+    "displayName": "Membership Rewards Points",
+    "valuations": [
+      {
+        "id": "voucher-conservative",
+        "label": "E-voucher redemption, conservative end of the published range",
+        "paisePerUnit": 33,
+        "basis": "observed",
+        "note": "Derived from the least generous published pairing in Amex's Gold Collection, 18,000 points for a Rs.6,000 Amazon voucher. Chosen as the default so the card is not oversold. Amex publishes no redemption prices for the Platinum Card's own catalogue."
+      },
+      {
+        "id": "voucher-best",
+        "label": "E-voucher redemption, best published pairing",
+        "paisePerUnit": 58,
+        "basis": "observed",
+        "note": "Derived from 24,000 points for a Rs.14,000 Taj voucher. Only reachable on one brand, so it is a ceiling rather than a general rate."
+      }
+    ],
+    "defaultValuationId": "voucher-conservative"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1 Membership Rewards Point per Rs.40 spent",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 4000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "fuel",
+      "label": "1 Membership Rewards Point per Rs.100 spent on fuel",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "overseas",
+      "label": "3X Membership Rewards Points on spend abroad",
+      "when": {
+        "settlement": "foreign"
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 30000
+      }
+    }
+  ],
+  "caps": [],
+  "milestones": [
+    {
+      "id": "renewal-benefit-20-lakh",
+      "label": "Vouchers worth up to Rs.35,000 on Rs.20 lakh of spend in a membership year",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": {
+        "kind": "spend",
+        "paise": 200000000
+      },
+      "reward": {
+        "kind": "voucher",
+        "valuePaise": 3500000,
+        "description": "Vouchers worth up to Rs.35,000 chosen from Amex's catalogue, released as a renewal benefit on reaching Rs.20 lakh of spend in the membership year and paying the renewal fee. 'Up to' makes this a ceiling."
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "insurance",
+      "label": "Insurance earns no Membership Rewards Points",
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "With effect from 1 March 2015."
+    },
+    {
+      "id": "utilities",
+      "label": "Utilities earn no Membership Rewards Points",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "With effect from 1 March 2015. Utilities means household electricity, gas and water, including payments to housing societies and apartment associations."
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash transactions earn no Membership Rewards Points",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "INFERRED, NOT READ. Amex states this exclusion for the Gold Card and for its India credit cards, but the Platinum Card paragraph names only insurance and utilities. Modelled because crediting a cash advance at the full rate would be a visibly wrong answer, and listed in openQuestions."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "hpcl-convenience-fee-waiver",
+      "label": "No convenience fee on fuel at HPCL below Rs.5,000",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "hpcl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "maxTxnPaise": 499999,
+      "gstApplicable": true
+    },
+    {
+      "id": "hpcl-convenience-fee",
+      "label": "1% convenience fee on fuel at HPCL of Rs.5,000 and above",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "hpcl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 500000,
+      "gstApplicable": true
+    },
+    {
+      "id": "bpcl-iocl-convenience-fee",
+      "label": "1% convenience fee on fuel at BPCL and IOCL stations",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "bpcl",
+            "iocl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "other-omc-convenience-fee",
+      "label": "2.5% convenience fee on fuel at any other oil marketing company",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "exclude": [
+            "bpcl",
+            "hpcl",
+            "iocl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 250
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "irctc-surcharge",
+      "label": "1.8% surcharge on railway tickets booked on IRCTC",
+      "direction": "cost",
+      "when": {
+        "merchants": {
+          "include": [
+            "irctc"
+          ]
+        },
+        "channels": [
+          "online"
+        ]
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 180
+      },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "This is the only Amex India product checked that still earns on fuel: 1 point per Rs.100 rather than the standard Rs.40 block, so fuel pays 40% of the normal rate rather than nothing. The Membership Rewards, SmartEarn and Platinum Travel credit cards earn nothing on fuel, and the Gold Card stopped on 12 June 2025.",
+    "3X abroad on a Rs.40 block works out to 7.5 points per Rs.100, but the 3.5% currency conversion markup dwarfs it: at the conservative valuation a foreign purchase is about 2.5% underwater, and even at the best published redemption rate it is still negative. The overseas multiplier does not make this a card to spend abroad on unless the points are worth far more than anything Amex publishes.",
+    "This is a charge card: there is no preset spending limit and no revolving credit, so the whole balance is due each statement. The MITC shows no interest rate, and delinquency is charged at 5% of the outstanding balance subject to a minimum of Rs.300.",
+    "The Rs.66,000 annual fee is the largest in the modelled set by a wide margin and cannot be waived on spend, so per-transaction reward rate is close to meaningless for this card. At the conservative valuation the fee alone needs about Rs.8 lakh of domestic spend a year to break even on points before any of the travel benefits are counted.",
+    "Amex charges its own convenience fee on fuel everywhere except HPCL below Rs.5,000: 1% at HPCL from Rs.5,000, 1% at BPCL and IOCL, and 2.5% at every other pump. All four are modelled. The HPCL sub-Rs.5,000 case is modelled as a 1% saving to match how the rest of this repository treats a surcharge waiver, but Amex's schedule simply states 0%, so a reader who takes the baseline to be 'no fee at all' would call that case zero rather than a saving.",
+    "NOT MODELLED: the minimum of Rs.10 on the BPCL, IOCL and other-OMC convenience fees and on the IRCTC surcharge. The schema carries a per-transaction ceiling but no floor.",
+    "NOT MODELLED: the welcome gift worth up to INR 60,000 on net spends of INR 50,000 in the first two months, being one-off rather than per-transaction.",
+    "NOT MODELLED: Rewards Xcelerator, advertised as 'up to 20X Rewards on 20+ luxury brands', and Shopwise, advertised as 'up to 5X rewards on 200+ brands'. Neither comes with a published brand list, rate or cap, and both are routing-dependent. These are potentially the largest earning multipliers on any card in the set, so this omission understates a cardholder who uses them.",
+    "NOT MODELLED: the whole non-currency benefit stack, which is what this card is actually sold on. Global Lounge Collection access to 1,550+ lounges, Fine Hotels & Resorts benefits stated as worth INR 44,300 per booking, elite status with Marriott Bonvoy, Hilton Honors, Radisson, Taj and Accor, Hertz Gold Plus, EazyDiner Prime, air accident cover of INR 5 crore and overseas medical cover of US$50,000. The schema has no concept of an entitlement, and on this product those are worth more than the points."
+  ]
+}

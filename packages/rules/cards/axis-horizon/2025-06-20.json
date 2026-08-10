@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "cardId": "axis-horizon",
+  "issuer": "Axis Bank",
+  "productName": "HORIZON Credit Card",
+  "networks": ["visa", "mastercard"],
+  "status": "active",
+  "effectiveFrom": "2025-06-20",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-horizon-credit-card.pdf",
+        "title": "Axis Bank HORIZON Credit Card Terms and Conditions (earn rates, excluded categories, the illustrative earn example, fees and the fuel surcharge band)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-horizon-credit-card.pdf",
+        "title": "Revision of HORIZON Credit Card Terms and Conditions, effective 20 June 2025 (exclusions identified by spend category rather than MCC) and 1 October 2025 (points forfeiture)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card",
+        "title": "Axis Horizon Credit Card product page, including the fees table and the value chart stating '1 EDGE Mile = Rs.1'",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-edge-rewards.pdf",
+        "title": "EDGE REWARDS - Terms and Conditions (the round-down rule, the programme-wide earn exclusions and the SMS-redemption value grid)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+        "title": "Axis Bank Most Important Terms and Conditions for credit cards (Rs.3,000 joining and annual fee with no spend-based waiver, 3.50% foreign currency fee, fuel surcharge band, 1% rent transaction fee on MCC 6513)",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Both earn rates, the excluded-category list and the fuel surcharge terms are read from Axis's own Horizon T&C, which publishes a seven-row worked example; five of its rows are reproduced here as cases. The mile valuation is the issuer's own: the product-page value chart states '1 EDGE Mile = Rs.1' and computes every row of the chart at that rate, and the renewal benefit is described as '1500 EDGE Miles worth Rs.1,500'. Fees come from the MITC and the product-page fee table.",
+    "openQuestions": [
+      "The T&C excludes 'Transportation & Tolls' from earning but publishes no MCC list, and the repository has no matching spend category. The exclusion is therefore not modelled, so transport and toll spends are overstated at 2 EDGE Miles per Rs.100.",
+      "Airlines are identified only as 'based on Merchant Category Codes (MCC) allotted by Visa and Mastercard', with no list. This ruleset matches the repository's travel-airline category, which covers MCC 4511 alone; the airline-specific MCC range is not modelled because Axis does not publish it. Airline spend carrying an airline-carrier MCC rather than 4511 will be scored at the base rate.",
+      "The T&C says bookings through travel agents and online travel agencies earn only 2 EDGE Miles per Rs.100 even when they are airline bookings. The engine cannot distinguish an airline booking made through an agent from one made direct if both settle on the same MCC, so an OTA airline booking may be overstated.",
+      "The issuer's own worked example is internally inconsistent: a Rs.600 airline reversal is labelled '5 Miles/INR 100' but valued at -12 miles, which is the 2-mile rate. The 903-mile total the example prints depends on that -12. The reversal row is therefore not reproduced as a case, and the correct treatment of reversals at the accelerated rate is unresolved.",
+      "Axis levies 1% fees on cumulative statement-cycle spends above thresholds - wallet loads over Rs.10,000, fuel over Rs.50,000, utilities over Rs.25,000 and online skill-based gaming over Rs.10,000. These depend on cumulative rather than per-transaction spend and cannot be expressed as adjustments, so they are omitted.",
+      "The MITC states that the terms of all Axis credit cards will be updated with effect from 28 August 2026. That revision has not been published in full and has not been read.",
+      "The welcome benefit of 5,000 EDGE Miles on a first transaction of Rs.1,000 or more within 30 days of issuance, and the 1,500 renewal miles from the second anniversary year, are not modelled: both are conditioned on time since issuance rather than on spend, which the milestone schema cannot express."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 300000,
+    "annualPaise": 300000,
+    "annualFeeWaiverSpendPaise": null,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "miles",
+    "unit": "EDGE Mile",
+    "displayName": "EDGE Miles",
+    "valuations": [
+      {
+        "id": "travel-edge",
+        "label": "Flights, hotels and experiences booked on Travel Edge",
+        "paisePerUnit": 100,
+        "basis": "contractual",
+        "note": "Product-page value chart: '1 EDGE Mile = Rs.1', used for every row of the chart. The T&C states the renewal benefit as '1500 EDGE Miles worth Rs.1,500'. Minimum 500 EDGE Miles per redemption."
+      },
+      {
+        "id": "sms-redemption-floor",
+        "label": "Instant SMS-based redemption, worst published rate",
+        "paisePerUnit": 45,
+        "basis": "contractual",
+        "note": "EDGE REWARDS T&C, SMS Based Redemption grid: a Horizon EDGE Mile is worth Rs.1 at the listed travel merchants but only Rs.0.65 at utility, retail, fuel, dining and grocery merchants and Rs.0.45 elsewhere. Redeeming instantly rather than through Travel Edge can cost more than half the mile's value."
+      }
+    ],
+    "defaultValuationId": "travel-edge"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "2 EDGE Miles per Rs.100 on all other spends",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": { "kind": "per-block", "units": 2, "perPaise": 10000, "rounding": "floor-blocks" }
+    },
+    {
+      "id": "airline-direct",
+      "label": "5 EDGE Miles per Rs.100 on airline spends",
+      "when": { "categories": { "include": ["travel-airline"] } },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "per-block", "units": 5, "perPaise": 10000, "rounding": "floor-blocks" },
+      "countsTowardMilestones": true
+    },
+    {
+      "id": "travel-edge",
+      "label": "5 EDGE Miles per Rs.100 on the Axis Bank Travel Edge website",
+      "when": { "merchants": { "include": ["travel-edge"] } },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "per-block", "units": 5, "perPaise": 10000, "rounding": "floor-blocks" }
+    }
+  ],
+  "caps": [],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "utilities-and-telecom",
+      "label": "Utilities and telecom earn no miles",
+      "when": { "categories": { "include": ["utilities", "telecom"] } },
+      "effects": ["no-earn"],
+      "note": "The card T&C lists 'Utilities and Telecom'; the 20 June 2025 revision restates the same line as 'Utilities'. Both are excluded here."
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance earns no miles",
+      "when": { "categories": { "include": ["insurance"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "education",
+      "label": "Educational institutions earn no miles",
+      "when": { "categories": { "include": ["education"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "government",
+      "label": "Government institutions earn no miles",
+      "when": { "categories": { "include": ["government"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no miles",
+      "when": { "categories": { "include": ["wallet-load"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "rent",
+      "label": "Rent earns no miles",
+      "when": { "categories": { "include": ["rent"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "fuel",
+      "label": "Fuel earns no miles",
+      "when": { "categories": { "include": ["fuel"] } },
+      "effects": ["no-earn"],
+      "note": "The 1% surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "emi",
+      "label": "EMI conversions and balance transfers earn no miles",
+      "when": { "categories": { "include": ["emi"] } },
+      "effects": ["no-earn"],
+      "note": "T&C 11(a): 'Qualifying purchase value for miles earning will exclude all EMIs about Loan on credit card, EMI, Balance conversion and Balance transfer programs, cash withdrawals, fees, charges and Goods and Services Tax (GST).'"
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash withdrawals and cash advances earn no miles",
+      "when": { "categories": { "include": ["cash-advance"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Fees, charges and GST earn no miles",
+      "when": { "categories": { "include": ["fees-and-charges"] } },
+      "effects": ["no-earn"]
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver, Rs.400 to Rs.5,000 per transaction, up to Rs.400 per statement month",
+      "direction": "saving",
+      "when": { "categories": { "include": ["fuel"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 500000,
+      "periodCap": { "limitPaise": 40000, "period": "statement-cycle" },
+      "gstApplicable": false
+    },
+    {
+      "id": "rent-transaction-fee",
+      "label": "1% rent transaction fee on MCC 6513, plus GST",
+      "direction": "cost",
+      "when": { "mcc": { "include": ["6513"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "There is no cap of any kind on Horizon's earn. Both the 5X and the 2X rate run unlimited, which is unusual in this set and is why the caps array is empty rather than merely unmodelled.",
+    "Rounding is floor-by-block. The EDGE REWARDS programme T&C states it with an example: 'if the transaction value is INR. 259 it will be rounded down to the nearest integer INR. 200'. On a Rs.100 block a Rs.99 purchase earns nothing.",
+    "The accelerated rate depends on where the booking is made, not on what is bought. An airline ticket bought at the airline's own site earns 5 miles per Rs.100; the same ticket bought through an online travel agency earns 2. The T&C says so explicitly.",
+    "The fuel surcharge waiver does not carry its GST. The T&C is explicit: 'GST charged on fuel surcharge is non-refundable.'",
+    "Rs.3,000 joining and Rs.3,000 annual, with no spend-based waiver anywhere in the MITC fee table. The card is free only for Burgundy savings customers onboarded on or after 1 July 2026, which is a relationship condition rather than a spend one and is not modelled.",
+    "A mile is worth Rs.1 on Travel Edge but as little as Rs.0.45 through instant SMS redemption. The default valuation assumes the Travel Edge route, which is the one the issuer's own value chart uses."
+  ]
+}

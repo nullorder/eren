@@ -3,7 +3,9 @@
   "cardId": "kotak-zen",
   "issuer": "Kotak Mahindra Bank",
   "productName": "Zen Signature Credit Card",
-  "networks": ["visa"],
+  "networks": [
+    "visa"
+  ],
   "status": "active",
   "effectiveFrom": "2025-06-01",
   "effectiveTo": null,
@@ -28,7 +30,8 @@
       "The forex markup. Kotak documents 3.5% for its debit cards, which is not the same product and has not been carried across. The 3.5% here is a placeholder and needs the MITC.",
       "Education, insurance, utilities and government transactions are described as facing earning caps rather than exclusions, but the cap amounts are not published. They currently earn the uncapped base rate here, which overstates them.",
       "Whether the Rs.3 lakh and Rs.6 lakh milestones run on the card anniversary or the calendar year. Modelled as the anniversary, so without an opening date they report as untracked rather than guessing.",
-      "Whether 'Lifestyle goods' in the shopping category maps to anything the category enum can express. Only apparel, departmental stores and jewellery are modelled."
+      "Whether 'Lifestyle goods' in the shopping category maps to anything the category enum can express. Only apparel, departmental stores and jewellery are modelled.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
     ]
   },
   "fees": {
@@ -60,19 +63,39 @@
       "when": {},
       "stacking": "replace",
       "priority": 0,
-      "earn": { "kind": "per-block", "units": 5, "perPaise": 15000, "rounding": "floor-blocks" },
-      "capIds": ["cycle-cap"]
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "cycle-cap"
+      ]
     },
     {
       "id": "shopping",
       "label": "10 Zen Points per Rs.150 on shopping",
       "when": {
-        "categories": { "include": ["apparel", "departmental-store", "jewellery"] }
+        "categories": {
+          "include": [
+            "apparel",
+            "departmental-store",
+            "jewellery"
+          ]
+        }
       },
       "stacking": "replace",
       "priority": 10,
-      "earn": { "kind": "per-block", "units": 10, "perPaise": 15000, "rounding": "floor-blocks" },
-      "capIds": ["cycle-cap"]
+      "earn": {
+        "kind": "per-block",
+        "units": 10,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "cycle-cap"
+      ]
     }
   ],
   "caps": [
@@ -93,8 +116,14 @@
       "period": "membership-year",
       "repeatable": false,
       "when": {},
-      "threshold": { "kind": "spend", "paise": 30000000 },
-      "reward": { "kind": "reward-units", "units": 7500 }
+      "threshold": {
+        "kind": "spend",
+        "paise": 30000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 7500
+      }
     },
     {
       "id": "six-lakh-annual",
@@ -102,30 +131,60 @@
       "period": "membership-year",
       "repeatable": false,
       "when": {},
-      "threshold": { "kind": "spend", "paise": 60000000 },
-      "reward": { "kind": "reward-units", "units": 7500 }
+      "threshold": {
+        "kind": "spend",
+        "paise": 60000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 7500
+      }
     }
   ],
   "exclusions": [
     {
       "id": "fuel",
       "label": "Fuel earns no Zen Points",
-      "when": { "categories": { "include": ["fuel"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "Effective 1 June 2025. The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
     },
     {
       "id": "rent",
       "label": "Rent earns no Zen Points",
-      "when": { "categories": { "include": ["rent"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "Effective 1 June 2025."
     },
     {
       "id": "wallet-load",
       "label": "Wallet loads earn no Zen Points",
-      "when": { "categories": { "include": ["wallet-load"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "Effective 1 June 2025."
     }
   ],
@@ -134,11 +193,23 @@
       "id": "fuel-surcharge-waiver",
       "label": "1% fuel surcharge waiver",
       "direction": "saving",
-      "when": { "categories": { "include": ["fuel"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "minTxnPaise": 50000,
       "maxTxnPaise": 500000,
-      "periodCap": { "limitPaise": 350000, "period": "calendar-year" },
+      "periodCap": {
+        "limitPaise": 350000,
+        "period": "calendar-year"
+      },
       "gstApplicable": true
     }
   ],

@@ -1,0 +1,260 @@
+{
+  "cardId": "icici-coral",
+  "effectiveFrom": "2026-02-01",
+  "cases": [
+    {
+      "id": "retail-2-points-per-100",
+      "description": "Rs.2,000 at a clothing store earns 2 points per completed Rs.100, so 40 points.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Coral Credit Card product page, 'Earn and Use Reward Points': '2 On Retail Spend' per Rs.100",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5651",
+        "merchantId": "a-clothing-store"
+      },
+      "expect": {
+        "units": 40,
+        "rupeeValuePaise": 1000,
+        "netValuePaise": 1000,
+        "appliedRuleIds": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "part-block-earns-nothing",
+      "description": "Rs.1,999 completes only nineteen Rs.100 blocks, so it earns 38 points and not 40.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 199900,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5651",
+        "merchantId": "a-clothing-store"
+      },
+      "expect": {
+        "units": 38,
+        "rupeeValuePaise": 950
+      }
+    },
+    {
+      "id": "utility-1-point-per-100",
+      "description": "Rs.3,000 of utility spend earns the reduced 1 point per Rs.100.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Coral Credit Card product page, 'Earn and Use Reward Points': '1 On Utility and Insurance Spend' per Rs.100",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4900",
+        "merchantId": "an-electricity-board"
+      },
+      "expect": {
+        "units": 30,
+        "rupeeValuePaise": 750,
+        "netValuePaise": 750,
+        "appliedRuleIds": [
+          "utility"
+        ]
+      }
+    },
+    {
+      "id": "insurance-1-point-per-100",
+      "description": "Rs.10,000 of insurance premium earns 1 point per Rs.100, not the retail 2.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Coral Credit Card product page, 'Earn and Use Reward Points': '1 On Utility and Insurance Spend' per Rs.100",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6300",
+        "merchantId": "an-insurer"
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 2500,
+        "appliedRuleIds": [
+          "insurance"
+        ]
+      }
+    },
+    {
+      "id": "grocery-cap-stops-at-20k-of-spend",
+      "description": "Only the first Rs.20,000 of grocery spend in a cycle earns, so Rs.25,000 pays 400 points and the rest earns nothing.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Credit Cards MITC, last updated Aug 2nd, 2026, reward capping table: ICICI Bank Coral Credit Card, 'Grocery and Departmental Spend' Rs.20,000 per statement cycle",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5411",
+        "merchantId": "a-supermarket"
+      },
+      "instance": {
+        "cardId": "icici-coral",
+        "statementDay": 5
+      },
+      "ledger": {
+        "caps": [
+          {
+            "capId": "grocery-cap",
+            "periodKey": "cycle:2026-08-05",
+            "consumed": 0
+          }
+        ]
+      },
+      "expect": {
+        "units": 400,
+        "rupeeValuePaise": 10000,
+        "netValuePaise": 10000,
+        "appliedRuleIds": [
+          "grocery"
+        ],
+        "cappedBy": [
+          "grocery-cap"
+        ]
+      }
+    },
+    {
+      "id": "fuel-earns-nothing-but-the-hpcl-waiver-applies",
+      "description": "Rs.2,000 of fuel at an HPCL pump earns no points and returns the 1% surcharge with its GST.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Credit Cards MITC, last updated Aug 2nd, 2026: 'No reward points will be provided for transactions falling under the Fuel category' and Coral page: '1% waiver on fuel transactions worth Rs.400 - Rs.4,000 at HPCL pumps'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "merchantId": "hpcl"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2360,
+        "netValuePaise": 2360
+      }
+    },
+    {
+      "id": "rent-earns-nothing-and-costs-1-percent",
+      "description": "Rs.20,000 of rent earns nothing and is charged a 1% fee plus GST, a net cost of Rs.236.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Credit Cards MITC, last updated Aug 2nd, 2026: 'All transactions towards payment of rent on any merchant will be levied 1% fee ... No reward point will be extended for the transaction routed from 6513 MCC for all credit cards'",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6513",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -23600,
+        "netValuePaise": -23600
+      }
+    },
+    {
+      "id": "wallet-load-earns-nothing-and-costs-1-percent",
+      "description": "A Rs.5,000 wallet load earns nothing and attracts the 1% wallet load fee plus GST.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Credit Cards MITC, last updated Aug 2nd, 2026: 'A fee of 1% of the transaction amount will be charged for wallet load transactions of Rs.5,000 or more' (w.e.f. Jan 15, 2026)",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6540",
+        "merchantId": "a-wallet"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -5900,
+        "netValuePaise": -5900
+      }
+    },
+    {
+      "id": "international-spend-has-no-accelerator",
+      "description": "Rs.10,000 abroad earns only the retail 2 points per Rs.100 and carries the 3.5% markup, so it is a net loss.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Credit Cards MITC, last updated Aug 2nd, 2026: 'Foreign currency transactions - Mark-up of 3.50%'; the Coral page lists no international earn rate, unlike Sapphiro and Rubyx",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-swipe",
+        "mcc": "5812",
+        "merchantId": "a-restaurant",
+        "settlement": "foreign"
+      },
+      "expect": {
+        "units": 200,
+        "rupeeValuePaise": 5000,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -36300,
+        "appliedRuleIds": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "utility-fee-bites-above-50k",
+      "description": "A Rs.60,000 utility bill earns 600 points but is charged 1% plus GST on the whole amount.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Credit Cards MITC, last updated Aug 2nd, 2026: 'A fee of 1% of the transaction amount will be charged for utility payment transactions exceeding Rs. 50,000' (w.e.f. Nov 15, 2024)",
+      "transaction": {
+        "amountPaise": 6000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4900",
+        "merchantId": "an-electricity-board"
+      },
+      "expect": {
+        "units": 600,
+        "rupeeValuePaise": 15000,
+        "adjustmentNetPaise": -70800,
+        "netValuePaise": -55800
+      }
+    },
+    {
+      "id": "milestone-pays-2000-points-at-2-lakh",
+      "description": "The transaction that carries anniversary-year spend past Rs.2 lakh pays the 2,000 point milestone.",
+      "basis": "issuer-terms",
+      "source": "Coral page, Milestone Benefits: 'Get 2,000 reward points on Rs.2 lakh spend and 1,000 for every additional Rs.1 lakh spend'",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5651",
+        "merchantId": "a-clothing-store"
+      },
+      "instance": {
+        "cardId": "icici-coral",
+        "openedOn": "2025-09-01"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "spend-2-lakh",
+            "periodKey": "member:2025-09-01",
+            "spendPaise": 19500000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": {
+        "units": 1000,
+        "rupeeValuePaise": 25000,
+        "netValuePaise": 75000
+      }
+    }
+  ]
+}

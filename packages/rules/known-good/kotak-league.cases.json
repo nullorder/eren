@@ -1,0 +1,255 @@
+{
+  "cardId": "kotak-league",
+  "effectiveFrom": "2025-06-01",
+  "cases": [
+    {
+      "id": "base-4-points-per-150",
+      "description": "Rs.1,500 on dining completes ten Rs.150 blocks at four points each.",
+      "basis": "issuer-terms",
+      "source": "Kotak League Credit Card FAQ, 'How can I earn reward points': '4 Reward points per Rs.150 spent on all eligible spends'",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": {
+        "units": 40,
+        "rupeeValuePaise": 400,
+        "netValuePaise": 400,
+        "appliedRuleIds": ["base"]
+      }
+    },
+    {
+      "id": "special-category-8-points-per-150",
+      "description": "The same Rs.1,500 at a departmental store earns double, because departmental stores are a special category.",
+      "basis": "issuer-terms",
+      "source": "Kotak League Credit Card FAQ: '8 Reward points per Rs.150 spent on special merchant categories: Travel Agencies & Tour Operators | Package Tour Operators | Airlines and Air Carriers | Electric Sales | Durable Goods | Departmental Stores'",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "departmental-store",
+        "merchantId": "a-department-store"
+      },
+      "expect": {
+        "units": 80,
+        "rupeeValuePaise": 800,
+        "appliedRuleIds": ["special-categories"]
+      }
+    },
+    {
+      "id": "airline-booking-takes-the-special-rate",
+      "description": "Rs.10,000 with an airline completes 66 blocks, not 66.67, so the last Rs.50 earns nothing.",
+      "basis": "issuer-terms",
+      "source": "Kotak Credit Cards MITC clause 4.34: 'League Platinum ... Points earned on transaction amounts in integer multiples of Rs.150. Transactions below Rs.150 or residual amounts will not earn points.'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-airline",
+        "merchantId": "an-airline"
+      },
+      "expect": {
+        "units": 528,
+        "rupeeValuePaise": 5280,
+        "appliedRuleIds": ["special-categories"]
+      }
+    },
+    {
+      "id": "residual-below-150-earns-nothing",
+      "description": "Rs.149 completes no block at all.",
+      "basis": "issuer-terms",
+      "source": "Kotak Credit Cards MITC clause 4.34: 'Transactions below Rs.150 or residual amounts will not earn points.'",
+      "transaction": {
+        "amountPaise": 14900,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0
+      }
+    },
+    {
+      "id": "cash-redemption-is-worth-30-percent-less",
+      "description": "The same forty points are worth Rs.4.00 in the catalogue and Rs.2.80 as statement credit.",
+      "basis": "issuer-terms",
+      "source": "Kotak League Credit Card, Reward Redemption: 'w.e.f. 01st June 2025, Cash Value for redemption will be revised from Rs.0.10 to Rs.0.07 per Reward Point ... For redemption against other categories like Mobile Recharge, Shopping, etc., 1 Reward Point = Rs.0.10'",
+      "valuationId": "statement-credit",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": {
+        "units": 40,
+        "rupeeValuePaise": 280
+      }
+    },
+    {
+      "id": "rent-earns-nothing-and-costs-one-percent",
+      "description": "Rs.25,000 of rent earns no points and is charged Rs.250 plus GST.",
+      "basis": "issuer-terms",
+      "source": "Kotak League Credit Card FAQ exclusion list, 'Rent (6513)'; Key Fact Statement KFSLP04062026, 'Fee on Rent Payments: 1% fee on transaction amount'",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -29500,
+        "netValuePaise": -29500,
+        "exclusionIds": ["rent"]
+      }
+    },
+    {
+      "id": "fuel-earns-nothing-but-keeps-the-waiver",
+      "description": "Rs.2,000 of fuel earns no points and still saves the 1% surcharge plus GST.",
+      "basis": "issuer-terms",
+      "source": "Kotak League Credit Card: 'w.e.f. 01st June 2025, 1% fuel surcharge waiver is applicable on transactions that range between Rs.500 and Rs.4,000 ... Fuel transactions will not earn reward points.'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2360,
+        "netValuePaise": 2360,
+        "exclusionIds": ["fuel"]
+      }
+    },
+    {
+      "id": "fuel-above-4000-loses-the-waiver",
+      "description": "A Rs.5,000 fill is above this card's Rs.4,000 ceiling, where the Zen Signature's waiver would still have applied.",
+      "basis": "issuer-terms",
+      "source": "Kotak League Credit Card: waiver applies to transactions ranging between Rs.500 and Rs.4,000",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 0,
+        "netValuePaise": 0
+      }
+    },
+    {
+      "id": "railway-booking-earns-nothing-but-keeps-the-waiver",
+      "description": "An IRCTC booking is excluded from earning even though MCC 4112 otherwise looks like a special category, and the 1.8% surcharge is waived instead.",
+      "basis": "issuer-terms",
+      "source": "Kotak League Credit Card: 'Customers will not earn reward points on railway transactions'; railway surcharge waiver of 1.8% on www.irctc.co.in up to Rs.500 in an anniversary year",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4112",
+        "merchantId": "irctc"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 3186,
+        "netValuePaise": 3186,
+        "exclusionIds": ["railways"]
+      }
+    },
+    {
+      "id": "utility-under-the-cycle-cap",
+      "description": "Rs.3,000 of utility spend earns the ordinary base rate while the cycle allowance is untouched.",
+      "basis": "issuer-terms",
+      "source": "Kotak League Credit Card: 'Reward points can be only earned on utility spends up to Rs.35,000 per statement cycle'",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "instance": {
+        "cardId": "kotak-league",
+        "statementDay": 5
+      },
+      "expect": {
+        "units": 80,
+        "rupeeValuePaise": 800,
+        "appliedRuleIds": ["utilities-telecom"]
+      }
+    },
+    {
+      "id": "utility-cycle-cap-binds",
+      "description": "With Rs.30,000 of the Rs.35,000 utility allowance already used, only Rs.5,000 of a Rs.10,000 bill earns.",
+      "basis": "issuer-terms",
+      "source": "Kotak League Credit Card: 'Reward points can be only earned on utility spends up to Rs.35,000 per statement cycle'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "instance": {
+        "cardId": "kotak-league",
+        "statementDay": 5
+      },
+      "ledger": {
+        "caps": [
+          {
+            "capId": "utility-cycle-cap",
+            "periodKey": "cycle:2026-08-05",
+            "consumed": 3000000
+          }
+        ]
+      },
+      "expect": {
+        "units": 132,
+        "cappedBy": ["utility-cycle-cap"],
+        "appliedRuleIds": ["utilities-telecom"]
+      }
+    },
+    {
+      "id": "international-spend-costs-far-more-than-it-earns",
+      "description": "Rs.10,000 abroad earns 264 points worth Rs.26.40 against Rs.413 of markup and GST.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 264,
+        "rupeeValuePaise": 2640,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -38660
+      }
+    }
+  ]
+}

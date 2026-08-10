@@ -1,0 +1,307 @@
+{
+  "cardId": "hdfc-regalia-gold",
+  "effectiveFrom": "2026-05-15",
+  "cases": [
+    {
+      "id": "base-earn-per-200",
+      "description": "Rs.2,000 of ordinary retail spend earns 50 Reward Points under the rate that took effect on 15 May 2026.",
+      "basis": "issuer-terms",
+      "source": "HDFC Bank Regalia Gold product feature change notice: 'Earn 5 Reward Points for every Rs.200 spent on eligible categories. (Effective 15th May, 2026)'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 50, "rupeeValuePaise": 2500, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "below-two-hundred-earns-nothing",
+      "description": "Rs.199 completes no Rs.200 block and earns nothing.",
+      "basis": "issuer-terms",
+      "source": "Regalia Gold Rewards Points Program T&C: 'Minimum transaction value to be eligible for offer or reward points is Rs. 200'; HDFC Bank MITC Version 4.5: Reward Points are earned in multiples of Rs.200 and 'transactions below Rs.200 will not earn Reward Points'",
+      "transaction": {
+        "amountPaise": 19900,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 0 }
+    },
+    {
+      "id": "select-brand-five-x",
+      "description": "Rs.2,000 at Myntra earns the base 50 points plus 200 accelerated ones, five times the base in total.",
+      "basis": "issuer-terms",
+      "source": "Regalia Gold Milestone Benefits T&C: '5X Reward Points is applicable on spends at select merchants - Myntra, Nykaa, Reliance Digital, Marks & Spencers' and '5X Reward Points can be accumulated for e-com and POS transaction'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "apparel",
+        "merchantId": "myntra"
+      },
+      "expect": {
+        "units": 250,
+        "rupeeValuePaise": 12500,
+        "appliedRuleIds": ["base", "select-brands-5x"]
+      }
+    },
+    {
+      "id": "select-brand-cap-stops-the-bonus-not-the-base",
+      "description": "With 4,900 accelerated points used this month, a Rs.20,000 Myntra order takes the last 100 accelerated points and still earns its full 500 base points.",
+      "basis": "issuer-terms",
+      "source": "Regalia Gold Milestone Benefits T&C: '5X Reward points on will be capped at 5000 RP per month across all brands combined. Base reward points accrued on these will continue as is with no capping'",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "apparel",
+        "merchantId": "myntra"
+      },
+      "ledger": {
+        "caps": [{ "capId": "select-brands-monthly", "periodKey": "2026-08", "consumed": 4900 }]
+      },
+      "expect": {
+        "units": 600,
+        "appliedRuleIds": ["base", "select-brands-5x"],
+        "cappedBy": ["select-brands-monthly"]
+      }
+    },
+    {
+      "id": "smartbuy-hotel-ten-x",
+      "description": "A Rs.4,000 hotel booking through SmartBuy earns the base 100 points plus 900 accelerated ones.",
+      "basis": "issuer-terms",
+      "source": "HDFC Bank SmartBuy accelerated earn rules: Hotels 10X in the Regalia, Diners Privilege, BizPower column",
+      "transaction": {
+        "amountPaise": 400000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-hotel",
+        "merchantId": "smartbuy"
+      },
+      "expect": {
+        "units": 1000,
+        "rupeeValuePaise": 50000,
+        "appliedRuleIds": ["base", "smartbuy-hotels"]
+      }
+    },
+    {
+      "id": "smartbuy-flight-five-x",
+      "description": "Flights on SmartBuy accelerate at 5X, half the hotel rate.",
+      "basis": "issuer-terms",
+      "source": "HDFC Bank SmartBuy accelerated earn rules: Flights 5X in the Regalia, Diners Privilege, BizPower column",
+      "transaction": {
+        "amountPaise": 400000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-airline",
+        "merchantId": "smartbuy"
+      },
+      "expect": { "units": 500, "appliedRuleIds": ["base", "smartbuy-flights"] }
+    },
+    {
+      "id": "smartbuy-daily-cap-binds-before-the-monthly-one",
+      "description": "A single Rs.20,000 hotel booking would earn 4,500 accelerated points, but only 2,000 can be earned in a day.",
+      "basis": "issuer-terms",
+      "source": "HDFC Bank SmartBuy accelerated earn rules: maximum benefit for Regalia, Diners Privilege and BizPower is 4,000 Reward Points per calendar month and 2,000 per day",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-hotel",
+        "merchantId": "smartbuy"
+      },
+      "ledger": {
+        "caps": [
+          { "capId": "smartbuy-monthly", "periodKey": "2026-08", "consumed": 0 },
+          { "capId": "smartbuy-daily", "periodKey": "2026-08-05", "consumed": 0 }
+        ]
+      },
+      "expect": {
+        "units": 2500,
+        "appliedRuleIds": ["base", "smartbuy-hotels"],
+        "cappedBy": ["smartbuy-daily", "smartbuy-monthly"]
+      }
+    },
+    {
+      "id": "grocery-cap-is-reached-early",
+      "description": "A Rs.60,000 grocery shop would earn 1,500 points but the monthly cap has 100 left.",
+      "basis": "issuer-terms",
+      "source": "Regalia Gold Rewards Points Program T&C: 'Reward points earned on grocery transaction will be capped at 2000 RP per calendar month'",
+      "transaction": {
+        "amountPaise": 6000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "groceries",
+        "merchantId": "a-supermarket"
+      },
+      "ledger": {
+        "caps": [{ "capId": "grocery-monthly", "periodKey": "2026-08", "consumed": 1900 }]
+      },
+      "expect": { "units": 100, "appliedRuleIds": ["groceries"], "cappedBy": ["grocery-monthly"] }
+    },
+    {
+      "id": "insurance-cap-is-monthly-and-small",
+      "description": "Insurance carries the same 2,000-point monthly ceiling as groceries.",
+      "basis": "issuer-terms",
+      "source": "Regalia Gold Rewards Points Program T&C: 'Reward points accrued for Insurance transactions will have a maximum cap of 2,000 per month'",
+      "transaction": {
+        "amountPaise": 10000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "insurance",
+        "merchantId": "an-insurer"
+      },
+      "ledger": {
+        "caps": [{ "capId": "insurance-monthly", "periodKey": "2026-08", "consumed": 1900 }]
+      },
+      "expect": {
+        "units": 100,
+        "appliedRuleIds": ["insurance"],
+        "cappedBy": ["insurance-monthly"]
+      }
+    },
+    {
+      "id": "rent-earns-nothing",
+      "description": "Rent and property management earn no Reward Points.",
+      "basis": "issuer-terms",
+      "source": "Regalia Gold Rewards Points Program T&C: 'Reward points will not be accrued for rental pay transactions, property management services like rent, maintenance, packers &movers, etc and government transactions'",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["rent"] }
+    },
+    {
+      "id": "government-earns-nothing",
+      "description": "Government transactions earn no Reward Points.",
+      "basis": "issuer-terms",
+      "source": "Regalia Gold Rewards Points Program T&C, same clause as rent",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "government",
+        "merchantId": "a-tax-portal"
+      },
+      "expect": { "units": 0, "exclusionIds": ["government"] }
+    },
+    {
+      "id": "fuel-earns-nothing-and-has-no-waiver",
+      "description": "Rs.5,000 of fuel earns no points and saves no surcharge.",
+      "basis": "issuer-terms",
+      "source": "Regalia Gold Rewards Points Program T&C: 'Reward points will not be accrued for fuel transactions'; HDFC Bank MITC Version 4.5 fee table: 'Fuel Surcharge waiver Not Applicable' for Regalia Gold",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 0,
+        "netValuePaise": 0,
+        "exclusionIds": ["fuel"]
+      }
+    },
+    {
+      "id": "statement-cycle-cap-is-fifty-thousand",
+      "description": "With 49,980 points already earned this cycle, a Rs.2,000 dinner takes the last 20.",
+      "basis": "issuer-terms",
+      "source": "Regalia Gold Rewards Points Program T&C: 'The maximum reward points that can be earned in a statement cycle for Regalia Gold is 50,000'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "instance": { "cardId": "hdfc-regalia-gold", "statementDay": 15 },
+      "ledger": {
+        "caps": [{ "capId": "cycle-cap", "periodKey": "cycle:2026-08-15", "consumed": 49980 }]
+      },
+      "expect": { "units": 20, "cappedBy": ["cycle-cap"] }
+    },
+    {
+      "id": "international-spend-costs-more-than-it-earns",
+      "description": "Rs.1,00,000 abroad earns 2,500 points worth Rs.1,250 and pays Rs.2,360 in markup and GST.",
+      "basis": "issuer-terms",
+      "source": "Regalia Gold product page and HDFC Bank MITC Version 4.5 fee table: foreign currency markup of 2% on all foreign currency spends",
+      "transaction": {
+        "amountPaise": 10000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "travel-hotel",
+        "merchantId": "an-overseas-hotel"
+      },
+      "expect": {
+        "units": 2500,
+        "rupeeValuePaise": 125000,
+        "adjustmentNetPaise": -236000,
+        "netValuePaise": -111000
+      }
+    },
+    {
+      "id": "quarterly-milestone-pays-a-fifteen-hundred-rupee-voucher",
+      "description": "The transaction that carries quarterly spend past Rs.1,50,000 unlocks the Rs.1,500 voucher.",
+      "basis": "issuer-terms",
+      "source": "Regalia Gold Milestone Benefits T&C: 'All Regalia Gold card members can select any ONE quarterly milestone benefits from a choice of voucher from Myntra, Nykaa, Reliance Digital or Marriott worth Rs. 1,500 provided your net retail spends of Rs. 1,50,000 in a calendar quarter'",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "quarterly-voucher",
+            "periodKey": "2026-Q3",
+            "spendPaise": 14600000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": { "units": 1250, "rupeeValuePaise": 62500, "netValuePaise": 212500 }
+    },
+    {
+      "id": "gold-catalogue-valuation-is-the-highest",
+      "description": "The same Rs.2,000 dinner is worth Rs.32.50 against the Exclusive Gold Catalogue rather than Rs.25 against travel.",
+      "basis": "issuer-terms",
+      "source": "Regalia Gold product page, Reward Point Benefits: 'Exclusive Gold Catalogue Rs.0.65', 'Flights and hotel bookings Rs.0.5'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "valuationId": "gold-catalogue",
+      "expect": { "units": 50, "rupeeValuePaise": 3250 }
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "cardId": "hdfc-moneyback-plus",
+  "issuer": "HDFC Bank",
+  "productName": "MoneyBack+ Credit Card",
+  "networks": [
+    "visa",
+    "mastercard",
+    "rupay"
+  ],
+  "status": "active",
+  "effectiveFrom": "2026-05-15",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/moneyback-plus-credit-card/pdf/MBPlus-TnCs.pdf",
+        "title": "Terms & Conditions - HDFC Bank MoneyBack+ Credit Card, published 15th May 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/generic-mailer-tnc.pdf",
+        "title": "Updates on your credit card rewards, fees & charges - reward accrual moving from multiples of Rs.150 to Rs.200 from 15th May 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+        "title": "Part I Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, Version 4.5, updated 05 August 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/quarterly-spends-milestone-program-mb.pdf",
+        "title": "HDFC Bank MoneyBack Plus Credit Card Quarterly Spends Milestone Program, published 06th Feb 2026",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "verifiedBy": "eren card-modelling pass, 2026-08-10",
+    "notes": "Rates, caps, the milestone and exclusions read from HDFC's T&C published 15 May 2026; fees, the fuel surcharge waiver and the foreign-currency markup from the KFS/MITC Version 4.5 (05 August 2026). Not confirmed against a real statement. The card's FAQ PDF is stale -- it still describes accrual in multiples of Rs.150, a 5X EMI feature withdrawn on 1 September 2024, and rent earning points, and its worked examples are dated Dec'20 and Jan'21. Nothing here is taken from it.",
+    "openQuestions": [
+      "A CashPoint is worth 'upto Rs.0.25' against the statement and on SmartBuy. HDFC publishes a ceiling, not a rate, so the rupee value of everything this card earns is an upper bound rather than a figure. The default valuation is therefore marked assumed, and any rupee total it produces is a best case.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 50000,
+    "annualPaise": 50000,
+    "annualFeeWaiverSpendPaise": 5000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "CashPoint",
+    "displayName": "CashPoints",
+    "valuations": [
+      {
+        "id": "statement-credit",
+        "label": "CashBack against the statement",
+        "paisePerUnit": 25,
+        "basis": "assumed",
+        "note": "T&C: 'The redemption against the statement balance will be at the rate of 1 CashPoint = upto Rs.0.25.' 0.25 is the ceiling, not a guaranteed rate. A minimum of 2,000 CashPoints is needed, a Rs.50 redemption fee applies from 1 August 2024, and redemption is capped at 50,000 points a calendar month."
+      },
+      {
+        "id": "smartbuy",
+        "label": "SmartBuy flights, hotels and rewards catalogue",
+        "paisePerUnit": 25,
+        "basis": "assumed",
+        "note": "T&C: 1 CashPoint = upto Rs.0.25 on SmartBuy too. Points cover at most 50% of a flight or hotel booking and 70% of a voucher or product, catalogue redemption carries a Rs.99 plus tax handling charge, and flight and hotel redemption is capped at 50,000 points a calendar month."
+      }
+    ],
+    "defaultValuationId": "statement-credit"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "2 CashPoints per Rs.200 on other spends",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 2,
+        "perPaise": 20000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "grocery",
+      "label": "2 CashPoints per Rs.200 on grocery, capped at 1,000 CashPoints a month",
+      "when": {
+        "categories": {
+          "include": [
+            "groceries"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 5,
+      "earn": {
+        "kind": "per-block",
+        "units": 2,
+        "perPaise": 20000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "grocery-monthly"
+      ]
+    },
+    {
+      "id": "ten-x",
+      "label": "10X CashPoints, i.e. 20 CashPoints per Rs.200, at the five partner merchants",
+      "when": {
+        "merchants": {
+          "include": [
+            "amazon",
+            "bigbasket",
+            "flipkart",
+            "reliance-smart-superstore",
+            "swiggy"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 100000
+      },
+      "capIds": [
+        "ten-x-monthly"
+      ]
+    },
+    {
+      "id": "upi-rupay",
+      "label": "2 CashPoints per Rs.200 on UPI spends (RuPay variant), capped at 500 a month",
+      "when": {
+        "paymentModes": [
+          "upi-rupay-cc"
+        ],
+        "networks": [
+          "rupay"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 2,
+        "perPaise": 20000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "upi-monthly"
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "ten-x-monthly",
+      "label": "10X feature capped at 2,500 CashPoints a calendar month",
+      "basis": "reward-units",
+      "limitUnits": 2500,
+      "period": "calendar-month",
+      "appliesTo": [
+        "ten-x"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "grocery-monthly",
+      "label": "Grocery capped at 1,000 CashPoints a calendar month",
+      "basis": "reward-units",
+      "limitUnits": 1000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "grocery"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "upi-monthly",
+      "label": "UPI spends capped at 500 CashPoints a calendar month",
+      "basis": "reward-units",
+      "limitUnits": 500,
+      "period": "calendar-month",
+      "appliesTo": [
+        "upi-rupay"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "overall-cycle",
+      "label": "The card earns at most 15,000 CashPoints in a statement cycle",
+      "basis": "reward-units",
+      "limitUnits": 15000,
+      "period": "statement-cycle",
+      "appliesTo": "card",
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "quarterly-voucher",
+      "label": "Rs.500 gift voucher on Rs.50,000 net spend in a calendar quarter",
+      "period": "calendar-quarter",
+      "repeatable": false,
+      "when": {
+        "categories": {
+          "exclude": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "threshold": {
+        "kind": "spend",
+        "paise": 5000000
+      },
+      "reward": {
+        "kind": "voucher",
+        "valuePaise": 50000,
+        "description": "Rs.500 gift voucher, claimable in multiples of Rs.500 from a listed brand within 120 days"
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel spends earn no CashPoints",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "rent",
+      "label": "Rent payments earn no CashPoints",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Effective 1 January 2023."
+    },
+    {
+      "id": "government",
+      "label": "Government and tax payments earn no CashPoints",
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Effective 1 January 2023."
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no CashPoints",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Effective 1 September 2024."
+    },
+    {
+      "id": "prepaid-and-gift-loads",
+      "label": "Prepaid, gift card and voucher purchases earn no CashPoints",
+      "when": {
+        "mcc": {
+          "include": [
+            "6540"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C: MCC 6540 is not considered for CashPoints even at the five 10X merchants."
+    },
+    {
+      "id": "emi",
+      "label": "EMI transactions earn no CashPoints",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "All EMI including SmartEMI and Dial an EMI, even if preclosed. The 5X on merchant EMI was withdrawn on 1 September 2024."
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances earn no CashPoints",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Card fees and charges earn no CashPoints and do not count toward the milestone",
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "The milestone document states that fees and charges levied are not considered under the milestone programme."
+    },
+    {
+      "id": "smartbuy-and-payzapp",
+      "label": "SmartBuy and PayZapp transactions earn the base rate, not 10X",
+      "when": {
+        "merchants": {
+          "include": [
+            "smartbuy",
+            "payzapp"
+          ]
+        }
+      },
+      "effects": [
+        "base-rate-only"
+      ],
+      "note": "T&C: 'A cardholder will be eligible for 2 CashPoints per Rs.200 as per product feature if he/she does a transaction through SmartBuy/PayZapp which includes transaction from these merchants also.' SmartPay transactions are likewise treated as base-rate spend."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 500000,
+      "periodCap": {
+        "limitPaise": 25000,
+        "period": "statement-cycle"
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "rent-fee",
+      "label": "1% fee on rent payments",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "perTxnCapPaise": 499900,
+      "gstApplicable": true
+    },
+    {
+      "id": "large-fuel-fee",
+      "label": "1% fee on fuel transactions above Rs.15,000",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 1500001,
+      "perTxnCapPaise": 499900,
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "effectiveFrom is 15 May 2026, the date HDFC's own change mailer gives for moving base accrual on this card from 2 CashPoints per Rs.150 to 2 CashPoints per Rs.200. The same mailer confirms that co-brand cards including IOCL and Swiggy were not changed.",
+    "Only completed Rs.200 blocks earn: the T&C says 'Minimum transaction of Rs.200 and multiples of Rs.200 is considered for CashPoints posting', so Rs.199 earns nothing and Rs.1,100 earns the same as Rs.1,000.",
+    "The 10X accelerator is modelled as a multiple of the base rule rather than as a flat 20 per Rs.200, so a future base-rate change stays a one-line edit. The two are arithmetically identical under floor-blocks.",
+    "Both accelerator caps forfeit the excess: 'Spends beyond the capping of 2,500 shall not be considered for CashPoints posting.' Spend past the 10X cap earns nothing at all, not the base rate.",
+    "The 15,000 CashPoint ceiling per statement cycle is card-wide, so it is only enforced when the caller supplies a statement day and a ledger.",
+    "NOT MODELLED: the 500 CashPoint welcome benefit and the 500 CashPoint renewal benefit, both conditional on paying the membership fee rather than on a transaction.",
+    "NOT MODELLED: education payments through third-party apps stopped earning on 1 September 2024 while payments direct to a school or college website or POS still earn, across MCCs 8211, 8220, 8241, 8244, 8249 and 8299. Nothing in the transaction distinguishes the two.",
+    "NOT MODELLED: the utility fee, which the KFS applies to a calendar month's whole utility spend once that spend passes Rs.50,000; the schema's adjustments are per transaction with a period cap, not a period threshold. The education fee is likewise not modelled.",
+    "NOT MODELLED: redemption-side limits. Statement and flight or hotel redemption are each capped at 50,000 points a calendar month, statement redemption needs a 2,000 point balance and carries a Rs.50 fee, catalogue redemption carries Rs.99 plus tax, points cover at most 50% of a booking and 70% of a voucher, and points expire after two years.",
+    "The card T&C states the rent and large-fuel fees as capped at Rs.3,000 per transaction. The newer KFS Version 4.5 sets both at Rs.4,999 with effect from 1 July 2025, which is what is modelled.",
+    "CashPoints are computed on a calendar month basis and posted in the first week of the following month, so a reversal in a later month claws back points from that month's earning. The engine evaluates single transactions and does not model refunds."
+  ]
+}

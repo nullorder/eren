@@ -1,0 +1,236 @@
+{
+  "cardId": "amex-gold-charge",
+  "effectiveFrom": "2025-06-12",
+  "cases": [
+    {
+      "id": "base-earn-per-50",
+      "description": "Rs.5,000 of dining earns 100 points, one for each completed Rs.50.",
+      "basis": "issuer-terms",
+      "source": "Amex Gold Card product page: 'Earn 1 Membership Rewards Point for every Rs. 50 spent except for spends at Insurance, and Cash Transactions'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-05-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 3300,
+        "netValuePaise": 3300,
+        "appliedRuleIds": ["base"]
+      }
+    },
+    {
+      "id": "part-block-earns-nothing-extra",
+      "description": "Rs.5,049 still earns 100 points, because the last Rs.49 does not complete a block.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 504900,
+        "date": "2026-05-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 100 }
+    },
+    {
+      "id": "utilities-earn-the-full-rate",
+      "description": "A Rs.4,000 electricity bill earns 80 points, where the Amex credit cards would earn nothing.",
+      "basis": "issuer-terms",
+      "source": "Amex Gold Card product page: 'You can also earn 1 Membership Rewards Point for every Rs. 50 spent on utility'",
+      "transaction": {
+        "amountPaise": 400000,
+        "date": "2026-05-12",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "expect": {
+        "units": 80,
+        "rupeeValuePaise": 2640,
+        "appliedRuleIds": ["utilities"]
+      }
+    },
+    {
+      "id": "utility-earning-stops-at-10000-points-a-month",
+      "description": "With 9,950 utility points already taken this month, a Rs.4,000 bill earns only the 50 points left under the cap instead of 80.",
+      "basis": "issuer-terms",
+      "source": "Amex Gold Card footnote 1: 'With effect from 1 July 2021, Cardmembers will earn 1 Membership Rewards Points on every Rs.50 Spent on Utility (electricity, water and gas bills) payments capped at 10,000 Membership Rewards points in a calendar month'",
+      "transaction": {
+        "amountPaise": 400000,
+        "date": "2026-05-28",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "ledger": {
+        "caps": [{ "capId": "utility-monthly", "periodKey": "2026-05", "consumed": 9950 }]
+      },
+      "expect": {
+        "units": 50,
+        "rupeeValuePaise": 1650,
+        "cappedBy": ["utility-monthly"],
+        "appliedRuleIds": ["utilities"]
+      }
+    },
+    {
+      "id": "utility-spend-past-the-cap-earns-nothing",
+      "description": "Once the 10,000 point monthly cap is exhausted, further utility spend earns nothing at all, not even the base rate.",
+      "basis": "issuer-terms",
+      "source": "Amex Gold Card footnote 1: utility earning is 'capped at 10,000 Membership Rewards points in a calendar month'",
+      "transaction": {
+        "amountPaise": 400000,
+        "date": "2026-05-29",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "ledger": {
+        "caps": [{ "capId": "utility-monthly", "periodKey": "2026-05", "consumed": 10000 }]
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "cappedBy": ["utility-monthly"] }
+    },
+    {
+      "id": "insurance-earns-nothing",
+      "description": "An insurance premium earns no points on this card.",
+      "basis": "issuer-terms",
+      "source": "Amex Gold Card footnote 1: 'You will not earn any Membership reward points on Insurance and Cash Withdrawals'",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-05-12",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "insurance",
+        "merchantId": "an-insurer"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["insurance"] }
+    },
+    {
+      "id": "fuel-stopped-earning-on-12-june-2025",
+      "description": "A Rs.2,000 fill at HPCL earns no points but attracts no convenience fee either.",
+      "basis": "issuer-terms",
+      "source": "Amex Gold Card footnote 1: 'Effective 12 June 2025, Cardmembers will not earn Membership Rewards point on Fuel payments'; footnote 2: '0% for HPCL transaction less than INR 5,000'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-05-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "hpcl"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2360,
+        "netValuePaise": 2360,
+        "exclusionIds": ["fuel"]
+      }
+    },
+    {
+      "id": "fuel-at-an-unlisted-pump-costs-two-and-a-half-percent",
+      "description": "A Rs.2,000 fill at a pump that is not HPCL, BPCL or IOCL costs 2.5% plus GST and earns nothing.",
+      "basis": "issuer-terms",
+      "source": "Amex Gold Card footnote 2: '2.5% of the transaction value subject to a minimum of INR 10 + applicable taxes, will be charged as convenience fee at fuel stations of all other Oil Marketing Companies (except HPCL, BPCL and IOCL)'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-05-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "shell"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": -5900, "netValuePaise": -5900 }
+    },
+    {
+      "id": "sixth-qualifying-transaction-pays-the-monthly-bonus",
+      "description": "The sixth transaction of Rs.1,000 or more in a calendar month triggers the 1,000 point bonus.",
+      "basis": "issuer-terms",
+      "source": "Amex Gold Card product page: 'Earn 1,000 bonus points on 6 transactions of Rs.1,000 each every calendar month'",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-05-20",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "six-transactions-monthly",
+            "periodKey": "2026-05",
+            "txnCount": 5,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": { "units": 20, "rupeeValuePaise": 660, "netValuePaise": 33660 }
+    },
+    {
+      "id": "a-transaction-below-1000-does-not-advance-the-count",
+      "description": "A Rs.999 transaction is below the threshold, so the sixth qualifying purchase has not happened.",
+      "basis": "issuer-terms",
+      "source": "Amex Gold Card cross-sell tile: '6 transactions of Rs.1,000 or more every calendar month'",
+      "transaction": {
+        "amountPaise": 99900,
+        "date": "2026-05-20",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "six-transactions-monthly",
+            "periodKey": "2026-05",
+            "txnCount": 5,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": { "units": 19, "netValuePaise": 627 }
+    },
+    {
+      "id": "international-markup",
+      "description": "Rs.10,000 abroad earns 200 points worth Rs.66 and costs Rs.413 in markup and GST.",
+      "basis": "issuer-terms",
+      "source": "American Express Charge Card MITC (31 March 2026): 'Foreign Currency Transactions - Currency Conversion Factor Assessment - 3.50%'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-05-12",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 200,
+        "rupeeValuePaise": 6600,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -34700
+      }
+    },
+    {
+      "id": "best-case-valuation-changes-the-answer",
+      "description": "The same 100 points are worth Rs.58 rather than Rs.33 on the Taj voucher at the 24 Karat tier.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-05-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "valuationId": "voucher-best",
+      "expect": { "units": 100, "rupeeValuePaise": 5800 }
+    }
+  ]
+}

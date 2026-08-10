@@ -1,0 +1,229 @@
+{
+  "cardId": "icici-makemytrip",
+  "effectiveFrom": "2026-07-01",
+  "cases": [
+    {
+      "id": "tnc-hotel-on-makemytrip",
+      "description": "Rs.10,000 of hotel booking on MakeMyTrip earns 600 myCash, worth Rs.600.",
+      "basis": "issuer-terms",
+      "source": "Terms and Conditions for MakeMyTrip ICICI Bank Credit Card, clause 6 myCash earn table: 'Hotel bookings on MakeMyTrip - 6% myCash (Unlimited/ no cap)', and clause 6 '1 myCash = Rs.1'",
+      "instance": { "cardId": "icici-makemytrip", "openedOn": "2025-03-12" },
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-07-15",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-hotel",
+        "merchantId": "makemytrip"
+      },
+      "expect": { "units": 600, "rupeeValuePaise": 60000, "appliedRuleIds": ["mmt-hotel"] }
+    },
+    {
+      "id": "tnc-flight-on-makemytrip",
+      "description": "Rs.7,500 of flight booking on MakeMyTrip earns 225 myCash.",
+      "basis": "issuer-terms",
+      "source": "Terms and Conditions for MakeMyTrip ICICI Bank Credit Card, clause 6 myCash earn table: 'Flight bookings on MakeMyTrip - 3% myCash (Unlimited/ no cap)'",
+      "instance": { "cardId": "icici-makemytrip", "openedOn": "2025-03-12" },
+      "transaction": {
+        "amountPaise": 750000,
+        "date": "2026-07-16",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-airline",
+        "merchantId": "makemytrip"
+      },
+      "expect": { "units": 225, "rupeeValuePaise": 22500, "appliedRuleIds": ["mmt-flight"] }
+    },
+    {
+      "id": "tnc-mycash-rounds-down",
+      "description": "Rs.250 of flight booking earns 7.5 myCash before rounding and 7 after, because myCash is rounded down.",
+      "basis": "issuer-terms",
+      "source": "Terms and Conditions for MakeMyTrip ICICI Bank Credit Card, clause 6: 'Reward Points earned on all transactions will be rounded down to the nearest integer'",
+      "instance": { "cardId": "icici-makemytrip", "openedOn": "2025-03-12" },
+      "transaction": {
+        "amountPaise": 25000,
+        "date": "2026-07-17",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-airline",
+        "merchantId": "makemytrip"
+      },
+      "expect": { "units": 7, "rupeeValuePaise": 700, "appliedRuleIds": ["mmt-flight"] }
+    },
+    {
+      "id": "tnc-cab-on-makemytrip",
+      "description": "Rs.1,500 of cab booking on MakeMyTrip earns 45 myCash at the same 3% as flights.",
+      "basis": "issuer-terms",
+      "source": "Terms and Conditions for MakeMyTrip ICICI Bank Credit Card, clause 6 myCash earn table: cab, bus and holiday bookings on MakeMyTrip each earn 3% myCash",
+      "instance": { "cardId": "icici-makemytrip", "openedOn": "2025-03-12" },
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-07-18",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-general",
+        "merchantId": "makemytrip"
+      },
+      "expect": { "units": 45, "appliedRuleIds": ["mmt-travel-other"] }
+    },
+    {
+      "id": "tnc-other-retail-earns-1-percent",
+      "description": "Rs.2,500 of groceries away from MakeMyTrip earns 25 myCash.",
+      "basis": "issuer-terms",
+      "source": "Terms and Conditions for MakeMyTrip ICICI Bank Credit Card, clause 6 myCash earn table: 'Domestic spends outside MakeMyTrip - 1% myCash excluding rent and EMI payments'",
+      "instance": { "cardId": "icici-makemytrip", "openedOn": "2025-03-12" },
+      "transaction": {
+        "amountPaise": 250000,
+        "date": "2026-07-19",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "groceries",
+        "merchantId": "a-supermarket"
+      },
+      "expect": { "units": 25, "rupeeValuePaise": 2500, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-hotel-booked-elsewhere-earns-only-1-percent",
+      "description": "The 6% rate is for hotels booked on MakeMyTrip; the same Rs.10,000 paid at the hotel earns 100 myCash.",
+      "basis": "issuer-terms",
+      "source": "Terms and Conditions for MakeMyTrip ICICI Bank Credit Card, clause 6 myCash earn table: the 6% row is 'Hotel bookings on MakeMyTrip', while anything else falls under 'Domestic spends outside MakeMyTrip - 1% myCash'",
+      "instance": { "cardId": "icici-makemytrip", "openedOn": "2025-03-12" },
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-07-20",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-hotel",
+        "merchantId": "a-hotel"
+      },
+      "expect": { "units": 100, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "mitc-fuel-still-earns-on-this-card",
+      "description": "Rs.3,000 of fuel earns 30 myCash. This card is one of the few ICICI cards named as an exception to the rule that fuel earns nothing.",
+      "basis": "issuer-terms",
+      "source": "MITC last updated Aug 2nd, 2026: 'No reward points will be provided for transactions falling under the Fuel category. (This will not apply for ICICI Bank Parakram Credit Card, ICICI Bank Parakram Select Credit Card, MakeMyTrip ICICI Bank Credit Card and ICICI Bank HPCL Coral Credit Card - American Express network variant only)'. Fuel is also absent from the non-qualifying spends list in clause 6 of the card's T&C.",
+      "instance": { "cardId": "icici-makemytrip", "openedOn": "2025-03-12" },
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-07-21",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 30,
+        "appliedRuleIds": ["base"],
+        "adjustmentNetPaise": 0,
+        "netValuePaise": 3000
+      }
+    },
+    {
+      "id": "tnc-rent-earns-nothing-and-costs-1-percent",
+      "description": "Rs.30,000 of rent earns no myCash and costs Rs.354 in fee and GST.",
+      "basis": "issuer-terms",
+      "source": "Terms and Conditions for MakeMyTrip ICICI Bank Credit Card, clause 6: 'Rent payment related transactions' are not qualifying spends. MITC last updated Aug 2nd, 2026: 'Rent Pay Transactions: 1% fee on transaction amount'.",
+      "instance": { "cardId": "icici-makemytrip", "openedOn": "2025-03-12" },
+      "transaction": {
+        "amountPaise": 3000000,
+        "date": "2026-07-22",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -35400,
+        "netValuePaise": -35400,
+        "exclusionIds": ["rent"]
+      }
+    },
+    {
+      "id": "tnc-emi-earns-nothing",
+      "description": "Rs.50,000 converted to EMI earns no myCash even on the MakeMyTrip platform.",
+      "basis": "issuer-terms",
+      "source": "Terms and Conditions for MakeMyTrip ICICI Bank Credit Card, clause 6: 'Expenditure in the form of EMI transactions, Balance Transfer (BT) and Personal Loan on Credit Card (PLCC)' are not qualifying spends",
+      "instance": { "cardId": "icici-makemytrip", "openedOn": "2025-03-12" },
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-07-23",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "emi",
+        "merchantId": "makemytrip"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["emi"] }
+    },
+    {
+      "id": "tnc-insurance-anniversary-cap",
+      "description": "A Rs.2,00,000 insurance premium would earn 2,000 myCash but the anniversary-year cap holds it to 1,000.",
+      "basis": "issuer-terms",
+      "source": "Terms and Conditions for MakeMyTrip ICICI Bank Credit Card, clause 6 myCash earn table: 'Spends on Insurance - 1% myCash (capped at a maximum of 1,000 myCash per Anniversary Year)'. MITC last updated Aug 2nd, 2026: 'For MakeMyTrip ICICI bank Credit Card, Reward Points accrued will be capped ... Insurance Category: 1,000 Reward Points/anniversary year'.",
+      "instance": { "cardId": "icici-makemytrip", "openedOn": "2025-03-12" },
+      "transaction": {
+        "amountPaise": 20000000,
+        "date": "2026-07-24",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "insurance",
+        "merchantId": "an-insurer"
+      },
+      "ledger": {
+        "caps": [
+          { "capId": "insurance-anniversary", "periodKey": "member:2026-03-12", "consumed": 0 }
+        ]
+      },
+      "expect": {
+        "units": 1000,
+        "rupeeValuePaise": 100000,
+        "appliedRuleIds": ["mmt-insurance"],
+        "cappedBy": ["insurance-anniversary"]
+      }
+    },
+    {
+      "id": "tnc-insurance-below-the-cap",
+      "description": "A Rs.20,000 premium is inside the anniversary cap and earns the full 200 myCash.",
+      "basis": "issuer-terms",
+      "source": "Terms and Conditions for MakeMyTrip ICICI Bank Credit Card, clause 6 myCash earn table, insurance row",
+      "instance": { "cardId": "icici-makemytrip", "openedOn": "2025-03-12" },
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-07-25",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "insurance",
+        "merchantId": "an-insurer"
+      },
+      "ledger": {
+        "caps": [
+          { "capId": "insurance-anniversary", "periodKey": "member:2026-03-12", "consumed": 0 }
+        ]
+      },
+      "expect": { "units": 200, "appliedRuleIds": ["mmt-insurance"], "cappedBy": [] }
+    },
+    {
+      "id": "mitc-international-markup",
+      "description": "Rs.10,000 spent abroad earns Rs.100 of myCash against Rs.116.82 of markup and GST, so the 0.99% markup very nearly cancels the 1% earn.",
+      "basis": "issuer-terms",
+      "source": "MITC last updated Aug 2nd, 2026: 'Mark-up of 0.99% will be levied on the MakeMyTrip ICICI Bank Credit Card (Not applicable on MakeMyTrip ICICI Bank Signature Credit Card and MakeMyTrip ICICI Bank Platinum Credit Card)'. T&C clause 6: 'International spends outside MakeMyTrip - 1% myCash'.",
+      "instance": { "cardId": "icici-makemytrip", "openedOn": "2025-03-12" },
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-07-26",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 10000,
+        "adjustmentNetPaise": -11682,
+        "netValuePaise": -1682
+      }
+    }
+  ]
+}

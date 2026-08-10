@@ -1,0 +1,287 @@
+{
+  "cardId": "icici-emeralde-private",
+  "effectiveFrom": "2026-01-15",
+  "cases": [
+    {
+      "id": "retail-6-points-per-200",
+      "description": "Rs.5,000 completes twenty-five Rs.200 blocks and earns 150 points.",
+      "basis": "issuer-terms",
+      "source": "Emeralde Private Metal Credit Card product page, 'Earn and Use Reward Points': 'Earn Points on every Rs.200 spend - 6 On Retail Spend'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5651",
+        "merchantId": "a-clothing-store"
+      },
+      "expect": {
+        "units": 150,
+        "rupeeValuePaise": 3750,
+        "netValuePaise": 3750,
+        "appliedRuleIds": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "part-block-earns-nothing",
+      "description": "Rs.350 completes only one Rs.200 block, so it earns 6 points and not 10.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 35000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5651",
+        "merchantId": "a-clothing-store"
+      },
+      "expect": {
+        "units": 6,
+        "rupeeValuePaise": 150
+      }
+    },
+    {
+      "id": "utility-cap-stops-at-1000-points",
+      "description": "Rs.40,000 of utility spend would earn 1,200 points but the cycle cap holds it to 1,000.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Credit Cards MITC, last updated Aug 2nd, 2026: 'For Emeralde Private Metal Credit Card, Reward Points accrued will be capped ... Utility Category: 1000 Reward Points/statement cycle'",
+      "transaction": {
+        "amountPaise": 4000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4900",
+        "merchantId": "an-electricity-board"
+      },
+      "instance": {
+        "cardId": "icici-emeralde-private",
+        "statementDay": 10
+      },
+      "ledger": {
+        "caps": [
+          {
+            "capId": "utility-cap",
+            "periodKey": "cycle:2026-08-10",
+            "consumed": 0
+          }
+        ]
+      },
+      "expect": {
+        "units": 1000,
+        "rupeeValuePaise": 25000,
+        "netValuePaise": 25000,
+        "appliedRuleIds": [
+          "utility"
+        ],
+        "cappedBy": [
+          "utility-cap"
+        ]
+      }
+    },
+    {
+      "id": "education-cap-stops-at-1000-points",
+      "description": "Rs.50,000 of education spend would earn 1,500 points but the cycle cap holds it to 1,000.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Credit Cards MITC, last updated Aug 2nd, 2026: 'Education payments: 1000 Reward Points/ statement cycle'",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "8211",
+        "merchantId": "a-university"
+      },
+      "instance": {
+        "cardId": "icici-emeralde-private",
+        "statementDay": 10
+      },
+      "ledger": {
+        "caps": [
+          {
+            "capId": "education-cap",
+            "periodKey": "cycle:2026-08-10",
+            "consumed": 0
+          }
+        ]
+      },
+      "expect": {
+        "units": 1000,
+        "rupeeValuePaise": 25000,
+        "netValuePaise": 25000,
+        "appliedRuleIds": [
+          "education"
+        ],
+        "cappedBy": [
+          "education-cap"
+        ]
+      }
+    },
+    {
+      "id": "insurance-cap-is-five-times-the-others",
+      "description": "Rs.2,00,000 of insurance premium would earn 6,000 points but the cycle cap holds it to 5,000.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Credit Cards MITC, last updated Aug 2nd, 2026: 'Insurance Category: 5,000 Reward Points/statement cycle'",
+      "transaction": {
+        "amountPaise": 20000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6300",
+        "merchantId": "an-insurer"
+      },
+      "instance": {
+        "cardId": "icici-emeralde-private",
+        "statementDay": 10
+      },
+      "ledger": {
+        "caps": [
+          {
+            "capId": "insurance-cap",
+            "periodKey": "cycle:2026-08-10",
+            "consumed": 0
+          }
+        ]
+      },
+      "expect": {
+        "units": 5000,
+        "rupeeValuePaise": 125000,
+        "appliedRuleIds": [
+          "insurance"
+        ],
+        "cappedBy": [
+          "insurance-cap"
+        ]
+      }
+    },
+    {
+      "id": "tax-payments-earn-nothing",
+      "description": "A Rs.10,000 tax payment earns nothing on this card, where the other ICICI variants would pay the utility rate.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Credit Cards MITC, last updated Aug 2nd, 2026: 'No Reward points will be earned on the following categories: Rent Pay, Fuel, Government Payment & Services, Tax Payment (any medium), Third Party Wallets and Property Management'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "9311",
+        "merchantId": "a-tax-portal"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0
+      }
+    },
+    {
+      "id": "rent-earns-nothing-and-costs-1-percent",
+      "description": "Rs.30,000 of rent earns nothing and is charged a 1% fee plus GST, a net cost of Rs.354.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Credit Cards MITC, last updated Aug 2nd, 2026: 'Rent Pay Transactions - 1% fee on transaction amount, Merchant Category Code: 6513'",
+      "transaction": {
+        "amountPaise": 3000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6513",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -35400,
+        "netValuePaise": -35400
+      }
+    },
+    {
+      "id": "fuel-earns-nothing-but-the-waiver-applies-at-any-pump",
+      "description": "A Rs.4,000 fill at any pump earns no points and returns Rs.40, without GST.",
+      "basis": "issuer-terms",
+      "source": "Emeralde Private Metal FAQ: 'a 1% fuel surcharge waiver on all fuel transactions of up to Rs.4,000 at any fuel outlet in India'",
+      "transaction": {
+        "amountPaise": 400000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "merchantId": "a-fuel-pump"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 4000,
+        "netValuePaise": 4000
+      }
+    },
+    {
+      "id": "international-carries-the-2-percent-markup",
+      "description": "Rs.10,000 abroad earns 300 points and carries 2%, not 3.5%, plus GST on the markup.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Credit Cards MITC, last updated Aug 2nd, 2026: 'Mark-up of 2% will be levied for Emeralde Private Metal Credit Card, Emeralde Private Credit Card and Emeralde Credit Card (w.e.f. Nov 15, 2024)'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-swipe",
+        "mcc": "5812",
+        "merchantId": "a-restaurant",
+        "settlement": "foreign"
+      },
+      "expect": {
+        "units": 300,
+        "rupeeValuePaise": 7500,
+        "adjustmentNetPaise": -23600,
+        "netValuePaise": -16100
+      }
+    },
+    {
+      "id": "the-valuation-assumption-moves-the-answer-fourfold",
+      "description": "The same Rs.5,000 retail purchase is worth Rs.37.50 at the assumed catalogue rate and Rs.150 at the assumed travel rate. Neither rate is published by ICICI.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5651",
+        "merchantId": "a-clothing-store"
+      },
+      "valuationId": "travel-and-brand-vouchers",
+      "expect": {
+        "units": 150,
+        "rupeeValuePaise": 15000,
+        "netValuePaise": 15000
+      }
+    },
+    {
+      "id": "milestone-pays-the-easemytrip-vouchers-at-8-lakh",
+      "description": "The transaction that carries anniversary-year spend past Rs.8 lakh pays the voucher milestone.",
+      "basis": "issuer-terms",
+      "source": "Emeralde Private Metal page: 'Vouchers worth up to Rs.6,000 - Get 2 EaseMyTrip vouchers on annual spends of Rs.8 lakh'",
+      "transaction": {
+        "amountPaise": 10000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5651",
+        "merchantId": "a-clothing-store"
+      },
+      "instance": {
+        "cardId": "icici-emeralde-private",
+        "openedOn": "2025-09-01"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "annual-spend-8-lakh",
+            "periodKey": "member:2025-09-01",
+            "spendPaise": 75000000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": {
+        "units": 3000,
+        "rupeeValuePaise": 75000,
+        "netValuePaise": 675000
+      }
+    }
+  ]
+}

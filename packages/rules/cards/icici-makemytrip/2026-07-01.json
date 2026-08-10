@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "cardId": "icici-makemytrip",
+  "issuer": "ICICI Bank",
+  "productName": "MakeMyTrip ICICI Bank Credit Card",
+  "networks": ["mastercard", "rupay"],
+  "status": "active",
+  "effectiveFrom": "2026-07-01",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/cards/travel-mmt/makemytrip-icici-credit-card-terms-and-conditions.pdf",
+        "title": "Terms and Conditions for MakeMyTrip ICICI Bank Credit Card (14 pages, undated) - myCash earn table in clause 6 and non-qualifying spends in clause 6",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc_cc.pdf",
+        "title": "ICICI Bank Credit Cards - Most Important Terms and Conditions (MITC), last updated on Aug 2nd, 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/makemytrip-icici-bank-credit-card",
+        "title": "MakeMyTrip ICICI Bank Credit Card product page (networks, fees, 0.99% forex markup, 6/3/1 myCash per Rs.100)",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "The myCash earn table, the 1 myCash = Rs.1 conversion and the non-qualifying spend list come from ICICI's MakeMyTrip T&C PDF. Fees, the 0.99% forex markup, the insurance cap, the transaction-level fees and the fuel-earning exception come from the MITC dated 2 August 2026. Hotel, flight, bus and cab rates and the fees are independently corroborated by the product page. Not confirmed against a statement.",
+    "openQuestions": [
+      "Whether this card gets ICICI's 1% fuel surcharge waiver. The MITC offers the waiver 'on select cards' without naming them, and neither the card's T&C nor its product page mentions one, so none is modelled. This matters more here than on any other ICICI card: the MITC explicitly exempts the MakeMyTrip card from the rule that fuel earns nothing, so fuel is a category this card is actually used for, and every fuel transaction is understated by 1% plus GST if the waiver does apply.",
+      "The source for the earn table is an undated ICICI PDF that still contains the bank's own unfilled template placeholders - the rates read '<3>%', '<6>%' and '<1>%' and the caps read '<1,000>'. The 6% hotel, 3% flight, bus and cab and 1% other-retail rates are corroborated by the dated product page and the insurance cap by the MITC, but the 3% on holiday-package bookings and the flat 25 myCash on train bookings appear only in that undated document and could not be confirmed against anything with a date on it."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 99900,
+    "annualPaise": 99900,
+    "annualFeeWaiverSpendPaise": 30000000,
+    "forexMarkupBps": 99
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "myCash",
+    "displayName": "myCash",
+    "valuations": [
+      {
+        "id": "mycash",
+        "label": "myCash in the MakeMyTrip wallet",
+        "paisePerUnit": 100,
+        "basis": "contractual",
+        "note": "T&C clause 6: 'For the MakeMyTrip ICICI Bank Credit Card, 1 myCash = Rs.1'. It never expires and can cover up to 100% of a booking, but it is spendable only on a personal MakeMyTrip account and cannot be encashed, transferred to a bank account, or used to buy gift cards or foreign exchange."
+      }
+    ],
+    "defaultValuationId": "mycash"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1 myCash per Rs.100 on all other retail spends, in India and abroad",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": { "kind": "per-block", "units": 1, "perPaise": 10000, "rounding": "proportional" }
+    },
+    {
+      "id": "mmt-insurance",
+      "label": "1 myCash per Rs.100 on insurance, capped at 1,000 myCash an anniversary year",
+      "when": { "categories": { "include": ["insurance"] } },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "per-block", "units": 1, "perPaise": 10000, "rounding": "proportional" },
+      "capIds": ["insurance-anniversary"]
+    },
+    {
+      "id": "mmt-flight",
+      "label": "3 myCash per Rs.100 on flight bookings on MakeMyTrip",
+      "when": {
+        "merchants": { "include": ["makemytrip"] },
+        "categories": { "include": ["travel-airline"] }
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": { "kind": "per-block", "units": 3, "perPaise": 10000, "rounding": "proportional" }
+    },
+    {
+      "id": "mmt-travel-other",
+      "label": "3 myCash per Rs.100 on holiday package, cab and bus bookings on MakeMyTrip",
+      "when": {
+        "merchants": { "include": ["makemytrip"] },
+        "categories": { "include": ["travel-general"] }
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": { "kind": "per-block", "units": 3, "perPaise": 10000, "rounding": "proportional" }
+    },
+    {
+      "id": "mmt-hotel",
+      "label": "6 myCash per Rs.100 on hotel bookings on MakeMyTrip",
+      "when": {
+        "merchants": { "include": ["makemytrip"] },
+        "categories": { "include": ["travel-hotel"] }
+      },
+      "stacking": "replace",
+      "priority": 30,
+      "earn": { "kind": "per-block", "units": 6, "perPaise": 10000, "rounding": "proportional" }
+    }
+  ],
+  "caps": [
+    {
+      "id": "insurance-anniversary",
+      "label": "1,000 myCash per anniversary year on insurance spend",
+      "basis": "reward-units",
+      "limitUnits": 1000,
+      "period": "membership-year",
+      "appliesTo": ["mmt-insurance"],
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "rent",
+      "label": "Rent earns no myCash",
+      "when": { "categories": { "include": ["rent"] } },
+      "effects": ["no-earn"],
+      "note": "T&C clause 6 lists 'Rent payment related transactions' as non-qualifying, and the MITC says no reward points are given on the Cash and Rent categories."
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances earn no myCash",
+      "when": { "categories": { "include": ["cash-advance"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet and prepaid loads earn no myCash",
+      "when": { "categories": { "include": ["wallet-load"] } },
+      "effects": ["no-earn"],
+      "note": "MITC: 'No reward points will be provided for transactions falling under the E-Wallet Reload category.' The stated exception is the Amazon Pay card only."
+    },
+    {
+      "id": "emi",
+      "label": "EMI, balance transfer and personal-loan-on-card spend earns no myCash",
+      "when": { "categories": { "include": ["emi"] } },
+      "effects": ["no-earn"],
+      "note": "T&C clause 6: 'Expenditure in the form of EMI transactions, Balance Transfer (BT) and Personal Loan on Credit Card (PLCC).'"
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Fees, interest and late payment charges earn no myCash",
+      "when": { "categories": { "include": ["fees-and-charges"] } },
+      "effects": ["no-earn"],
+      "note": "T&C clause 6 excludes late payment charges, any other fees or charges on the card, and the joining and annual fees themselves."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "rent-fee",
+      "label": "1% fee on rent payments",
+      "direction": "cost",
+      "when": { "categories": { "include": ["rent"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "gstApplicable": true
+    },
+    {
+      "id": "fuel-fee-above-10k",
+      "label": "1% fee on fuel transactions above Rs.10,000",
+      "direction": "cost",
+      "when": { "categories": { "include": ["fuel"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "minTxnPaise": 1000001,
+      "gstApplicable": true
+    },
+    {
+      "id": "utility-fee-above-50k",
+      "label": "1% fee on utility payments above Rs.50,000",
+      "direction": "cost",
+      "when": { "categories": { "include": ["utilities"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "minTxnPaise": 5000001,
+      "gstApplicable": true
+    },
+    {
+      "id": "wallet-load-fee",
+      "label": "1% fee on wallet loads of Rs.5,000 or more",
+      "direction": "cost",
+      "when": { "categories": { "include": ["wallet-load"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "minTxnPaise": 500000,
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "Effective-from is 1 July 2026, the most recent dated change the MITC states for this card: from that date the two quarterly domestic lounge accesses require Rs.75,000 of spend in the previous calendar quarter, where before they were unconditional.",
+    "myCash is a hard currency: the T&C states 1 myCash = Rs.1, so the headline percentages are the real percentages and no discount factor applies. It never expires on this version of the card, unlike the older Signature and Platinum MakeMyTrip cards where it lapsed after 12 months. It is worth less than cash only in the sense that it can be spent only on MakeMyTrip.",
+    "The T&C says myCash is 'rounded down to the nearest integer', which the schema's proportional per-block rounding models exactly: Rs.250 of flight spend earns 7 myCash, not 7.5 and not 6.",
+    "Fuel earns the 1% base rate on this card. That is unusual and deliberate - the MITC's rule that no reward points are given on the Fuel category names this card as one of only four exceptions, and fuel is absent from the T&C's own list of non-qualifying spends. Every other ICICI card in this set excludes fuel from earning.",
+    "The accelerated rates all require the booking to be made on MakeMyTrip, so they are keyed to the merchant id 'makemytrip'. A hotel booked anywhere else earns the 1% base rate, not 6%.",
+    "Booking type is carried as the spend category - travel-hotel for hotels, travel-airline for flights, travel-general for holiday packages, cabs and buses. If a caller supplies neither a category nor an MCC, the accelerated rules are reported as unresolved rather than guessed at.",
+    "SCHEMA GAP, and the one place this ruleset will be wrong: train bookings on MakeMyTrip earn a flat 25 myCash per booking regardless of fare, and the schema's earn kinds are all proportional to spend - per-block, rate and multiple-of-base - so a fixed award per transaction cannot be expressed. A train booking is reported here at the 3% travel rate, which is right at a fare of about Rs.833 and wrong either side of it. Nothing in the transaction distinguishes a train booking from a bus or cab booking either, so it could not be carved out even as an exclusion without inventing an MCC that ICICI does not publish. A 'fixed' earn kind would close this.",
+    "NOT MODELLED: the Rs.1,000 MakeMyTrip voucher on paying the joining fee and the Rs.1,000 hotel voucher on paying the annual fee. Both are triggered by paying a fee rather than by reaching a spend threshold, and milestone thresholds are spend or transaction count only.",
+    "NOT MODELLED, because none of them turn on a single transaction: the MMTBLACK Gold membership, two domestic and one international lounge access, the BookMyShow and INOX 25%-off offer, three-month no-cost EMI on MakeMyTrip bookings and the RuPay-variant concierge.",
+    "NOT MODELLED: the 1% fee on transportation spend above Rs.50,000, the 1% fee on education payments through third-party apps, the 2% fee on skill-based gaming, and the railway booking surcharge of 1.80% on internet bookings. The first three follow the decision made on the Amazon Pay ICICI ruleset; the railway surcharge is levied by the acquiring bank at actual and its incidence on a MakeMyTrip train booking is not stated.",
+    "The dynamic currency conversion fee is also 0.99% on this card, matching the forex markup, so a rupee-denominated transaction at an overseas merchant costs the same as a foreign-currency one. Only the forex markup is modelled, since the engine has no signal for dynamic currency conversion."
+  ]
+}

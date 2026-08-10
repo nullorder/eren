@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "cardId": "kotak-811-dreamdifferent",
+  "issuer": "Kotak Mahindra Bank",
+  "productName": "Kotak811 Dream Different Credit Card",
+  "networks": [
+    "rupay"
+  ],
+  "status": "active",
+  "effectiveFrom": "2026-04-01",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+        "title": "Kotak Credit Cards MITC and Cardholder Agreement, KOTMITC/07/2026 Version 2, updated as of 31 July 2026 (Reward Points Program clause 2.2 note, and section F, Cashback Terms for Dream Different Credit Card)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/811-dream-different-credit-card/features.html",
+        "title": "Kotak811 Dream Different Credit Card features, which no longer state any earn rate",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/DreamDifferent.pdf",
+        "title": "Key Fact Statement - Dream Different Credit Card, version control KFSDD12032026 (12 March 2026)",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "This card is between two reward programmes and currently earns nothing. The MITC dated 31 July 2026 states at clause 2.2 that 'Effective 1st April, 2026, the Reward Points Program on the Dream Different Credit Card will be discontinued', and separately that the Milestone Offer discontinued on the same date. Its section F states that a Cashback Program 'will come into effect' only 'with effect from Credit Card billing cycle commencing in September 2026', and refers the structure, caps and exclusion list to a website that does not carry them. Kotak's own product page has removed every earn rate. The zero base rate here is what those documents say, not an inference from silence. The fees, both surcharge waivers, the 2% rent fee and the 3.5% forex markup are all separately stated and remain in force.",
+    "openQuestions": [
+      "What this card actually earns. Nothing, on the documents above, from 1 April 2026 until the September 2026 billing cycle. That is a strong claim resting on a discontinuation notice plus the removal of every rate from the product page, rather than on a positive statement that no reward accrues, and it should be confirmed against a real statement before anyone is shown a zero.",
+      "The entire September 2026 cashback structure: the rate, the monthly spend threshold that gates eligibility, the caps and the excluded categories and merchants. MITC section F sets out only the mechanics and says 'refer website' for all of it; the website does not publish it. This ruleset must be superseded the moment Kotak does.",
+      "Whether cashback will require payments to be made through Kotak's own app or net banking to be earned at all. MITC section F clause 7 says it will, which is a condition on the cardholder rather than on the transaction and which the schema cannot express.",
+      "The fuel surcharge waiver window. The MITC dated 31 July 2026 gives Rs.500 to Rs.4,000 with a Rs.3,500 ceiling in an anniversary year, and the product page agrees on the range. The card's own fees-and-charges page still says Rs.500 to Rs.3,000 with a Rs.3,500 ceiling in a calendar year. The MITC is modelled because it is the newer dated document, but the two disagree on both the upper bound and the period.",
+      "Reward points earned before 1 April 2026 remain redeemable only until 30 September 2026 and expire after that. The schema has no way to carry an expiring legacy balance, so the two valuations below describe a currency that can no longer be earned and will shortly stop being spendable.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 25000,
+    "annualPaise": 0,
+    "annualFeeWaiverSpendPaise": null,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "Reward Point",
+    "displayName": "Reward Points",
+    "valuations": [
+      {
+        "id": "catalogue",
+        "label": "Kotak Rewards catalogue redemption, legacy balances only",
+        "paisePerUnit": 25,
+        "basis": "contractual",
+        "note": "The MITC's accrual table still carries 25 paise per point for Dream Different. No new points can be earned, and balances accrued up to 31 March 2026 expire on 30 September 2026."
+      },
+      {
+        "id": "statement-credit",
+        "label": "Cashback redemption, revised 01 June 2025, legacy balances only",
+        "paisePerUnit": 20,
+        "basis": "contractual",
+        "note": "Cut from 25 paise to 20 paise on 01 June 2025, with a 2,000 point minimum."
+      }
+    ],
+    "defaultValuationId": "catalogue"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "No reward accrues: the Reward Points Program ended on 1 April 2026 and the cashback programme does not begin until the September 2026 billing cycle",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "rate",
+        "rateBps": 0,
+        "rounding": "floor"
+      },
+      "capIds": []
+    }
+  ],
+  "caps": [],
+  "milestones": [],
+  "exclusions": [],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 50000,
+      "maxTxnPaise": 400000,
+      "periodCap": {
+        "limitPaise": 350000,
+        "period": "membership-year"
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "railway-surcharge-waiver-online",
+      "label": "1.8% railway surcharge waiver on irctc.co.in",
+      "direction": "saving",
+      "when": {
+        "mcc": {
+          "include": [
+            "4011",
+            "4112"
+          ]
+        },
+        "channels": [
+          "online"
+        ]
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 180
+      },
+      "periodCap": {
+        "limitPaise": 50000,
+        "period": "calendar-year"
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "railway-surcharge-waiver-counter",
+      "label": "2.5% railway surcharge waiver at Indian Railways booking counters",
+      "direction": "saving",
+      "when": {
+        "mcc": {
+          "include": [
+            "4011",
+            "4112"
+          ]
+        },
+        "channels": [
+          "offline"
+        ]
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 250
+      },
+      "periodCap": {
+        "limitPaise": 50000,
+        "period": "calendar-year"
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "rent-fee",
+      "label": "2% fee on rent payments",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 200
+      },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "For roughly five months this is a card whose only transactional value is two surcharge waivers and the absence of an annual fee. Every rate, milestone and reward programme was withdrawn on 1 April 2026 and the replacement does not start until the September 2026 billing cycle. A user asking what this card pays should be told that, not shown a rate.",
+    "The rent fee is double the Kotak norm: 2% plus GST on MCC 6513 against 1% on most of the range, and it is the one adjustment on this card that is unambiguously large.",
+    "This is a secured card issued against a term deposit, with a credit limit up to 90% of the deposit. The joining fee is waived when the credit limit is at least Rs.18,000 at activation, which is a card property rather than a spend threshold, so annualFeeWaiverSpendPaise carries no meaning here; the annual fee is nil in any case.",
+    "The joining fee is Rs.250 for the standard variant, nil for some sourcing and Rs.3,500 for the Metal Dream Different variant. From 1 September 2026 it becomes Rs.424 and the credit-limit waiver is withdrawn entirely, and a Rs.170 cancellation fee begins to apply to cards closed within 90 days of issuance. Only the Rs.250 standard variant is modelled.",
+    "The card was rebranded from Aqua Gold on 15 July 2020 and the product page still describes 'rewards on all purchases' in its opening paragraph, which is now simply untrue. Marketing copy outliving the terms it describes is the reason the MITC rather than the product page decides this file."
+  ]
+}

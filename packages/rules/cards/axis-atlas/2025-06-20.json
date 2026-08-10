@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "cardId": "axis-atlas",
+  "issuer": "Axis Bank",
+  "productName": "ATLAS Credit Card",
+  "networks": [
+    "visa"
+  ],
+  "status": "active",
+  "effectiveFrom": "2025-06-20",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-of-features-of-axis-bank-atlas-credit-card.pdf",
+        "title": "Atlas Credit Card Features T&Cs (Axis Bank, PDF generated 06 April 2026)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-atlas-credit-card.pdf",
+        "title": "Revision of ATLAS Credit Card Terms and Conditions, effective 20 June 2025 and 1 October 2025",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://campaign.axis.bank.in/generic/axis-atlas-credit-card-terms-and-conditions.pdf",
+        "title": "Revision of Axis Bank ATLAS Credit Card Terms & Conditions, with effect from 20 April 2024 (excluded MCC table, Rs.2,00,000 monthly travel cap, milestone table)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-edge-rewards.pdf",
+        "title": "EDGE REWARDS - Terms and Conditions (Axis Bank, PDF generated 22 June 2026): Pay By Rewards value of 1 EDGE Mile on Atlas, block rounding rule, programme-wide exclusions",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/sosc-credit-cards.pdf",
+        "title": "Axis Bank Credit Cards Key Fact Sheet / Schedule of Charges, updated 17 July 2026 (Atlas joining and annual fee, foreign transaction fee, fuel surcharge waiver, rent fee)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card/rewards-benefits",
+        "title": "ATLAS Credit Card Rewards & Benefits product page (excluded MCCs listed inline, '1 EDGE Mile is equal to Rs.1/-')",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Earn rates, the Rs.2,00,000 monthly accelerated cap, the excluded categories and their MCCs, the milestone table, fees and the foreign transaction fee all come from Axis Bank's own documents. The mile valuation is contractual: Axis's EDGE REWARDS T&C prices one Atlas EDGE Mile at 1 Rupee under Pay By Rewards, and the Atlas features T&C says the same. The tier table on the Atlas product page is the issuer's own worked example and this ruleset reproduces its two earn rows exactly.",
+    "openQuestions": [
+      "The period over which milestone spends accumulate is not stated in any Atlas document. Tier evaluation is explicitly an anniversary year, so membership-year is modelled here, but if milestones actually run on a calendar year the award date will be wrong. The award amounts themselves are confirmed.",
+      "Whether the Rs.2,00,000 accelerated-travel cap runs on a calendar month or a statement cycle. Axis writes only 'per month' for Atlas, while its Magnus and Reserve documents say 'calendar month' explicitly. Calendar month is modelled.",
+      "The Miles Transfer conversion ratio is no longer published. The features T&C now says only 'Enjoy dynamic conversion ratios with our Miles Transfer program', so no partner-transfer valuation can be stated. Only the contractual Rs.1 statement-credit value is modelled, which will understate the card for anyone who transfers to an airline partner.",
+      "Whether Atlas is still open to new applicants. Axis's own Key Fact Sheet of 17 July 2026 still lists ATLAS among current Affluent Cards and the product page still carries eligibility criteria and a document checklist, so status is recorded as active. However the product page carries no card-specific Apply Now control, unlike the Magnus page, and several third-party reports say Axis stopped accepting new Atlas applications during 2026. No Axis notice confirming or denying this was found.",
+      "The 1% Education Transaction Fee applies only to education payments 'made via third party apps'. The schema cannot express whether a payment was routed through a third-party app, so that fee is not modelled and education spend through such an app will be overstated by 1% plus GST.",
+      "The 1% Wallet Load, Fuel and Utility transaction fees are levied on cumulative spend per statement cycle (thresholds of Rs.10,000, Rs.50,000 and Rs.25,000). A per-transaction evaluation cannot know the cycle total, so these are not modelled.",
+      "Effective 28 August 2026 Axis will stop paying rewards on Bridge Fees, Road Fees and Tolls and will reclassify gift card purchases into a new 'Gift Card' spend category. That change is after this version's effective date and needs a new version once it lands.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 500000,
+    "annualPaise": 500000,
+    "annualFeeWaiverSpendPaise": null,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "miles",
+    "unit": "EDGE Mile",
+    "displayName": "EDGE Miles",
+    "valuations": [
+      {
+        "id": "pay-by-rewards",
+        "label": "Statement credit through Pay By Rewards",
+        "paisePerUnit": 100,
+        "basis": "contractual",
+        "note": "Axis Bank's EDGE REWARDS T&C prices the Axis Bank Atlas Credit Card at 1 Rupee of cashback per EDGE Mile under Pay By Rewards, with a 500-Mile minimum redemption. The Atlas features T&C states the same rate: '1 EDGE Mile is equal to INR 1'. Redemption on the Travel EDGE portal is at the same rate."
+      }
+    ],
+    "defaultValuationId": "pay-by-rewards"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "2 EDGE Miles per Rs.100 on other spends",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 2,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "travel-direct",
+      "label": "5 EDGE Miles per Rs.100 at direct airline and direct hotel merchants",
+      "when": {
+        "mcc": {
+          "include": [
+            "3000-3350",
+            "4511",
+            "3501-3838",
+            "7011"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "accelerated-travel-monthly"
+      ]
+    },
+    {
+      "id": "travel-edge-portal",
+      "label": "5 EDGE Miles per Rs.100 on the Axis Bank Travel EDGE portal",
+      "when": {
+        "merchants": {
+          "include": [
+            "axis-travel-edge"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "accelerated-travel-monthly"
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "accelerated-travel-monthly",
+      "label": "Rs.2,00,000 of Travel EDGE, airline and hotel spend per month at 5 EDGE Miles per Rs.100",
+      "basis": "spend",
+      "limitPaise": 20000000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "travel-direct",
+        "travel-edge-portal"
+      ],
+      "overflow": "base-rate"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "milestone-3-lakh",
+      "label": "2,500 EDGE Miles on Rs.3,00,000 of eligible spends",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {
+        "categories": {
+          "exclude": [
+            "jewellery",
+            "rent",
+            "insurance",
+            "government",
+            "utilities",
+            "telecom",
+            "fuel",
+            "wallet-load"
+          ]
+        }
+      },
+      "threshold": {
+        "kind": "spend",
+        "paise": 30000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 2500
+      }
+    },
+    {
+      "id": "milestone-7-5-lakh",
+      "label": "A further 2,500 EDGE Miles on Rs.7,50,000 of eligible spends",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {
+        "categories": {
+          "exclude": [
+            "jewellery",
+            "rent",
+            "insurance",
+            "government",
+            "utilities",
+            "telecom",
+            "fuel",
+            "wallet-load"
+          ]
+        }
+      },
+      "threshold": {
+        "kind": "spend",
+        "paise": 75000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 2500
+      }
+    },
+    {
+      "id": "milestone-15-lakh",
+      "label": "A further 5,000 EDGE Miles on Rs.15,00,000 of eligible spends",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {
+        "categories": {
+          "exclude": [
+            "jewellery",
+            "rent",
+            "insurance",
+            "government",
+            "utilities",
+            "telecom",
+            "fuel",
+            "wallet-load"
+          ]
+        }
+      },
+      "threshold": {
+        "kind": "spend",
+        "paise": 150000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 5000
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "jewellery",
+      "label": "Gold and jewellery spends earn no EDGE Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "jewellery"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "Excluded from 20 April 2024. From 20 June 2025 Axis identifies these by spend category rather than by MCC."
+    },
+    {
+      "id": "rent",
+      "label": "Rent earns no EDGE Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "Atlas excludes rent outright. Magnus and Reserve instead allow rent to earn up to a monthly ceiling, so the three cards differ here."
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance earns no EDGE Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ]
+    },
+    {
+      "id": "government",
+      "label": "Government institution spends earn no EDGE Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ]
+    },
+    {
+      "id": "utilities",
+      "label": "Utilities earn no EDGE Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ]
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom spends earn no EDGE Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "telecom"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "Telecom is named alongside utilities in the tier and milestone exclusion table in the Atlas features T&C."
+    },
+    {
+      "id": "fuel",
+      "label": "Fuel earns no EDGE Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no EDGE Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ]
+    },
+    {
+      "id": "emi",
+      "label": "Transactions converted to EMI earn no EDGE Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "Axis debits the Miles when a transaction is converted to EMI and does not re-credit them if the EMI is later cancelled."
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances earn no EDGE Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ]
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Fees, charges and balance transfers earn no EDGE Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ]
+    },
+    {
+      "id": "excluded-mcc-list",
+      "label": "Excluded merchant category codes earn no EDGE Miles",
+      "when": {
+        "mcc": {
+          "include": [
+            "5094",
+            "5944",
+            "6513",
+            "6300",
+            "6381",
+            "5960",
+            "6012",
+            "6051",
+            "9222",
+            "9311",
+            "9399",
+            "9402",
+            "4814",
+            "4816",
+            "4899",
+            "4900",
+            "5541",
+            "5542",
+            "5983"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "The exact MCC table Axis published with the 20 April 2024 revision. Kept alongside the category rules because the shared MCC map does not cover 5094, 5960, 6012, 6051, 6381 or 6513 at all and classifies 4899 as entertainment rather than as a utility."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 400000,
+      "periodCap": {
+        "limitPaise": 40000,
+        "period": "statement-cycle"
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "rent-transaction-fee",
+      "label": "1% rent transaction fee",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "An EDGE Mile really is worth a rupee on this card, which is unusual: Axis's own Pay By Rewards table prices it at 1 Rupee, so 2 Miles per Rs.100 is a genuine 2% and 5 Miles per Rs.100 on travel is a genuine 5%. That is the opposite of the trap most points cards set, and it is also why Atlas outranks Magnus on ordinary spend despite Magnus quoting a much larger number of points.",
+    "The 5-Mile travel rate needs the transaction to be with the airline or hotel directly. Bookings made through any travel agent or online travel agency earn the 2-Mile base rate, and Axis identifies airlines and hotels by MCC, so an OTA under MCC 4722 correctly falls to base here.",
+    "Spend past the Rs.2,00,000 monthly travel cap does not stop earning; it drops to the 2-Mile base rate, which the terms state directly. Getting this wrong would understate a heavy travel month by 40%.",
+    "Miles are awarded on completed Rs.100 blocks. Axis's EDGE REWARDS T&C sets this out with an example: a transaction of Rs.259 is rounded down to Rs.200 before the calculation, so the odd Rs.59 earns nothing.",
+    "The Miles Transfer programme is capped at 1,50,000 EDGE Miles per customer ID per calendar year, split 30,000 to Group A partners and 1,20,000 to Group B. The schema has no place for a redemption-side cap, and since the transfer ratio is no longer published the transfer route is not valued at all here.",
+    "Atlas tiers (Silver, Gold, Platinum on Rs.7.5 lakh and Rs.15 lakh of anniversary-year spend) change the annual Miles bonus and the lounge allowance but not the earn rate, so they are not modelled as rules. The Gold and Platinum annual bonuses of 2,500 and 5,000 Miles are conditional on paying the annual fee and cannot be expressed as a spend milestone.",
+    "Axis levies 1% plus GST on rent transactions on every one of its credit cards, and Atlas also earns nothing on rent, so rent on this card is a straight loss.",
+    "The 5 EDGE Mile rate is modelled as two rules, one keyed on MCC and one on the Travel EDGE merchant id, because the schema ANDs conditions across fields and Axis identifies its own portal by merchant id (MID VERNMAKRUPCYB21) rather than by MCC."
+  ]
+}

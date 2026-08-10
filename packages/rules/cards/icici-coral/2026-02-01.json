@@ -1,0 +1,640 @@
+{
+  "schemaVersion": 1,
+  "cardId": "icici-coral",
+  "issuer": "ICICI Bank",
+  "productName": "ICICI Bank Coral Credit Card",
+  "networks": [
+    "rupay",
+    "amex"
+  ],
+  "status": "active",
+  "effectiveFrom": "2026-02-01",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc_cc.pdf",
+        "title": "ICICI Bank Credit Cards - Most Important Terms and Conditions, last updated Aug 2nd, 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
+        "title": "ICICI Bank Coral Credit Card product page - maximum benefits, fees and charges, FAQs",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/upcoming-changes-features-and-charges",
+        "title": "Changes to ICICI Bank Credit Card Features and Charges (DCC revision effective 15 January 2026; rent and e-wallet reward withdrawal effective 05 February 2024)",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Earn rates from the product page; fees, exclusions, per-cycle caps and transaction-level charges from the MITC last updated 2 August 2026. Not confirmed against a statement.",
+    "openQuestions": [
+      "What an ICICI Bank Reward Point is worth. ICICI publishes no conversion rate on its card pages, its rewards pages, its rewards FAQ or the MITC dated 2 August 2026. The 25 paise used here is the figure commonly quoted for catalogue redemption, not an issuer figure, and every rupee amount this card produces scales linearly with it.",
+      "Rounding on a part-block spend. Floor-blocks is assumed; nothing ICICI publishes says whether a spend that misses a clean block boundary earns the lower whole block or a proportional share.",
+      "What happens to spend past the per-statement-cycle category caps. Modelled as earning nothing, which is the plain reading of 'Reward Points accrued per statement cycle will be capped', but the MITC does not say so explicitly.",
+      "ICICI states two different MCC sets for rent. The MITC dated 2 August 2026 lists the Rent category as 7014, 7407, 5271 and 6513 for reward purposes but levies the 1% rent fee only on 6513, while the Features and Charges FAQ says rent covers 6513 and 7349. The MITC lists are modelled and 7349 is not.",
+      "Whether the Coral card pays an accelerated rate on international spend. Its product page lists only 2 points per Rs.100 on retail and 1 on utility and insurance, while the Sapphiro and Rubyx pages both list 4 points per Rs.100 on international spend. Coral is modelled with no international accelerator on the strength of that omission alone.",
+      "The milestone tiers beyond the first. Only 'get 2,000 reward points on Rs.2 lakh spend' is modelled. 'and 1,000 for every additional Rs.1 lakh spend (max 10,000 points per Anniversary year)' cannot be expressed as a threshold, so the card is understated above Rs.3 lakh of annual spend.",
+      "Whether the fuel surcharge waiver requires an ICICI Merchant Services terminal. The MITC conditions the HPCL waiver on 'payment ... made by swiping the card on ICICI Merchant Services swipe machines'; the product page says only 'at HPCL pumps'. Modelled without the terminal condition, which may overstate.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 50000,
+    "annualPaise": 50000,
+    "annualFeeWaiverSpendPaise": 15000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "RP",
+    "displayName": "ICICI Bank Reward Points",
+    "valuations": [
+      {
+        "id": "catalogue-redemption",
+        "label": "Redemption on the ICICI Bank Rewards catalogue",
+        "paisePerUnit": 25,
+        "basis": "assumed",
+        "note": "ICICI states no rupee value for a Reward Point anywhere it publishes. 25 paise is the rate commonly reported for catalogue redemption and is used only so the card can be evaluated at all. Points expire 36 months after issuance and a Rs.99 redemption handling fee plus GST applies to each catalogue redemption request, so the realisable rate is lower still."
+      }
+    ],
+    "defaultValuationId": "catalogue-redemption"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "2 Reward Points per Rs.100 on retail spend",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 2,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "grocery",
+      "label": "2 Reward Points per Rs.100 on grocery and departmental stores",
+      "when": {
+        "mcc": {
+          "include": [
+            "3333",
+            "5411",
+            "5412",
+            "5441",
+            "9751",
+            "5311",
+            "5331",
+            "5499"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 5,
+      "earn": {
+        "kind": "per-block",
+        "units": 2,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "grocery-cap"
+      ]
+    },
+    {
+      "id": "transportation",
+      "label": "2 Reward Points per Rs.100 on transportation",
+      "when": {
+        "mcc": {
+          "include": [
+            "4111",
+            "4112",
+            "4784",
+            "4131"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 5,
+      "earn": {
+        "kind": "per-block",
+        "units": 2,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "transportation-cap"
+      ]
+    },
+    {
+      "id": "utility",
+      "label": "1 Reward Point per Rs.100 on utility and government payments",
+      "when": {
+        "mcc": {
+          "include": [
+            "4899",
+            "4900",
+            "4901",
+            "3887",
+            "4897",
+            "5416",
+            "5417",
+            "4812",
+            "4813",
+            "4814",
+            "4815",
+            "4821",
+            "4896",
+            "4902",
+            "3886",
+            "6760",
+            "9222",
+            "9211",
+            "9399",
+            "9402",
+            "9405",
+            "9313",
+            "9311"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "utility-cap"
+      ]
+    },
+    {
+      "id": "insurance",
+      "label": "1 Reward Point per Rs.100 on insurance",
+      "when": {
+        "mcc": {
+          "include": [
+            "5960",
+            "6300",
+            "6381",
+            "6399"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "insurance-cap"
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "utility-cap",
+      "label": "Rs.40,000 of utility spend earns points per statement cycle",
+      "basis": "spend",
+      "limitPaise": 4000000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "utility"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "insurance-cap",
+      "label": "Rs.40,000 of insurance spend earns points per statement cycle",
+      "basis": "spend",
+      "limitPaise": 4000000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "insurance"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "grocery-cap",
+      "label": "Rs.20,000 of grocery and departmental spend earns points per statement cycle",
+      "basis": "spend",
+      "limitPaise": 2000000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "grocery"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "transportation-cap",
+      "label": "Rs.10,000 of transportation spend earns points per statement cycle",
+      "basis": "spend",
+      "limitPaise": 1000000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "transportation"
+      ],
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "spend-2-lakh",
+      "label": "2,000 Reward Points on Rs.2 lakh of anniversary-year spend",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": {
+        "kind": "spend",
+        "paise": 20000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 2000
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "rent",
+      "label": "Rent payments earn no reward points",
+      "when": {
+        "mcc": {
+          "include": [
+            "7014",
+            "7407",
+            "5271",
+            "6513"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "MITC: 'No reward points will be provided for transactions falling under the Cash and Rent categories.' Rent is also excluded from the spend threshold for milestone benefits and annual fee reversal (w.e.f. Nov 15, 2024)."
+    },
+    {
+      "id": "rent-by-category",
+      "label": "Rent payments earn no reward points",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "Companion to the MCC rule, for callers who supply a category and no MCC."
+    },
+    {
+      "id": "fuel",
+      "label": "Fuel earns no reward points",
+      "when": {
+        "mcc": {
+          "include": [
+            "1361",
+            "3851",
+            "5172",
+            "5541",
+            "5542",
+            "5983",
+            "9752",
+            "5555"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "MITC: 'No reward points will be provided for transactions falling under the Fuel category.' The 1% surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "fuel-by-category",
+      "label": "Fuel earns no reward points",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "wallet-load",
+      "label": "E-wallet loads earn no reward points",
+      "when": {
+        "mcc": {
+          "include": [
+            "6540"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "MITC: 'No reward points will be provided for transactions falling under the E-Wallet Reload category.' Effective 05 February 2024."
+    },
+    {
+      "id": "wallet-load-by-category",
+      "label": "E-wallet loads earn no reward points",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "cash",
+      "label": "Cash advances and cash-like transactions earn no reward points",
+      "when": {
+        "mcc": {
+          "include": [
+            "6011",
+            "6050",
+            "6051",
+            "6529",
+            "6530",
+            "6538",
+            "6666",
+            "7777",
+            "9999",
+            "6010",
+            "3882",
+            "6541",
+            "6542"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "MITC reward capping section, 'Cash' category MCC list."
+    },
+    {
+      "id": "cash-by-category",
+      "label": "Cash advances earn no reward points",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "government-no-milestone",
+      "label": "Government payments do not count toward milestone spend",
+      "when": {
+        "mcc": {
+          "include": [
+            "6760",
+            "9222",
+            "9211",
+            "9399",
+            "9402",
+            "9405",
+            "9313",
+            "9311"
+          ]
+        }
+      },
+      "effects": [
+        "no-milestone-credit"
+      ],
+      "note": "MITC Spend Threshold Criteria (w.e.f. Nov 15, 2024): 'The spend threshold for annual fee reversal and milestone benefits will exclude rent, government, and education payments.' Government payments still earn, at the utility rate, because the MITC folds government transactions into utility payments from 05 February 2024."
+    },
+    {
+      "id": "education-no-milestone",
+      "label": "Education payments do not count toward milestone spend",
+      "when": {
+        "mcc": {
+          "include": [
+            "8211",
+            "8220",
+            "8241",
+            "8244",
+            "8249",
+            "8299",
+            "8493",
+            "8494",
+            "7911"
+          ]
+        }
+      },
+      "effects": [
+        "no-milestone-credit"
+      ]
+    },
+    {
+      "id": "emi-no-milestone",
+      "label": "EMI transactions do not count toward milestone spend",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-milestone-credit"
+      ],
+      "note": "MITC: 'Spends through EMI transactions on Credit Card are not included in total spends calculation.' The MITC does not say EMI spend stops earning points, so it is not marked no-earn."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver at HPCL pumps, Rs.400 to Rs.4,000",
+      "direction": "saving",
+      "when": {
+        "mcc": {
+          "include": [
+            "1361",
+            "3851",
+            "5172",
+            "5541",
+            "5542",
+            "5983",
+            "9752",
+            "5555"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "hpcl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 400000,
+      "periodCap": {
+        "limitPaise": 50000,
+        "period": "statement-cycle"
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "rent-fee",
+      "label": "1% fee on rent payments",
+      "direction": "cost",
+      "when": {
+        "mcc": {
+          "include": [
+            "6513"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "fuel-fee-above-10k",
+      "label": "1% fee on fuel transactions above Rs.10,000",
+      "direction": "cost",
+      "when": {
+        "mcc": {
+          "include": [
+            "1361",
+            "5172",
+            "5541",
+            "5542",
+            "5983",
+            "9752",
+            "5555",
+            "3851"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 1000001,
+      "gstApplicable": true
+    },
+    {
+      "id": "utility-fee-above-50k",
+      "label": "1% fee on utility payments above Rs.50,000",
+      "direction": "cost",
+      "when": {
+        "mcc": {
+          "include": [
+            "4899",
+            "4900",
+            "4901",
+            "4814",
+            "4821"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 5000001,
+      "gstApplicable": true
+    },
+    {
+      "id": "transportation-fee-above-50k",
+      "label": "1% fee on transportation transactions above Rs.50,000",
+      "direction": "cost",
+      "when": {
+        "mcc": {
+          "include": [
+            "4111",
+            "4112",
+            "4784",
+            "4131"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 5000001,
+      "gstApplicable": true
+    },
+    {
+      "id": "wallet-load-fee",
+      "label": "1% fee on wallet loads of Rs.5,000 or more",
+      "direction": "cost",
+      "when": {
+        "mcc": {
+          "include": [
+            "6540"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 500000,
+      "gstApplicable": true
+    },
+    {
+      "id": "skill-gaming-fee",
+      "label": "2% fee on skill-based gaming transactions",
+      "direction": "cost",
+      "when": {
+        "mcc": {
+          "include": [
+            "5816"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 200
+      },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "Fees, the transaction-level charges, the reward exclusions and the per-cycle category caps all come from the single MITC that ICICI serves for every credit card, last updated 2 August 2026. The earn rates come from the card's own product page, which is the only place ICICI states them.",
+    "The MITC's foreign-currency row reads consistently and no conflict was found: 3.50% is the general markup and the per-card exceptions (Emeralde family 2% w.e.f. Nov 15 2024, Times Black 1.49%, MakeMyTrip 0.99%, Amazon Pay 1.99%) are listed beneath it. The 'Current Charges' / 'With effect from' columns belong to the card-replacement-fee row above, not to the markup.",
+    "NOT MODELLED: the Dynamic Currency Conversion fee, charged on transactions billed in rupees at international locations or at India-based merchants registered abroad. It is a distinct charge from the forex markup and no transaction field distinguishes a DCC transaction from a normal domestic one.",
+    "NOT MODELLED: the 1% fee on education payments made through third-party apps. The fee turns on how the payment was routed, which a transaction does not carry.",
+    "NOT MODELLED: lounge access, BookMyShow and INOX discounts, golf rounds, welcome vouchers, concierge and the insurance covers. None of them is a function of a single transaction.",
+    "Finance charges are 3.75% per month (45% per annum) and late payment charges run from Rs.100 to Rs.1,300 by outstanding balance. Neither is modelled; the schema carries only per-transaction economics.",
+    "Effective-from is 1 February 2026, the date the MITC gives for the Rs.10,000 per statement cycle transportation reward cap - the most recent dated change to anything this ruleset models.",
+    "Government payments are folded into utility payments from 05 February 2024 and therefore earn 1 point per Rs.100 rather than nothing. They are still excluded from the milestone and annual-fee-waiver spend threshold.",
+    "The per-cycle caps are stated by ICICI as rupees of spend, not as points, so they are modelled with basis 'spend'. Utility Rs.40,000, insurance Rs.40,000, grocery and departmental Rs.20,000, transportation Rs.10,000.",
+    "The fuel surcharge waiver's per-cycle ceiling is stated as 'spends upto Rs.50,000 per statement cycle'. At 1% that is exactly Rs.500 of waiver, which is how periodCap is expressed.",
+    "NOT MODELLED: the American Express network variant's withdrawn BookMyShow cashback, revoked 01 January 2025."
+  ]
+}

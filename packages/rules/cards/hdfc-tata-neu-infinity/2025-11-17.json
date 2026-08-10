@@ -1,0 +1,889 @@
+{
+  "schemaVersion": 1,
+  "cardId": "hdfc-tata-neu-infinity",
+  "issuer": "HDFC Bank",
+  "productName": "Tata Neu Infinity HDFC Bank Credit Card",
+  "networks": [
+    "visa",
+    "rupay"
+  ],
+  "status": "active",
+  "effectiveFrom": "2025-11-17",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-infinity-credit-card/pdf/tata_neu_infinity_card_tnc.pdf",
+        "title": "Terms & Conditions - Tata Neu Infinity HDFC Bank Credit Card, updated 03-Jan-2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-infinity-credit-card/pdf/tata_neu_infinity_card_faq.pdf",
+        "title": "FAQs - Tata Neu Infinity HDFC Bank Credit Card, updated 07-Jan-2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+        "title": "Part I Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, Version 4.5, updated 05 August 2026",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "verifiedBy": "eren card-modelling pass, 2026-08-10",
+    "notes": "Rates, caps, the fair usage policy and exclusions read from HDFC's T&C (updated 03-Jan-2026); fees, the 2% foreign-currency markup and the Rs.500 fuel surcharge waiver from the KFS/MITC (Version 4.5, 05 August 2026), which agrees with the card's own T&C and FAQ. Not confirmed against a real statement. A NeuCoin is worth Rs.1 by contract, so the percentages are modelled as NeuCoins per completed block of spend rather than as a rate in basis points of paise.",
+    "openQuestions": [
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 149900,
+    "annualPaise": 149900,
+    "annualFeeWaiverSpendPaise": 30000000,
+    "forexMarkupBps": 200
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "NeuCoin",
+    "displayName": "NeuCoins",
+    "valuations": [
+      {
+        "id": "tata-neu-spend",
+        "label": "Spending NeuCoins at Tata brands",
+        "paisePerUnit": 100,
+        "basis": "contractual",
+        "note": "T&C: 'Unless otherwise notified by Tata Neu, each NeuCoin may be utilized to avail a Benefit equivalent to Rs.1 on Tata Neu Rewards Program-Eligible Purchases.' NeuCoins cannot be exchanged for cash and expire 12 months from the end of the month they are credited."
+      }
+    ],
+    "defaultValuationId": "tata-neu-spend"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1.5% back as NeuCoins on other spends",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 3,
+        "perPaise": 20000,
+        "rounding": "proportional"
+      }
+    },
+    {
+      "id": "grocery",
+      "label": "1.5% back as NeuCoins on grocery, capped at 2,000 NeuCoins a month",
+      "when": {
+        "categories": {
+          "include": [
+            "groceries"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 5,
+      "earn": {
+        "kind": "per-block",
+        "units": 3,
+        "perPaise": 20000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "grocery-monthly"
+      ]
+    },
+    {
+      "id": "insurance",
+      "label": "1.5% back as NeuCoins on insurance, capped at 2,000 NeuCoins a month",
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 5,
+      "earn": {
+        "kind": "per-block",
+        "units": 3,
+        "perPaise": 20000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "insurance-monthly"
+      ]
+    },
+    {
+      "id": "utilities",
+      "label": "1.5% back as NeuCoins on utilities, capped at 2,000 NeuCoins a month",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 5,
+      "earn": {
+        "kind": "per-block",
+        "units": 3,
+        "perPaise": 20000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "utilities-monthly"
+      ]
+    },
+    {
+      "id": "telecom",
+      "label": "1.5% back as NeuCoins on telecom and cable, capped at 2,000 NeuCoins a month",
+      "when": {
+        "categories": {
+          "include": [
+            "telecom"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 5,
+      "earn": {
+        "kind": "per-block",
+        "units": 3,
+        "perPaise": 20000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "telecom-monthly"
+      ]
+    },
+    {
+      "id": "upi-base",
+      "label": "0.5% back as NeuCoins on UPI spends (RuPay variant)",
+      "when": {
+        "paymentModes": [
+          "upi-rupay-cc"
+        ],
+        "networks": [
+          "rupay"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 20000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "upi-monthly"
+      ]
+    },
+    {
+      "id": "upi-tata-neu-id",
+      "label": "Additional 1% back as NeuCoins when the UPI transaction uses the Tata Neu UPI ID",
+      "when": {
+        "paymentModes": [
+          "upi-rupay-cc"
+        ],
+        "networks": [
+          "rupay"
+        ],
+        "traits": {
+          "include": [
+            "tata-neu-upi-id"
+          ]
+        }
+      },
+      "stacking": "add",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 2,
+        "perPaise": 20000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "upi-monthly"
+      ]
+    },
+    {
+      "id": "tata-electronics",
+      "label": "Additional 3.5% back as NeuCoins at Croma",
+      "when": {
+        "merchants": {
+          "include": [
+            "croma"
+          ]
+        },
+        "paymentModes": [
+          "card-swipe",
+          "card-online",
+          "card-tap"
+        ]
+      },
+      "stacking": "add",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 7,
+        "perPaise": 20000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "tata-electronics-monthly",
+        "tata-electronics-annual"
+      ]
+    },
+    {
+      "id": "tata-fashion",
+      "label": "Additional 3.5% back as NeuCoins at Tata CLiQ and Westside",
+      "when": {
+        "merchants": {
+          "include": [
+            "tata-cliq",
+            "westside"
+          ]
+        },
+        "paymentModes": [
+          "card-swipe",
+          "card-online",
+          "card-tap"
+        ]
+      },
+      "stacking": "add",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 7,
+        "perPaise": 20000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "tata-fashion-monthly",
+        "tata-fashion-annual"
+      ]
+    },
+    {
+      "id": "tata-travel",
+      "label": "Additional 3.5% back as NeuCoins at IHCL, Air India Express and Air India",
+      "when": {
+        "merchants": {
+          "include": [
+            "ihcl",
+            "air-india-express",
+            "air-india"
+          ]
+        },
+        "paymentModes": [
+          "card-swipe",
+          "card-online",
+          "card-tap"
+        ]
+      },
+      "stacking": "add",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 7,
+        "perPaise": 20000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "tata-travel-monthly",
+        "tata-travel-annual"
+      ]
+    },
+    {
+      "id": "tata-jewellery",
+      "label": "Additional 3.5% back as NeuCoins at Titan and Tanishq",
+      "when": {
+        "merchants": {
+          "include": [
+            "titan",
+            "tanishq"
+          ]
+        },
+        "paymentModes": [
+          "card-swipe",
+          "card-online",
+          "card-tap"
+        ]
+      },
+      "stacking": "add",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 7,
+        "perPaise": 20000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "tata-jewellery-monthly",
+        "tata-jewellery-annual"
+      ]
+    },
+    {
+      "id": "tata-grocery",
+      "label": "Additional 3.5% back as NeuCoins at BigBasket",
+      "when": {
+        "merchants": {
+          "include": [
+            "big-basket"
+          ]
+        },
+        "paymentModes": [
+          "card-swipe",
+          "card-online",
+          "card-tap"
+        ]
+      },
+      "stacking": "add",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 7,
+        "perPaise": 20000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "tata-grocery-monthly",
+        "tata-grocery-annual"
+      ]
+    },
+    {
+      "id": "tata-others",
+      "label": "Additional 3.5% back as NeuCoins at Tata 1mg, Cultfit and Tata Play",
+      "when": {
+        "merchants": {
+          "include": [
+            "tata-1mg",
+            "cult",
+            "tata-play"
+          ]
+        },
+        "paymentModes": [
+          "card-swipe",
+          "card-online",
+          "card-tap"
+        ]
+      },
+      "stacking": "add",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 7,
+        "perPaise": 20000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "tata-others-monthly",
+        "tata-others-annual"
+      ]
+    },
+    {
+      "id": "tata-bill-payments",
+      "label": "Additional 3.5% back as NeuCoins on Tata Pay bill payments and Tata Neu gift cards",
+      "when": {
+        "merchants": {
+          "include": [
+            "tata-pay"
+          ]
+        },
+        "paymentModes": [
+          "card-swipe",
+          "card-online",
+          "card-tap"
+        ]
+      },
+      "stacking": "add",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 7,
+        "perPaise": 20000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "tata-bill-payments-monthly",
+        "tata-bill-payments-annual"
+      ]
+    },
+    {
+      "id": "tata-food-delivery",
+      "label": "Additional 3.5% back as NeuCoins at Qmin and food delivery via Tata Neu",
+      "when": {
+        "merchants": {
+          "include": [
+            "qmin",
+            "tata-neu-food-delivery"
+          ]
+        },
+        "paymentModes": [
+          "card-swipe",
+          "card-online",
+          "card-tap"
+        ]
+      },
+      "stacking": "add",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 7,
+        "perPaise": 20000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "tata-food-delivery-monthly",
+        "tata-food-delivery-annual"
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "grocery-monthly",
+      "label": "Grocery transactions capped at 2,000 NeuCoins a month",
+      "basis": "reward-units",
+      "limitUnits": 2000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "grocery"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "insurance-monthly",
+      "label": "Insurance transactions capped at 2,000 NeuCoins a month",
+      "basis": "reward-units",
+      "limitUnits": 2000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "insurance"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "utilities-monthly",
+      "label": "Utility transactions capped at 2,000 NeuCoins a month",
+      "basis": "reward-units",
+      "limitUnits": 2000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "utilities"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "telecom-monthly",
+      "label": "Telecom and cable transactions capped at 2,000 NeuCoins a month",
+      "basis": "reward-units",
+      "limitUnits": 2000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "telecom"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "upi-monthly",
+      "label": "UPI transactions capped at 500 NeuCoins a month in total",
+      "basis": "reward-units",
+      "limitUnits": 500,
+      "period": "calendar-month",
+      "appliesTo": [
+        "upi-base",
+        "upi-tata-neu-id"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "tata-electronics-monthly",
+      "label": "Fair usage: Croma spend eligible for the extra 3.5% capped at Rs.6,00,000 a month",
+      "basis": "spend",
+      "limitPaise": 60000000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "tata-electronics"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "tata-electronics-annual",
+      "label": "Fair usage: Croma spend eligible for the extra 3.5% capped at Rs.18,00,000 a year",
+      "basis": "spend",
+      "limitPaise": 180000000,
+      "period": "calendar-year",
+      "appliesTo": [
+        "tata-electronics"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "tata-fashion-monthly",
+      "label": "Fair usage: Tata CLiQ and Westside spend eligible for the extra 3.5% capped at Rs.3,00,000 a month",
+      "basis": "spend",
+      "limitPaise": 30000000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "tata-fashion"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "tata-fashion-annual",
+      "label": "Fair usage: Tata CLiQ and Westside spend eligible for the extra 3.5% capped at Rs.18,00,000 a year",
+      "basis": "spend",
+      "limitPaise": 180000000,
+      "period": "calendar-year",
+      "appliesTo": [
+        "tata-fashion"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "tata-travel-monthly",
+      "label": "Fair usage: IHCL and Air India spend eligible for the extra 3.5% capped at Rs.8,00,000 a month",
+      "basis": "spend",
+      "limitPaise": 80000000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "tata-travel"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "tata-travel-annual",
+      "label": "Fair usage: IHCL and Air India spend eligible for the extra 3.5% capped at Rs.30,00,000 a year",
+      "basis": "spend",
+      "limitPaise": 300000000,
+      "period": "calendar-year",
+      "appliesTo": [
+        "tata-travel"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "tata-jewellery-monthly",
+      "label": "Fair usage: Titan and Tanishq spend eligible for the extra 3.5% capped at Rs.6,00,000 a month",
+      "basis": "spend",
+      "limitPaise": 60000000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "tata-jewellery"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "tata-jewellery-annual",
+      "label": "Fair usage: Titan and Tanishq spend eligible for the extra 3.5% capped at Rs.18,00,000 a year",
+      "basis": "spend",
+      "limitPaise": 180000000,
+      "period": "calendar-year",
+      "appliesTo": [
+        "tata-jewellery"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "tata-grocery-monthly",
+      "label": "Fair usage: BigBasket spend eligible for the extra 3.5% capped at Rs.1,00,000 a month",
+      "basis": "spend",
+      "limitPaise": 10000000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "tata-grocery"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "tata-grocery-annual",
+      "label": "Fair usage: BigBasket spend eligible for the extra 3.5% capped at Rs.12,00,000 a year",
+      "basis": "spend",
+      "limitPaise": 120000000,
+      "period": "calendar-year",
+      "appliesTo": [
+        "tata-grocery"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "tata-others-monthly",
+      "label": "Fair usage: Tata 1mg, Cultfit and Tata Play spend eligible for the extra 3.5% capped at Rs.2,00,000 a month",
+      "basis": "spend",
+      "limitPaise": 20000000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "tata-others"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "tata-others-annual",
+      "label": "Fair usage: Tata 1mg, Cultfit and Tata Play spend eligible for the extra 3.5% capped at Rs.15,00,000 a year",
+      "basis": "spend",
+      "limitPaise": 150000000,
+      "period": "calendar-year",
+      "appliesTo": [
+        "tata-others"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "tata-bill-payments-monthly",
+      "label": "Fair usage: Tata Pay bill payment and gift card spend eligible for the extra 3.5% capped at Rs.1,00,000 a month",
+      "basis": "spend",
+      "limitPaise": 10000000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "tata-bill-payments"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "tata-bill-payments-annual",
+      "label": "Fair usage: Tata Pay bill payment and gift card spend eligible for the extra 3.5% capped at Rs.6,00,000 a year",
+      "basis": "spend",
+      "limitPaise": 60000000,
+      "period": "calendar-year",
+      "appliesTo": [
+        "tata-bill-payments"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "tata-food-delivery-monthly",
+      "label": "Fair usage: Qmin and Tata Neu food delivery spend eligible for the extra 3.5% capped at Rs.50,000 a month",
+      "basis": "spend",
+      "limitPaise": 5000000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "tata-food-delivery"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "tata-food-delivery-annual",
+      "label": "Fair usage: Qmin and Tata Neu food delivery spend eligible for the extra 3.5% capped at Rs.6,00,000 a year",
+      "basis": "spend",
+      "limitPaise": 60000000,
+      "period": "calendar-year",
+      "appliesTo": [
+        "tata-food-delivery"
+      ],
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel spends earn no NeuCoins",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "rent",
+      "label": "Rental transactions earn no NeuCoins",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "government",
+      "label": "Government and tax transactions earn no NeuCoins",
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no NeuCoins",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "prepaid-and-gift-loads",
+      "label": "Gift card, prepaid card and voucher purchases earn no NeuCoins",
+      "when": {
+        "mcc": {
+          "include": [
+            "6540"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C exclusion list: 'Wallet loads / Gift or Prepaid Card load/ Voucher purchase'. MCC 6540 is HDFC's stated wallet and prepaid load code across its cards."
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances earn no NeuCoins",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Card fees and other charges earn no NeuCoins",
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "online-skill-gaming",
+      "label": "Online skill-based gaming earns no NeuCoins",
+      "when": {
+        "mcc": {
+          "include": [
+            "5816"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Effective 1 July 2025, MCC 5816."
+    },
+    {
+      "id": "emi-earns-base-rate-only",
+      "label": "Merchant EMI earns the 1.5% base rate, never the 5% Tata brand rate",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "base-rate-only"
+      ],
+      "note": "T&C: '5% back as NeuCoins (Non-EMI) on partner Tata Brands'. Merchant, aggregator and brand EMI earn 1.5% on the principal; interest, processing fees and GST earn nothing. SmartEMI and Dial an EMI earn nothing at all but cannot be told apart from merchant EMI in a transaction."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 500000,
+      "periodCap": {
+        "limitPaise": 50000,
+        "period": "statement-cycle"
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "rent-fee",
+      "label": "1% fee on rent payments",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "perTxnCapPaise": 499900,
+      "gstApplicable": true
+    },
+    {
+      "id": "large-fuel-fee",
+      "label": "1% fee on fuel transactions above Rs.15,000",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 1500001,
+      "perTxnCapPaise": 499900,
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "effectiveFrom is 17 November 2025, the most recent dated change to accrual stated in the T&C: from that date NeuCoins stopped being credited on the monthly billing of EMI principal and are credited on settlement of the purchase instead.",
+    "A NeuCoin is worth Rs.1 by contract, so 1.5% is three NeuCoins per Rs.200 and the extra 3.5% is seven per Rs.200. Modelling either as a rate in basis points of paise would overstate the card by 100 times.",
+    "The 5% on partner Tata brands is modelled the way the T&C describes it: 1.5% base plus a separate 3.5% additional accrual, each rounded on its own. That also makes the fair usage caps, which bite only on the accelerated part, fall out naturally: past the cap the cardholder keeps the 1.5% base.",
+    "ROUNDING GAP: HDFC rounds each accrual to the nearest whole NeuCoin, rounding halves up. Its worked example gives Rs.21,100 as 317 base NeuCoins (316.5) and 739 additional (738.5), and Rs.7,500 as 113 (112.5). The schema's per-block roundings are floor-blocks, nearest-block and proportional; none rounds the exact unit value half up, so proportional (floor) is used and an award landing on an exact half NeuCoin is reported one NeuCoin low. The error is bounded at one NeuCoin, i.e. Rs.1, per accrual line and is always in the cardholder's disfavour. Only issuer examples that do not land on a half are written as cases.",
+    "The T&C states the grocery, insurance, utility, telecom and UPI caps as caps on NeuCoins accrued but does not say what happens past them. They are modelled as no-earn, since the alternative reading -- falling back to the same 1.5% base rate -- would make the caps do nothing at all.",
+    "The fair usage table gives a monthly and an annual spend ceiling per brand category but does not say whether the annual window is a calendar year or the membership year. Calendar year is used.",
+    "The UPI rules require the RuPay variant, so they only fire when the caller supplies the instance network. On a Visa card UPI is not available and these rules correctly do not apply.",
+    "NOT MODELLED: education payments through third-party apps stopped earning on 1 September 2024 while payments direct to a school or college website or POS still earn. Nothing in the transaction distinguishes the two.",
+    "NOT MODELLED: the utility fee and the online skill-based gaming fee. The KFS applies both to a calendar month's aggregate spend once it crosses a threshold, and the schema's adjustments are per transaction with a period cap, not a period threshold.",
+    "NOT MODELLED: the 1,499 NeuCoin welcome benefit, the domestic lounge voucher earned on Rs.50,000 of spend in a calendar quarter (HDFC publishes no rupee value for the voucher), Priority Pass and the NeuPass additional 5% on Tata Neu, which depends on the Tata Neu account rather than the card transaction.",
+    "The card's own fees page states the fuel surcharge waiver as Rs.250 per statement cycle. Both dated primary documents -- the card T&C updated 03-Jan-2026 and the KFS Version 4.5 -- say Rs.500, which is what is modelled.",
+    "NeuCoins are transferred to Tata Neu within seven working days of statement generation and expire twelve months from the end of the month they are credited. The engine models accrual, not expiry."
+  ]
+}

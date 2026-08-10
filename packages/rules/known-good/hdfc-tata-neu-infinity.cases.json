@@ -1,0 +1,282 @@
+{
+  "cardId": "hdfc-tata-neu-infinity",
+  "effectiveFrom": "2025-11-17",
+  "cases": [
+    {
+      "id": "tnc-example-electronics-499",
+      "description": "Rs.499 at a non-Tata electronics store earns 7 NeuCoins at 1.5%.",
+      "basis": "issuer-terms",
+      "source": "T&C updated 03-Jan-2026, worked example row 4: 'Normal Purchase on Electronics Store 499, 1.5% NeuCoins, Base NeuCoins Accrued 7'",
+      "transaction": {
+        "amountPaise": 49900,
+        "date": "2026-03-15",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "an-electronics-store"
+      },
+      "expect": { "units": 7, "rupeeValuePaise": 700, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-example-apparel-2949",
+      "description": "Rs.2,949 at a non-Tata apparel store earns 44 NeuCoins at 1.5%.",
+      "basis": "issuer-terms",
+      "source": "T&C updated 03-Jan-2026, worked example row 5: 'Normal Purchase on Apparel Store 2,949, 1.5% NeuCoins, Base NeuCoins Accrued 44'",
+      "transaction": {
+        "amountPaise": 294900,
+        "date": "2026-03-18",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5651",
+        "category": "apparel",
+        "merchantId": "an-apparel-store"
+      },
+      "expect": { "units": 44, "rupeeValuePaise": 4400, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-fractional-neucoins-220",
+      "description": "Rs.220 earns 3 NeuCoins, since fractional NeuCoins are not accrued.",
+      "basis": "issuer-terms",
+      "source": "T&C updated 03-Jan-2026, '1.5% back as NeuCoins on Other Non-UPI Spends': 'Rs 220 transaction will be calculated as (220*1.5% = 3.3 NeuCoins = 3 NeuCoins ... Fractional NeuCoins will not be accrued.'",
+      "transaction": {
+        "amountPaise": 22000,
+        "date": "2026-03-20",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5651",
+        "category": "apparel",
+        "merchantId": "a-shop"
+      },
+      "expect": { "units": 3, "rupeeValuePaise": 300, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-partner-tata-brand-3000",
+      "description": "Rs.3,000 at a partner Tata brand earns 45 base plus 105 additional NeuCoins, which is the 5% headline.",
+      "basis": "issuer-terms",
+      "source": "T&C updated 03-Jan-2026, worked example row 7: a Rs.3,000 partner Tata Brand purchase carries 45 base NeuCoins and 105 additional NeuCoins (shown there as a reversal of -45 and -105); '5% back as NeuCoins (Non-EMI) will be calculated as 1.5% base NeuCoins + 3.5% additional NeuCoins'",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-03-10",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "croma"
+      },
+      "expect": {
+        "units": 150,
+        "rupeeValuePaise": 15000,
+        "appliedRuleIds": ["base", "tata-electronics"]
+      }
+    },
+    {
+      "id": "tnc-merchant-emi-earns-base-rate-only",
+      "description": "A Rs.3,000 merchant EMI principal at a Tata brand earns only the 1.5% base rate, not 5%.",
+      "basis": "issuer-terms",
+      "source": "T&C updated 03-Jan-2026, NeuCoins table: 'Merchant EMI Spends (Any Brand) 1.5% back as NeuCoins', and '5% back as NeuCoins (Non-EMI) on partner Tata Brands'; worked example rows 2 and 3 award the base rate on the EMI principal and nothing on the interest",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-03-12",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5732",
+        "category": "emi",
+        "merchantId": "croma"
+      },
+      "expect": {
+        "units": 45,
+        "rupeeValuePaise": 4500,
+        "appliedRuleIds": ["base"],
+        "exclusionIds": ["emi-earns-base-rate-only"]
+      }
+    },
+    {
+      "id": "tnc-fuel-earns-nothing-but-waives-surcharge",
+      "description": "Rs.1,000 of fuel earns no NeuCoins but saves the 1% surcharge plus the GST charged on it.",
+      "basis": "issuer-terms",
+      "source": "T&C updated 03-Jan-2026, worked example row 6 ('Fuel Transaction 1,000, 0 NeuCoins') and Other Benefits: '1% Fuel Surcharge waiver on fuel transactions (Minimum transaction of Rs.400, Maximum transaction of Rs.5,000 & Maximum waiver of Rs.500 per statement cycle)'",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-03-20",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 1180,
+        "netValuePaise": 1180,
+        "exclusionIds": ["fuel"]
+      }
+    },
+    {
+      "id": "tnc-fuel-waiver-above-max-transaction",
+      "description": "Above the Rs.5,000 ceiling the fuel surcharge waiver does not apply at all.",
+      "basis": "issuer-terms",
+      "source": "T&C updated 03-Jan-2026, Other Benefits: maximum transaction of Rs.5,000",
+      "transaction": {
+        "amountPaise": 600000,
+        "date": "2026-03-21",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": 0, "netValuePaise": 0, "exclusionIds": ["fuel"] }
+    },
+    {
+      "id": "tnc-upi-half-percent",
+      "description": "A Rs.1,000 UPI payment from a RuPay card earns 5 NeuCoins at 0.5%, not the 1.5% base rate.",
+      "basis": "issuer-terms",
+      "source": "T&C updated 03-Jan-2026, NeuCoins table: 'With effect from 01-Aug-24: 0.50% back as NeuCoins for transactions done using any UPI ID (Google Pay, PhonePe, Cred, etc.)'",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-03-22",
+        "channel": "offline",
+        "paymentMode": "upi-rupay-cc",
+        "mcc": "5812",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "instance": { "cardId": "hdfc-tata-neu-infinity", "network": "rupay", "traits": [] },
+      "expect": { "units": 5, "rupeeValuePaise": 500, "appliedRuleIds": ["upi-base"] }
+    },
+    {
+      "id": "tnc-upi-with-tata-neu-id",
+      "description": "The same Rs.1,000 UPI payment made with the Tata Neu UPI ID earns 15 NeuCoins, 0.5% plus an additional 1%.",
+      "basis": "issuer-terms",
+      "source": "T&C updated 03-Jan-2026, NeuCoins table: 'Additional 1% back as NeuCoins if the transaction is done using the Tata Neu UPI ID'",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-03-22",
+        "channel": "offline",
+        "paymentMode": "upi-rupay-cc",
+        "mcc": "5812",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "instance": {
+        "cardId": "hdfc-tata-neu-infinity",
+        "network": "rupay",
+        "traits": ["tata-neu-upi-id"]
+      },
+      "expect": {
+        "units": 15,
+        "rupeeValuePaise": 1500,
+        "appliedRuleIds": ["upi-base", "upi-tata-neu-id"]
+      }
+    },
+    {
+      "id": "tnc-upi-monthly-cap",
+      "description": "UPI accrual stops at 500 NeuCoins in a calendar month.",
+      "basis": "issuer-terms",
+      "source": "T&C updated 03-Jan-2026: 'The total NeuCoins earned on eligible UPI transactions are capped to 500 NeuCoins per month'",
+      "transaction": {
+        "amountPaise": 20000000,
+        "date": "2026-03-23",
+        "channel": "offline",
+        "paymentMode": "upi-rupay-cc",
+        "mcc": "5812",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "instance": { "cardId": "hdfc-tata-neu-infinity", "network": "rupay", "traits": [] },
+      "ledger": {
+        "caps": [{ "capId": "upi-monthly", "periodKey": "2026-03", "consumed": 0 }]
+      },
+      "expect": {
+        "units": 500,
+        "rupeeValuePaise": 50000,
+        "appliedRuleIds": ["upi-base"],
+        "cappedBy": ["upi-monthly"]
+      }
+    },
+    {
+      "id": "tnc-grocery-monthly-cap",
+      "description": "Grocery accrual stops at 2,000 NeuCoins in a calendar month rather than continuing at 1.5%.",
+      "basis": "issuer-terms",
+      "source": "T&C updated 03-Jan-2026, Details on Accrual of NeuCoins: 'Grocery Transactions: - 2,000 NeuCoins per month'",
+      "transaction": {
+        "amountPaise": 50000000,
+        "date": "2026-03-24",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5411",
+        "category": "groceries",
+        "merchantId": "a-supermarket"
+      },
+      "ledger": {
+        "caps": [{ "capId": "grocery-monthly", "periodKey": "2026-03", "consumed": 0 }]
+      },
+      "expect": {
+        "units": 2000,
+        "rupeeValuePaise": 200000,
+        "appliedRuleIds": ["grocery"],
+        "cappedBy": ["grocery-monthly"]
+      }
+    },
+    {
+      "id": "tnc-rent-earns-nothing-and-costs-a-fee",
+      "description": "Rs.15,000 of rent earns no NeuCoins and costs Rs.177 in fee plus GST.",
+      "basis": "issuer-terms",
+      "source": "T&C updated 03-Jan-2026 exclusion list, 'Rental and Government related transactions'; KFS Version 4.5 section j, 1% rent fee w.e.f. 1 July 2025 capped at Rs.4,999 per transaction",
+      "transaction": {
+        "amountPaise": 1500000,
+        "date": "2026-03-25",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6513",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -17700,
+        "netValuePaise": -17700,
+        "exclusionIds": ["rent"]
+      }
+    },
+    {
+      "id": "tnc-gift-card-earns-nothing",
+      "description": "A gift card or prepaid load under MCC 6540 earns no NeuCoins.",
+      "basis": "issuer-terms",
+      "source": "T&C updated 03-Jan-2026 exclusion list: 'Wallet loads / Gift or Prepaid Card load/ Voucher purchase'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-03-26",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6540",
+        "category": "other",
+        "merchantId": "a-gift-card-store"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["prepaid-and-gift-loads"] }
+    },
+    {
+      "id": "kfs-international-markup",
+      "description": "Rs.10,000 spent abroad earns 150 NeuCoins worth Rs.150 and costs Rs.236 in markup and GST, a net loss.",
+      "basis": "issuer-terms",
+      "source": "FAQ updated 07-Jan-2026: 'Tata Neu Infinity HDFC Bank Credit Card has a 2% FCY mark-up on any credit card transactions made outside India'; KFS Version 4.5 foreign currency column, 2%",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-03-27",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "mcc": "5732",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 150,
+        "rupeeValuePaise": 15000,
+        "adjustmentNetPaise": -23600,
+        "netValuePaise": -8600
+      }
+    }
+  ]
+}

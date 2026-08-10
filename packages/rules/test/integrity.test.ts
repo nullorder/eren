@@ -75,11 +75,36 @@ describe("publish gate", () => {
    * Asserted as an explicit list rather than derived, so that adding a card
    * forces a deliberate decision about whether it may ship.
    */
+  /**
+   * Asserted as an explicit list rather than derived, so that a card becoming
+   * publishable is a deliberate decision rather than a side effect.
+   *
+   * The list is currently empty. Every card in the repository names at least
+   * one material fact it could not verify — most often what a reward point is
+   * worth, which issuers rarely publish. That is the honest state, not a
+   * regression: an empty list beats a populated one built on guesses.
+   */
   it("clears exactly the cards that have been checked against the issuer", () => {
-    const publishable = loadCardFiles()
-      .map(({ card }) => card.cardId)
-      .filter((cardId) => isPublishable(issuesFor(cardId)));
-    expect(publishable).toEqual(["hdfc-millennia", "icici-amazon-pay"]);
+    const publishable = [
+      ...new Set(
+        loadCardFiles()
+          .map(({ card }) => card.cardId)
+          .filter((cardId) => isPublishable(issuesFor(cardId))),
+      ),
+    ].sort();
+    expect(publishable).toEqual([]);
+  });
+
+  it("blocks every card for a stated reason rather than by omission", () => {
+    for (const { card } of loadCardFiles()) {
+      const issues = issuesFor(card.cardId).filter((i) => i.severity === "blocking");
+      expect(issues.length, `${card.cardId} is blocked by nothing`).toBeGreaterThan(0);
+      for (const issue of issues) {
+        expect(issue.message.length, `${card.cardId}/${issue.code} has no message`).toBeGreaterThan(
+          20,
+        );
+      }
+    }
   });
 
   it("blocks any card whose terms nobody has checked", () => {

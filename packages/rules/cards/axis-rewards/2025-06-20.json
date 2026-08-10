@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "cardId": "axis-rewards",
+  "issuer": "Axis Bank",
+  "productName": "REWARDS Credit Card",
+  "networks": ["visa", "mastercard"],
+  "status": "active",
+  "effectiveFrom": "2025-06-20",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-axis-bank-rewards-credit-card.pdf",
+        "title": "Axis Bank REWARDS Credit Card - Terms and Conditions (the version the product page links as effective from 20 June 2025; its most recent internal change is the Swiggy offer effective 01 July 2025)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
+        "title": "Axis Bank REWARDS Credit Card product page, including the fees table and the value chart footnote 'The Redemption Value of Each EDGE REWARD Point = Rs.0.20'",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-edge-rewards.pdf",
+        "title": "EDGE REWARDS - Terms and Conditions (16 pages; states the round-down rule, the programme-wide earn exclusions and the SMS-redemption value grid)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+        "title": "Axis Bank Most Important Terms and Conditions for credit cards (states the Rs.1,000 annual fee waived on spends of Rs.2,00,000, the 3.50% foreign currency fee, the fuel surcharge band and the 1% rent transaction fee on MCC 6513; notes a further update w.e.f. 28 August 2026)",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Earn rates, the 10X MCC table, the Rs.7,000 accelerated threshold and its base-rate overflow all come from Axis's own REWARDS T&C, which publishes a five-row worked example that this ruleset reproduces exactly. The point valuation is the issuer's own stated redemption value, given twice: 'Cardholder shall earn 2 EDGE REWARD points (1EDGE rewards =INR 0.20)' in the T&C, and 'The Redemption Value of Each EDGE REWARD Point = Rs.0.20' in the product-page value chart. Fees and the fuel and rent surcharges were read from the MITC and the product-page fee table.",
+    "openQuestions": [
+      "The T&C excludes 'Transportation & Tolls' from earning but publishes no MCC list for it, and the repository has no matching spend category. That exclusion is therefore not modelled at all, so transport and toll spends are currently overstated at the base rate. It cannot be added without inventing the MCC list.",
+      "The T&C excludes 'Utility and certain telecom'. Which telecom merchants are the 'certain' ones is not defined anywhere Axis publishes, so this ruleset excludes all telecom, which may understate the card on some telecom spends.",
+      "Axis levies 1% fees on cumulative statement-cycle spends above thresholds - wallet loads over Rs.10,000, fuel over Rs.50,000, utilities over Rs.25,000 and online skill-based gaming over Rs.10,000. These depend on cumulative spend within a cycle rather than on the transaction, which the adjustment schema cannot express, so they are omitted and the card is overstated on those categories.",
+      "The MITC states that the terms of all Axis credit cards will be updated with effect from 28 August 2026. That revision has not been published in full and has not been read, so this version may be superseded within weeks.",
+      "The card networks are inferred from the T&C's repeated 'as allotted by Mastercard and Visa' phrasing rather than from an explicit statement of which networks the product is issued on."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 100000,
+    "annualPaise": 100000,
+    "annualFeeWaiverSpendPaise": 20000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "EDGE REWARD Point",
+    "displayName": "EDGE REWARD Points",
+    "valuations": [
+      {
+        "id": "catalogue",
+        "label": "EDGE REWARDS catalogue and gift vouchers",
+        "paisePerUnit": 20,
+        "basis": "contractual",
+        "note": "T&C section 5: '2 EDGE REWARD points (1EDGE rewards =INR 0.20)'. The product-page value chart repeats it as 'The Redemption Value of Each EDGE REWARD Point = Rs.0.20' and its own arithmetic uses that rate throughout. Minimum 300 points per redemption; 10,000 points minimum to redeem against the card outstanding."
+      },
+      {
+        "id": "sms-redemption-floor",
+        "label": "Instant SMS-based redemption, worst published rate",
+        "paisePerUnit": 12,
+        "basis": "contractual",
+        "note": "EDGE REWARDS T&C, SMS Based Redemption grid: a REWARDS Credit Card point is worth Rs.0.12 at merchants outside the listed MCCs, rising to Rs.0.15 for travel, fuel, dining and grocery and Rs.0.18 for utility and retail. Instant redemption is therefore worth 40 to 90 percent of the catalogue rate, never more."
+      }
+    ],
+    "defaultValuationId": "catalogue"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "2 EDGE REWARD Points per Rs.125 spent",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": { "kind": "per-block", "units": 2, "perPaise": 12500, "rounding": "floor-blocks" }
+    },
+    {
+      "id": "apparel-departmental",
+      "label": "10X - 20 EDGE REWARD Points per Rs.125 at apparel and departmental stores",
+      "when": {
+        "mcc": {
+          "include": [
+            "5311",
+            "5399",
+            "5621",
+            "5631",
+            "5641",
+            "5651",
+            "5655",
+            "5681",
+            "5691",
+            "5699"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "per-block", "units": 20, "perPaise": 12500, "rounding": "floor-blocks" },
+      "capIds": ["accelerated-spend"]
+    }
+  ],
+  "caps": [
+    {
+      "id": "accelerated-spend",
+      "label": "Rs.7,000 of apparel and departmental store spend per statement month carries the 9X accelerator",
+      "basis": "spend",
+      "limitPaise": 700000,
+      "period": "statement-cycle",
+      "appliesTo": ["apparel-departmental"],
+      "overflow": "base-rate"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "statement-spend-bonus",
+      "label": "1,500 bonus EDGE REWARD Points on net spends of Rs.30,000 in a statement month",
+      "period": "statement-cycle",
+      "repeatable": false,
+      "when": {
+        "categories": { "exclude": ["insurance", "wallet-load", "rent", "cash-advance"] }
+      },
+      "threshold": { "kind": "spend", "paise": 3000000 },
+      "reward": { "kind": "reward-units", "units": 1500 }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "utilities-and-telecom",
+      "label": "Utility and telecom spends earn no points",
+      "when": { "categories": { "include": ["utilities", "telecom"] } },
+      "effects": ["no-earn"],
+      "note": "The T&C says 'Utility and certain telecom'. The qualifier is undefined, so all telecom is excluded here."
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance earns no points",
+      "when": { "categories": { "include": ["insurance"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "education",
+      "label": "Educational institutions earn no points",
+      "when": { "categories": { "include": ["education"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "government",
+      "label": "Government institutions earn no points",
+      "when": { "categories": { "include": ["government"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads and wire transfers earn no points",
+      "when": { "categories": { "include": ["wallet-load"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "rent",
+      "label": "Rent earns no points",
+      "when": { "categories": { "include": ["rent"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "fuel",
+      "label": "Fuel earns no points",
+      "when": { "categories": { "include": ["fuel"] } },
+      "effects": ["no-earn"],
+      "note": "Card T&C and the EDGE REWARDS programme T&C agree: 'Any purchases made at petrol pumps/ service stations' are outside the programme. The 1% surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "emi",
+      "label": "Transactions converted to EMI earn no points",
+      "when": { "categories": { "include": ["emi"] } },
+      "effects": ["no-earn"],
+      "note": "EDGE REWARDS T&C: 'EDGE REWARD Points / EDGE Miles will be debited for credit card transactions which are converted to EMI. On cancellation of the EMI transaction, EDGE REWARD Points / EDGE Miles shall not be credited back for the original transaction.'"
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances and balance transfers earn no points",
+      "when": { "categories": { "include": ["cash-advance"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Fees, charges, GST and repayments earn no points",
+      "when": { "categories": { "include": ["fees-and-charges"] } },
+      "effects": ["no-earn"]
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver, Rs.400 to Rs.5,000 per transaction, up to Rs.400 per statement cycle",
+      "direction": "saving",
+      "when": { "categories": { "include": ["fuel"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 500000,
+      "periodCap": { "limitPaise": 40000, "period": "statement-cycle" },
+      "gstApplicable": false
+    },
+    {
+      "id": "rent-transaction-fee",
+      "label": "1% rent transaction fee on MCC 6513, plus GST",
+      "direction": "cost",
+      "when": { "mcc": { "include": ["6513"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "Spend past the Rs.7,000 accelerated threshold drops to the base rate rather than earning nothing, which the issuer's own worked example settles: a Rs.5,000 apparel purchase made after the Rs.1,008 accelerator cap was consumed still credits 80 points, exactly 2 points per Rs.125.",
+    "The accelerator is written as a point cap of 1,008 per statement month but is modelled as a Rs.7,000 spend cap, which is the same constraint stated the other way round: 1,008 is 9X of Rs.7,000/125. Modelling it as spend is what makes the base-rate remainder come out right.",
+    "Rounding is floor-by-block, not proportional. The EDGE REWARDS programme T&C states it with an example: 'if the transaction value is INR. 259 it will be rounded down to the nearest integer INR. 200 for purpose of calculating EDGE REWARD Points'. A Rs.124 purchase therefore earns nothing at all.",
+    "Unlike the catalogue rate of Rs.0.20, instant SMS-based redemption pays Rs.0.12 to Rs.0.18 per point depending on the merchant category. The two are modelled as separate valuations because the gap is up to 40 percent of the card's whole reward value.",
+    "The fuel surcharge waiver does not carry its GST. The MITC is explicit: 'Taxes levied on fuel surcharge (if any) will not be waived and will need to be borne by the cardholder.' This differs from cards where the GST is waived with the surcharge, and is why gstApplicable is false here.",
+    "Rent is doubly penalised: it earns nothing and it costs 1% plus GST. The MITC gives the worked example - Rs.20,000 of rent attracts Rs.200 plus taxes.",
+    "The reward exclusions moved from a 4-digit MCC basis to a spend-category basis on 20 June 2025. Axis states the set of excluded spends did not change, only how they are identified.",
+    "Axis maintains a two-month rolling 'surplus' so that a reversal can retroactively unlock the accelerator for a transaction that was previously capped. The issuer's example shows a Rs.5,000 purchase later credited an extra 720 points once a Rs.7,000 purchase was reversed. That retroactive adjustment is not expressible in a per-transaction model."
+  ]
+}

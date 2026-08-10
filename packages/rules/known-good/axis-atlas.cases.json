@@ -1,0 +1,201 @@
+{
+  "cardId": "axis-atlas",
+  "effectiveFrom": "2025-06-20",
+  "cases": [
+    {
+      "id": "tier-table-other-spends-120000",
+      "description": "Rs.1,20,000 of other spends earns 2,400 EDGE Miles worth Rs.2,400, the row Axis publishes in its own Atlas value table.",
+      "basis": "issuer-terms",
+      "source": "Atlas product page tier table (Silver tier, annual spends of Rs.3,00,000): annual spends Rs.1,20,000 at '2 EDGE Miles earned on every 100 spent' produces 2,400 EDGE Miles and an annual value of Rs.2,400",
+      "transaction": {
+        "amountPaise": 12000000,
+        "date": "2026-01-15",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "an-electronics-store"
+      },
+      "expect": { "units": 2400, "rupeeValuePaise": 240000, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tier-table-travel-150000",
+      "description": "Rs.1,50,000 booked directly with an airline earns 7,500 EDGE Miles worth Rs.7,500, the travel row of the same table.",
+      "basis": "issuer-terms",
+      "source": "Atlas product page tier table: annual spends Rs.1,50,000 at '5 EDGE Miles earned on every 100 spent' produces 7,500 EDGE Miles and an annual value of Rs.7,500",
+      "transaction": {
+        "amountPaise": 15000000,
+        "date": "2026-01-16",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4511",
+        "merchantId": "an-airline"
+      },
+      "expect": { "units": 7500, "rupeeValuePaise": 750000, "appliedRuleIds": ["travel-direct"] }
+    },
+    {
+      "id": "edge-rewards-block-rounding-259",
+      "description": "Rs.259 earns 4 EDGE Miles, because Axis rounds the transaction down to the nearest completed block before calculating.",
+      "basis": "issuer-terms",
+      "source": "EDGE REWARDS T&C, Program Structure and Points: 'if the transaction value is INR. 259 it will be rounded down to the nearest integer INR. 200 for purpose of calculating EDGE REWARD Points / EDGE Miles'",
+      "transaction": {
+        "amountPaise": 25900,
+        "date": "2026-01-17",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "an-electronics-store"
+      },
+      "expect": { "units": 4, "rupeeValuePaise": 400, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "travel-cap-overflow-drops-to-base",
+      "description": "With Rs.1,90,000 of travel already spent this month, a Rs.50,000 hotel booking earns 5 Miles per Rs.100 on the first Rs.10,000 and 2 Miles per Rs.100 on the rest: 500 plus 800 is 1,300 Miles.",
+      "basis": "issuer-terms",
+      "source": "Revision of Axis Bank ATLAS Credit Card T&C w.e.f. 20 April 2024: 'Earn 5 EDGE Miles for every Rs. 100 spent ... up to cumulative transactions of Rs. 2,00,000 per month. Earn 2 EDGE Mile per INR 100 spent on cumulative transactions above Rs. 2,00,000 per month'",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-01-20",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "7011",
+        "merchantId": "a-hotel"
+      },
+      "ledger": {
+        "caps": [
+          { "capId": "accelerated-travel-monthly", "periodKey": "2026-01", "consumed": 19000000 }
+        ]
+      },
+      "expect": {
+        "units": 1300,
+        "rupeeValuePaise": 130000,
+        "appliedRuleIds": ["travel-direct", "base"],
+        "cappedBy": ["accelerated-travel-monthly"]
+      }
+    },
+    {
+      "id": "online-travel-agency-earns-base-only",
+      "description": "Rs.10,000 of flights bought through an online travel agency earns 200 EDGE Miles at the base rate, not 500 at the travel rate.",
+      "basis": "issuer-terms",
+      "source": "Atlas Credit Card Features T&Cs, 5 EDGE Miles on Travel, clause 3: bookings through travel agents or online travel agencies 'shall be eligible for only 2 Miles for every INR 100 spent (base earn)'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-01-21",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4722",
+        "merchantId": "an-online-travel-agency"
+      },
+      "expect": { "units": 200, "rupeeValuePaise": 20000, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "fuel-earns-nothing-but-waives-surcharge",
+      "description": "Rs.2,000 of fuel earns no EDGE Miles, but the 1% surcharge waiver plus the GST charged on it is worth Rs.23.60.",
+      "basis": "issuer-terms",
+      "source": "Atlas features T&C excluded category table (fuel), plus Key Fact Sheet dated 17 July 2026: 'Fuel Transaction Surcharge: 1% of transaction amount (Refunded for fuel transactions Between INR 400 to INR 4,000. Maximum benefits up to INR 400 per Statement Cycle'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-01-22",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "rupeeValuePaise": 0,
+        "adjustmentNetPaise": 2360,
+        "netValuePaise": 2360,
+        "exclusionIds": ["fuel", "excluded-mcc-list"]
+      }
+    },
+    {
+      "id": "rent-earns-nothing-and-costs-one-percent",
+      "description": "Rs.20,000 of rent earns nothing and costs Rs.236 in fee and GST, so paying rent on this card is a straight loss.",
+      "basis": "issuer-terms",
+      "source": "Atlas features T&C excluded category table (rent), plus Key Fact Sheet dated 17 July 2026: 'Rent Transaction fee: 1% of each Rental Transaction Amount for all Axis Bank Credit Cards'",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-01-23",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6513",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -23600,
+        "netValuePaise": -23600,
+        "exclusionIds": ["rent", "excluded-mcc-list"]
+      }
+    },
+    {
+      "id": "wallet-load-earns-nothing",
+      "description": "A Rs.5,000 wallet load earns no EDGE Miles.",
+      "basis": "issuer-terms",
+      "source": "Atlas features T&C, 2 EDGE Miles on Other Spends: wallet is listed in the excluded category table applicable from 20 April 2024",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-01-24",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6540",
+        "category": "wallet-load",
+        "merchantId": "a-wallet"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["wallet-load"] }
+    },
+    {
+      "id": "international-spend-net-of-markup",
+      "description": "Rs.10,000 spent abroad earns Rs.200 of EDGE Miles and costs Rs.413 in markup and GST, a net loss of Rs.213.",
+      "basis": "issuer-terms",
+      "source": "Key Fact Sheet dated 17 July 2026: 'Foreign Transaction Fee: ... 3.5% of Transaction Amount for all other credit cards' (Atlas is not one of the named exceptions)",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-01-25",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 200,
+        "rupeeValuePaise": 20000,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -21300
+      }
+    },
+    {
+      "id": "milestone-3-lakh-award",
+      "description": "Crossing Rs.3,00,000 of eligible spend in the anniversary year awards 2,500 EDGE Miles worth Rs.2,500.",
+      "basis": "issuer-terms",
+      "source": "Atlas Credit Card Features T&Cs, Milestone Benefit table: 'Spends Milestone 3,00,000 - No. of EDGE Miles 2500'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-01-26",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "an-electronics-store"
+      },
+      "instance": { "cardId": "axis-atlas", "openedOn": "2025-07-01" },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "milestone-3-lakh",
+            "periodKey": "member:2025-07-01",
+            "spendPaise": 29500000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": { "units": 200, "rupeeValuePaise": 20000, "netValuePaise": 270000 }
+    }
+  ]
+}

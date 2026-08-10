@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "cardId": "axis-flipkart",
+  "issuer": "Axis Bank",
+  "productName": "Flipkart Axis Bank Credit Card",
+  "networks": ["visa"],
+  "status": "active",
+  "effectiveFrom": "2025-06-20",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/cashback-tncs---final.pdf",
+        "title": "Cashback Terms & Conditions - FLIPKART AXIS BANK Credit Card (undated; describes the structure introduced 20 June 2025, including the earn illustration and the two capping illustrations reproduced here)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-flipkart-axis-bank-credit-card.pdf",
+        "title": "Revision of FLIPKART AXIS BANK Credit Card Terms and Conditions, effective 20th June 2025",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/flipkart-axis-bank-credit-card-preferred-merchants.pdf",
+        "title": "Preferred Partners for Flipkart Axis Bank Credit Card (undated logo sheet: FITPASS, Stoga by FITPASS, PVR, Swiggy, Uber)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+        "title": "Axis Bank Credit Cards Most Important Terms and Conditions (states a forthcoming update w.e.f. 28 August 2026; joining and annual fee table, foreign currency transaction fee, rent transaction fee)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+        "title": "Flipkart Axis Bank Credit Card product page (fuel surcharge waiver band and cap, fee waiver threshold)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://campaign.axis.bank.in/generic/terms-and-conditions-generic-all.pdf",
+        "title": "Revision of Axis Bank Credit Card Terms and Conditions, effective 28-08-2026",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Rates, the three per-merchant quarterly caps, the excluded-category list, the Rs.100 minimum and the round-down rule all come from Axis Bank's own cashback T&C for this card, which publishes an earn illustration and two capping illustrations; those rows are reproduced as cases. Fees and the foreign currency markup come from the MITC. The fuel surcharge waiver band comes from the product page.",
+    "openQuestions": [
+      "The card network is not stated in any Axis Bank document found. \"visa\" is recorded here as the most likely value but is not evidenced, and it changes nothing in evaluation today because no rule is network-conditional.",
+      "Two things the schema cannot express are approximated rather than modelled exactly, and both are described in notes: the caps reset on a statement quarter but are modelled as a calendar quarter, and the 7.5% Myntra rate rounded down to whole rupees is modelled as a per-block rate that can overstate a single transaction by at most Re.1. Neither should reach a user before the schema can carry them.",
+      "The preferred-merchant list is taken from an undated logo sheet and Axis states it can change at the bank's discretion without notice, so the 4% merchant set has no dated source and no stated review cadence."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 50000,
+    "annualPaise": 50000,
+    "annualFeeWaiverSpendPaise": 35000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "cashback",
+    "unit": "paise",
+    "displayName": "cashback",
+    "valuations": [
+      {
+        "id": "statement-credit",
+        "label": "Cashback credited to the card account",
+        "paisePerUnit": 1,
+        "basis": "contractual",
+        "note": "T&C: 'Cashback shall mean money awarded in the customer's credit card account under the cashback scheme.' No redemption assumption is involved."
+      }
+    ],
+    "defaultValuationId": "statement-credit"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1% cashback on other eligible merchants",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": { "kind": "per-block", "units": 100, "perPaise": 10000, "rounding": "floor-blocks" }
+    },
+    {
+      "id": "preferred-merchants",
+      "label": "4% cashback on preferred merchants",
+      "when": { "merchants": { "include": ["fitpass", "stoga", "pvr", "swiggy", "uber"] } },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "per-block", "units": 100, "perPaise": 2500, "rounding": "floor-blocks" }
+    },
+    {
+      "id": "flipkart",
+      "label": "5% cashback on Flipkart",
+      "when": { "merchants": { "include": ["flipkart"] } },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": { "kind": "per-block", "units": 100, "perPaise": 2000, "rounding": "floor-blocks" },
+      "capIds": ["flipkart-quarterly"]
+    },
+    {
+      "id": "cleartrip",
+      "label": "5% cashback on Cleartrip",
+      "when": { "merchants": { "include": ["cleartrip"] } },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": { "kind": "per-block", "units": 100, "perPaise": 2000, "rounding": "floor-blocks" },
+      "capIds": ["cleartrip-quarterly"]
+    },
+    {
+      "id": "myntra",
+      "label": "7.5% cashback on Myntra",
+      "when": { "merchants": { "include": ["myntra"] } },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": { "kind": "per-block", "units": 100, "perPaise": 1333, "rounding": "floor-blocks" },
+      "capIds": ["myntra-quarterly"]
+    }
+  ],
+  "caps": [
+    {
+      "id": "flipkart-quarterly",
+      "label": "Rs.4,000 of Flipkart cashback per statement quarter",
+      "basis": "reward-units",
+      "limitUnits": 400000,
+      "period": "calendar-quarter",
+      "appliesTo": ["flipkart"],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "cleartrip-quarterly",
+      "label": "Rs.4,000 of Cleartrip cashback per statement quarter",
+      "basis": "reward-units",
+      "limitUnits": 400000,
+      "period": "calendar-quarter",
+      "appliesTo": ["cleartrip"],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "myntra-quarterly",
+      "label": "Rs.4,000 of Myntra cashback per statement quarter",
+      "basis": "reward-units",
+      "limitUnits": 400000,
+      "period": "calendar-quarter",
+      "appliesTo": ["myntra"],
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "below-minimum-transaction",
+      "label": "Transactions below Rs.100 earn no cashback",
+      "when": { "amountPaise": { "max": 9999 } },
+      "effects": ["no-earn"],
+      "note": "T&C: 'Cashback is not applicable on transactions less than Rs. 100.' This applies to every category, including the accelerated ones."
+    },
+    {
+      "id": "utilities-and-telecom",
+      "label": "Utility and telecom spends earn no cashback",
+      "when": { "categories": { "include": ["utilities", "telecom"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "fuel",
+      "label": "Fuel earns no cashback",
+      "when": { "categories": { "include": ["fuel"] } },
+      "effects": ["no-earn"],
+      "note": "The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "jewellery",
+      "label": "Gold and jewellery earn no cashback",
+      "when": { "categories": { "include": ["jewellery"] } },
+      "effects": ["no-earn"],
+      "note": "The T&C also excludes 'purchase of gold (in any form - gold bar, gold coin, jewelry, artifact etc.)' regardless of where it is bought, which is wider than the jewellery category can express."
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance services earn no cashback",
+      "when": { "categories": { "include": ["insurance"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "financial-institutions",
+      "label": "Cash advances and financial institutions earn no cashback",
+      "when": { "categories": { "include": ["cash-advance"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "rent",
+      "label": "Rental payments earn no cashback",
+      "when": { "categories": { "include": ["rent"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet load transactions earn no cashback",
+      "when": { "categories": { "include": ["wallet-load"] } },
+      "effects": ["no-earn"],
+      "note": "Gift card purchases, including gift cards bought on Flipkart and Myntra, currently sit in this spend category. Axis has said that from 28 August 2026 they move to a separate 'Gift Card' category, still earning nothing."
+    },
+    {
+      "id": "education",
+      "label": "Educational services earn no cashback",
+      "when": { "categories": { "include": ["education"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "government",
+      "label": "Government services earn no cashback",
+      "when": { "categories": { "include": ["government"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "emi",
+      "label": "EMI transactions earn no cashback",
+      "when": { "categories": { "include": ["emi"] } },
+      "effects": ["no-earn"],
+      "note": "Includes purchases converted to EMI after the fact, where the cashback is reversed in the same billing cycle. Foreclosing the EMI does not bring the cashback back."
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Repayments, card fees and other charges earn no cashback",
+      "when": { "categories": { "include": ["fees-and-charges"] } },
+      "effects": ["no-earn"]
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver",
+      "direction": "saving",
+      "when": { "categories": { "include": ["fuel"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 400000,
+      "periodCap": { "limitPaise": 40000, "period": "statement-cycle" },
+      "gstApplicable": false
+    },
+    {
+      "id": "rent-transaction-fee",
+      "label": "1% rent transaction fee plus GST",
+      "direction": "cost",
+      "when": { "categories": { "include": ["rent"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "Spend past a Rs.4,000 quarterly cap earns nothing at all; it does not fall back to 1%. Axis's own capping illustration settles this: after the Cleartrip cap is exhausted in May, a Rs.6,000 Cleartrip transaction in June is shown earning Rs.0, not Rs.60. The 'unlimited' in the terms describes the uncapped 4% and 1% categories, not overflow from the capped ones.",
+    "The three Rs.4,000 caps are separate, one per merchant. Flipkart, Myntra and Cleartrip do not share a budget, and neither do their cashback surpluses.",
+    "SCHEMA GAP: the caps reset on a statement quarter anchored to the cardholder's statement date - Axis gives the example of 16 March to 15 June for a statement date of the 15th - and the schema has no statement-quarter period. They are modelled as calendar-quarter, which is the right length but the wrong anchor, so a transaction within about two weeks of a quarter boundary can be attributed to the wrong cap window.",
+    "SCHEMA GAP: Axis rounds cashback down to whole rupees per transaction, and its example is 1% of Rs.1,180 crediting Rs.11 rather than Rs.11.80. There is no floor-to-whole-rupee rounding in the schema, so each rate is modelled as a per-block rule paying Re.1 per block of spend: Rs.100 for 1%, Rs.25 for 4%, Rs.20 for 5%. Those three are exact for every amount. Myntra's 7.5% has no exact integer block, so it uses Rs.13.33 per rupee, which reproduces all three of Axis's published Myntra figures but can overstate an individual transaction by at most Re.1.",
+    "The 5% rate is stated to exclude Flipkart Health, the 4% rate on Swiggy is stated to cover food delivery only and to exclude Instamart and Genie, and preferred merchants can change without notice. None of that is expressible at merchant-id granularity, so those transactions will be over-rewarded here.",
+    "Axis levies a 1% surcharge on fuel above Rs.50,000 per statement cycle, on utilities above Rs.25,000, on wallet loads above Rs.10,000 and on online skill-based gaming above Rs.10,000, each measured on cumulative spend in the cycle. Adjustments are per-transaction and cannot be gated on a cumulative threshold, so those four fees are not modelled and this card understates the cost of heavy spending in those categories. The rent fee, which is charged per transaction with no threshold, is modelled.",
+    "GST on the fuel surcharge is not refunded - the product page says so and the MITC repeats it - so the waiver is modelled without a GST gross-up. That differs from cards where the whole charge including tax is waived.",
+    "Cashback is credited three days before the following statement, so the money arrives roughly a cycle after the spend. Returns and EMI conversions in the same cycle net off first, and a surplus above the quarterly cap is held for adjustments and then written off at the end of the next quarter. None of that timing is modelled; the figures here are what is earned, not when it lands.",
+    "Axis has published a revision effective 28 August 2026 that reclassifies gift cards into their own spend category and stops rewards on bridge fees, road fees and tolls. It is not yet in force and will need a new version of this file."
+  ]
+}

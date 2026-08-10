@@ -1,0 +1,202 @@
+{
+  "cardId": "axis-horizon",
+  "effectiveFrom": "2025-06-20",
+  "cases": [
+    {
+      "id": "tnc-example-travel-edge-4000",
+      "description": "Rs.4,000 on the Axis Bank Travel Edge website earns 200 EDGE Miles at 5 per Rs.100.",
+      "basis": "issuer-terms",
+      "source": "HORIZON Credit Card T&C, section 6 'Illustrative example on Horizon Earn', row 1: 11th Nov, Axis Travel EDGE website, Purchase, INR 4000, 5 Miles/INR 100, 200",
+      "transaction": {
+        "amountPaise": 400000,
+        "date": "2025-11-11",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-general",
+        "merchantId": "travel-edge"
+      },
+      "expect": {
+        "units": 200,
+        "rupeeValuePaise": 20000,
+        "appliedRuleIds": ["travel-edge"]
+      }
+    },
+    {
+      "id": "tnc-example-departmental-store-500",
+      "description": "Rs.500 at a departmental store earns 10 EDGE Miles at the base rate of 2 per Rs.100.",
+      "basis": "issuer-terms",
+      "source": "HORIZON Credit Card T&C, section 6 illustrative example, row 2: 18th Nov, Departmental store, Purchase, INR 500, 2 Miles/INR 100, 10",
+      "transaction": {
+        "amountPaise": 50000,
+        "date": "2025-11-18",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5311",
+        "merchantId": "a-department-store"
+      },
+      "expect": { "units": 10, "rupeeValuePaise": 1000, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-example-airline-9500",
+      "description": "Rs.9,500 booked direct with an airline earns 475 EDGE Miles.",
+      "basis": "issuer-terms",
+      "source": "HORIZON Credit Card T&C, section 6 illustrative example, row 3: 19th Nov, Airline Spend, Purchase, INR 9500, 5 Miles/INR 100, 475",
+      "transaction": {
+        "amountPaise": 950000,
+        "date": "2025-11-19",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4511",
+        "merchantId": "an-airline"
+      },
+      "expect": {
+        "units": 475,
+        "rupeeValuePaise": 47500,
+        "appliedRuleIds": ["airline-direct"]
+      }
+    },
+    {
+      "id": "tnc-example-online-travel-agency-1000",
+      "description": "Rs.1,000 through an online travel agency earns 20 EDGE Miles, the base rate, not the airline rate.",
+      "basis": "issuer-terms",
+      "source": "HORIZON Credit Card T&C, section 6 illustrative example, row 4: 20th Nov, Online travel agency, Purchase, INR 1000, 2 Miles/INR 100, 20; and section 6(a)(4) 'bookings made through any travel agents... shall be eligible for only 2 EDGE Miles for every INR 100 spent'",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2025-11-20",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4722",
+        "merchantId": "an-online-travel-agency"
+      },
+      "expect": { "units": 20, "rupeeValuePaise": 2000, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-example-utilities-25000",
+      "description": "A Rs.25,000 utility bill earns nothing.",
+      "basis": "issuer-terms",
+      "source": "HORIZON Credit Card T&C, section 6 illustrative example, row 5: 28th Nov, Utilities, Purchase, INR 25000, No Earn, 0; and the Excluded Categories table",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2025-11-28",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["utilities-and-telecom"] }
+    },
+    {
+      "id": "tnc-example-airline-4200",
+      "description": "Rs.4,200 of airline spend earns 210 EDGE Miles.",
+      "basis": "issuer-terms",
+      "source": "HORIZON Credit Card T&C, section 6 illustrative example, row 7: 04th Dec, Airlines Spend, Purchase, INR 4200, 5 Miles/INR 100, 210",
+      "transaction": {
+        "amountPaise": 420000,
+        "date": "2025-12-04",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4511",
+        "merchantId": "an-airline"
+      },
+      "expect": {
+        "units": 210,
+        "rupeeValuePaise": 21000,
+        "appliedRuleIds": ["airline-direct"]
+      }
+    },
+    {
+      "id": "round-down-below-one-block",
+      "description": "Rs.99 earns no miles at all, because it does not complete a Rs.100 block.",
+      "basis": "issuer-terms",
+      "source": "EDGE REWARDS T&C: 'EDGE REWARD Points / EDGE Miles are calculated by rounding down the transaction value to the nearest integer and as per the criteria set for each Axis Bank product. For example, if the transaction value is INR. 259 it will be rounded down to the nearest integer INR. 200'",
+      "transaction": {
+        "amountPaise": 9900,
+        "date": "2025-12-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "other",
+        "merchantId": "a-shop"
+      },
+      "expect": { "units": 0, "rupeeValuePaise": 0, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-fuel-surcharge-waiver-without-gst",
+      "description": "A Rs.2,000 fuel transaction earns no miles and saves exactly Rs.20, with no GST relief.",
+      "basis": "issuer-terms",
+      "source": "HORIZON Credit Card T&C, section 9 Fuel Surcharge: '1% fuel surcharge waiver on all fuel Transactions between INR 400 to INR 5000 using the Credit Card, with a max cap of INR 400 on wavier in the statement month. GST charged on fuel surcharge is non-refundable.'",
+      "instance": { "cardId": "axis-horizon", "statementDay": 10 },
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2025-12-06",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2000,
+        "netValuePaise": 2000,
+        "exclusionIds": ["fuel"]
+      }
+    },
+    {
+      "id": "tnc-fuel-above-the-band-gets-no-waiver",
+      "description": "A Rs.6,000 fuel transaction is above the Rs.5,000 ceiling, so nothing is waived.",
+      "basis": "issuer-terms",
+      "source": "HORIZON Credit Card T&C, section 9 Fuel Surcharge, upper limit of INR 5000",
+      "instance": { "cardId": "axis-horizon", "statementDay": 10 },
+      "transaction": {
+        "amountPaise": 600000,
+        "date": "2025-12-07",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": 0, "netValuePaise": 0 }
+    },
+    {
+      "id": "mitc-rent-example",
+      "description": "Rs.20,000 of rent earns nothing and costs Rs.200 of surcharge plus Rs.36 of GST.",
+      "basis": "issuer-terms",
+      "source": "Axis Bank MITC, note 3: 'For each rent payment identified through MCC 6513, a rent surcharge fee of 1% per transaction will be levied... For example - If you pay INR 20,000... 1% of transaction amount i.e., INR 200 plus taxes will be charged as surcharge fee.'",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2025-12-08",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6513",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -23600,
+        "netValuePaise": -23600,
+        "exclusionIds": ["rent"]
+      }
+    },
+    {
+      "id": "international-markup-outweighs-the-earn",
+      "description": "Rs.10,000 spent abroad earns 200 EDGE Miles worth Rs.200 and costs Rs.413 in markup and GST.",
+      "basis": "issuer-terms",
+      "source": "Horizon product page fee table: 'Foreign currency transactions 3.50% of Transaction value on International Non DCC Transactions'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2025-12-09",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 200,
+        "rupeeValuePaise": 20000,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -21300
+      }
+    }
+  ]
+}

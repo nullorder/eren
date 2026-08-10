@@ -16,7 +16,13 @@
         "category": "utilities",
         "merchantId": "google-pay"
       },
-      "expect": { "units": 25000, "rupeeValuePaise": 25000, "appliedRuleIds": ["bills-via-google-pay"] }
+      "expect": {
+        "units": 25000,
+        "rupeeValuePaise": 25000,
+        "appliedRuleIds": [
+          "bills-via-google-pay"
+        ]
+      }
     },
     {
       "id": "tnc-example-food-and-cabs-leg",
@@ -31,7 +37,12 @@
         "category": "dining",
         "merchantId": "swiggy"
       },
-      "expect": { "units": 40000, "appliedRuleIds": ["food-and-cabs"] }
+      "expect": {
+        "units": 40000,
+        "appliedRuleIds": [
+          "food-and-cabs"
+        ]
+      }
     },
     {
       "id": "tnc-example-other-spends-leg",
@@ -46,7 +57,12 @@
         "category": "apparel",
         "merchantId": "a-shop"
       },
-      "expect": { "units": 22500, "appliedRuleIds": ["base"] }
+      "expect": {
+        "units": 22500,
+        "appliedRuleIds": [
+          "base"
+        ]
+      }
     },
     {
       "id": "tnc-example-cap-credits-500-not-650",
@@ -61,11 +77,25 @@
         "category": "dining",
         "merchantId": "swiggy"
       },
-      "instance": { "cardId": "axis-ace", "statementDay": 15 },
-      "ledger": {
-        "caps": [{ "capId": "accelerated-cap", "periodKey": "cycle:2026-08-15", "consumed": 25000 }]
+      "instance": {
+        "cardId": "axis-ace",
+        "statementDay": 15
       },
-      "expect": { "units": 25000, "cappedBy": ["accelerated-cap"] }
+      "ledger": {
+        "caps": [
+          {
+            "capId": "accelerated-cap",
+            "periodKey": "cycle:2026-08-15",
+            "consumed": 25000
+          }
+        ]
+      },
+      "expect": {
+        "units": 25000,
+        "cappedBy": [
+          "accelerated-cap"
+        ]
+      }
     },
     {
       "id": "capped-spend-does-not-fall-back-to-base",
@@ -80,11 +110,26 @@
         "category": "dining",
         "merchantId": "zomato"
       },
-      "instance": { "cardId": "axis-ace", "statementDay": 15 },
-      "ledger": {
-        "caps": [{ "capId": "accelerated-cap", "periodKey": "cycle:2026-08-15", "consumed": 50000 }]
+      "instance": {
+        "cardId": "axis-ace",
+        "statementDay": 15
       },
-      "expect": { "units": 0, "netValuePaise": 0, "appliedRuleIds": ["food-and-cabs"] }
+      "ledger": {
+        "caps": [
+          {
+            "capId": "accelerated-cap",
+            "periodKey": "cycle:2026-08-15",
+            "consumed": 50000
+          }
+        ]
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "appliedRuleIds": [
+          "food-and-cabs"
+        ]
+      }
     },
     {
       "id": "tnc-rounding-1150-credits-17",
@@ -99,7 +144,10 @@
         "category": "dining",
         "merchantId": "a-restaurant"
       },
-      "expect": { "units": 1700, "rupeeValuePaise": 1700 }
+      "expect": {
+        "units": 1700,
+        "rupeeValuePaise": 1700
+      }
     },
     {
       "id": "tnc-rounding-1250-credits-19",
@@ -114,7 +162,10 @@
         "category": "dining",
         "merchantId": "a-restaurant"
       },
-      "expect": { "units": 1900, "rupeeValuePaise": 1900 }
+      "expect": {
+        "units": 1900,
+        "rupeeValuePaise": 1900
+      }
     },
     {
       "id": "utility-outside-google-pay-earns-nothing",
@@ -133,7 +184,9 @@
       "expect": {
         "units": 0,
         "netValuePaise": 0,
-        "exclusionIds": ["utilities-outside-google-pay"]
+        "exclusionIds": [
+          "utilities-outside-google-pay"
+        ]
       }
     },
     {
@@ -148,7 +201,13 @@
         "mcc": "4900",
         "category": "utilities"
       },
-      "expect": { "unresolvedIds": ["bills-via-google-pay", "food-and-cabs", "utilities-outside-google-pay"] }
+      "expect": {
+        "unresolvedIds": [
+          "bills-via-google-pay",
+          "food-and-cabs",
+          "utilities-outside-google-pay"
+        ]
+      }
     },
     {
       "id": "jewellery-earns-nothing",
@@ -163,13 +222,18 @@
         "mcc": "5944",
         "merchantId": "a-jeweller"
       },
-      "expect": { "units": 0, "exclusionIds": ["jewellery"] }
+      "expect": {
+        "units": 0,
+        "exclusionIds": [
+          "jewellery"
+        ]
+      }
     },
     {
       "id": "fuel-earns-nothing-but-keeps-the-waiver",
-      "description": "Fuel is excluded by MCC yet still saves the 1% surcharge.",
+      "description": "Fuel is excluded by MCC yet still saves the 1% surcharge. The GST on that surcharge is not waived, so the saving is Rs.20 flat.",
       "basis": "issuer-terms",
-      "source": "Axis ACE cashback T&C excluded MCCs 5541, 5542, 5983; product page: 1% fuel surcharge waiver between Rs.400 and Rs.4,000, maximum Rs.500 per month",
+      "source": "Axis ACE cashback T&C excluded MCCs 5541, 5542, 5983; product page: 1% fuel surcharge waiver between Rs.400 and Rs.4,000, maximum Rs.500 per month; Axis: taxes levied on fuel surcharge will not be waived",
       "transaction": {
         "amountPaise": 200000,
         "date": "2026-08-05",
@@ -179,7 +243,11 @@
         "category": "fuel",
         "merchantId": "a-fuel-station"
       },
-      "expect": { "units": 0, "adjustmentNetPaise": 2360, "netValuePaise": 2360 }
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2000,
+        "netValuePaise": 2000
+      }
     },
     {
       "id": "international-markup",
@@ -194,7 +262,11 @@
         "category": "other",
         "merchantId": "an-overseas-shop"
       },
-      "expect": { "units": 15000, "adjustmentNetPaise": -41300, "netValuePaise": -26300 }
+      "expect": {
+        "units": 15000,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -26300
+      }
     }
   ]
 }

@@ -1,0 +1,110 @@
+{
+  "cardId": "sbi-simplyclick",
+  "effectiveFrom": "2026-03-20",
+  "cases": [
+    {
+      "id": "base-earn-offline",
+      "description": "Rs.1,000 at a shop earns 1 Reward Point per completed Rs.100.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 10, "rupeeValuePaise": 250, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "online-other-five-times-base",
+      "description": "Rs.1,000 online at a non-partner earns five times the base award.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "ecommerce",
+        "merchantId": "some-website"
+      },
+      "expect": { "units": 50, "appliedRuleIds": ["online-other"] }
+    },
+    {
+      "id": "online-partner-ten-times-base",
+      "description": "The same Rs.1,000 at an exclusive partner earns ten times the base award.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "dining",
+        "merchantId": "swiggy"
+      },
+      "expect": { "units": 100, "appliedRuleIds": ["online-partners"] }
+    },
+    {
+      "id": "part-block-earns-nothing-extra",
+      "description": "Rs.1,099 online still earns on ten completed blocks, not eleven.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 109900,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "ecommerce",
+        "merchantId": "some-website"
+      },
+      "expect": { "units": 50 }
+    },
+    {
+      "id": "partner-cap-then-base-rate",
+      "description": "With 9,900 partner points already earned this month, the last 100 are awarded and the rest of the spend drops to the base rate.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "dining",
+        "merchantId": "swiggy"
+      },
+      "ledger": {
+        "caps": [
+          { "capId": "online-partners-monthly", "periodKey": "2026-08", "consumed": 9900 }
+        ]
+      },
+      "expect": { "cappedBy": ["online-partners-monthly"] }
+    },
+    {
+      "id": "caps-untracked-show-the-full-figure",
+      "description": "Without spend history the monthly caps cannot be applied, so the uncapped figure is shown and flagged.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "dining",
+        "merchantId": "swiggy"
+      },
+      "expect": { "units": 1000, "cappedBy": [] }
+    },
+    {
+      "id": "international-markup",
+      "description": "Rs.10,000 abroad earns the base rate and pays the 3.5% markup plus GST.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": { "adjustmentNetPaise": -41300 }
+    }
+  ]
+}

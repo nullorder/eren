@@ -3,7 +3,9 @@
   "cardId": "icici-amazon-pay",
   "issuer": "ICICI Bank",
   "productName": "Amazon Pay ICICI Bank Credit Card",
-  "networks": ["visa"],
+  "networks": [
+    "visa"
+  ],
   "status": "active",
   "effectiveFrom": "2026-01-15",
   "effectiveTo": null,
@@ -22,7 +24,10 @@
       }
     ],
     "verification": "desk-checked",
-    "notes": "Fees and the transaction-level charges come from the MITC dated 10 July 2026. Earn rates come from ICICI's own FAQ. Not confirmed against a statement."
+    "notes": "Fees and the transaction-level charges come from the MITC dated 10 July 2026. Earn rates come from ICICI's own FAQ. Not confirmed against a statement.",
+    "openQuestions": [
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+    ]
   },
   "fees": {
     "joiningPaise": 0,
@@ -53,37 +58,75 @@
       "when": {},
       "stacking": "replace",
       "priority": 0,
-      "earn": { "kind": "rate", "rateBps": 100, "rounding": "floor" }
+      "earn": {
+        "kind": "rate",
+        "rateBps": 100,
+        "rounding": "floor"
+      }
     },
     {
       "id": "amazon-pay-partners",
       "label": "2% back at Amazon Pay partner merchants",
-      "when": { "merchants": { "include": ["amazon-pay-partner"] } },
+      "when": {
+        "merchants": {
+          "include": [
+            "amazon-pay-partner"
+          ]
+        }
+      },
       "stacking": "replace",
       "priority": 10,
-      "earn": { "kind": "rate", "rateBps": 200, "rounding": "floor" }
+      "earn": {
+        "kind": "rate",
+        "rateBps": 200,
+        "rounding": "floor"
+      }
     },
     {
       "id": "amazon-non-prime",
       "label": "3% back on Amazon.in without Prime",
       "when": {
-        "merchants": { "include": ["amazon"] },
-        "traits": { "exclude": ["amazon-prime"] }
+        "merchants": {
+          "include": [
+            "amazon"
+          ]
+        },
+        "traits": {
+          "exclude": [
+            "amazon-prime"
+          ]
+        }
       },
       "stacking": "replace",
       "priority": 20,
-      "earn": { "kind": "rate", "rateBps": 300, "rounding": "floor" }
+      "earn": {
+        "kind": "rate",
+        "rateBps": 300,
+        "rounding": "floor"
+      }
     },
     {
       "id": "amazon-prime",
       "label": "5% back on Amazon.in with Prime",
       "when": {
-        "merchants": { "include": ["amazon"] },
-        "traits": { "include": ["amazon-prime"] }
+        "merchants": {
+          "include": [
+            "amazon"
+          ]
+        },
+        "traits": {
+          "include": [
+            "amazon-prime"
+          ]
+        }
       },
       "stacking": "replace",
       "priority": 30,
-      "earn": { "kind": "rate", "rateBps": 500, "rounding": "floor" }
+      "earn": {
+        "kind": "rate",
+        "rateBps": 500,
+        "rounding": "floor"
+      }
     }
   ],
   "caps": [],
@@ -92,34 +135,74 @@
     {
       "id": "fuel",
       "label": "Fuel earns no rewards",
-      "when": { "categories": { "include": ["fuel"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "The 1% surcharge waiver still applies and is modelled as an adjustment."
     },
     {
       "id": "rent",
       "label": "Rent earns no rewards",
-      "when": { "categories": { "include": ["rent"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "MITC: 'No reward point will be extended for the transaction routed through rent payment Merchant Category Codes.'"
     },
     {
       "id": "government",
       "label": "Tax and government payments earn no rewards",
-      "when": { "categories": { "include": ["government"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "jewellery",
       "label": "Gold, silver and precious metals earn no rewards",
-      "when": { "categories": { "include": ["jewellery"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "jewellery"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "emi",
       "label": "EMI purchases earn no rewards",
-      "when": { "categories": { "include": ["emi"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     }
   ],
   "adjustments": [
@@ -127,24 +210,51 @@
       "id": "fuel-surcharge-waiver",
       "label": "1% fuel surcharge waiver at all petrol pumps",
       "direction": "saving",
-      "when": { "categories": { "include": ["fuel"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "gstApplicable": true
     },
     {
       "id": "rent-fee",
       "label": "1% fee on rent payments",
       "direction": "cost",
-      "when": { "categories": { "include": ["rent"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "gstApplicable": true
     },
     {
       "id": "fuel-fee-above-10k",
       "label": "1% fee on fuel transactions above Rs.10,000",
       "direction": "cost",
-      "when": { "categories": { "include": ["fuel"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "minTxnPaise": 1000001,
       "gstApplicable": true
     },
@@ -152,8 +262,17 @@
       "id": "utility-fee-above-50k",
       "label": "1% fee on utility payments above Rs.50,000",
       "direction": "cost",
-      "when": { "categories": { "include": ["utilities"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "minTxnPaise": 5000001,
       "gstApplicable": true
     },
@@ -161,15 +280,24 @@
       "id": "wallet-load-fee",
       "label": "1% fee on wallet loads of Rs.5,000 or more",
       "direction": "cost",
-      "when": { "categories": { "include": ["wallet-load"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "minTxnPaise": 500000,
       "gstApplicable": true
     }
   ],
   "notes": [
     "Effective-from is 15 January 2026, the most recent dated change in the MITC (wallet load fee, transportation fee and dynamic currency conversion).",
-    "The forex markup is set to 1.99%, effective 1 October 2025. The MITC dated 10 July 2026 confusingly still lists 3.50% in its 'Current Charges' column beside a 1.99% rate effective from a date ten months earlier. The dated rate is taken as authoritative; this is worth confirming on a statement.",
+    "The forex markup is 1.99%, effective 1 October 2025. ICICI's general card markup is 3.50% with per-card exceptions, and this card is one of them. A later MITC dated 2 August 2026 states the exception list plainly; an earlier revision presented the rates in a two-column layout that is easy to misread. The rate itself is not in doubt.",
     "The Prime and non-Prime rates depend on a cardholder attribute rather than the transaction, so they are keyed off the 'amazon-prime' trait on the card instance. A caller who does not supply traits gets both Amazon rules reported as unresolved rather than a guess.",
     "Amazon Pay partner merchants are represented by the single id 'amazon-pay-partner'. The real list runs past a hundred merchants and belongs in the merchant mapping layer, not in this file.",
     "NOT MODELLED: the 2% tier on digital products, gift cards, e-books, Amazon Pay load, bill payments and recharges, which applies regardless of Prime status. Nothing in a transaction distinguishes a digital Amazon purchase from a physical one.",

@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "cardId": "kotak-indianoil",
+  "issuer": "Kotak Mahindra Bank",
+  "productName": "IndianOil Kotak Credit Card",
+  "networks": [
+    "rupay"
+  ],
+  "status": "active",
+  "effectiveFrom": "2025-06-01",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indian-oil-credit-card/features.html",
+        "title": "IndianOil Kotak Credit Card features, rates, caps, redemption rates and value chart",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+        "title": "Kotak Credit Cards MITC and Cardholder Agreement, KOTMITC/07/2026 Version 2, updated as of 31 July 2026 (section E, IndianOil Kotak Credit Card Reward Program)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/KFS-Indian-Oil.pdf",
+        "title": "Key Fact Statement - IndianOil Kotak Credit Card, version control KFSIOK12032026 (12 March 2026)",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "The three earn rates, both cycle caps, the UPI carve-out, the fuel surcharge waiver window and the two redemption rates appear identically on the product page and in MITC section E, clause 12. The 25 paise catalogue valuation is contractual and self-checking: Kotak's own '4% / 2% / 0.5%' labels, its 'capped at 1200 Reward Points (Rs.300)' parenthetical and its value chart all reconcile only at 25 paise. The category restrictions and their per-cycle thresholds come from the MITC's rewards accrual restriction table. The 3.5% forex markup comes from the KFS dated 12 March 2026.",
+    "openQuestions": [
+      "The card's network variants are not stated. The product page evidences a RuPay variant by referring to concierge access 'applicable on Rupay Variant Only', which implies at least one other variant that is not named. The single 'rupay' entry here is incomplete.",
+      "Whether the welcome benefit of 1,000 Reward Points, awarded for a single transaction of Rs.500 or more within 30 days of issuance, is worth modelling at all. The schema has no one-off award, so it is omitted and the first year is understated by Rs.250.",
+      "Whether railway bookings earn. MITC clause 4.2 withholds points wherever a railway surcharge waiver is given, but neither the product page nor the KFS states a railway waiver for this card, so no railway exclusion is modelled.",
+      "The KFS levies 1% plus GST on cumulative wallet loads over Rs.10,000, online gaming over Rs.10,000 and utilities over a threshold per statement cycle. An adjustment cannot be limited to spend past a per-period threshold, so these costs are not modelled and the card is overstated on those categories. The fuel fee explicitly does not apply to this card.",
+      "Whether 'IndianOil outlets', which Kotak identifies by merchant and terminal ID, can be recognised from a transaction at all. Both the accelerated fuel rate and the fuel surcharge waiver are keyed on merchantId 'indianoil'; a fuel transaction that does not carry it falls to the base rate and reports the rules as unresolved rather than guessing.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 44900,
+    "annualPaise": 44900,
+    "annualFeeWaiverSpendPaise": 5000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "Reward Point",
+    "displayName": "Reward Points",
+    "valuations": [
+      {
+        "id": "catalogue",
+        "label": "Kotak Rewards catalogue redemption",
+        "paisePerUnit": 25,
+        "basis": "contractual",
+        "note": "Kotak states 'redeem your accrued reward points at 25p/point against our exclusive catalogue'. Every percentage on the product page reconciles only at this rate: 24 points per Rs.150 is 4% at 25 paise, and the 1,200 point cycle cap is described as Rs.300."
+      },
+      {
+        "id": "statement-credit",
+        "label": "Cashback by customer care, revised 01 June 2025",
+        "paisePerUnit": 20,
+        "basis": "contractual",
+        "note": "MITC clause 12.3.2 and the product page both give 20 paise per point with a 2,000 point minimum. The MITC's redemption table shows this was cut from 25 paise on 01 June 2025."
+      }
+    ],
+    "defaultValuationId": "catalogue"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "3 Reward Points per Rs.150 on all other spends",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 3,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": []
+    },
+    {
+      "id": "grocery-dining",
+      "label": "12 Reward Points per Rs.150 on grocery and dining",
+      "when": {
+        "categories": {
+          "include": [
+            "groceries",
+            "dining",
+            "departmental-store"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 12,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "grocery-dining-cycle-cap"
+      ]
+    },
+    {
+      "id": "indianoil-fuel",
+      "label": "24 Reward Points per Rs.150 at IndianOil fuel pumps",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "indianoil"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 24,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "indianoil-fuel-cycle-cap"
+      ]
+    },
+    {
+      "id": "utilities-telecom",
+      "label": "3 Reward Points per Rs.150 on utilities and telecom, up to Rs.50,000 a cycle",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities",
+            "telecom"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 30,
+      "earn": {
+        "kind": "per-block",
+        "units": 3,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "utility-cycle-cap"
+      ],
+      "countsTowardMilestones": false
+    },
+    {
+      "id": "government",
+      "label": "3 Reward Points per Rs.150 on government spend, up to Rs.40,000 a cycle",
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 30,
+      "earn": {
+        "kind": "per-block",
+        "units": 3,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "government-cycle-cap"
+      ],
+      "countsTowardMilestones": false
+    },
+    {
+      "id": "insurance",
+      "label": "3 Reward Points per Rs.150 on insurance, up to Rs.70,000 a cycle",
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 30,
+      "earn": {
+        "kind": "per-block",
+        "units": 3,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "insurance-cycle-cap"
+      ],
+      "countsTowardMilestones": false
+    },
+    {
+      "id": "upi",
+      "label": "3 Reward Points per Rs.150 on every UPI transaction, whatever the category",
+      "when": {
+        "paymentModes": [
+          "upi-rupay-cc"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 40,
+      "earn": {
+        "kind": "per-block",
+        "units": 3,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": []
+    }
+  ],
+  "caps": [
+    {
+      "id": "indianoil-fuel-cycle-cap",
+      "label": "1,200 Reward Points per statement cycle on IndianOil fuel",
+      "basis": "reward-units",
+      "limitUnits": 1200,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "indianoil-fuel"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "grocery-dining-cycle-cap",
+      "label": "800 Reward Points per statement cycle on grocery and dining",
+      "basis": "reward-units",
+      "limitUnits": 800,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "grocery-dining"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "utility-cycle-cap",
+      "label": "Rs.50,000 of utility and telecom spend per statement cycle",
+      "basis": "spend",
+      "limitPaise": 5000000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "utilities-telecom"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "government-cycle-cap",
+      "label": "Rs.40,000 of government spend per statement cycle",
+      "basis": "spend",
+      "limitPaise": 4000000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "government"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "insurance-cycle-cap",
+      "label": "Rs.70,000 of insurance spend per statement cycle",
+      "basis": "spend",
+      "limitPaise": 7000000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "insurance"
+      ],
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "rent",
+      "label": "Rent earns no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "MITC rewards accrual restriction table. MCC 6513, which also carries a 1% rent fee."
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "MITC rewards accrual restriction table."
+    },
+    {
+      "id": "education",
+      "label": "Education earns no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "education"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "MITC rewards accrual restriction table."
+    },
+    {
+      "id": "online-gaming",
+      "label": "Online skill-based gaming earns no Reward Points",
+      "when": {
+        "mcc": {
+          "include": [
+            "5816"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "MITC rewards accrual restriction table. There is no category enum member for online gaming, so this can only be tested when the MCC is supplied."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "indianoil-fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver at IndianOil outlets",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "indianoil"
+          ]
+        },
+        "paymentModes": [
+          "card-swipe",
+          "card-online",
+          "card-tap"
+        ]
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 10000,
+      "maxTxnPaise": 500000,
+      "periodCap": {
+        "limitPaise": 10000,
+        "period": "statement-cycle"
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "rent-fee",
+      "label": "1% fee on rent payments",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "The fuel cap is the whole card. At 24 points per Rs.150 the 1,200 point ceiling is reached on Rs.7,500 of IndianOil fuel in a cycle, which is Rs.300 of value a month and Rs.3,600 a year. Kotak's own value chart prices Rs.10,000 of monthly IndianOil fuel at exactly Rs.3,600 a year, which only holds if spend past the cap earns nothing at all rather than dropping to the base rate. That is why the overflow is modelled as no-earn.",
+    "Neither accelerator survives UPI. Kotak footnotes both the 4% fuel rate and the fuel surcharge waiver with 'this feature is not applicable on UPI transactions', and says every UPI transaction accrues 0.5% whatever the category, so routing an IndianOil fill over UPI costs eight times the reward.",
+    "Points accrue only in integer multiples of Rs.150 (MITC clause 4.34). Kotak's value chart divides straight through instead, which is why its Rs.2,400 figure for Rs.10,000 of monthly grocery and dining sits Rs.24 above what this ruleset returns.",
+    "Redeeming as cashback costs a fifth of the value: 20 paise against 25 paise in the catalogue, so the '4% back' on fuel is 3.2% if taken as statement credit.",
+    "The grocery and dining rate is restricted to MCCs 5812, 5814, 5813, 5411, 5311, 5399, 5422, 5451, 5499 and 5441. MCC 5399 has no entry in this repository's MCC map, so a miscellaneous general-merchandise transaction will fall to the base rate here when Kotak would pay the accelerated rate.",
+    "Reward points expire two years after they are earned (MITC clause 4.24), which the schema does not model."
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "cardId": "kotak-white",
+  "effectiveFrom": "2026-04-01",
+  "cases": [
+    {
+      "id": "no-transaction-earns-anything-on-its-own",
+      "description": "Rs.1,00,000 of apparel spend returns nothing at the moment it is made; on this card value only arrives at a milestone.",
+      "basis": "issuer-terms",
+      "source": "Kotak White Reserve Credit Card, White Pass: 'Simple Milestone Structure. No need to calculate points. Earn direct White Pass value on crossing spend milestones.'",
+      "transaction": {
+        "amountPaise": 10000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-clothing-store"
+      },
+      "expect": {
+        "units": 0,
+        "rupeeValuePaise": 0,
+        "netValuePaise": 0
+      }
+    },
+    {
+      "id": "three-lakh-milestone-pays-5000",
+      "description": "The Rs.2,000 transaction that carries anniversary-year spend past Rs.3 lakh releases Rs.5,000 of White Pass value.",
+      "basis": "issuer-terms",
+      "source": "Kotak Credit Cards MITC clause 10.2, Milestone Grid for White Reserve Credit Card: spends milestone 3L, White Pass earns 5,000",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-05-01",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "instance": {
+        "cardId": "kotak-white",
+        "openedOn": "2025-10-01"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "white-pass-3l",
+            "periodKey": "member:2025-10-01",
+            "spendPaise": 29900000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 500000
+      }
+    },
+    {
+      "id": "one-crore-milestone-pays-67000",
+      "description": "The top step of the grid releases Rs.67,000, taking the anniversary year to the Rs.2,50,000 ceiling.",
+      "basis": "issuer-terms",
+      "source": "Kotak Credit Cards MITC clause 10.2: spends milestone 100L, White Pass earns 67,000, total White Pass value 2,50,000",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-05-01",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "instance": {
+        "cardId": "kotak-white",
+        "openedOn": "2025-10-01"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "white-pass-100l",
+            "periodKey": "member:2025-10-01",
+            "spendPaise": 999900000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 6700000
+      }
+    },
+    {
+      "id": "milestone-already-awarded-does-not-pay-twice",
+      "description": "Crossing Rs.3 lakh a second time in the same anniversary year pays nothing, because the step is not repeatable.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-05-01",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "instance": {
+        "cardId": "kotak-white",
+        "openedOn": "2025-10-01"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "white-pass-3l",
+            "periodKey": "member:2025-10-01",
+            "spendPaise": 29900000,
+            "timesAwarded": 1
+          }
+        ]
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0
+      }
+    },
+    {
+      "id": "fuel-waiver-window-reaches-7500",
+      "description": "Rs.7,500 of fuel saves the 1% surcharge plus GST; the window here is far wider than the Rs.500 to Rs.4,000 the League Platinum allows.",
+      "basis": "issuer-terms",
+      "source": "Kotak White Reserve Credit Card: '1% fuel surcharge waiver across all petrol pumps in India. Applicable on transactions between value of Rs.400 and Rs.7,500, allowing you to avail a maximum fuel surcharge waiver of up to Rs.4,500 in a calendar year.'",
+      "transaction": {
+        "amountPaise": 750000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 8850,
+        "netValuePaise": 8850
+      }
+    },
+    {
+      "id": "fuel-waiver-caps-out-within-the-calendar-year",
+      "description": "With Rs.4,450 of the Rs.4,500 calendar-year ceiling used, a Rs.7,500 fill saves the remaining Rs.50 rather than the full Rs.75.",
+      "basis": "issuer-terms",
+      "source": "Kotak White Reserve Credit Card: 'maximum fuel surcharge waiver of up to Rs.4,500 in a calendar year'",
+      "transaction": {
+        "amountPaise": 750000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "ledger": {
+        "adjustments": [
+          {
+            "adjustmentId": "fuel-surcharge-waiver",
+            "periodKey": "2026",
+            "consumed": 445000
+          }
+        ]
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 5900,
+        "netValuePaise": 5900
+      }
+    },
+    {
+      "id": "rent-costs-nothing-on-this-card",
+      "description": "Rent carries no fee at all here, where the League Platinum charges 1% and the Dream Different 2%.",
+      "basis": "issuer-terms",
+      "source": "Kotak Credit Cards MITC fee table: 'Fee on Rent Payments ... (not applicable on White Reserve and Kotak Solitaire Credit Cards)'",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 0,
+        "netValuePaise": 0
+      }
+    },
+    {
+      "id": "international-spend-pays-a-2-percent-markup",
+      "description": "Rs.10,000 abroad costs Rs.200 plus GST, against Rs.350 plus GST on Kotak's 3.5% cards.",
+      "basis": "issuer-terms",
+      "source": "Kotak White Reserve Credit Card: 'Minimal Forex Markup: 2% foreign currency markup on international spends'; Key Fact Statement KFSWR12032026 gives 2% for both the foreign currency markup and the dynamic currency conversion fee",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -23600,
+        "netValuePaise": -23600
+      }
+    }
+  ]
+}

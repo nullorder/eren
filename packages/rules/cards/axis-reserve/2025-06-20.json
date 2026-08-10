@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "cardId": "axis-reserve",
+  "issuer": "Axis Bank",
+  "productName": "RESERVE Credit Card",
+  "networks": [
+    "visa"
+  ],
+  "status": "active",
+  "effectiveFrom": "2025-06-20",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/tncs-reserve-13th-may.pdf",
+        "title": "Revision of RESERVE Credit Card Terms and Conditions, effective 20 June 2025 (2X international earn structure with worked illustrations, and the category-based exclusion list) and 1 October 2025",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/cards/credit-card/reserve-credit-card/beyond-expectations-always",
+        "title": "Reserve Credit Card Rewards Program page: 15 EDGE REWARD Points per Rs.200, 2X on international spends, excluded spend categories with the Rs.1,00,000 monthly rent ceiling",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/reserve-credit-card-terms-and-conditions.pdf",
+        "title": "Revision of Axis Bank RESERVE Credit Card Terms & Conditions, with effect from 20 April 2024 (excluded MCC table, discontinuation of the 50,000-point annual benefit)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/reserve-credit-card/rstc.pdf",
+        "title": "Revision of Axis Bank Reserve Credit Card Terms & Conditions, with effect from 1 September 2023 (government and utility MCCs excluded, Rs.35,00,000 fee waiver threshold)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-edge-rewards.pdf",
+        "title": "EDGE REWARDS - Terms and Conditions (Axis Bank, PDF generated 22 June 2026): Pay By Rewards value of 0.20 Rupee per EDGE REWARD Point on Reserve, block rounding rule, programme-wide exclusions",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/sosc-credit-cards.pdf",
+        "title": "Axis Bank Credit Cards Key Fact Sheet / Schedule of Charges, updated 17 July 2026 (Reserve fees, Rs.35,00,000 fee waiver, 1.5% foreign transaction fee, fuel surcharge waiver, rent fee)",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "The base rate, the 2X international accelerator, the Rs.1,00,000 monthly rent allowance, the exclusion list, the fees and the 1.5% foreign transaction fee are read from Axis Bank documents. The point valuation is contractual: Axis's EDGE REWARDS T&C prices one Reserve EDGE REWARD Point at 0.20 Rupee under Pay By Rewards. The three earn rows of the issuer's own May 2025 illustration are reproduced here as cases.",
+    "openQuestions": [
+      "The 2X international rate is capped: Axis pays 30 points per Rs.200 on international spend only 'upto your credit limit per calendar month' and 15 points per Rs.200 thereafter. The ceiling is the individual cardholder's assigned credit limit, which no card file can hold, so the cap is not modelled and international spend above a cardholder's credit limit in a month is overstated by 2X.",
+      "The rupee value of an EDGE REWARD Point transferred to an airline or hotel partner is not established. Reserve's rewards page now says only 'Enjoy dynamic conversion ratios with our Miles Transfer program' and no longer publishes a ratio; the last published figure was 5:2 in the 1 September 2023 revision. Only the contractual Rs.0.20 Pay By Rewards value is modelled, so the card is understated for anyone who transfers.",
+      "The 2X accelerator is modelled on foreign settlement. Axis writes 'international spends' without defining whether an international transaction billed in rupees through dynamic currency conversion qualifies, so such a transaction may be understated here.",
+      "Whether Reserve is open to application at all. Axis's Key Fact Sheet of 17 July 2026 lists it among current Affluent Cards and its terms are still being revised, but the product page offers only a call-back rather than an application, and third-party sources describe it as invitation-only. No Axis document states the position either way.",
+      "The 1% Education Transaction Fee applies only to education payments made through third-party apps, which the schema cannot express, so it is not modelled.",
+      "The 1% Wallet Load, Fuel and Utility transaction fees are charged on cumulative spend per statement cycle above Rs.10,000, Rs.50,000 and Rs.25,000 respectively. A per-transaction evaluation cannot see the cycle total, so they are not modelled.",
+      "Effective 28 August 2026 Axis stops paying rewards on Bridge Fees, Road Fees and Tolls and reclassifies gift card purchases under a new 'Gift Card' spend category. That falls after this version and needs a new version once it lands.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 5000000,
+    "annualPaise": 5000000,
+    "annualFeeWaiverSpendPaise": 350000000,
+    "forexMarkupBps": 150
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "EDGE REWARD Point",
+    "displayName": "EDGE REWARD Points",
+    "valuations": [
+      {
+        "id": "pay-by-rewards",
+        "label": "Statement credit through Pay By Rewards",
+        "paisePerUnit": 20,
+        "basis": "contractual",
+        "note": "Axis Bank's EDGE REWARDS T&C prices the Axis Bank Reserve Credit Card at 0.20 Rupee of cashback per EDGE REWARD Point under Pay By Rewards, with a 2,500-point minimum redemption and a Rs.1,00,000 ceiling per transaction."
+      }
+    ],
+    "defaultValuationId": "pay-by-rewards"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "15 EDGE REWARD Points per Rs.200 on eligible spends",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 15,
+        "perPaise": 20000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "rent",
+      "label": "15 EDGE REWARD Points per Rs.200 on rent, up to Rs.1,00,000 a month",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 15,
+        "perPaise": 20000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "rent-monthly"
+      ]
+    },
+    {
+      "id": "international",
+      "label": "2X EDGE REWARD Points on international spends, 30 per Rs.200",
+      "when": {
+        "settlement": "foreign"
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 20000
+      }
+    }
+  ],
+  "caps": [
+    {
+      "id": "rent-monthly",
+      "label": "Rs.1,00,000 of rent per calendar month earns points; the rest earns nothing",
+      "basis": "spend",
+      "limitPaise": 10000000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "rent"
+      ],
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "utilities",
+      "label": "Utility spends earn no EDGE REWARD Points",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Excluded since 1 September 2023. From 20 June 2025 Axis identifies these by spend category rather than by MCC."
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom spends earn no EDGE REWARD Points",
+      "when": {
+        "categories": {
+          "include": [
+            "telecom"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no EDGE REWARD Points",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Excluded from 20 April 2024, wallet MCC 6540."
+    },
+    {
+      "id": "government",
+      "label": "Government spends earn no EDGE REWARD Points",
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance earns no EDGE REWARD Points",
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Excluded from 20 April 2024."
+    },
+    {
+      "id": "jewellery",
+      "label": "Gold and jewellery earn no EDGE REWARD Points",
+      "when": {
+        "categories": {
+          "include": [
+            "jewellery"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Excluded from 20 April 2024."
+    },
+    {
+      "id": "fuel",
+      "label": "Fuel earns no EDGE REWARD Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Excluded from 20 April 2024. The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances earn no EDGE REWARD Points",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Reserve charges no cash withdrawal fee, but the withdrawal still earns nothing."
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Repayments, fees and charges earn no EDGE REWARD Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "emi",
+      "label": "Transactions converted to EMI earn no EDGE REWARD Points",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Axis debits the points on conversion and does not re-credit them if the EMI is later cancelled."
+    },
+    {
+      "id": "excluded-mcc-list",
+      "label": "Excluded merchant category codes earn no EDGE REWARD Points",
+      "when": {
+        "mcc": {
+          "include": [
+            "5960",
+            "6300",
+            "6381",
+            "6051",
+            "6012",
+            "5541",
+            "5542",
+            "5983",
+            "5094",
+            "5944",
+            "6540",
+            "4814",
+            "4816",
+            "4899",
+            "4900",
+            "9222",
+            "9311",
+            "9399",
+            "9402"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "The MCC tables Axis published with the 1 September 2023 and 20 April 2024 revisions, kept alongside the category rules because the shared MCC map does not cover 5094, 5960, 6012, 6051, 6381 or 6540 and classifies 4899 as entertainment rather than as a utility. Rent's MCC 6513 is deliberately absent: rent earns up to Rs.1,00,000 a month rather than being excluded."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 400000,
+      "periodCap": {
+        "limitPaise": 40000,
+        "period": "statement-cycle"
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "rent-transaction-fee",
+      "label": "1% rent transaction fee",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "An EDGE REWARD Point is worth 20 paise, so 15 points per Rs.200 is 1.5% back and the 2X international rate is 3%. The point count is the largest in the Axis range and the rupee value is not, which is exactly the confusion the reward-currency valuation exists to prevent.",
+    "Reserve is the only card in the Axis premium range whose accelerator is international rather than category-based, and it pairs that with the lowest foreign markup Axis charges on a fee-paying card, 1.5%. At 3% back against 1.5% plus GST of markup, international spend is roughly break-even here rather than the clear loss it is on Atlas.",
+    "Rent earns the base rate on the first Rs.1,00,000 each calendar month, twice the Rs.50,000 Magnus allows, and nothing above it. Axis still charges 1% plus GST on every rent transaction, so rent is loss-making even inside the allowance.",
+    "The 50,000-point annual renewal benefit was discontinued on 20 April 2024, and the airport transfer service with it. Any snapshot older than that materially overstates the card.",
+    "Points are awarded on completed Rs.200 blocks. Axis's EDGE REWARDS T&C gives the example directly: a Rs.259 transaction is treated as Rs.200.",
+    "Axis splits the international award in two: 15 base points arrive within seven days and the accelerated 15 arrive on the 45th day after month end. The schema models the total and has no notion of when a reward is credited.",
+    "The annual fee is Rs.50,000 and is waived only on Rs.35,00,000 of preceding-year spend, with rent, wallet, utilities, government, insurance, gold, jewellery, fuel, EMI conversions, cash withdrawals and fee reversals all excluded from that threshold. The schema records the threshold but not its exclusions."
+  ]
+}

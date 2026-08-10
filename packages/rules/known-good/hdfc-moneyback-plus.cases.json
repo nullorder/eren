@@ -1,0 +1,312 @@
+{
+  "cardId": "hdfc-moneyback-plus",
+  "effectiveFrom": "2026-05-15",
+  "cases": [
+    {
+      "id": "tnc-base-2-per-200",
+      "description": "Rs.1,000 of ordinary spend earns 10 CashPoints at 2 per Rs.200.",
+      "basis": "issuer-terms",
+      "source": "T&C published 15th May 2026, CashPoints table: 'Earn 2 CashPoints per Rs.200 spent on other spends'; change mailer dated for 15th May 2026 confirming Money Back Plus at 2 points for every Rs.200",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-06-01",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5812",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 10, "rupeeValuePaise": 250, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-below-one-block-earns-nothing",
+      "description": "Rs.199 earns nothing, since only completed Rs.200 blocks are considered.",
+      "basis": "issuer-terms",
+      "source": "T&C published 15th May 2026, CashPoints Redemption: 'Minimum transaction of Rs.200 and multiples of Rs.200 is considered for CashPoints posting'",
+      "transaction": {
+        "amountPaise": 19900,
+        "date": "2026-06-02",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5812",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 0, "rupeeValuePaise": 0, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-part-block-is-forfeited",
+      "description": "Rs.1,100 earns the same 10 CashPoints as Rs.1,000, because the part block is forfeited.",
+      "basis": "issuer-terms",
+      "source": "T&C published 15th May 2026, CashPoints Redemption: 'Minimum transaction of Rs.200 and multiples of Rs.200 is considered for CashPoints posting'",
+      "transaction": {
+        "amountPaise": 110000,
+        "date": "2026-06-02",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5812",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 10, "rupeeValuePaise": 250, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-10x-flipkart-6000",
+      "description": "Rs.6,000 at Flipkart earns 600 CashPoints at 20 per Rs.200.",
+      "basis": "issuer-terms",
+      "source": "T&C published 15th May 2026: 'Earn 10X CashPoints i.e., 20 CashPoints per Rs.200 spent on -- Amazon, BigBasket, Flipkart, Reliance Smart SuperStore & Swiggy'",
+      "transaction": {
+        "amountPaise": 600000,
+        "date": "2026-06-03",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5399",
+        "category": "ecommerce",
+        "merchantId": "flipkart"
+      },
+      "expect": { "units": 600, "rupeeValuePaise": 15000, "appliedRuleIds": ["ten-x"] }
+    },
+    {
+      "id": "tnc-10x-cap-forfeits-the-excess",
+      "description": "Beyond 2,500 CashPoints a month the 10X category earns nothing at all, not the base rate.",
+      "basis": "issuer-terms",
+      "source": "T&C published 15th May 2026, 10X CashPoints on 5 Merchants: 'The Cardholder can earn up to 2,500 CashPoints under the 10X CashPoints feature in a calendar month' and 'Spends beyond the capping of 2,500 shall not be considered for CashPoints posting'",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-06-04",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5399",
+        "category": "ecommerce",
+        "merchantId": "amazon"
+      },
+      "ledger": {
+        "caps": [{ "capId": "ten-x-monthly", "periodKey": "2026-06", "consumed": 0 }]
+      },
+      "expect": {
+        "units": 2500,
+        "rupeeValuePaise": 62500,
+        "appliedRuleIds": ["ten-x"],
+        "cappedBy": ["ten-x-monthly"]
+      }
+    },
+    {
+      "id": "tnc-smartbuy-drops-to-base-rate",
+      "description": "The same Rs.6,000 routed through SmartBuy earns 60 CashPoints at the base rate, not 600.",
+      "basis": "issuer-terms",
+      "source": "T&C published 15th May 2026: 'A cardholder will be eligible for 2 CashPoints per Rs.200 as per product feature if he/she does a transaction through SmartBuy/PayZapp which includes transaction from these merchants also'",
+      "transaction": {
+        "amountPaise": 600000,
+        "date": "2026-06-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5399",
+        "category": "ecommerce",
+        "merchantId": "smartbuy"
+      },
+      "expect": {
+        "units": 60,
+        "rupeeValuePaise": 1500,
+        "appliedRuleIds": ["base"],
+        "exclusionIds": ["smartbuy-and-payzapp"]
+      }
+    },
+    {
+      "id": "tnc-grocery-monthly-cap",
+      "description": "Grocery at a non-partner merchant stops earning at 1,000 CashPoints a calendar month.",
+      "basis": "issuer-terms",
+      "source": "T&C published 15th May 2026, 2 CashPoints per Rs.200 on other spends: 'With effect from 1st January 2023, Reward points earned on Grocery transactions will be capped per month to 1,000 reward points'",
+      "transaction": {
+        "amountPaise": 50000000,
+        "date": "2026-06-06",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5411",
+        "category": "groceries",
+        "merchantId": "a-supermarket"
+      },
+      "ledger": {
+        "caps": [{ "capId": "grocery-monthly", "periodKey": "2026-06", "consumed": 0 }]
+      },
+      "expect": {
+        "units": 1000,
+        "rupeeValuePaise": 25000,
+        "appliedRuleIds": ["grocery"],
+        "cappedBy": ["grocery-monthly"]
+      }
+    },
+    {
+      "id": "tnc-upi-rupay-rate",
+      "description": "A Rs.1,000 UPI payment on the RuPay variant earns 2 CashPoints per Rs.200.",
+      "basis": "issuer-terms",
+      "source": "T&C published 15th May 2026: 'For Rupay Credit Cardholders, all UPI spends (Excluding fuel, Wallet / Prepaid Card loads or Voucher Purchases) will earn 2 RPs for every Rs.200 spent and is capped at 500 reward points in a calendar month'",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-06-07",
+        "channel": "offline",
+        "paymentMode": "upi-rupay-cc",
+        "mcc": "5812",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "instance": { "cardId": "hdfc-moneyback-plus", "network": "rupay" },
+      "expect": { "units": 10, "rupeeValuePaise": 250, "appliedRuleIds": ["upi-rupay"] }
+    },
+    {
+      "id": "tnc-upi-monthly-cap",
+      "description": "UPI accrual stops at 500 CashPoints in a calendar month.",
+      "basis": "issuer-terms",
+      "source": "T&C published 15th May 2026: UPI spends 'capped at 500 reward points in a calendar month'",
+      "transaction": {
+        "amountPaise": 10000000,
+        "date": "2026-06-07",
+        "channel": "offline",
+        "paymentMode": "upi-rupay-cc",
+        "mcc": "5812",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "instance": { "cardId": "hdfc-moneyback-plus", "network": "rupay" },
+      "ledger": {
+        "caps": [{ "capId": "upi-monthly", "periodKey": "2026-06", "consumed": 0 }]
+      },
+      "expect": {
+        "units": 500,
+        "rupeeValuePaise": 12500,
+        "appliedRuleIds": ["upi-rupay"],
+        "cappedBy": ["upi-monthly"]
+      }
+    },
+    {
+      "id": "tnc-statement-cycle-ceiling",
+      "description": "The card earns at most 15,000 CashPoints in a statement cycle however much is spent.",
+      "basis": "issuer-terms",
+      "source": "T&C published 15th May 2026, CashPoints Proposition note: 'The maximum reward points that can be earned in a statement cycle is 15,000'",
+      "transaction": {
+        "amountPaise": 200000000,
+        "date": "2026-06-08",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "an-electronics-store"
+      },
+      "instance": { "cardId": "hdfc-moneyback-plus", "statementDay": 15 },
+      "ledger": {
+        "caps": [{ "capId": "overall-cycle", "periodKey": "cycle:2026-06-15", "consumed": 0 }]
+      },
+      "expect": {
+        "units": 15000,
+        "rupeeValuePaise": 375000,
+        "appliedRuleIds": ["base"],
+        "cappedBy": ["overall-cycle"]
+      }
+    },
+    {
+      "id": "tnc-fuel-earns-nothing-but-waives-surcharge",
+      "description": "A Rs.2,000 fuel transaction earns no CashPoints but saves the 1% surcharge plus the GST charged on it.",
+      "basis": "issuer-terms",
+      "source": "T&C published 15th May 2026, exclusion list and Other Benefits: '1% Fuel Surcharge waiver on fuel transactions (Minimum transaction of Rs.400, Maximum transaction of Rs.5,000 & Maximum waiver of Rs.250 per statement cycle)'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-06-09",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2360,
+        "netValuePaise": 2360,
+        "exclusionIds": ["fuel"]
+      }
+    },
+    {
+      "id": "tnc-rent-earns-nothing-and-costs-a-fee",
+      "description": "Rs.15,000 of rent earns no CashPoints and costs Rs.177 in fee plus GST.",
+      "basis": "issuer-terms",
+      "source": "T&C published 15th May 2026: 'With effect from 1st January 2023, Rent payments and Govt Related transactions will NOT earn Reward Points'; KFS Version 4.5 section j, 1% rent fee w.e.f. 1 July 2025 capped at Rs.4,999 per transaction",
+      "transaction": {
+        "amountPaise": 1500000,
+        "date": "2026-06-10",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6513",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -17700,
+        "netValuePaise": -17700,
+        "exclusionIds": ["rent"]
+      }
+    },
+    {
+      "id": "tnc-emi-earns-nothing",
+      "description": "An EMI transaction earns nothing, even at one of the five 10X merchants.",
+      "basis": "issuer-terms",
+      "source": "T&C published 15th May 2026: CashPoints are not eligible for 'All EMI transactions(even if preclosed) including Smart EMI / Dial an EMI transaction'; the 10X feature is 'Applicable for non-Emi spends done on the 5 merchants'",
+      "transaction": {
+        "amountPaise": 600000,
+        "date": "2026-06-11",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5399",
+        "category": "emi",
+        "merchantId": "flipkart"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["emi"] }
+    },
+    {
+      "id": "tnc-quarterly-milestone",
+      "description": "Crossing Rs.50,000 of net spend in a calendar quarter awards the Rs.500 gift voucher.",
+      "basis": "issuer-terms",
+      "source": "T&C published 15th May 2026, Milestone Benefit: 'Cardholder will be eligible if he/she achieves the net spends(spends minus revesals) target of Rs.50K within the specified calendar quarter'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-06-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "an-electronics-store"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "quarterly-voucher",
+            "periodKey": "2026-Q2",
+            "spendPaise": 4800000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": { "units": 50, "rupeeValuePaise": 1250, "netValuePaise": 51250 }
+    },
+    {
+      "id": "kfs-international-markup",
+      "description": "Rs.10,000 spent abroad earns 100 CashPoints worth at most Rs.25 and costs Rs.413 in markup and GST.",
+      "basis": "issuer-terms",
+      "source": "KFS Version 4.5 updated 05 August 2026, foreign currency transactions column, 3.50%",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-06-13",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "mcc": "5732",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 2500,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -38800
+      }
+    }
+  ]
+}

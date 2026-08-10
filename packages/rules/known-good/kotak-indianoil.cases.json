@@ -1,0 +1,280 @@
+{
+  "cardId": "kotak-indianoil",
+  "effectiveFrom": "2025-06-01",
+  "cases": [
+    {
+      "id": "indianoil-fuel-is-4-percent-plus-the-waiver",
+      "description": "Rs.1,500 at an IndianOil pump earns 240 points worth Rs.60, exactly the 4% Kotak advertises, and saves the 1% surcharge on top.",
+      "basis": "issuer-terms",
+      "source": "IndianOil Kotak Credit Card features: 'Save 4% as Reward Points on IndianOil Fuel Spends. Earn 24 Reward Points on every INR 150 spent'; '1% fuel surcharge waiver on transactions between INR 100 to INR 5000'; catalogue redemption at 25p/point",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "indianoil"
+      },
+      "expect": {
+        "units": 240,
+        "rupeeValuePaise": 6000,
+        "adjustmentNetPaise": 1770,
+        "netValuePaise": 7770,
+        "appliedRuleIds": ["indianoil-fuel"]
+      }
+    },
+    {
+      "id": "fuel-away-from-indianoil-falls-to-base",
+      "description": "The identical fill at any other brand earns 0.5% and no surcharge waiver, an eight-fold difference.",
+      "basis": "issuer-terms",
+      "source": "IndianOil Kotak Credit Card features: the 4% rate and the 1% surcharge waiver are both stated as applying 'only at IndianOil outlets'; all other spends earn 3 Reward Points on every INR 150",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-bharat-petroleum-pump"
+      },
+      "expect": {
+        "units": 30,
+        "rupeeValuePaise": 750,
+        "adjustmentNetPaise": 0,
+        "netValuePaise": 750,
+        "appliedRuleIds": ["base"]
+      }
+    },
+    {
+      "id": "upi-drops-the-fuel-rate-to-base",
+      "description": "The same IndianOil fill routed over UPI earns 30 points instead of 240 and loses the surcharge waiver too.",
+      "basis": "issuer-terms",
+      "source": "IndianOil Kotak Credit Card features: 'All UPI on Credit Card transactions will accrue 0.5% Reward Points on every INR 150 spent, across spend categories', and footnote ###: 'this feature is not applicable on UPI transactions', which marks both the 4% fuel rate and the fuel surcharge waiver",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "upi-rupay-cc",
+        "category": "fuel",
+        "merchantId": "indianoil"
+      },
+      "expect": {
+        "units": 30,
+        "rupeeValuePaise": 750,
+        "adjustmentNetPaise": 0,
+        "netValuePaise": 750,
+        "appliedRuleIds": ["upi"]
+      }
+    },
+    {
+      "id": "grocery-is-2-percent",
+      "description": "Rs.1,500 of groceries earns 120 points worth Rs.30.",
+      "basis": "issuer-terms",
+      "source": "IndianOil Kotak Credit Card features: 'Save 2% back as Reward Points on Grocery and Dining spends. Earn 12 Reward Points on every INR 150 spent'",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "groceries",
+        "merchantId": "a-supermarket"
+      },
+      "expect": {
+        "units": 120,
+        "rupeeValuePaise": 3000,
+        "appliedRuleIds": ["grocery-dining"]
+      }
+    },
+    {
+      "id": "other-spends-are-half-a-percent",
+      "description": "Rs.1,500 on apparel earns 30 points worth Rs.7.50.",
+      "basis": "issuer-terms",
+      "source": "IndianOil Kotak Credit Card features: 'On all other spends, save 0.5% back as Reward Points. Earn 3 Reward Points on every INR 150 spent'",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "apparel",
+        "merchantId": "a-clothing-store"
+      },
+      "expect": {
+        "units": 30,
+        "rupeeValuePaise": 750,
+        "appliedRuleIds": ["base"]
+      }
+    },
+    {
+      "id": "indianoil-fuel-cycle-cap-binds",
+      "description": "With 1,000 of the 1,200 point cycle cap used, a Rs.5,000 fill that would have paid 792 points pays 200.",
+      "basis": "issuer-terms",
+      "source": "IndianOil Kotak Credit Card features: 'Earn 24 Reward Points on every INR 150 spent, capped at 1200 Reward Points per statement cycle'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "indianoil"
+      },
+      "instance": {
+        "cardId": "kotak-indianoil",
+        "statementDay": 5
+      },
+      "ledger": {
+        "caps": [
+          {
+            "capId": "indianoil-fuel-cycle-cap",
+            "periodKey": "cycle:2026-08-05",
+            "consumed": 1000
+          }
+        ]
+      },
+      "expect": {
+        "units": 200,
+        "rupeeValuePaise": 5000,
+        "cappedBy": ["indianoil-fuel-cycle-cap"],
+        "appliedRuleIds": ["indianoil-fuel"]
+      }
+    },
+    {
+      "id": "grocery-cycle-cap-binds",
+      "description": "With 700 of the 800 point grocery and dining cap used, a Rs.5,000 shop pays 100 points instead of 396.",
+      "basis": "issuer-terms",
+      "source": "IndianOil Kotak Credit Card features: 'Earn 12 Reward Points on every INR 150 spent, capped at 800 Reward Points per statement cycle'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "instance": {
+        "cardId": "kotak-indianoil",
+        "statementDay": 5
+      },
+      "ledger": {
+        "caps": [
+          {
+            "capId": "grocery-dining-cycle-cap",
+            "periodKey": "cycle:2026-08-05",
+            "consumed": 700
+          }
+        ]
+      },
+      "expect": {
+        "units": 100,
+        "cappedBy": ["grocery-dining-cycle-cap"],
+        "appliedRuleIds": ["grocery-dining"]
+      }
+    },
+    {
+      "id": "utility-spend-cap-binds",
+      "description": "With Rs.45,000 of the Rs.50,000 utility allowance used, only Rs.5,000 of a Rs.10,000 bill earns.",
+      "basis": "issuer-terms",
+      "source": "Kotak Credit Cards MITC, rewards accrual restriction table: IndianOil Kotak Credit Card earns no rewards on cumulative utility spends exceeding Rs.50,000 per statement cycle",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "instance": {
+        "cardId": "kotak-indianoil",
+        "statementDay": 5
+      },
+      "ledger": {
+        "caps": [
+          {
+            "capId": "utility-cycle-cap",
+            "periodKey": "cycle:2026-08-05",
+            "consumed": 4500000
+          }
+        ]
+      },
+      "expect": {
+        "units": 99,
+        "cappedBy": ["utility-cycle-cap"],
+        "appliedRuleIds": ["utilities-telecom"]
+      }
+    },
+    {
+      "id": "rent-earns-nothing-and-costs-one-percent",
+      "description": "Rs.25,000 of rent earns nothing and is charged Rs.250 plus GST.",
+      "basis": "issuer-terms",
+      "source": "Kotak Credit Cards MITC, rewards accrual restriction table (no rewards on rent) and fee table ('1% of the Transaction Amount + GST for all transactions done on MCC 6513')",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -29500,
+        "netValuePaise": -29500,
+        "exclusionIds": ["rent"]
+      }
+    },
+    {
+      "id": "residual-below-150-earns-nothing",
+      "description": "Rs.149 completes no Rs.150 block.",
+      "basis": "issuer-terms",
+      "source": "Kotak Credit Cards MITC clause 4.34: 'Indian Oil Credit card: Points earned on transaction amounts in integer multiples of Rs.150. Transactions below Rs.150 or residual amounts will not earn points.'",
+      "transaction": {
+        "amountPaise": 14900,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "indianoil"
+      },
+      "expect": {
+        "units": 0
+      }
+    },
+    {
+      "id": "cashback-redemption-is-worth-a-fifth-less",
+      "description": "The 240 points from an IndianOil fill are worth Rs.60 in the catalogue and Rs.48 as statement credit, turning the advertised 4% into 3.2%.",
+      "basis": "issuer-terms",
+      "source": "Kotak Credit Cards MITC clause 12.3.2: 'Points can be redeemed at cash value of 20 paise per point'; product page: 'Redeem your accrued reward points at 25p/point against our exclusive catalogue'",
+      "valuationId": "statement-credit",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "indianoil"
+      },
+      "expect": {
+        "units": 240,
+        "rupeeValuePaise": 4800
+      }
+    },
+    {
+      "id": "international-spend-costs-far-more-than-it-earns",
+      "description": "Rs.10,000 abroad earns 198 points worth Rs.49.50 against Rs.413 of markup and GST.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 198,
+        "rupeeValuePaise": 4950,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -36350
+      }
+    }
+  ]
+}

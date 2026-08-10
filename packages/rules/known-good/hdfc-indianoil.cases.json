@@ -1,0 +1,259 @@
+{
+  "cardId": "hdfc-indianoil",
+  "effectiveFrom": "2025-12-05",
+  "cases": [
+    {
+      "id": "tnc-example-iocl-pump-3000",
+      "description": "Rs.3,000 at an IndianOil pump on an authorised POS earns 150 Fuel Points at 5%.",
+      "basis": "issuer-terms",
+      "source": "T&C section 3.1 worked example, row '1st Jan Transaction in IOCL petrol pump via authorised POS machine 3,000 -> 150, 5% Fuel Points Category'",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-01-01",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "indianoil"
+      },
+      "expect": {
+        "units": 150,
+        "rupeeValuePaise": 14400,
+        "appliedRuleIds": ["iocl-fuel"],
+        "adjustmentNetPaise": 3540
+      }
+    },
+    {
+      "id": "tnc-example-grocery-2000",
+      "description": "Rs.2,000 of groceries earns 100 Fuel Points at 5%, which is exactly the monthly cap.",
+      "basis": "issuer-terms",
+      "source": "T&C section 3.1 worked example, row '3rd Jan Grocery purchases 2,000 -> 100, 5% Fuel Points Category'; Table 1.1 grocery MCCs 5411, 5499, 5921, 5462",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-01-03",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5411",
+        "category": "groceries",
+        "merchantId": "a-supermarket"
+      },
+      "expect": { "units": 100, "rupeeValuePaise": 9600, "appliedRuleIds": ["grocery"] }
+    },
+    {
+      "id": "tnc-example-bill-payment-2000",
+      "description": "Rs.2,000 of online bill payment earns 100 Fuel Points at 5%, on a cap of its own.",
+      "basis": "issuer-terms",
+      "source": "T&C section 3.1 worked example, row '4th Jan Online Bill Payment 2,000 -> 100, 5% Fuel Points Category'; Table 1.1 utility and telecom MCCs 4812, 4814, 4900",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-01-04",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4900",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "expect": { "units": 100, "rupeeValuePaise": 9600, "appliedRuleIds": ["bill-payments"] }
+    },
+    {
+      "id": "tnc-example-iocl-pump-after-cap",
+      "description": "Rs.4,000 at an IndianOil pump earns nothing once the monthly fuel cap is used up.",
+      "basis": "issuer-terms",
+      "source": "T&C section 3.1 worked example, row '5th Jan Transaction in IOCL petrol pump via authorised POS machine 4,000 -> 0, Capping criteria has been met for the month'; 'In case the capping is crossed, no additional fuel points will be posted for subsequent transactions'",
+      "transaction": {
+        "amountPaise": 400000,
+        "date": "2026-01-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "indianoil"
+      },
+      "ledger": {
+        "caps": [{ "capId": "iocl-fuel-monthly", "periodKey": "2026-01", "consumed": 150 }]
+      },
+      "expect": {
+        "units": 0,
+        "rupeeValuePaise": 0,
+        "appliedRuleIds": ["iocl-fuel"],
+        "cappedBy": ["iocl-fuel-monthly"]
+      }
+    },
+    {
+      "id": "tnc-example-electronics-1500",
+      "description": "Rs.1,500 of electronics earns 10 Fuel Points at 1 per Rs.150.",
+      "basis": "issuer-terms",
+      "source": "T&C section 3.1 worked example, row '6th Jan Purchasing of Electronics 1,500 -> 10, 1 FP per Rs. 150 Category'",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-01-06",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "an-electronics-store"
+      },
+      "expect": { "units": 10, "rupeeValuePaise": 960, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-example-upi-apparel-3000",
+      "description": "Rs.3,000 of apparel paid by UPI on the RuPay variant earns 20 Fuel Points at the base rate.",
+      "basis": "issuer-terms",
+      "source": "T&C section 3.1 worked example, row '8th Jan Shopping for apparels through UPI (for RuPay Credit Cards) 3,000 -> 20, 1 FP per Rs. 150 Category'",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-01-08",
+        "channel": "online",
+        "paymentMode": "upi-rupay-cc",
+        "mcc": "5651",
+        "category": "apparel",
+        "merchantId": "an-apparel-store"
+      },
+      "instance": { "cardId": "hdfc-indianoil", "network": "rupay" },
+      "expect": { "units": 20, "rupeeValuePaise": 1920, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-example-grocery-after-cap",
+      "description": "Rs.1,000 of groceries earns nothing once the 100 Fuel Point grocery cap is used up.",
+      "basis": "issuer-terms",
+      "source": "T&C section 3.1 worked example, row '10th Jan Grocery purchases 1,000 -> 0, Capping criteria has been met for the month'",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-01-10",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5411",
+        "category": "groceries",
+        "merchantId": "a-supermarket"
+      },
+      "ledger": {
+        "caps": [{ "capId": "grocery-monthly", "periodKey": "2026-01", "consumed": 100 }]
+      },
+      "expect": {
+        "units": 0,
+        "appliedRuleIds": ["grocery"],
+        "cappedBy": ["grocery-monthly"]
+      }
+    },
+    {
+      "id": "tnc-example-bill-payment-after-cap",
+      "description": "Rs.2,000 of bill payment earns nothing once the 100 Fuel Point bill payment cap is used up.",
+      "basis": "issuer-terms",
+      "source": "T&C section 3.1 worked example, row '15th Jan Online Bill Payment 2,000 -> 0, Capping criteria has been met for the month'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-01-15",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4900",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "ledger": {
+        "caps": [{ "capId": "bill-payments-monthly", "periodKey": "2026-01", "consumed": 100 }]
+      },
+      "expect": {
+        "units": 0,
+        "appliedRuleIds": ["bill-payments"],
+        "cappedBy": ["bill-payments-monthly"]
+      }
+    },
+    {
+      "id": "tnc-example-upi-restaurant-5250",
+      "description": "Rs.5,250 at a restaurant paid by UPI earns 35 Fuel Points, the part block being forfeited.",
+      "basis": "issuer-terms",
+      "source": "T&C section 3.1 worked example, row '17th Jan UPI transaction in restaurant 5,250 -> 35, Valid UPI transactions will be eligible for Fuel Points'",
+      "transaction": {
+        "amountPaise": 525000,
+        "date": "2026-01-17",
+        "channel": "offline",
+        "paymentMode": "upi-rupay-cc",
+        "mcc": "5812",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "instance": { "cardId": "hdfc-indianoil", "network": "rupay" },
+      "expect": { "units": 35, "rupeeValuePaise": 3360, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-non-indianoil-fuel-earns-nothing",
+      "description": "Rs.2,000 of fuel at a station that is not IndianOil earns no Fuel Points, but still saves the 1% surcharge and its GST.",
+      "basis": "issuer-terms",
+      "source": "T&C Table 1.1, inclusions 'All IOCL fuel pumps & outlets basis TIDs / MIDs shared by IndianOil' and section 2.4 excluding fuel from the base category; product page: '1% Fuel Surcharge waiver at all Indian fuel stations (min Rs.400/transaction, max Rs.250/cycle)'; KFS Version 4.5 gives the Rs.5,000 transaction ceiling",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-01-18",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "another-fuel-brand"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2360,
+        "netValuePaise": 2360,
+        "exclusionIds": ["non-indianoil-fuel"]
+      }
+    },
+    {
+      "id": "tnc-below-one-block-earns-nothing",
+      "description": "Rs.149 earns nothing, since the base rate awards one Fuel Point per completed Rs.150.",
+      "basis": "issuer-terms",
+      "source": "T&C Table 1.1: '1 Fuel Point for every Rs.150 spent', minimum requirement 'Min Transaction of INR 150'",
+      "transaction": {
+        "amountPaise": 14900,
+        "date": "2026-01-19",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5812",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 0, "rupeeValuePaise": 0, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-rent-earns-nothing-and-costs-a-fee",
+      "description": "Rs.15,000 of rent earns no Fuel Points and costs Rs.177 in fee plus GST.",
+      "basis": "issuer-terms",
+      "source": "T&C section 2.1 exclusion list; IndianOil fees page: '1% fee on rental transactions, capped at Rs.3,000 per transaction ... effective from August 1, 2024', superseded by KFS Version 4.5 section j which caps the fee at Rs.4,999 from 1 July 2025",
+      "transaction": {
+        "amountPaise": 1500000,
+        "date": "2026-01-20",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6513",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -17700,
+        "netValuePaise": -17700,
+        "exclusionIds": ["rent"]
+      }
+    },
+    {
+      "id": "kfs-international-markup",
+      "description": "Rs.10,000 spent abroad earns 66 Fuel Points worth Rs.63.36 and costs Rs.413 in markup and GST.",
+      "basis": "issuer-terms",
+      "source": "IndianOil HDFC Bank Credit Card fees page: 'The markup fee on cross-currency transactions ... is 3.5% of the transaction amount'; KFS Version 4.5 foreign currency column",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-01-21",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "mcc": "5732",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 66,
+        "rupeeValuePaise": 6336,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -34964
+      }
+    }
+  ]
+}

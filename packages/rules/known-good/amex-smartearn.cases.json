@@ -1,0 +1,305 @@
+{
+  "cardId": "amex-smartearn",
+  "effectiveFrom": "2024-08-28",
+  "cases": [
+    {
+      "id": "base-earn-per-50",
+      "description": "Rs.5,000 at a non-partner merchant earns 100 points, one for each completed Rs.50.",
+      "basis": "issuer-terms",
+      "source": "Amex SmartEarn product page: 'Earn 1 Membership Rewards Point for every Rs. 50 spent except for spends on Fuel, Insurance, Utilites, Cash Transactions and EMI conversion at Point of Sale'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-05-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 3300,
+        "netValuePaise": 3300,
+        "appliedRuleIds": ["base"]
+      }
+    },
+    {
+      "id": "part-block-earns-nothing-extra",
+      "description": "Rs.5,049 still earns 100 points, because the last Rs.49 does not complete a block.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 504900,
+        "date": "2026-05-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 100 }
+    },
+    {
+      "id": "tenx-worked-example-250",
+      "description": "Amex's own worked example: Rs.250 at a 10X partner pays 5 regular points and 45 additional, so 50 in total.",
+      "basis": "issuer-terms",
+      "source": "Amex SmartEarn product page footnote 2: 'an eligible spend of Rs. 250 will get the Cardmember 5 regular Membership Rewards points and 45 additional Membership Rewards points'",
+      "transaction": {
+        "amountPaise": 25000,
+        "date": "2026-05-12",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-general",
+        "merchantId": "uber"
+      },
+      "expect": {
+        "units": 50,
+        "rupeeValuePaise": 1650,
+        "appliedRuleIds": ["tenx-partners"]
+      }
+    },
+    {
+      "id": "fivex-worked-example-250",
+      "description": "Amex's own worked example: Rs.250 at Amazon pays 5 regular points and 20 additional, so 25 in total.",
+      "basis": "issuer-terms",
+      "source": "Amex SmartEarn product page footnote 2: 'an eligible spend of Rs. 250 will get the Cardmember 5 regular Membership Rewards points and 20 additional Membership Rewards points'",
+      "transaction": {
+        "amountPaise": 25000,
+        "date": "2026-05-12",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "ecommerce",
+        "merchantId": "amazon"
+      },
+      "expect": {
+        "units": 25,
+        "rupeeValuePaise": 825,
+        "appliedRuleIds": ["fivex-amazon"]
+      }
+    },
+    {
+      "id": "tenx-single-block",
+      "description": "Amex's smallest worked example: Rs.50 at a 10X merchant pays 10 points.",
+      "basis": "issuer-terms",
+      "source": "Amex SmartEarn product page footnote 2: 'for a spend of Rs. 50 on an eligible merchant the Cardmember will get 10 Membership Rewards points (if merchant is under 10X category)'",
+      "transaction": {
+        "amountPaise": 5000,
+        "date": "2026-05-12",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "dining",
+        "merchantId": "zomato"
+      },
+      "expect": { "units": 10, "appliedRuleIds": ["tenx-zomato-easemytrip"] }
+    },
+    {
+      "id": "zomato-2500-reaches-the-monthly-maximum",
+      "description": "Rs.2,500 at Zomato in a month pays exactly 500 points, the stated monthly maximum for that bucket.",
+      "basis": "issuer-terms",
+      "source": "Amex SmartEarn product page: 'On Spending INR 2500 in a month on our 10X Partner (Zomato), you will earn 500 Membership Rewards points'",
+      "transaction": {
+        "amountPaise": 250000,
+        "date": "2026-05-20",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "dining",
+        "merchantId": "zomato"
+      },
+      "ledger": {
+        "caps": [
+          { "capId": "tenx-zomato-easemytrip-monthly", "periodKey": "2026-05", "consumed": 0 }
+        ]
+      },
+      "expect": {
+        "units": 500,
+        "rupeeValuePaise": 16500,
+        "cappedBy": [],
+        "appliedRuleIds": ["tenx-zomato-easemytrip"]
+      }
+    },
+    {
+      "id": "amazon-2500-reaches-its-own-250-point-maximum",
+      "description": "Rs.2,500 at Amazon pays 250 points, and the Amazon cap is counted separately from the 10X buckets.",
+      "basis": "issuer-terms",
+      "source": "Amex SmartEarn product page: 'On Spending INR 2500 in a month on our 5X Partner (Amazon), you will earn 250 Membership Rewards points'; footnote 2 caps Amazon at 250 points per month",
+      "transaction": {
+        "amountPaise": 250000,
+        "date": "2026-05-20",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "ecommerce",
+        "merchantId": "amazon"
+      },
+      "ledger": {
+        "caps": [
+          { "capId": "fivex-amazon-monthly", "periodKey": "2026-05", "consumed": 0 },
+          { "capId": "tenx-zomato-easemytrip-monthly", "periodKey": "2026-05", "consumed": 500 }
+        ]
+      },
+      "expect": {
+        "units": 250,
+        "rupeeValuePaise": 8250,
+        "cappedBy": [],
+        "appliedRuleIds": ["fivex-amazon"]
+      }
+    },
+    {
+      "id": "spend-past-the-zomato-cap-drops-to-base",
+      "description": "With the Zomato bucket already at 500 points, a further Rs.1,000 at Zomato earns only the base 20 points.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-05-25",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "dining",
+        "merchantId": "zomato"
+      },
+      "ledger": {
+        "caps": [
+          { "capId": "tenx-zomato-easemytrip-monthly", "periodKey": "2026-05", "consumed": 500 }
+        ]
+      },
+      "expect": {
+        "units": 20,
+        "rupeeValuePaise": 660,
+        "cappedBy": ["tenx-zomato-easemytrip-monthly"],
+        "appliedRuleIds": ["tenx-zomato-easemytrip", "base"]
+      }
+    },
+    {
+      "id": "utilities-earn-nothing",
+      "description": "A utility bill earns no points at all on this card.",
+      "basis": "issuer-terms",
+      "source": "Amex SmartEarn product page footnote 4: 'You will not earn Membership Rewards points on your American Express Card for all your spending on fuel, insurance and utility (electricity, water and gas bills) payments'",
+      "transaction": {
+        "amountPaise": 400000,
+        "date": "2026-05-12",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["utilities"] }
+    },
+    {
+      "id": "annual-fee-neither-earns-nor-counts",
+      "description": "The Rs.495 annual fee earns nothing and does not advance the milestone vouchers.",
+      "basis": "issuer-terms",
+      "source": "SmartEarn gift voucher T&C clause 2: net spending 'doesn't include payment of any fees and charges including but not limited to Annual Fee, Finance Charges, Surcharge, Transaction fee, Overlimit charges, delinquent charges'",
+      "transaction": {
+        "amountPaise": 49500,
+        "date": "2026-05-01",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fees-and-charges",
+        "merchantId": "american-express"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["fees-and-charges"] }
+    },
+    {
+      "id": "fuel-at-hpcl-below-5000",
+      "description": "A Rs.2,000 fill at HPCL earns no points but attracts no convenience fee either.",
+      "basis": "issuer-terms",
+      "source": "American Express Credit Card MITC (31 March 2026), Convenience Fee on Fuel Purchase: '0% for HPCL transaction less than Rs.5,000'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-05-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "hpcl"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": 2360, "netValuePaise": 2360 }
+    },
+    {
+      "id": "fuel-at-hpcl-above-5000-costs-one-percent",
+      "description": "The same fill at Rs.6,000 crosses HPCL's threshold and costs 1% plus GST.",
+      "basis": "issuer-terms",
+      "source": "American Express Credit Card MITC (31 March 2026): '1% fee per transaction is applicable for all HPCL transactions on and above Rs.5,000'",
+      "transaction": {
+        "amountPaise": 600000,
+        "date": "2026-05-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "hpcl"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": -7080, "netValuePaise": -7080 }
+    },
+    {
+      "id": "fuel-at-an-unlisted-pump-costs-two-and-a-half-percent",
+      "description": "A Rs.2,000 fill at a pump that is not HPCL, BPCL or IOCL costs 2.5% plus GST and earns nothing.",
+      "basis": "issuer-terms",
+      "source": "American Express Credit Card MITC (31 March 2026): '2.5% of the transaction value ... will be Charged as Convenience Fee at fuel stations of all other Oil Marketing Companies (except HPCL, BPCL and IOCL)'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-05-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "shell"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": -5900, "netValuePaise": -5900 }
+    },
+    {
+      "id": "milestone-voucher-at-1-20-lakh",
+      "description": "The transaction that takes the Cardmembership year past Rs.1.20 lakh releases the first Rs.500 voucher.",
+      "basis": "issuer-terms",
+      "source": "SmartEarn gift voucher T&C: 'Spend Rs 1.20 Lacs in a Cardmembership year and get a voucher worth Rs 500'; 'A Cardmembership year is defined as 12 months from the date of Card issuance/renewal'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-05-15",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-shop"
+      },
+      "instance": { "cardId": "amex-smartearn", "openedOn": "2025-09-01" },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "voucher-120k",
+            "periodKey": "member:2025-09-01",
+            "spendPaise": 11900000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": { "units": 100, "rupeeValuePaise": 3300, "netValuePaise": 53300 }
+    },
+    {
+      "id": "international-markup",
+      "description": "Rs.10,000 abroad earns 200 points worth Rs.66 and costs Rs.413 in markup and GST.",
+      "basis": "issuer-terms",
+      "source": "American Express Credit Card MITC (31 March 2026): 'Foreign Currency Transactions - Currency Conversion Factor Assessment: 3.50%'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-05-12",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 200,
+        "rupeeValuePaise": 6600,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -34700
+      }
+    },
+    {
+      "id": "best-case-valuation-changes-the-answer",
+      "description": "The same 100 points are worth Rs.58 rather than Rs.33 on the most generous published voucher.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-05-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "valuationId": "voucher-best",
+      "expect": { "units": 100, "rupeeValuePaise": 5800 }
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "cardId": "axis-airtel",
+  "effectiveFrom": "2026-04-12",
+  "cases": [
+    {
+      "id": "tnc-illustration-base-25000",
+      "description": "Rs.25,000 of electronics earns Rs.250 of base cashback at 1%.",
+      "basis": "issuer-terms",
+      "source": "Cashback and Value back T&C effective 12 April 2026, monthly illustration row 1: 'Electronics 25,000, 1% Category [Base cashback], INR 250'",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-05-04",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "electronics",
+        "merchantId": "an-electronics-store"
+      },
+      "expect": { "units": 25000, "rupeeValuePaise": 25000, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-rounds-down-to-whole-rupees",
+      "description": "1% of Rs.1,560 is Rs.15.60 and credits Rs.15, because cashback is rounded down per transaction.",
+      "basis": "issuer-terms",
+      "source": "Cashback and Value back T&C effective 12 April 2026: 'The cashback will be rounded down for each individual transaction. For eg: if for a transaction of Rs. 1560, the customer is eligible for a cashback of 1% i.e., 1560 * 1% = Rs. 15.6 then for that individual transaction Rs. 15 will be credited'",
+      "transaction": {
+        "amountPaise": 156000,
+        "date": "2026-05-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "groceries",
+        "merchantId": "a-grocery-store"
+      },
+      "expect": { "units": 1500, "rupeeValuePaise": 1500, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "gap-airtel-bill-2500-uncapped",
+      "description": "Rs.2,500 of Airtel bills through the Airtel Thanks app computes Rs.625 here at the bare 25% rate. Axis credits Rs.500, because the category is capped at twice the base cashback earned in the same statement month and the schema cannot express a cap derived from another rule. This case exists to pin the rate and to fail the moment the derived cap becomes expressible.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 250000,
+        "date": "2026-05-06",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "telecom",
+        "merchantId": "airtel-thanks"
+      },
+      "expect": { "units": 62500, "appliedRuleIds": ["airtel-bills-via-thanks"] }
+    },
+    {
+      "id": "gap-airtel-utility-4000-uncapped",
+      "description": "Rs.4,000 of utility bills through the Airtel Thanks app computes Rs.400 here at the bare 10% rate. Axis credits Rs.250 in its own illustration, capped at one times the base cashback earned in the same statement month.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 400000,
+        "date": "2026-05-07",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "airtel-thanks"
+      },
+      "expect": { "units": 40000, "appliedRuleIds": ["airtel-utilities-via-thanks"] }
+    },
+    {
+      "id": "tnc-utility-outside-airtel-thanks-earns-nothing",
+      "description": "The same Rs.4,000 utility bill paid anywhere other than the Airtel Thanks app earns nothing at all.",
+      "basis": "issuer-terms",
+      "source": "Cashback and Value back T&C effective 12 April 2026, excluded categories row 9: 'Utility and Telecom Spends not done on Airtel Thanks App ... utility transactions done outside the Airtel Thanks App will not earn cashback'",
+      "transaction": {
+        "amountPaise": 400000,
+        "date": "2026-05-08",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "a-utility-biller"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": ["utilities-and-telecom-outside-airtel-thanks"]
+      }
+    },
+    {
+      "id": "tnc-value-back-zomato-2000",
+      "description": "Rs.2,000 at Zomato earns no card cashback and Rs.200 of value back into the Zomato wallet, exactly the monthly ceiling.",
+      "basis": "issuer-terms",
+      "source": "Revision effective 12-April-2026, monthly illustration: 'Zomato 2,000, 10% category [Preferred partner], 200' and 'no Axis Bank cashback is applicable for this category'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-05-09",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "dining",
+        "merchantId": "zomato"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 20000,
+        "netValuePaise": 20000,
+        "exclusionIds": ["preferred-partner-value-back"]
+      }
+    },
+    {
+      "id": "tnc-value-back-district-movies-2000",
+      "description": "Rs.2,000 at District Movies earns Rs.200 of value back and no card cashback.",
+      "basis": "issuer-terms",
+      "source": "Revision effective 12-April-2026, monthly illustration: 'District Movies 2,000, 10% category [Preferred partner], 200'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-05-10",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "movies",
+        "merchantId": "district-movies"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 20000,
+        "netValuePaise": 20000,
+        "exclusionIds": ["preferred-partner-value-back"]
+      }
+    },
+    {
+      "id": "tnc-value-back-blinkit-below-minimum-order",
+      "description": "A Rs.400 Blinkit order is below the Rs.499 minimum order value, so no value back is earned.",
+      "basis": "issuer-terms",
+      "source": "Cashback and Value back T&C effective 12 April 2026: 'Minimum Order Value applicable of INR 499 for transaction made on Zomato & Blinkit'",
+      "transaction": {
+        "amountPaise": 40000,
+        "date": "2026-05-11",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "groceries",
+        "merchantId": "blinkit"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": 0, "netValuePaise": 0 }
+    },
+    {
+      "id": "tnc-emi-earns-nothing",
+      "description": "A Rs.10,000 purchase converted to EMI earns nothing.",
+      "basis": "issuer-terms",
+      "source": "Cashback and Value back T&C effective 12 April 2026: 'Cashback shall not be eligible on EMI transactions, Purchase converted to EMI post facto, Payment of outstanding balance, fees and other charges'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-05-12",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "emi",
+        "merchantId": "an-electronics-store"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["emi"] }
+    },
+    {
+      "id": "mitc-fuel-surcharge-waiver-without-gst",
+      "description": "A Rs.2,000 fuel purchase earns no cashback and saves Rs.20 of surcharge, with no GST refunded on it.",
+      "basis": "issuer-terms",
+      "source": "Airtel Axis Bank Credit Card product page: '1% fuel surcharge waiver ... Valid on transactions between Rs.400 to Rs.4000; Maximum benefit up to Rs.500 per statement. GST charged on fuel surcharge won't be refundable. No cashback is earned on fuel transactions.'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-05-13",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2000,
+        "netValuePaise": 2000,
+        "exclusionIds": ["fuel"]
+      }
+    },
+    {
+      "id": "mitc-international-markup",
+      "description": "Rs.10,000 spent abroad earns Rs.100 of cashback and costs Rs.413 in markup and GST, a net loss.",
+      "basis": "issuer-terms",
+      "source": "Axis Bank Credit Cards MITC, Foreign Currency Transaction Fee: '3.50% of the transaction value for all other cards'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-05-14",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 10000,
+        "rupeeValuePaise": 10000,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -31300
+      }
+    }
+  ]
+}

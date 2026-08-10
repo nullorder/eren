@@ -1,0 +1,228 @@
+{
+  "cardId": "amex-platinum-charge",
+  "effectiveFrom": "2026-08-10",
+  "cases": [
+    {
+      "id": "base-earn-per-40",
+      "description": "Rs.5,000 of dining earns 125 points, one for each completed Rs.40 rather than each Rs.50.",
+      "basis": "issuer-terms",
+      "source": "Amex Platinum Card product page, Rewards section: 'Also earn 1 Membership Reward points for every INR 40 spent with your Card'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": {
+        "units": 125,
+        "rupeeValuePaise": 4125,
+        "netValuePaise": 4125,
+        "appliedRuleIds": ["base"]
+      }
+    },
+    {
+      "id": "part-block-earns-nothing-extra",
+      "description": "Rs.5,039 still earns 125 points, because the last Rs.39 does not complete a Rs.40 block.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 503900,
+        "date": "2026-08-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 125 }
+    },
+    {
+      "id": "fuel-still-earns-at-a-reduced-rate",
+      "description": "A Rs.2,000 fill at HPCL earns 20 points at the Rs.100 fuel block, and attracts no convenience fee.",
+      "basis": "issuer-terms",
+      "source": "Amex Membership Rewards benefits page: 'For The American Express Platinum Card ... With effect from 1st March 2015, you will earn 1 Membership Rewards Point for every Rs. 100 spent on Fuel'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "hpcl"
+      },
+      "expect": {
+        "units": 20,
+        "rupeeValuePaise": 660,
+        "adjustmentNetPaise": 2360,
+        "netValuePaise": 3020,
+        "appliedRuleIds": ["fuel"]
+      }
+    },
+    {
+      "id": "fuel-at-an-unlisted-pump-costs-two-and-a-half-percent",
+      "description": "The same fill at a pump that is not HPCL, BPCL or IOCL still earns 20 points but costs 2.5% plus GST.",
+      "basis": "issuer-terms",
+      "source": "American Express Charge Card MITC (31 March 2026): '2.5% of the transaction value subject to a minimum of Rs.10 + applicable taxes, will be charged as Convenience Fee at fuel stations of all other Oil Marketing Companies (except HPCL, BPCL and IOCL)'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "shell"
+      },
+      "expect": {
+        "units": 20,
+        "adjustmentNetPaise": -5900,
+        "netValuePaise": -5240
+      }
+    },
+    {
+      "id": "utilities-earn-nothing",
+      "description": "A Rs.4,000 electricity bill earns no points, unlike on the Gold Card.",
+      "basis": "issuer-terms",
+      "source": "Amex Membership Rewards benefits page: 'For The American Express Platinum Card ... you will not earn any Membership Rewards Points on all your spending on insurance and utility (electricity, water and gas bills) payments'",
+      "transaction": {
+        "amountPaise": 400000,
+        "date": "2026-08-12",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["utilities"] }
+    },
+    {
+      "id": "insurance-earns-nothing",
+      "description": "An insurance premium earns no points.",
+      "basis": "issuer-terms",
+      "source": "Amex Membership Rewards benefits page, Platinum Card paragraph, effective 1 March 2015",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-08-12",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "insurance",
+        "merchantId": "an-insurer"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["insurance"] }
+    },
+    {
+      "id": "overseas-3x-does-not-cover-the-markup",
+      "description": "Rs.10,000 abroad earns 750 points worth Rs.247.50, against Rs.413 of markup and GST, so the transaction still loses Rs.165.50.",
+      "basis": "issuer-terms",
+      "source": "Amex Platinum Card product page: 'Get 3X Membership Reward points on everything, every time you spend abroad'; Charge Card MITC (31 March 2026): 'Currency Conversion Factor Assessment - 3.50%'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-12",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "travel-hotel",
+        "merchantId": "an-overseas-hotel"
+      },
+      "expect": {
+        "units": 750,
+        "rupeeValuePaise": 24750,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -16550,
+        "appliedRuleIds": ["overseas"]
+      }
+    },
+    {
+      "id": "overseas-3x-only-breaks-even-at-the-best-valuation",
+      "description": "The same purchase turns positive only if the points are valued at the most generous published redemption rate, and then by just Rs.22. Which side of zero this card lands on abroad is decided entirely by the unresolved point valuation.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-12",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "travel-hotel",
+        "merchantId": "an-overseas-hotel"
+      },
+      "valuationId": "voucher-best",
+      "expect": { "units": 750, "rupeeValuePaise": 43500, "netValuePaise": 2200 }
+    },
+    {
+      "id": "cash-advance-earns-nothing",
+      "description": "A cash advance earns no points. This exclusion is inferred from Amex's other India products, not read from the Platinum Card's own terms.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-12",
+        "channel": "atm",
+        "paymentMode": "card-swipe",
+        "category": "cash-advance",
+        "merchantId": "an-atm"
+      },
+      "expect": { "units": 0, "exclusionIds": ["cash-advance"] }
+    },
+    {
+      "id": "renewal-benefit-at-20-lakh",
+      "description": "The transaction that takes the membership year past Rs.20 lakh releases the renewal voucher, modelled at its Rs.35,000 ceiling.",
+      "basis": "issuer-terms",
+      "source": "Amex Platinum Card product page: 'On spends on INR 20 Lakhs in membership year and payment of renewal fee, get vouchers upto INR 35,000 as renewal benefit on the product'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-15",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-shop"
+      },
+      "instance": { "cardId": "amex-platinum-charge", "openedOn": "2025-09-01" },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "renewal-benefit-20-lakh",
+            "periodKey": "member:2025-09-01",
+            "spendPaise": 199900000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": { "units": 125, "rupeeValuePaise": 4125, "netValuePaise": 3504125 }
+    },
+    {
+      "id": "renewal-benefit-is-once-a-year",
+      "description": "A cardmember who has already taken the renewal voucher this membership year does not get it again.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-15",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-shop"
+      },
+      "instance": { "cardId": "amex-platinum-charge", "openedOn": "2025-09-01" },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "renewal-benefit-20-lakh",
+            "periodKey": "member:2025-09-01",
+            "spendPaise": 199900000,
+            "timesAwarded": 1
+          }
+        ]
+      },
+      "expect": { "units": 125, "netValuePaise": 4125 }
+    },
+    {
+      "id": "best-case-valuation-changes-the-answer",
+      "description": "The same 125 points are worth Rs.72.50 rather than Rs.41.25 on the most generous published voucher.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "valuationId": "voucher-best",
+      "expect": { "units": 125, "rupeeValuePaise": 7250 }
+    }
+  ]
+}

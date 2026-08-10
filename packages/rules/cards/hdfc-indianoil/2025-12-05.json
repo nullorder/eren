@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "cardId": "hdfc-indianoil",
+  "issuer": "HDFC Bank",
+  "productName": "IndianOil HDFC Bank Credit Card",
+  "networks": [
+    "visa",
+    "rupay"
+  ],
+  "status": "active",
+  "effectiveFrom": "2025-12-05",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/indian-oil-hdfc-bank-credit-card/T-and-C-Indian-Oil-Credit-Card.pdf",
+        "title": "Terms & Conditions - Indian Oil HDFC Bank Credit Card (carries no publication date on its face; PDF authored 05 December 2025)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+        "title": "IndianOil HDFC Bank Credit Card product page, card benefits and features",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+        "title": "Part I Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, Version 4.5, updated 05 August 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card/fees-and-charges",
+        "title": "IndianOil HDFC Bank Credit Card Fees & Charges",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "verifiedBy": "eren card-modelling pass, 2026-08-10",
+    "notes": "Rates, caps and the Fuel Point conversion read from HDFC's Indian Oil T&C and reproduced against the worked example it publishes; fees, the fuel surcharge waiver and the 3.5% foreign-currency markup from the KFS/MITC Version 4.5 (05 August 2026) and the card's fees page. Not confirmed against a real statement. HDFC's change mailer for 15 May 2026, which moved most of its cards from Rs.150 to Rs.200 blocks, explicitly excludes IOCL, so 1 Fuel Point per Rs.150 is current.",
+    "openQuestions": [
+      "The T&C contradicts itself about grocery. Table 1.1 grants 5% Fuel Points on MCCs 5411, 5499, 5921 and 5462, and the worked example duly awards 100 Fuel Points on a Rs.2,000 grocery purchase. Section 2.1 then lists Supermarkets (5411), Vending Machine - Miscellaneous foods (5499), Package Stores, beer, wine, liquor (5921) and Bakeries (5462) among the transactions that accrue no Reward Points at all. Every one of the four grocery MCCs appears on both lists. The grocery rule follows Table 1.1 and the worked example, and will overstate the card by the whole 5% if the exclusion list is the operative one.",
+      "The T&C PDF carries no publication or revision date anywhere on its face, so there is no way to tell which of its clauses are current. effectiveFrom is set to the date the PDF file was authored, 05 December 2025, which is the only date associated with the document.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 50000,
+    "annualPaise": 50000,
+    "annualFeeWaiverSpendPaise": 5000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "Fuel Point",
+    "displayName": "Fuel Points",
+    "valuations": [
+      {
+        "id": "free-fuel",
+        "label": "Free fuel at IndianOil outlets via XTRAREWARDS",
+        "paisePerUnit": 96,
+        "basis": "contractual",
+        "note": "T&C: '1 Fuel Point (FP) = 3 XTRAREWARD points (XRP)' and '1 XRP = Rs. 0.32', so 1 FP = Rs. 0.96. HDFC gives the worked figure itself: 500 Fuel Points buys Rs.480 of fuel. A minimum of 500 Fuel Points and multiples of 500 must be converted, and the conversion takes 3-4 working days."
+      },
+      {
+        "id": "statement-credit",
+        "label": "CashBack against the statement",
+        "paisePerUnit": 20,
+        "basis": "contractual",
+        "note": "T&C: '1 Fuel Point = Rs.0.2' against the statement balance. A balance of 12,500 Fuel Points is required and a Rs.50 redemption fee applies from 1 August 2024. This is roughly a fifth of what the same point is worth as free fuel."
+      },
+      {
+        "id": "airmiles",
+        "label": "Conversion to airmiles",
+        "paisePerUnit": 25,
+        "basis": "contractual",
+        "note": "T&C redemption table: 1 Fuel Point = 0.25 for airmiles."
+      },
+      {
+        "id": "smartbuy",
+        "label": "SmartBuy flights, hotels and product catalogue",
+        "paisePerUnit": 20,
+        "basis": "assumed",
+        "note": "T&C redemption table gives 'Upto Rs. 0.2' for the product catalogue and 0.2 for Unified SmartBuy flights and hotels, so 0.2 is a ceiling for the catalogue. Points cover at most 50% of a booking and 70% of a voucher, and catalogue redemption carries a Rs.99 plus tax handling charge."
+      }
+    ],
+    "defaultValuationId": "free-fuel"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1 Fuel Point for every Rs.150 on other categories, including UPI",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "iocl-fuel",
+      "label": "5% Fuel Points on fuel at IndianOil pumps and outlets",
+      "when": {
+        "merchants": {
+          "include": [
+            "indianoil"
+          ]
+        },
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "paymentModes": [
+          "card-swipe",
+          "card-tap"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "iocl-fuel-monthly"
+      ]
+    },
+    {
+      "id": "grocery",
+      "label": "5% Fuel Points on groceries, capped at 100 Fuel Points a month",
+      "when": {
+        "mcc": {
+          "include": [
+            "5411",
+            "5462",
+            "5499",
+            "5921"
+          ]
+        },
+        "amountPaise": {
+          "min": 15000
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "grocery-monthly"
+      ]
+    },
+    {
+      "id": "bill-payments",
+      "label": "5% Fuel Points on utility and telecom bill payments, capped at 100 Fuel Points a month",
+      "when": {
+        "mcc": {
+          "include": [
+            "4812",
+            "4814",
+            "4900"
+          ]
+        },
+        "amountPaise": {
+          "min": 15000
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "bill-payments-monthly"
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "iocl-fuel-monthly",
+      "label": "IndianOil fuel capped at 150 Fuel Points a month after the first six months",
+      "basis": "reward-units",
+      "limitUnits": 150,
+      "period": "calendar-month",
+      "appliesTo": [
+        "iocl-fuel"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "grocery-monthly",
+      "label": "Grocery capped at 100 Fuel Points a month",
+      "basis": "reward-units",
+      "limitUnits": 100,
+      "period": "calendar-month",
+      "appliesTo": [
+        "grocery"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "bill-payments-monthly",
+      "label": "Bill payments capped at 100 Fuel Points a month, separately from grocery",
+      "basis": "reward-units",
+      "limitUnits": 100,
+      "period": "calendar-month",
+      "appliesTo": [
+        "bill-payments"
+      ],
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "non-indianoil-fuel",
+      "label": "Fuel bought anywhere but an IndianOil outlet earns no Fuel Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "exclude": [
+            "indianoil"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C Table 1.1 restricts the 5% to IndianOil pumps and outlets identified by TIDs and MIDs shared by IndianOil, and section 2.4 excludes fuel from the 1 Fuel Point per Rs.150 category. The 1% fuel surcharge waiver still applies at any Indian fuel station and is modelled as an adjustment."
+    },
+    {
+      "id": "rent",
+      "label": "Rent payments earn no Fuel Points",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "government",
+      "label": "Government and tax payments earn no Fuel Points",
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C section 2.1 lists both 'Government related transactions' and 'TAX'."
+    },
+    {
+      "id": "jewellery",
+      "label": "Jewellery earns no Fuel Points",
+      "when": {
+        "categories": {
+          "include": [
+            "jewellery"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance earns no Fuel Points",
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C section 2.1. Insurance is excluded here even though it shares MCCs with nothing else on the accelerated list."
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no Fuel Points",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "prepaid-and-gift-loads",
+      "label": "Prepaid, gift card and voucher loads earn no Fuel Points",
+      "when": {
+        "mcc": {
+          "include": [
+            "6540"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "MCC 6540 is HDFC's stated wallet and prepaid load code across its cards."
+    },
+    {
+      "id": "emi",
+      "label": "EMI transactions earn no Fuel Points",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C section 2.1: 'EMI (all type)'."
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances earn no Fuel Points",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Card fees and charges earn no Fuel Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 500000,
+      "periodCap": {
+        "limitPaise": 25000,
+        "period": "statement-cycle"
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "rent-fee",
+      "label": "1% fee on rent payments",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "perTxnCapPaise": 499900,
+      "gstApplicable": true
+    },
+    {
+      "id": "large-fuel-fee",
+      "label": "1% fee on fuel transactions above Rs.15,000",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 1500001,
+      "perTxnCapPaise": 499900,
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "A Fuel Point is not a rupee. HDFC states the conversion itself: 1 Fuel Point = 3 XTRAREWARD points, 1 XRP = Rs.0.32, so 1 Fuel Point = Rs.0.96 of free fuel, and '5%' at an IndianOil pump is 5 Fuel Points per Rs.100, i.e. about 4.8% back. Redeemed against the statement instead, the same point is worth Rs.0.20 and the headline 5% is worth 1%. The default valuation is free fuel; callers wanting the cash figure should pass the statement-credit valuation.",
+    "CAP GAP: the IndianOil fuel cap is 250 Fuel Points a month for the first six months from card issuance and 150 a month thereafter. The schema has no way to express a cap that changes with the age of the card instance, so the standing 150 is modelled. A card in its first six months is understated by up to 100 Fuel Points, about Rs.96, a month.",
+    "The grocery and bill payment caps are separate: HDFC's worked example awards 100 Fuel Points on grocery and 100 more on a bill payment in the same month, then nothing on further spend in either.",
+    "Grocery and bill payments each require a minimum transaction of Rs.150; the accelerated rules carry that as an amount condition. The base rate needs no separate minimum because only completed Rs.150 blocks earn.",
+    "The 5% at IndianOil requires a swipe on an IOCL authorised POS terminal: 'Fuel points will be accrued on fuel and related products only through card swipe done on IOCL authorised POS machines', and the product page adds that the accelerated rate is for non-UPI transactions only. The rule therefore requires a swipe or tap. UPI spend still earns the base 1 Fuel Point per Rs.150, which HDFC's worked example confirms.",
+    "Caps are stated as calendar-month, matching the T&C: points are posted on a calendar month basis, in the first week of the following month.",
+    "NOT MODELLED: the Rs.250 activation voucher for transacting within 37 days of issuance, being one-off rather than per-transaction.",
+    "NOT MODELLED: the utility fee and the education fee from the KFS. Both are levied on a calendar month's aggregate or on transactions that nothing in the payload distinguishes.",
+    "NOT MODELLED: redemption-side limits. Free fuel needs a minimum of 500 Fuel Points in multiples of 500, statement credit needs 12,500 Fuel Points and carries a Rs.50 fee, catalogue redemption carries Rs.99 plus tax, redemption is capped at 50,000 points a calendar month, and points expire after two years."
+  ]
+}

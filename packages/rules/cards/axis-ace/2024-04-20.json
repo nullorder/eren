@@ -3,7 +3,9 @@
   "cardId": "axis-ace",
   "issuer": "Axis Bank",
   "productName": "ACE Credit Card",
-  "networks": ["visa"],
+  "networks": [
+    "visa"
+  ],
   "status": "active",
   "effectiveFrom": "2024-04-20",
   "effectiveTo": null,
@@ -58,25 +60,55 @@
       "when": {},
       "stacking": "replace",
       "priority": 0,
-      "earn": { "kind": "rate", "rateBps": 150, "rounding": "nearest-rupee" }
+      "earn": {
+        "kind": "rate",
+        "rateBps": 150,
+        "rounding": "nearest-rupee"
+      }
     },
     {
       "id": "food-and-cabs",
       "label": "4% cashback on Swiggy, Zomato and Ola",
-      "when": { "merchants": { "include": ["swiggy", "zomato", "ola"] } },
+      "when": {
+        "merchants": {
+          "include": [
+            "swiggy",
+            "zomato",
+            "ola"
+          ]
+        }
+      },
       "stacking": "replace",
       "priority": 10,
-      "earn": { "kind": "rate", "rateBps": 400, "rounding": "nearest-rupee" },
-      "capIds": ["accelerated-cap"]
+      "earn": {
+        "kind": "rate",
+        "rateBps": 400,
+        "rounding": "nearest-rupee"
+      },
+      "capIds": [
+        "accelerated-cap"
+      ]
     },
     {
       "id": "bills-via-google-pay",
       "label": "5% cashback on bill payments and recharges through Google Pay",
-      "when": { "merchants": { "include": ["google-pay"] } },
+      "when": {
+        "merchants": {
+          "include": [
+            "google-pay"
+          ]
+        }
+      },
       "stacking": "replace",
       "priority": 20,
-      "earn": { "kind": "rate", "rateBps": 500, "rounding": "nearest-rupee" },
-      "capIds": ["accelerated-cap"]
+      "earn": {
+        "kind": "rate",
+        "rateBps": 500,
+        "rounding": "nearest-rupee"
+      },
+      "capIds": [
+        "accelerated-cap"
+      ]
     }
   ],
   "caps": [
@@ -86,7 +118,10 @@
       "basis": "reward-units",
       "limitUnits": 50000,
       "period": "statement-cycle",
-      "appliesTo": ["bills-via-google-pay", "food-and-cabs"],
+      "appliesTo": [
+        "bills-via-google-pay",
+        "food-and-cabs"
+      ],
       "overflow": "no-earn"
     }
   ],
@@ -96,79 +131,193 @@
       "id": "utilities-outside-google-pay",
       "label": "Utility spends on any platform other than Google Pay earn no cashback",
       "when": {
-        "mcc": { "include": ["4814", "4816", "4899", "4900"] },
-        "merchants": { "exclude": ["google-pay"] }
+        "mcc": {
+          "include": [
+            "4814",
+            "4816",
+            "4899",
+            "4900"
+          ]
+        },
+        "merchants": {
+          "exclude": [
+            "google-pay"
+          ]
+        }
       },
-      "effects": ["no-earn"],
+      "effects": [
+        "no-earn"
+      ],
       "note": "Effective 20 April 2024. The same utility bill earns 5% through Google Pay and nothing anywhere else, so the platform matters more than the merchant."
     },
     {
       "id": "fuel",
       "label": "Fuel earns no cashback",
-      "when": { "mcc": { "include": ["5541", "5542", "5983"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "mcc": {
+          "include": [
+            "5541",
+            "5542",
+            "5983"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
     },
     {
       "id": "jewellery",
       "label": "Clock, jewellery, watch and silverware stores earn no cashback",
-      "when": { "mcc": { "include": ["5944"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "mcc": {
+          "include": [
+            "5944"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "insurance",
       "label": "Insurance services earn no cashback",
-      "when": { "mcc": { "include": ["5960", "6300", "6381"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "mcc": {
+          "include": [
+            "5960",
+            "6300",
+            "6381"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "cash-withdrawal",
       "label": "Financial institutions and cash withdrawals earn no cashback",
-      "when": { "mcc": { "include": ["6011", "6012", "6051"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "mcc": {
+          "include": [
+            "6011",
+            "6012",
+            "6051"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "rent",
       "label": "Rental payments earn no cashback",
-      "when": { "mcc": { "include": ["6513"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "mcc": {
+          "include": [
+            "6513"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "wallet-load",
       "label": "Wallet load transactions earn no cashback",
-      "when": { "mcc": { "include": ["6540"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "mcc": {
+          "include": [
+            "6540"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "education",
       "label": "Educational services earn no cashback",
-      "when": { "mcc": { "include": ["8211", "8241", "8244", "8249", "8299"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "mcc": {
+          "include": [
+            "8211",
+            "8241",
+            "8244",
+            "8249",
+            "8299"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "government",
       "label": "Government services earn no cashback",
-      "when": { "mcc": { "include": ["9222", "9311", "9399", "9402"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "mcc": {
+          "include": [
+            "9222",
+            "9311",
+            "9399",
+            "9402"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "rent-by-category",
       "label": "Rent earns no cashback",
-      "when": { "categories": { "include": ["rent"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "emi",
       "label": "EMI transactions earn no cashback",
-      "when": { "categories": { "include": ["emi"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "Includes purchases converted to EMI after the fact, where the cashback is reversed in the same billing cycle."
     },
     {
       "id": "fees-and-charges",
       "label": "Payment of outstanding balances, card fees and other charges earn no cashback",
-      "when": { "categories": { "include": ["fees-and-charges"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     }
   ],
   "adjustments": [
@@ -176,12 +325,24 @@
       "id": "fuel-surcharge-waiver",
       "label": "1% fuel surcharge waiver",
       "direction": "saving",
-      "when": { "categories": { "include": ["fuel"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "minTxnPaise": 40000,
       "maxTxnPaise": 400000,
-      "periodCap": { "limitPaise": 50000, "period": "calendar-month" },
-      "gstApplicable": true
+      "periodCap": {
+        "limitPaise": 50000,
+        "period": "calendar-month"
+      },
+      "gstApplicable": false
     }
   ],
   "notes": [
@@ -189,6 +350,7 @@
     "Cashback is rounded to the nearest whole rupee per transaction, which Axis states explicitly with two examples: 1.5% of Rs.1,150 is Rs.17.25 and credits Rs.17, while 1.5% of Rs.1,250 is Rs.18.75 and credits Rs.19. This is the only card in the set that rounds to rupees rather than paise.",
     "Utilities are the sharpest platform dependency in the set. The same electricity bill earns 5% through Google Pay and nothing at all anywhere else, because MCCs 4814, 4816, 4899 and 4900 are excluded off-platform.",
     "The base rate was cut from 2% to 1.5% on 20 April 2024. Any snapshot older than that overstates the card by a quarter on every ordinary purchase.",
-    "Accelerated cashback is calculated on merchant IDs shared by the partners, so Axis disclaims liability where a transaction at one of those merchants does not register. That uncertainty is not expressible in the rules."
+    "Accelerated cashback is calculated on merchant IDs shared by the partners, so Axis disclaims liability where a transaction at one of those merchants does not register. That uncertainty is not expressible in the rules.",
+    "The GST charged on the fuel surcharge is not waived. Axis states that taxes levied on fuel surcharge will not be waived and must be borne by the cardholder, so only the 1% surcharge itself is saved."
   ]
 }

@@ -1,0 +1,269 @@
+{
+  "cardId": "jupiter-edge-plus-csb",
+  "effectiveFrom": "2026-06-01",
+  "cases": [
+    {
+      "id": "shopping-earns-50-jewels-per-100",
+      "description": "Rs.2,000 at Amazon through the Jupiter UPI app earns 1,000 Jewels, worth Rs.140 as statement credit.",
+      "basis": "issuer-terms",
+      "source": "T&C, 'Updated Category-Based Jewels (Applicable 1st June, 2026 onwards)': Shopping at Amazon, Flipkart, Myntra, Tata Cliq, Ajio, Nykaa, Croma, Reliance Digital, Trent Retail / Tata Retail, Reliance Retail earns '50% reward points (Jewels)', being 50 Jewels per Rs.100",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-07-15",
+        "channel": "online",
+        "paymentMode": "upi-rupay-cc",
+        "category": "ecommerce",
+        "merchantId": "amazon"
+      },
+      "expect": {
+        "units": 1000,
+        "rupeeValuePaise": 14000,
+        "netValuePaise": 14000,
+        "effectiveRateBps": 700,
+        "appliedRuleIds": ["shopping-amazon"],
+        "cappedBy": []
+      }
+    },
+    {
+      "id": "shopping-is-ten-percent-only-against-premium-redemption",
+      "description": "The same 1,000 Jewels are worth Rs.200 against flights and vouchers, which is the 10% Jupiter advertises. The headline is not 50%.",
+      "basis": "issuer-terms",
+      "source": "T&C: the superseded table wrote this same tier as '10% as Rs. or 50x reward points (Jewels)', and the redemption slab gives 1 Jewel = Re. 0.20 for Jupiter Flights, Jupiter Store, Brand Vouchers and Digital Gold",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-07-15",
+        "channel": "online",
+        "paymentMode": "upi-rupay-cc",
+        "category": "ecommerce",
+        "merchantId": "amazon"
+      },
+      "valuationId": "premium",
+      "expect": { "units": 1000, "rupeeValuePaise": 20000, "effectiveRateBps": 1000 }
+    },
+    {
+      "id": "shopping-transaction-cap-binds",
+      "description": "Rs.5,000 at Flipkart would earn 2,500 Jewels but the per-transaction cap clamps it to 1,000.",
+      "basis": "issuer-terms",
+      "source": "T&C, updated table: Shopping 'Transaction level Capping: 1,000'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-07-15",
+        "channel": "online",
+        "paymentMode": "upi-rupay-cc",
+        "category": "ecommerce",
+        "merchantId": "flipkart"
+      },
+      "expect": {
+        "units": 1000,
+        "rupeeValuePaise": 14000,
+        "effectiveRateBps": 280,
+        "appliedRuleIds": ["shopping-flipkart"],
+        "cappedBy": ["shopping-txn-cap"]
+      }
+    },
+    {
+      "id": "merchant-cap-is-tighter-than-the-category-cap",
+      "description": "With 2,900 of the 3,000 Amazon Jewels already used this cycle, a Rs.1,500 Amazon purchase earns 100 rather than 750, even though the 10,000 category budget is nowhere near spent.",
+      "basis": "issuer-terms",
+      "source": "T&C, updated table: Shopping 'Merchant Capping: 3,000' alongside 'Category Capping: 10,000'",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-07-15",
+        "channel": "online",
+        "paymentMode": "upi-rupay-cc",
+        "category": "ecommerce",
+        "merchantId": "amazon"
+      },
+      "instance": { "cardId": "jupiter-edge-plus-csb", "statementDay": 18 },
+      "ledger": {
+        "caps": [{ "capId": "merchant-cap-amazon", "periodKey": "cycle:2026-07-18", "consumed": 2900 }]
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 1400,
+        "appliedRuleIds": ["shopping-amazon"],
+        "cappedBy": ["merchant-cap-amazon"]
+      }
+    },
+    {
+      "id": "category-cap-binds-after-the-transaction-cap",
+      "description": "With 9,800 of the 10,000 shopping Jewels used, a Rs.5,000 Flipkart purchase is first clamped to the 1,000 transaction cap and then to the 200 left in the category budget.",
+      "basis": "issuer-terms",
+      "source": "T&C, updated table: Shopping 'Category Capping: 10,000' and 'Transaction level Capping: 1,000'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-07-15",
+        "channel": "online",
+        "paymentMode": "upi-rupay-cc",
+        "category": "ecommerce",
+        "merchantId": "flipkart"
+      },
+      "instance": { "cardId": "jupiter-edge-plus-csb", "statementDay": 18 },
+      "ledger": {
+        "caps": [
+          { "capId": "shopping-category-cap", "periodKey": "cycle:2026-07-18", "consumed": 9800 }
+        ]
+      },
+      "expect": {
+        "units": 200,
+        "rupeeValuePaise": 2800,
+        "cappedBy": ["shopping-category-cap", "shopping-txn-cap"]
+      }
+    },
+    {
+      "id": "jupiter-flights-earns-25-jewels-per-100",
+      "description": "Rs.10,000 of flights booked on Jupiter earns 2,500 Jewels, worth Rs.500 against the flight itself. That is the 5% the pre-June table stated for this rate.",
+      "basis": "issuer-terms",
+      "source": "T&C, updated table: Travel / Jupiter Flights earns '25% rewards points (Jewels)' capped at 5,000 Jewels; the superseded table wrote 25x as '5% as Rs.'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-07-15",
+        "channel": "online",
+        "paymentMode": "upi-rupay-cc",
+        "category": "travel-airline",
+        "merchantId": "jupiter-flights"
+      },
+      "valuationId": "premium",
+      "expect": {
+        "units": 2500,
+        "rupeeValuePaise": 50000,
+        "effectiveRateBps": 500,
+        "appliedRuleIds": ["travel-jupiter-flights"]
+      }
+    },
+    {
+      "id": "online-travel-agents-fell-to-the-others-rate",
+      "description": "MakeMyTrip earned 25 Jewels per Rs.100 until 31 May 2026; from 1 June it is not in the table, so Rs.10,000 earns 500 Jewels at the Others rate instead of 2,500.",
+      "basis": "issuer-terms",
+      "source": "T&C: the table applicable till 31 May 2026 lists 'MMT, EMT, Yatra, ClearTrip' at '5% as Rs. or 25x reward points'; the table applicable from 1 June 2026 lists only Jupiter Flights under Travel, leaving these merchants in 'Others' at '5% reward points (Jewels)'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-07-15",
+        "channel": "online",
+        "paymentMode": "upi-rupay-cc",
+        "category": "travel-general",
+        "merchantId": "makemytrip"
+      },
+      "expect": {
+        "units": 500,
+        "rupeeValuePaise": 7000,
+        "appliedRuleIds": ["others"]
+      }
+    },
+    {
+      "id": "others-rate-on-an-ordinary-upi-payment",
+      "description": "Rs.1,000 at a restaurant paid from the Jupiter UPI app earns 50 Jewels, worth Rs.7 as statement credit.",
+      "basis": "issuer-terms",
+      "source": "T&C, updated table: 'Others' earns '5% reward points (Jewels)', being 5 Jewels per Rs.100",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-07-15",
+        "channel": "offline",
+        "paymentMode": "upi-rupay-cc",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": {
+        "units": 50,
+        "rupeeValuePaise": 700,
+        "effectiveRateBps": 70,
+        "appliedRuleIds": ["others"]
+      }
+    },
+    {
+      "id": "swiping-the-card-earns-nothing",
+      "description": "The same Rs.1,000 swiped rather than paid through the Jupiter UPI app earns no Jewels at all.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 3(a): 'Edge+ CSB Bank Credit Card offers rewards in the form of Jewels only for transactions on the Jupiter UPI App ... Transactions made by linking the Edge+ CSB Bank Credit Card to other UPI Apps will not be eligible for rewards.'",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-07-15",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "appliedRuleIds": []
+      }
+    },
+    {
+      "id": "utilities-earn-nothing",
+      "description": "A Rs.3,000 electricity bill earns no Jewels however it is paid.",
+      "basis": "issuer-terms",
+      "source": "T&C ineligible list: 'Utility bill payments (electricity, gas, etc.)'",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-07-15",
+        "channel": "online",
+        "paymentMode": "upi-rupay-cc",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["utilities"] }
+    },
+    {
+      "id": "ineligible-mcc-earns-nothing",
+      "description": "A Rs.500 toll at MCC 4784 earns nothing, because the T&C names that code in its ineligible list even though tolls are not one of the headline exclusions.",
+      "basis": "issuer-terms",
+      "source": "T&C ineligible MCC table: '4784 TOLLS, ROAD AND BRIDGE FEES'",
+      "transaction": {
+        "amountPaise": 50000,
+        "date": "2026-07-15",
+        "channel": "offline",
+        "paymentMode": "upi-rupay-cc",
+        "mcc": "4784",
+        "merchantId": "a-toll-plaza"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["ineligible-mcc"] }
+    },
+    {
+      "id": "fuel-waiver-inside-the-window",
+      "description": "Rs.3,000 of fuel earns no Jewels but saves the 1% surcharge, Rs.30 plus the GST on it.",
+      "basis": "issuer-terms",
+      "source": "MITC: 'Users to be eligible for 1% (Maximum Rs.100/-) Fuel Surcharge Waiver upon spend of minimum Rs.400/- and maximum spend of Rs.3,000/-'",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-07-15",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": 3540, "netValuePaise": 3540 }
+    },
+    {
+      "id": "fuel-waiver-window-closes-above-3000",
+      "description": "Above Rs.3,000 the waiver does not apply at all, so a large fill is worth nothing on this card.",
+      "basis": "issuer-terms",
+      "source": "MITC: maximum spend of Rs.3,000 for the fuel surcharge waiver",
+      "transaction": {
+        "amountPaise": 350000,
+        "date": "2026-07-15",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": 0, "netValuePaise": 0 }
+    },
+    {
+      "id": "international-spend-costs-and-earns-nothing",
+      "description": "Rs.10,000 abroad earns no Jewels, since it cannot be routed through the Jupiter UPI app, and costs Rs.413 in markup and GST.",
+      "basis": "issuer-terms",
+      "source": "MITC: '3.5% on every international transaction'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-07-15",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": -41300, "netValuePaise": -41300 }
+    }
+  ]
+}

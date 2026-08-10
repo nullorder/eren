@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "cardId": "amex-smartearn",
+  "issuer": "American Express",
+  "productName": "SmartEarn Credit Card",
+  "networks": [
+    "amex"
+  ],
+  "status": "active",
+  "effectiveFrom": "2024-08-28",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.americanexpress.com/in/credit-cards/smart-earn-credit-card/",
+        "title": "American Express SmartEarn Credit Card product page, footnote 2 (accelerated earn rates and monthly point caps)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.americanexpress.com/content/dam/amex/in/legal/cmu/merchantlist.pdf",
+        "title": "SmartEarn Credit Card participating merchant list, dated 28 August 2024",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.americanexpress.com/content/dam/amex/in/assets/lms/pdf/secc-amazon-termsandconditions.pdf",
+        "title": "SmartEarn Credit Card gift voucher milestone Terms and Conditions (footer dated 9/16/2022)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.americanexpress.com/content/dam/amex/in/legal/mitc/Lending_MITC_English.pdf",
+        "title": "Most Important Terms and Conditions for American Express Credit Cards, updated as on 31 March 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+        "title": "American Express India Schedule of Fees and Charges, updated as on 31 August 2025",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.americanexpress.com/in/charge-cards/gold-card/",
+        "title": "American Express Gold Card product page, 18 and 24 Karat Gold Collection redemption table (the only published points-to-rupees pairing Amex India shows)",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Base rate, the 10X and 5X accelerators, their monthly point caps and the earning exclusions come from footnote 2 of the product page and from the participating merchant list Amex dates 28 August 2024, which restates the same caps. The milestone vouchers come from the dedicated gift-voucher T&C PDF. Fees, the renewal-fee waiver threshold, the 3.5% currency conversion markup and the fuel convenience-fee schedule come from the Credit Card MITC updated 31 March 2026. Not confirmed against a real statement.",
+    "openQuestions": [
+      "What a Membership Rewards Point is actually worth. The only points-to-rupees table Amex India publishes is the Gold Collection: 18,000 points buys a voucher worth Rs.6,000 to Rs.9,000 and 24,000 points buys one worth Rs.8,000 to Rs.14,000, a range of roughly 33 to 58 paise per point depending on which brand is chosen. Amex publishes no headline rate, so every rupee figure on this card carries that spread. The default here is the conservative end.",
+      "Whether the 500 and 250 point monthly caps count the total accelerated points or only the additional points above the base rate. Footnote 2 defines the 10X category as '9 Membership Rewards points ... over and above the regular ... earn rate', which suggests the cap counts only the additional 9, but the same page's worked figures ('spending INR 2500 in a month on our 10X Partner (Zomato), you will earn 500 Membership Rewards points', 'up to 1,250 ... every month by spending only INR 7,500') only reconcile if the cap counts the full 10X total. Total-cap is modelled here; the additional-only reading would pay up to 55 more points per capped bucket per month.",
+      "What happens to accelerated spend once a monthly cap is exhausted. Nothing in the terms says, so base-rate overflow is assumed on the grounds that the base rate is described as applying to the whole Card Account. If Amex instead forfeits it, this ruleset overstates a heavy partner spender.",
+      "Whether the two 10X buckets (Zomato plus EaseMyTrip, and the eight other partners) really are separate caps rather than one shared 500-point cap. The wording is 'capped at 500 Points per month ... jointly for Flipkart, Uber, BookMyShow, Ajio, Nykaa, PVR, BlinkIt and Myntra put together, and ... capped at 500 points per month ... for both Zomato and EaseMytrip together', which reads as two caps, and the 1,250-point monthly maximum only works if they are separate.",
+      "Whether points accrue on a part-block of Rs.50 or only on completed blocks; floor-blocks is assumed and no issuer example shows a part block.",
+      "Whether card fees and charges earn points. The terms exclude them from 'eligible spends' for the milestone and the fee waiver but say nothing about earning, so no-earn is assumed as the conservative reading.",
+      "effectiveFrom is set to 28 August 2024, the date Amex itself puts on the participating merchant list that states the current accelerator structure. Amex states no effective date for the base rate, the caps or the milestone vouchers, so the true start of these terms may be earlier or later.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 49500,
+    "annualPaise": 49500,
+    "annualFeeWaiverSpendPaise": 4000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "MR Point",
+    "displayName": "Membership Rewards Points",
+    "valuations": [
+      {
+        "id": "voucher-conservative",
+        "label": "E-voucher redemption, conservative end of the published range",
+        "paisePerUnit": 33,
+        "basis": "observed",
+        "note": "Derived from the least generous published pairing in Amex's Gold Collection, 18,000 points for a Rs.6,000 Amazon voucher. Chosen as the default so the card is not oversold."
+      },
+      {
+        "id": "voucher-best",
+        "label": "E-voucher redemption, best published pairing",
+        "paisePerUnit": 58,
+        "basis": "observed",
+        "note": "Derived from 24,000 points for a Rs.14,000 Taj voucher. Only reachable on one brand, so it is a ceiling rather than a general rate."
+      }
+    ],
+    "defaultValuationId": "voucher-conservative"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1 Membership Rewards Point per Rs.50 spent",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 5000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "tenx-partners",
+      "label": "10X points at Flipkart, Uber, BookMyShow, Ajio, Nykaa, PVR, BlinkIt and Myntra",
+      "when": {
+        "merchants": {
+          "include": [
+            "ajio",
+            "blinkit",
+            "bookmyshow",
+            "flipkart",
+            "myntra",
+            "nykaa",
+            "pvr",
+            "uber"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 100000
+      },
+      "capIds": [
+        "tenx-partners-monthly"
+      ]
+    },
+    {
+      "id": "tenx-zomato-easemytrip",
+      "label": "10X points at Zomato and EaseMyTrip",
+      "when": {
+        "merchants": {
+          "include": [
+            "easemytrip",
+            "zomato"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 100000
+      },
+      "capIds": [
+        "tenx-zomato-easemytrip-monthly"
+      ]
+    },
+    {
+      "id": "fivex-amazon",
+      "label": "5X points at Amazon",
+      "when": {
+        "merchants": {
+          "include": [
+            "amazon"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 50000
+      },
+      "capIds": [
+        "fivex-amazon-monthly"
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "tenx-partners-monthly",
+      "label": "500 points a calendar month, shared across the eight non-Zomato 10X partners",
+      "basis": "reward-units",
+      "limitUnits": 500,
+      "period": "calendar-month",
+      "appliesTo": [
+        "tenx-partners"
+      ],
+      "overflow": "base-rate"
+    },
+    {
+      "id": "tenx-zomato-easemytrip-monthly",
+      "label": "500 points a calendar month, shared between Zomato and EaseMyTrip",
+      "basis": "reward-units",
+      "limitUnits": 500,
+      "period": "calendar-month",
+      "appliesTo": [
+        "tenx-zomato-easemytrip"
+      ],
+      "overflow": "base-rate"
+    },
+    {
+      "id": "fivex-amazon-monthly",
+      "label": "250 points a calendar month at Amazon",
+      "basis": "reward-units",
+      "limitUnits": 250,
+      "period": "calendar-month",
+      "appliesTo": [
+        "fivex-amazon"
+      ],
+      "overflow": "base-rate"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "voucher-120k",
+      "label": "Rs.500 voucher on Rs.1.20 lakh of net spend in a Cardmembership year",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": {
+        "kind": "spend",
+        "paise": 12000000
+      },
+      "reward": {
+        "kind": "voucher",
+        "valuePaise": 50000,
+        "description": "Rs.500 promo code redeemable against an Amazon, Flipkart, Lifestyle, MakeMyTrip, PVR, Shoppers Stop, Myntra, Uber, Costa Coffee, Pantaloons or BookMyShow voucher"
+      }
+    },
+    {
+      "id": "voucher-180k",
+      "label": "A further Rs.500 voucher on Rs.1.80 lakh of net spend in a Cardmembership year",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": {
+        "kind": "spend",
+        "paise": 18000000
+      },
+      "reward": {
+        "kind": "voucher",
+        "valuePaise": 50000,
+        "description": "Rs.500 promo code, second of three milestone vouchers"
+      }
+    },
+    {
+      "id": "voucher-240k",
+      "label": "A further Rs.500 voucher on Rs.2.40 lakh of net spend in a Cardmembership year",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": {
+        "kind": "spend",
+        "paise": 24000000
+      },
+      "reward": {
+        "kind": "voucher",
+        "valuePaise": 50000,
+        "description": "Rs.500 promo code, third of three milestone vouchers, taking the year's total to Rs.1,500"
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel earns no Membership Rewards Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Fuel means petrol, diesel and CNG from Oil Marketing Companies. The HPCL convenience-fee waiver is separate and is modelled as an adjustment."
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance earns no Membership Rewards Points",
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "utilities",
+      "label": "Utilities earn no Membership Rewards Points",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Utilities means household electricity, gas and water, including payments to housing societies and apartment associations."
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash transactions earn no Membership Rewards Points",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "emi",
+      "label": "EMI selected at a merchant's website or terminal earns no Membership Rewards Points",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Effective 1 February 2020. EMI through American Express SafeKey, and conversions done after the purchase, still earn; nothing in a transaction distinguishes those, so this rule treats all EMI as excluded."
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Card fees and charges neither earn points nor count toward the milestone vouchers",
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "The milestone terms exclude fees and charges from eligible spend explicitly. Whether they earn points is not stated; no-earn is the conservative reading and is listed as an open question."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "hpcl-convenience-fee-waiver",
+      "label": "No convenience fee on fuel at HPCL below Rs.5,000",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "hpcl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "maxTxnPaise": 499999,
+      "gstApplicable": true
+    },
+    {
+      "id": "hpcl-convenience-fee",
+      "label": "1% convenience fee on fuel at HPCL of Rs.5,000 and above",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "hpcl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 500000,
+      "gstApplicable": true
+    },
+    {
+      "id": "bpcl-iocl-convenience-fee",
+      "label": "1% convenience fee on fuel at BPCL and IOCL stations",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "bpcl",
+            "iocl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "other-omc-convenience-fee",
+      "label": "2.5% convenience fee on fuel at any other oil marketing company",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "exclude": [
+            "bpcl",
+            "hpcl",
+            "iocl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 250
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "irctc-surcharge",
+      "label": "1.8% surcharge on railway tickets booked on IRCTC",
+      "direction": "cost",
+      "when": {
+        "merchants": {
+          "include": [
+            "irctc"
+          ]
+        },
+        "channels": [
+          "online"
+        ]
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 180
+      },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "The accelerators are modelled as multiples of the base rule, so the 10X and 5X figures move automatically if Amex ever restates the Rs.50 base block.",
+    "The two 10X caps and the 5X cap are separate, which is what makes the advertised maximum of 1,250 points a month on Rs.7,500 of partner spend possible: 500 from Zomato or EaseMyTrip, 500 from the other eight partners, 250 from Amazon.",
+    "Fees are stated exclusive of GST throughout. joiningPaise is the first-year fee and annualPaise the renewal fee, both Rs.495 here; the MITC states there is no separate joining fee.",
+    "The renewal fee waiver is all-or-nothing on this card, unlike the Membership Rewards Credit Card which has a 50% band, so a single waiver threshold represents it exactly.",
+    "Amex charges its own convenience fee on fuel everywhere except HPCL below Rs.5,000: 1% at HPCL from Rs.5,000, 1% at BPCL and IOCL, and 2.5% at every other pump. All four are modelled. The HPCL sub-Rs.5,000 case is modelled as a 1% saving to match how the rest of this repository treats a surcharge waiver, but Amex's schedule simply states 0%, so a reader who takes the baseline to be 'no fee at all' would call that case zero rather than a saving. Both readings agree that HPCL is the only pump worth using on this card.",
+    "NOT MODELLED: the minimum of Rs.10 on the BPCL, IOCL and other-OMC convenience fees and on the IRCTC surcharge. The schema carries a per-transaction ceiling but no floor, so fuel below Rs.1,000 and rail tickets below about Rs.556 are understated by a few rupees.",
+    "NOT MODELLED: the Rs.500 welcome statement credit on Rs.10,000 of spend in the first 90 days, being one-off rather than per-transaction.",
+    "NOT MODELLED: Reward Multiplier, which pays up to 5X at partner brands when the purchase is routed through Amex's own portal. It is a separate routing decision rather than a property of the merchant, and Amex publishes no brand list with rates.",
+    "The participating merchant list is explicitly 'subject to change from time to time'. The eight-plus-two split modelled here is the list Amex dated 28 August 2024 and still restates on the product page, but it is the field most likely to drift silently."
+  ]
+}

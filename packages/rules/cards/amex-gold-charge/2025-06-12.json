@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "cardId": "amex-gold-charge",
+  "issuer": "American Express",
+  "productName": "Gold Card",
+  "networks": [
+    "amex"
+  ],
+  "status": "active",
+  "effectiveFrom": "2025-06-12",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.americanexpress.com/in/charge-cards/gold-card/",
+        "title": "American Express Gold Card product page, Rewards Programme and footnote 1 (earn rate, utility cap effective 1 July 2021, fuel exclusion effective 12 June 2025) and the 18 and 24 Karat Gold Collection redemption table",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.americanexpress.com/content/dam/amex/in/legal/mitc/charge-english-mitc.pdf",
+        "title": "American Express Charge Card Most Important Terms and Conditions, updated as on 31 March 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.americanexpress.com/in/benefits/membership-rewards/",
+        "title": "American Express India Membership Rewards benefits page, per-product earning terms",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+        "title": "American Express India Schedule of Fees and Charges, updated as on 31 August 2025",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Earn rate, the utility earn and its 10,000 point monthly cap, the insurance and cash exclusions, the fuel exclusion dated 12 June 2025 and the monthly 6-transaction bonus come from Amex's own Gold Card page and are restated on the Membership Rewards benefits page. Fees, the 3.5% currency conversion markup and the fuel convenience-fee schedule come from the Charge Card MITC dated 31 March 2026. Not confirmed against a real statement.",
+    "openQuestions": [
+      "What a Membership Rewards Point is actually worth. This card's own page publishes the only points-to-rupees table Amex India shows: 18,000 points buys a voucher worth Rs.6,000 (Amazon, Flipkart, Reliance Digital) to Rs.9,000 (Taj), and 24,000 points buys one worth Rs.8,000 to Rs.14,000. That is roughly 33 to 58 paise per point depending purely on which brand is chosen, and Amex publishes no headline rate. The default here is the conservative end; the two valuations differ by 76% on every figure this card produces.",
+      "Whether spend that earns no points still counts toward the 6-transaction monthly bonus. Amex states the bonus condition as '6 transactions of Rs.1,000 each every calendar month' without saying whether an insurance premium or a fuel purchase counts. As modelled they do count, which is the more generous reading.",
+      "Whether EMI conversions earn points on this card. Amex publishes an EMI exclusion for its credit cards but the Gold Card page states only insurance, cash and fuel, so no EMI exclusion is modelled and a point-of-sale EMI will be credited at the full rate. If the credit-card treatment in fact applies, this ruleset overstates EMI spend.",
+      "Whether points accrue on a part-block of Rs.50 or only on completed blocks; floor-blocks is assumed and no issuer example shows a part block.",
+      "Whether card fees and charges earn points. Nothing addresses it either way, so the Rs.4,500 renewal fee is currently credited at the base rate, which is unlikely to be right.",
+      "Whether the annual fee can be waived on spend. The Charge Card MITC states a flat first-year and renewal fee with no waiver, so 'no waiver' is inferred from silence.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 100000,
+    "annualPaise": 450000,
+    "annualFeeWaiverSpendPaise": null,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "MR Point",
+    "displayName": "Membership Rewards Points",
+    "valuations": [
+      {
+        "id": "voucher-conservative",
+        "label": "Gold Collection redemption, conservative end of the published range",
+        "paisePerUnit": 33,
+        "basis": "observed",
+        "note": "18,000 points for a Rs.6,000 Amazon, Flipkart or Reliance Digital voucher, the least generous pairing Amex publishes. Chosen as the default so the card is not oversold."
+      },
+      {
+        "id": "voucher-best",
+        "label": "Gold Collection redemption, best published pairing",
+        "paisePerUnit": 58,
+        "basis": "observed",
+        "note": "24,000 points for a Rs.14,000 Taj voucher, the most generous pairing Amex publishes. Reachable only on that one brand at that one tier."
+      }
+    ],
+    "defaultValuationId": "voucher-conservative"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1 Membership Rewards Point per Rs.50 spent",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 5000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "utilities",
+      "label": "1 Membership Rewards Point per Rs.50 on utility bills, capped monthly",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 5000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "utility-monthly"
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "utility-monthly",
+      "label": "Utility earning capped at 10,000 points a calendar month",
+      "basis": "reward-units",
+      "limitUnits": 10000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "utilities"
+      ],
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "six-transactions-monthly",
+      "label": "1,000 bonus points for 6 transactions of Rs.1,000 or more in a calendar month",
+      "period": "calendar-month",
+      "repeatable": false,
+      "when": {},
+      "threshold": {
+        "kind": "transaction-count",
+        "count": 6,
+        "minTxnPaise": 100000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 1000
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel earns no Membership Rewards Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Effective 12 June 2025. Fuel means petrol, diesel and CNG from Oil Marketing Companies. Before that date fuel earned at the standard rate, which is why this ruleset version starts on 12 June 2025."
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance earns no Membership Rewards Points",
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash withdrawals earn no Membership Rewards Points",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Cash withdrawal on an American Express Card is in any case suspended in India and available only overseas, limited to US$129 every 14 days on this product."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "hpcl-convenience-fee-waiver",
+      "label": "No convenience fee on fuel at HPCL below Rs.5,000",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "hpcl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "maxTxnPaise": 499999,
+      "gstApplicable": true
+    },
+    {
+      "id": "hpcl-convenience-fee",
+      "label": "1% convenience fee on fuel at HPCL of Rs.5,000 and above",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "hpcl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 500000,
+      "gstApplicable": true
+    },
+    {
+      "id": "bpcl-iocl-convenience-fee",
+      "label": "1% convenience fee on fuel at BPCL and IOCL stations",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "bpcl",
+            "iocl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "other-omc-convenience-fee",
+      "label": "2.5% convenience fee on fuel at any other oil marketing company",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "exclude": [
+            "bpcl",
+            "hpcl",
+            "iocl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 250
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "irctc-surcharge",
+      "label": "1.8% surcharge on railway tickets booked on IRCTC",
+      "direction": "cost",
+      "when": {
+        "merchants": {
+          "include": [
+            "irctc"
+          ]
+        },
+        "channels": [
+          "online"
+        ]
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 180
+      },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "effectiveFrom is 12 June 2025, the date Amex states for the most recent feature change: 'Effective 12 June 2025, Cardmembers will not earn Membership Rewards point on Fuel payments.' The utility earn and its cap date from 1 July 2021 and are unchanged since.",
+    "Utilities are the point of this card against the rest of the Amex India range: the Membership Rewards, SmartEarn and Platinum Travel credit cards all earn nothing on electricity, gas and water, while this one earns the full rate up to 10,000 points a calendar month. That is Rs.5,00,000 of utility spend a month before the cap bites, so it will rarely bind for a household.",
+    "Overflow past the utility cap is no-earn rather than base-rate. Base-rate overflow would be meaningless here because the utility rule pays exactly the base rate, so falling back to base would defeat the cap entirely.",
+    "This is a charge card: there is no preset spending limit and no revolving credit, so the whole balance is due each statement. The MITC therefore shows no interest rate, and delinquency is charged at 5% of the outstanding balance subject to a minimum of Rs.300 rather than as a late fee band.",
+    "The renewal fee is 4.5 times the first-year fee (Rs.1,000 then Rs.4,500) with no spend waiver, so ranking this card on per-transaction value alone flatters it badly.",
+    "The monthly bonus is worth 1,000 points, about Rs.330 at the conservative valuation, for six transactions of Rs.1,000. On a Rs.6,000 month that is more than twice the base earn of 120 points, so a portfolio view that ignores milestones will understate this card.",
+    "Amex charges its own convenience fee on fuel everywhere except HPCL below Rs.5,000: 1% at HPCL from Rs.5,000, 1% at BPCL and IOCL, and 2.5% at every other pump. All four are modelled. The HPCL sub-Rs.5,000 case is modelled as a 1% saving to match how the rest of this repository treats a surcharge waiver, but Amex's schedule simply states 0%, so a reader who takes the baseline to be 'no fee at all' would call that case zero rather than a saving.",
+    "NOT MODELLED: the minimum of Rs.10 on the BPCL, IOCL and other-OMC convenience fees and on the IRCTC surcharge. The schema carries a per-transaction ceiling but no floor.",
+    "NOT MODELLED: the 4,000 point welcome gift on Rs.10,000 of spend in the first 90 days, being one-off rather than per-transaction.",
+    "NOT MODELLED: Reward Multiplier, advertised as up to 5X at partner brands and flagged on the page as a limited-period offer, and the dining discount of up to 20%. Neither comes with a published brand list and rate."
+  ]
+}

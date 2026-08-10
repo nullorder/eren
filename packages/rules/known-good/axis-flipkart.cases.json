@@ -1,0 +1,295 @@
+{
+  "cardId": "axis-flipkart",
+  "effectiveFrom": "2025-06-20",
+  "cases": [
+    {
+      "id": "tnc-earn-illustration-flipkart-10000",
+      "description": "Rs.10,000 on Flipkart earns Rs.500 at 5%.",
+      "basis": "issuer-terms",
+      "source": "Cashback T&C - Flipkart Axis Bank Credit Card, Cashback Earn Illustration: '5% of Rs. 10,000 = Rs. 500'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-04-20",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "ecommerce",
+        "merchantId": "flipkart"
+      },
+      "expect": { "units": 50000, "rupeeValuePaise": 50000, "appliedRuleIds": ["flipkart"] }
+    },
+    {
+      "id": "tnc-earn-illustration-preferred-5000",
+      "description": "Rs.5,000 at a preferred merchant earns Rs.200 at 4%.",
+      "basis": "issuer-terms",
+      "source": "Cashback T&C - Flipkart Axis Bank Credit Card, Cashback Earn Illustration: '4% of Rs. 5,000 = Rs. 200'; Swiggy is on the preferred partners sheet",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-04-21",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "dining",
+        "merchantId": "swiggy"
+      },
+      "expect": { "units": 20000, "rupeeValuePaise": 20000, "appliedRuleIds": ["preferred-merchants"] }
+    },
+    {
+      "id": "tnc-earn-illustration-other-25000",
+      "description": "Rs.25,000 of other eligible spend earns Rs.250 at 1%.",
+      "basis": "issuer-terms",
+      "source": "Cashback T&C - Flipkart Axis Bank Credit Card, Cashback Earn Illustration: '1% of Rs. 25,000 = Rs. 250'",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-04-22",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "electronics",
+        "merchantId": "an-electronics-store"
+      },
+      "expect": { "units": 25000, "rupeeValuePaise": 25000, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-earn-illustration-emi-10000",
+      "description": "The Rs.10,000 EMI purchase in the same illustration earns nothing, so it is netted out of eligible spend.",
+      "basis": "issuer-terms",
+      "source": "Cashback T&C - Flipkart Axis Bank Credit Card, Cashback Earn Illustration: 'Rs 10,000 (EMI transaction) - Rs. 10,000 (EMI conversion)'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-04-23",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "emi",
+        "merchantId": "flipkart"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["emi"] }
+    },
+    {
+      "id": "tnc-capping-illustration-myntra-3000",
+      "description": "Rs.3,000 on Myntra earns Rs.225 at 7.5%.",
+      "basis": "issuer-terms",
+      "source": "Cashback T&C - Flipkart Axis Bank Credit Card, Cashback Capping Scenario, row 16 March-15 April, Myntra 3,000 at 7.5% earns 225",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-04-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "apparel",
+        "merchantId": "myntra"
+      },
+      "expect": { "units": 22500, "rupeeValuePaise": 22500, "appliedRuleIds": ["myntra"] }
+    },
+    {
+      "id": "tnc-capping-illustration-myntra-1000",
+      "description": "Rs.1,000 on Myntra earns Rs.75.",
+      "basis": "issuer-terms",
+      "source": "Cashback T&C - Flipkart Axis Bank Credit Card, Cashback Capping Scenario, row 16 April-15 May, Myntra 1,000 at 7.5% earns 75",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-04-25",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "apparel",
+        "merchantId": "myntra"
+      },
+      "expect": { "units": 7500, "appliedRuleIds": ["myntra"] }
+    },
+    {
+      "id": "tnc-capping-illustration-myntra-2000",
+      "description": "Rs.2,000 on Myntra earns Rs.150.",
+      "basis": "issuer-terms",
+      "source": "Cashback T&C - Flipkart Axis Bank Credit Card, Cashback Capping Scenario, row 16 May-15 June, Myntra 2,000 at 7.5% earns 150",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-05-25",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "apparel",
+        "merchantId": "myntra"
+      },
+      "expect": { "units": 15000, "appliedRuleIds": ["myntra"] }
+    },
+    {
+      "id": "tnc-capping-illustration-flipkart-20000",
+      "description": "Rs.20,000 on Flipkart earns Rs.1,000, well inside the quarterly cap.",
+      "basis": "issuer-terms",
+      "source": "Cashback T&C - Flipkart Axis Bank Credit Card, Cashback Capping Scenario, row 16 March-15 April, Flipkart 20,000 at 5% earns 1,000",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-04-06",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "ecommerce",
+        "merchantId": "flipkart"
+      },
+      "expect": { "units": 100000, "appliedRuleIds": ["flipkart"] }
+    },
+    {
+      "id": "tnc-capping-illustration-cleartrip-90000-hits-cap",
+      "description": "Rs.90,000 on Cleartrip would earn Rs.4,500 at 5% but is cut to the Rs.4,000 quarterly cap.",
+      "basis": "issuer-terms",
+      "source": "Cashback T&C - Flipkart Axis Bank Credit Card, Cashback Capping Scenario: '5% Cashback earned on spends on Cleartrip in May is INR 4,000 as the maximum cashback that can be earned in a calendar quarter for spends on this merchant is INR 4,000.'",
+      "transaction": {
+        "amountPaise": 9000000,
+        "date": "2026-04-28",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-general",
+        "merchantId": "cleartrip"
+      },
+      "ledger": {
+        "caps": [{ "capId": "cleartrip-quarterly", "periodKey": "2026-Q2", "consumed": 0 }]
+      },
+      "expect": {
+        "units": 400000,
+        "rupeeValuePaise": 400000,
+        "appliedRuleIds": ["cleartrip"],
+        "cappedBy": ["cleartrip-quarterly"]
+      }
+    },
+    {
+      "id": "tnc-capping-illustration-cleartrip-6000-after-cap-earns-nothing",
+      "description": "With the Cleartrip cap already exhausted, a further Rs.6,000 Cleartrip booking earns nothing at all rather than dropping to 1%.",
+      "basis": "issuer-terms",
+      "source": "Cashback T&C - Flipkart Axis Bank Credit Card, Cashback Capping Scenario, row 16 May-15 June: Cleartrip 6,000 at 5.0% earns 0",
+      "transaction": {
+        "amountPaise": 600000,
+        "date": "2026-06-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-general",
+        "merchantId": "cleartrip"
+      },
+      "ledger": {
+        "caps": [{ "capId": "cleartrip-quarterly", "periodKey": "2026-Q2", "consumed": 400000 }]
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "appliedRuleIds": ["cleartrip"],
+        "cappedBy": ["cleartrip-quarterly"]
+      }
+    },
+    {
+      "id": "tnc-capping-illustration-flipkart-30000-partly-capped",
+      "description": "Rs.30,000 on Flipkart with Rs.3,000 of the cap already used earns Rs.1,000, not Rs.1,500.",
+      "basis": "issuer-terms",
+      "source": "Cashback T&C - Flipkart Axis Bank Credit Card, Cashback Capping Scenario: '5% Cashback earned on spends on Flipkart in June is INR 1,000 as the maximum cashback that can be earned in a calendar quarter for spends on this merchant is INR 4,000.'",
+      "transaction": {
+        "amountPaise": 3000000,
+        "date": "2026-06-06",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "ecommerce",
+        "merchantId": "flipkart"
+      },
+      "ledger": {
+        "caps": [{ "capId": "flipkart-quarterly", "periodKey": "2026-Q2", "consumed": 300000 }]
+      },
+      "expect": {
+        "units": 100000,
+        "appliedRuleIds": ["flipkart"],
+        "cappedBy": ["flipkart-quarterly"]
+      }
+    },
+    {
+      "id": "tnc-rounds-down-to-whole-rupees",
+      "description": "1% of Rs.1,180 is Rs.11.80 and credits Rs.11, because cashback is rounded down per transaction.",
+      "basis": "issuer-terms",
+      "source": "Cashback T&C - Flipkart Axis Bank Credit Card: 'The cashback will be rounded down for each individual transaction. For e.g., If for a transaction of Rs. 1180, the customer is eligible for a cashback of 1% i.e., 1180 * 1% = Rs. 11.8. Only Rs. 11 will be credited'",
+      "transaction": {
+        "amountPaise": 118000,
+        "date": "2026-05-11",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "groceries",
+        "merchantId": "a-grocery-store"
+      },
+      "expect": { "units": 1100, "rupeeValuePaise": 1100, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-below-minimum-transaction-earns-nothing",
+      "description": "A Rs.99 Flipkart purchase earns nothing, because cashback needs a transaction of at least Rs.100.",
+      "basis": "issuer-terms",
+      "source": "Cashback T&C - Flipkart Axis Bank Credit Card: 'Cashback is not applicable on transactions less than Rs. 100.'",
+      "transaction": {
+        "amountPaise": 9900,
+        "date": "2026-05-12",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "ecommerce",
+        "merchantId": "flipkart"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["below-minimum-transaction"] }
+    },
+    {
+      "id": "tnc-utilities-earn-nothing",
+      "description": "A Rs.3,000 electricity bill earns nothing, whatever platform it is paid on.",
+      "basis": "issuer-terms",
+      "source": "Revision effective 20 June 2025, excluded spend categories for cashback: 'Utility & Telecom, Education, Rent, Wallet load, Government services, Insurance, Gold & Jewellery, Fuel, Financial Institutions, Cash advances and Repayments'",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-05-13",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "an-electricity-biller"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["utilities-and-telecom"] }
+    },
+    {
+      "id": "mitc-fuel-surcharge-waiver-without-gst",
+      "description": "A Rs.2,000 fuel purchase earns no cashback and saves Rs.20 of surcharge, with no GST refunded on it.",
+      "basis": "issuer-terms",
+      "source": "Flipkart Axis Bank Credit Card product page: '1% fuel surcharge waiver ... Valid on transactions between Rs.400 and Rs.4000 only; maximum benefits up to Rs.400 per statement cycle. GST charged on fuel surcharge is non-refundable. No cashback is earned on fuel transactions.'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-05-14",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2000,
+        "netValuePaise": 2000,
+        "exclusionIds": ["fuel"]
+      }
+    },
+    {
+      "id": "mitc-fuel-waiver-above-the-band",
+      "description": "A Rs.5,000 fuel purchase is above the Rs.4,000 ceiling, so no surcharge is waived at all.",
+      "basis": "issuer-terms",
+      "source": "Flipkart Axis Bank Credit Card product page: 'Valid on transactions between Rs.400 and Rs.4000 only'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-05-15",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": 0, "netValuePaise": 0 }
+    },
+    {
+      "id": "mitc-international-markup",
+      "description": "Rs.10,000 spent abroad earns Rs.100 of cashback and costs Rs.413 in markup and GST, a net loss.",
+      "basis": "issuer-terms",
+      "source": "Axis Bank Credit Cards MITC, Foreign Currency Transaction Fee: '3.50% of the transaction value for all other cards'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-05-16",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 10000,
+        "rupeeValuePaise": 10000,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -31300
+      }
+    }
+  ]
+}

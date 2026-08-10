@@ -3,7 +3,9 @@
   "cardId": "sbi-cashback",
   "issuer": "SBI Card",
   "productName": "CASHBACK SBI Card",
-  "networks": ["visa"],
+  "networks": [
+    "visa"
+  ],
   "status": "active",
   "effectiveFrom": "2026-04-01",
   "effectiveTo": null,
@@ -32,7 +34,8 @@
       "The annual fee is modelled at Rs.999 and the waiver at Rs.2,00,000 of annual spend, neither of which was confirmed from an SBI document. The fee does not affect per-transaction evaluation, but it should not be shown as fact until checked.",
       "Whether international spend counts as online for the 5% rate. It is modelled as taking the 1% base rate, which is the conservative reading.",
       "Whether the card is issued on networks other than Visa. The T&C booklet's boilerplate lists four networks while its FAQ describes Visa throughout.",
-      "The pre-April-2026 version of this card, which carried a single Rs.5,000 aggregate cycle cap and none of the gaming, toll or government exclusions, has not been modelled because its start date is unknown. Transactions before 1 April 2026 will correctly report a version mismatch rather than being valued under the wrong rules."
+      "The pre-April-2026 version of this card, which carried a single Rs.5,000 aggregate cycle cap and none of the gaming, toll or government exclusions, has not been modelled because its start date is unknown. Transactions before 1 April 2026 will correctly report a version mismatch rather than being valued under the wrong rules.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
     ]
   },
   "fees": {
@@ -64,17 +67,33 @@
       "when": {},
       "stacking": "replace",
       "priority": 0,
-      "earn": { "kind": "rate", "rateBps": 100, "rounding": "floor" },
-      "capIds": ["offline-cycle"]
+      "earn": {
+        "kind": "rate",
+        "rateBps": 100,
+        "rounding": "floor"
+      },
+      "capIds": [
+        "offline-cycle"
+      ]
     },
     {
       "id": "online",
       "label": "5% cashback on online spends",
-      "when": { "channels": ["online"] },
+      "when": {
+        "channels": [
+          "online"
+        ]
+      },
       "stacking": "replace",
       "priority": 10,
-      "earn": { "kind": "rate", "rateBps": 500, "rounding": "floor" },
-      "capIds": ["online-cycle"]
+      "earn": {
+        "kind": "rate",
+        "rateBps": 500,
+        "rounding": "floor"
+      },
+      "capIds": [
+        "online-cycle"
+      ]
     }
   ],
   "caps": [
@@ -84,7 +103,9 @@
       "basis": "reward-units",
       "limitUnits": 200000,
       "period": "statement-cycle",
-      "appliesTo": ["online"],
+      "appliesTo": [
+        "online"
+      ],
       "overflow": "no-earn"
     },
     {
@@ -93,7 +114,9 @@
       "basis": "reward-units",
       "limitUnits": 200000,
       "period": "statement-cycle",
-      "appliesTo": ["base"],
+      "appliesTo": [
+        "base"
+      ],
       "overflow": "no-earn"
     },
     {
@@ -111,78 +134,177 @@
     {
       "id": "fuel",
       "label": "Fuel earns no cashback",
-      "when": { "categories": { "include": ["fuel"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
     },
     {
       "id": "utilities",
       "label": "Utility payments earn no cashback",
-      "when": { "categories": { "include": ["utilities"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "insurance",
       "label": "Insurance earns no cashback",
-      "when": { "categories": { "include": ["insurance"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "rent",
       "label": "Rent earns no cashback",
-      "when": { "categories": { "include": ["rent"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "wallet-load",
       "label": "Wallet loads earn no cashback",
-      "when": { "categories": { "include": ["wallet-load"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "education",
       "label": "School and educational services earn no cashback",
-      "when": { "categories": { "include": ["education"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "education"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "jewellery",
       "label": "Jewellery earns no cashback",
-      "when": { "categories": { "include": ["jewellery"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "jewellery"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "emi",
       "label": "Merchant EMI and Flexipay EMI earn no cashback",
-      "when": { "categories": { "include": ["emi"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "government",
       "label": "Government-related transactions earn no cashback",
-      "when": { "categories": { "include": ["government"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "Added by the revision effective 1 April 2026. MCCs 9222, 9311 and 9402."
     },
     {
       "id": "digital-gaming",
       "label": "Digital gaming platforms earn no cashback",
-      "when": { "mcc": { "include": ["7993", "7994", "5816"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "mcc": {
+          "include": [
+            "7993",
+            "7994",
+            "5816"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "Added by the revision effective 1 April 2026."
     },
     {
       "id": "tolls",
       "label": "Tolls earn no cashback",
-      "when": { "mcc": { "include": ["4784"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "mcc": {
+          "include": [
+            "4784"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "Added by the revision effective 1 April 2026."
     },
     {
       "id": "railways",
       "label": "Railway bookings earn no cashback",
-      "when": { "mcc": { "include": ["4011", "4112"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "mcc": {
+          "include": [
+            "4011",
+            "4112"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     }
   ],
   "adjustments": [
@@ -190,11 +312,23 @@
       "id": "fuel-surcharge-waiver",
       "label": "1% fuel surcharge waiver at all petrol pumps",
       "direction": "saving",
-      "when": { "categories": { "include": ["fuel"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "minTxnPaise": 50000,
       "maxTxnPaise": 300000,
-      "periodCap": { "limitPaise": 10000, "period": "statement-cycle" },
+      "periodCap": {
+        "limitPaise": 10000,
+        "period": "statement-cycle"
+      },
       "gstApplicable": true
     }
   ],

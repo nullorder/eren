@@ -1,0 +1,241 @@
+{
+  "cardId": "icici-hpcl-super-saver",
+  "effectiveFrom": "2026-01-15",
+  "cases": [
+    {
+      "id": "tnc-daily-essentials-worked-example",
+      "description": "The issuer's own worked example: Rs.100 in an accelerated category earns 20 Reward Points.",
+      "basis": "issuer-terms",
+      "source": "T&C last updated Dec 16, 2025, section IV.b: 'For example, the Cardholder(s) shall earn 20 points on every Rs. (INR) 100 spent on the above categories.'",
+      "instance": { "cardId": "icici-hpcl-super-saver", "statementDay": 20 },
+      "transaction": {
+        "amountPaise": 10000,
+        "date": "2026-03-10",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "groceries",
+        "merchantId": "a-supermarket"
+      },
+      "expect": { "units": 20, "rupeeValuePaise": 500, "appliedRuleIds": ["daily-essentials"] }
+    },
+    {
+      "id": "tnc-retail-base-rate",
+      "description": "Rs.1,000 of ordinary retail spend earns 20 Reward Points at 2 per Rs.100.",
+      "basis": "issuer-terms",
+      "source": "T&C last updated Dec 16, 2025, section V.a: '2 ICICI Bank reward points on every Rs. (INR) 100 spent on all other retail spends (except fuel, utility and departmental store purchase)'",
+      "instance": { "cardId": "icici-hpcl-super-saver", "statementDay": 20 },
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-03-11",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "electronics",
+        "merchantId": "an-electronics-store"
+      },
+      "expect": { "units": 20, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-daily-essentials-cap-stops-earning",
+      "description": "Rs.5,000 of utility spend would earn 1,000 points but the cycle cap holds it to 400, and the excess earns nothing rather than dropping to the 2-point base rate.",
+      "basis": "issuer-terms",
+      "source": "T&C last updated Dec 16, 2025, section IV.c: 'The ICICI Bank reward benefit shall be capped at 400 ICICI Bank reward points per Statement cycle.' Section V then applies the 2-point rate only to spends other than utilities and departmental stores.",
+      "instance": { "cardId": "icici-hpcl-super-saver", "statementDay": 20 },
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-03-10",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "ledger": {
+        "caps": [
+          { "capId": "daily-essentials-cycle", "periodKey": "cycle:2026-03-20", "consumed": 0 }
+        ]
+      },
+      "expect": {
+        "units": 400,
+        "rupeeValuePaise": 10000,
+        "appliedRuleIds": ["daily-essentials"],
+        "cappedBy": ["daily-essentials-cycle"]
+      }
+    },
+    {
+      "id": "tnc-daily-essentials-cap-partly-used",
+      "description": "With 300 of the 400 points already taken this cycle, the same Rs.5,000 of utility spend earns only the remaining 100.",
+      "basis": "issuer-terms",
+      "source": "T&C last updated Dec 16, 2025, section IV.c, 400 ICICI Bank reward points per Statement cycle",
+      "instance": { "cardId": "icici-hpcl-super-saver", "statementDay": 20 },
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-03-12",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "telecom",
+        "merchantId": "a-telecom-operator"
+      },
+      "ledger": {
+        "caps": [
+          { "capId": "daily-essentials-cycle", "periodKey": "cycle:2026-03-20", "consumed": 300 }
+        ]
+      },
+      "expect": { "units": 100, "cappedBy": ["daily-essentials-cycle"] }
+    },
+    {
+      "id": "tnc-fuel-hpcl-2000",
+      "description": "Rs.2,000 of fuel at an HPCL pump earns no Reward Points but pays Rs.80 of cashback and saves Rs.23.60 of surcharge and the GST on it.",
+      "basis": "issuer-terms",
+      "source": "T&C last updated Dec 16, 2025, section III.a '4% cashback on fuel purchases, where such a cashback shall be capped at Rs. (INR) 200 per month', III.e minimum Rs.400 and maximum Rs.4,000 for the surcharge waiver, and section V.e which makes fuel a non-qualifying spend for Reward Points",
+      "instance": { "cardId": "icici-hpcl-super-saver", "statementDay": 20 },
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-03-13",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "hpcl"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 10360,
+        "netValuePaise": 10360,
+        "exclusionIds": ["fuel"]
+      }
+    },
+    {
+      "id": "tnc-fuel-below-surcharge-minimum",
+      "description": "Rs.300 of fuel is below the Rs.400 surcharge-waiver floor, but the 4% cashback has no minimum, so it still pays Rs.12.",
+      "basis": "issuer-terms",
+      "source": "T&C last updated Dec 16, 2025, section III.b 'No minimum amount threshold is required to qualify for this cashback benefit' and III.g 'Transactions below Rs. (INR) 400 and above Rs. (INR) 4,000 will not get the benefit of surcharge waiver'",
+      "instance": { "cardId": "icici-hpcl-super-saver", "statementDay": 20 },
+      "transaction": {
+        "amountPaise": 30000,
+        "date": "2026-03-14",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "hpcl"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": 1200, "netValuePaise": 1200 }
+    },
+    {
+      "id": "tnc-fuel-above-surcharge-maximum",
+      "description": "Rs.5,000 of fuel is above the Rs.4,000 surcharge-waiver ceiling, so only the 4% cashback applies.",
+      "basis": "issuer-terms",
+      "source": "T&C last updated Dec 16, 2025, section III.e and III.g, maximum transaction of Rs.4,000 for the surcharge waiver",
+      "instance": { "cardId": "icici-hpcl-super-saver", "statementDay": 20 },
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-03-15",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "hpcl"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": 20000 }
+    },
+    {
+      "id": "tnc-fuel-cashback-monthly-cap",
+      "description": "With Rs.150 of fuel cashback already paid this month, a Rs.10,000 fill-up pays only the Rs.50 left of the Rs.200 monthly ceiling.",
+      "basis": "issuer-terms",
+      "source": "T&C last updated Dec 16, 2025, section III.a: 'a cashback shall be capped at Rs. (INR) 200 per month'",
+      "instance": { "cardId": "icici-hpcl-super-saver", "statementDay": 20 },
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-03-16",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "hpcl"
+      },
+      "ledger": {
+        "adjustments": [
+          { "adjustmentId": "hpcl-fuel-cashback", "periodKey": "2026-03", "consumed": 15000 }
+        ]
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": 5000, "netValuePaise": 5000 }
+    },
+    {
+      "id": "mitc-rent-earns-nothing-and-costs-1-percent",
+      "description": "Rs.20,000 of rent earns no Reward Points and costs Rs.236 in fee and GST.",
+      "basis": "issuer-terms",
+      "source": "MITC last updated Aug 2nd, 2026: 'No reward points will be provided for transactions falling under the Cash and Rent categories' and 'Rent Pay Transactions: 1% fee on transaction amount, Merchant Category Code: 6513'",
+      "instance": { "cardId": "icici-hpcl-super-saver", "statementDay": 20 },
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-03-17",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -23600,
+        "netValuePaise": -23600,
+        "exclusionIds": ["rent"]
+      }
+    },
+    {
+      "id": "tnc-international-earns-the-same-2-points",
+      "description": "Rs.10,000 spent abroad earns the same 2 points per Rs.100 as a domestic purchase, and costs Rs.413 in markup and GST.",
+      "basis": "issuer-terms",
+      "source": "T&C last updated Dec 16, 2025, section V.a table: domestic and international transactions both earn 2 ICICI Bank reward points per Rs.100. MITC last updated Aug 2nd, 2026: 'Foreign currency transactions: Mark-up of 3.50%', with no exception listed for this card.",
+      "instance": { "cardId": "icici-hpcl-super-saver", "statementDay": 20 },
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-03-18",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": { "units": 200, "appliedRuleIds": ["base"], "adjustmentNetPaise": -41300 }
+    },
+    {
+      "id": "mitc-insurance-spend-cap",
+      "description": "Only the first Rs.40,000 of insurance spend in a statement cycle earns, so Rs.50,000 of premium earns 800 points rather than 1,000.",
+      "basis": "issuer-terms",
+      "source": "MITC last updated Aug 2nd, 2026: 'Reward Points accrued per statement cycle will be capped on the below transactions - ICICI Bank HPCL Super Saver Credit Card, Insurance, Rs.40,000'",
+      "instance": { "cardId": "icici-hpcl-super-saver", "statementDay": 20 },
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-03-19",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "insurance",
+        "merchantId": "an-insurer"
+      },
+      "ledger": {
+        "caps": [
+          { "capId": "insurance-spend-cycle", "periodKey": "cycle:2026-03-20", "consumed": 0 }
+        ]
+      },
+      "expect": {
+        "units": 800,
+        "appliedRuleIds": ["insurance"],
+        "cappedBy": ["insurance-spend-cycle"]
+      }
+    },
+    {
+      "id": "fuel-at-an-unknown-pump-is-not-assumed-to-be-hpcl",
+      "description": "A fuel transaction with no merchant named earns no points and is given no cashback or surcharge waiver; both are reported as unresolved instead of assumed.",
+      "basis": "engine-behaviour",
+      "instance": { "cardId": "icici-hpcl-super-saver", "statementDay": 20 },
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-03-20",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 0,
+        "exclusionIds": ["fuel"],
+        "unresolvedIds": ["hpcl-fuel-cashback", "fuel-surcharge-waiver"]
+      }
+    }
+  ]
+}

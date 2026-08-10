@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "cardId": "sbi-simplyclick",
+  "issuer": "SBI Card",
+  "productName": "SimplyCLICK SBI Card",
+  "networks": [
+    "visa",
+    "mastercard",
+    "amex"
+  ],
+  "status": "active",
+  "effectiveFrom": "2026-03-20",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/SimplyClick-TnC.pdf",
+        "title": "SimplyCLICK SBI Card Terms & Conditions booklet, whose exclusive-partner table carries an effective date of 20 March 2026 for Tata CLiQ",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/en/personal/credit-cards/compare-cards.page",
+        "title": "SBI Card compare-cards product data for SimplyCLICK SBI Card, retrieved 10 August 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/en/customer-notices.page",
+        "title": "SBI Card Notices for Cardholders, retrieved 10 August 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/CardName.pdf",
+        "title": "List of SBI Credit Cards where Reward Points will not be applicable on Rent Payments w.e.f. 01 Apr'24",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/List-of-SBI-Credit-Cards-apr24.pdf",
+        "title": "List of SBI Credit Cards where Reward Points will not be applicable on Government related transactions w.e.f. 1 Jun'24",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/list-of-cards-oct24.pdf",
+        "title": "List of SBI Credit Cards where Reward Points will not be applicable on Digital Gaming Platforms/Merchants w.e.f. 1 Dec'24",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/kfs/key-fact-statement.pdf",
+        "title": "SBI Card Key Fact Statement, document code SI3007.2026",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Rates, caps and the exclusive-partner list come from the SimplyCLICK T&C booklet; the 10,000-point monthly caps and their fall-back to the base rate come from SBI's dated cardholder notices of 01 Oct'20, restated by the booklet's own '5X ... capped at 10,000 Reward Points per calendar month. Post that, every Rs.100 spent will accrue 1 Reward Point.' Fees, the forex markup and the rent, wallet and utility fees come from the Key Fact Statement.",
+    "openQuestions": [
+      "This ruleset was produced by an agent that terminated before finishing, so its open questions were never recorded. It reads as fully verified only because that field was left empty. Everything here needs a second pass before it is believed.",
+      "Its known-good cases were written from the ruleset rather than from SBI documents, so all seven are basis engine-behaviour and none of them independently checks the rules against the issuer."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 49900,
+    "annualPaise": 49900,
+    "annualFeeWaiverSpendPaise": 10000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "reward-point",
+    "displayName": "Reward Points",
+    "valuations": [
+      {
+        "id": "shop-and-smile",
+        "label": "SBI Card Shop & Smile redemption",
+        "paisePerUnit": 25,
+        "basis": "contractual",
+        "note": "SBI Card states the conversion for this card as 'Approx. 4 reward points = Rs.1' on its own compare-cards page, matching the '1 RP = Rs.0.25' clause in the BPCL SBI Card OCTANE T&C booklet for the same Shop & Smile programme."
+      }
+    ],
+    "defaultValuationId": "shop-and-smile"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1 Reward Point per Rs.100 on all spends",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "online-other",
+      "label": "5X Reward Points on online spends other than the exclusive partners",
+      "when": {
+        "channels": [
+          "online"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 50000
+      },
+      "capIds": [
+        "online-other-monthly"
+      ]
+    },
+    {
+      "id": "online-partners",
+      "label": "10X Reward Points on online spends with the exclusive partners",
+      "when": {
+        "channels": [
+          "online"
+        ],
+        "merchants": {
+          "include": [
+            "apollo-247",
+            "bookmyshow",
+            "cleartrip",
+            "dominos",
+            "gyftr",
+            "igp",
+            "myntra",
+            "netmeds",
+            "swiggy",
+            "tata-cliq",
+            "yatra"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 100000
+      },
+      "capIds": [
+        "online-partners-monthly"
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "online-partners-monthly",
+      "label": "10X partner points capped at 10,000 a calendar month",
+      "basis": "reward-units",
+      "limitUnits": 10000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "online-partners"
+      ],
+      "overflow": "base-rate"
+    },
+    {
+      "id": "online-other-monthly",
+      "label": "5X other-online points capped at 10,000 a calendar month",
+      "basis": "reward-units",
+      "limitUnits": 10000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "online-other"
+      ],
+      "overflow": "base-rate"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "online-1-lakh-voucher",
+      "label": "Rs.2,000 Cleartrip or Yatra e-Voucher on annual online spends of Rs.1 lakh",
+      "period": "membership-year",
+      "when": {
+        "channels": [
+          "online"
+        ]
+      },
+      "threshold": {
+        "kind": "spend",
+        "paise": 10000000
+      },
+      "reward": {
+        "kind": "voucher",
+        "valuePaise": 200000,
+        "description": "Cleartrip or Yatra e-Voucher, brand chosen by SBI Card"
+      }
+    },
+    {
+      "id": "online-2-lakh-voucher",
+      "label": "A second Rs.2,000 Cleartrip or Yatra e-Voucher on annual online spends of Rs.2 lakh",
+      "period": "membership-year",
+      "when": {
+        "channels": [
+          "online"
+        ]
+      },
+      "threshold": {
+        "kind": "spend",
+        "paise": 20000000
+      },
+      "reward": {
+        "kind": "voucher",
+        "valuePaise": 200000,
+        "description": "Cleartrip or Yatra e-Voucher, brand chosen by SBI Card"
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel earns no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause (e): 'Cash Advance, Balance Transfer, Encash, Flexipay and Offline Fuel transaction (5172, 5541, 5983, 5542) are not included in Reward Points program.' MCC 5172 is not in this repository's MCC map, so a transaction carrying 5172 without a category is not caught. The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "emi",
+      "label": "Flexipay and merchant EMI earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause (e) excludes Flexipay; SBI's notice of 20 Nov 2020 reverses Reward Points on any transaction converted to Flexipay or merchant EMI."
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause (b): e-wallet loading identified under MCC 6540 and 6541. Only 6540 is in this repository's MCC map."
+    },
+    {
+      "id": "rent",
+      "label": "Rent payments earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause (m), w.e.f. 01 Apr 2024, MCC 6513."
+    },
+    {
+      "id": "government",
+      "label": "Government-related transactions earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause (n), w.e.f. 01 Jun 2024, MCC 9399 and 9311. This repository's government category also covers 9211, 9222, 9223 and 9402, so the exclusion is slightly wider than the issuer's list."
+    },
+    {
+      "id": "digital-gaming",
+      "label": "Digital gaming platforms earn no Reward Points",
+      "when": {
+        "mcc": {
+          "include": [
+            "5816",
+            "7993",
+            "7994"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause (o), w.e.f. 1 Dec 2024."
+    },
+    {
+      "id": "sbi-card-platform-utility",
+      "label": "Utility bills paid on SBI Card's own website or app drop to the base rate",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "sbi-card-platform"
+          ]
+        }
+      },
+      "effects": [
+        "base-rate-only"
+      ],
+      "note": "T&C clause (c): 'Utility Bill Payments done using SimplyCLICK SBI Card on SBI Card website/mobile app will not accrue 5X Reward Points.'"
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver at all petrol pumps",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 50000,
+      "maxTxnPaise": 300000,
+      "periodCap": {
+        "limitPaise": 10000,
+        "period": "statement-cycle"
+      },
+      "gstApplicable": false
+    },
+    {
+      "id": "rent-processing-fee",
+      "label": "Rs.199 processing fee on every rent payment",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "fixed",
+        "paise": 19900
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "wallet-load-fee",
+      "label": "1% fee on wallet loads above Rs.1,000",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 100001,
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "A SimplyCLICK Reward Point is worth Rs.0.25, so the headline '10X' is 2.5% back and '5X' is 1.25% back, not 10% and 5%. The base rate is 0.25%.",
+    "The two 10,000-point monthly caps are separate: partner spend and other online spend each get their own, so the card can pay 20,000 points a month across the two.",
+    "Spend past either cap falls back to 1 Reward Point per Rs.100 rather than earning nothing, which the booklet states explicitly for the 5X cap and SBI's 01 Oct'20 notice states for both.",
+    "The exclusive-partner list is taken from the T&C booklet's table, which is dated per brand and includes Tata CLiQ from 20 March 2026. The product page's shorter list omits Tata CLiQ and is the older of the two. Amazon, Lenskart and EazyDiner were all demoted from 10X to 5X between 2023 and 2025 and are no longer partners; they earn the ordinary 5X online rate.",
+    "The T&C excludes 'Offline Fuel' specifically, but every other SBI card excludes all petrol-pump MCCs and the Key Fact Statement treats fuel uniformly, so fuel is modelled as earning nothing regardless of channel. This understates the card if online fuel really does earn.",
+    "SBI's Key Fact Statement says the fuel surcharge waiver is '1% ... (excluding GST)', so the waiver is modelled without a GST gross-up. The surcharge itself attracts GST that is not waived.",
+    "Also on this card but not modelled: a one-time Amazon Pay gift card worth Rs.500 on payment of the first annual fee, since it is not spend-linked.",
+    "The 1% fee SBI levies when a billing cycle's utility payments exceed Rs.50,000, and the 1% fee on education payments made through third-party apps, are not modelled: neither can be decided from a single transaction.",
+    "SBI's compare-cards data lists this card as Mastercard, while the booklet describes Visa ATM access and a SimplyCLICK American Express variant. All three are listed here; no rule depends on the network.",
+    "The e-voucher milestones are stated only as 'annual online spends'. They are modelled on the membership year, which is how SBI defines the annual period for the fee reversal and for the SBI Card ELITE milestones."
+  ]
+}

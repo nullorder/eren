@@ -1,0 +1,785 @@
+{
+  "schemaVersion": 1,
+  "cardId": "jupiter-edge-plus-csb",
+  "issuer": "CSB Bank",
+  "productName": "Jupiter Edge+ CSB Bank RuPay Credit Card",
+  "networks": [
+    "rupay"
+  ],
+  "status": "active",
+  "effectiveFrom": "2025-12-06",
+  "effectiveTo": "2026-05-31",
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://jupiter.money/edge-csb-terms-conditions/",
+        "title": "Terms and Conditions - Edge CSB Bank Credit Card and Edge+ CSB Bank Credit Card, section 2 'REWARDS STRUCTURE FOR Edge+ CSB Bank Credit Card', table '1. Category-Based Cashback (on Select Merchants) - Applicable till 31st May, 2026'",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://jupiter.money/edge-csb-credit-card-mitc/",
+        "title": "Edge CSB Bank and Edge+ CSB Bank Credit Card - Most Important Terms and Conditions, uploaded 5 Nov 2025, revised fees and charges applicable from 6 Dec 2025",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "The superseded reward structure, which the T&C labels 'Applicable till 31st May, 2026'. Fees, forex, the fuel surcharge waiver and the ATM restriction come from the MITC. Redemption values and the ineligible-MCC list come from the T&C. Issued by CSB Bank Limited in collaboration with its co-branding partner Europa Neo Marketing Private Limited (erstwhile Amica Neo Marketing Private Limited).",
+    "openQuestions": [
+      "When this structure began. The T&C gives it an end date of 31 May 2026 but no start date, and no Jupiter or CSB document found states one. effectiveFrom is set to 6 December 2025, the date from which the MITC's revised fees and charges apply and the most recent stated change to this card before the table expired. The reward table itself may well have applied from earlier, in which case a transaction dated before 6 December 2025 falls into no version at all rather than into a wrong one.",
+      "Whether Edge+ earns anything on spend that is not routed through the Jupiter UPI app. T&C clause 3(a) says the card 'offers rewards in the form of Jewels only for transactions on the Jupiter UPI App' and 'only applicable to UPI Edge+ CSB Bank Credit Card transactions ... for transactions pertaining to UPI Intent, UPI-Scan & Pay, and UPI-Collect requests'. Every earn rule here is therefore gated on upi-rupay-cc, which means a swipe or a card-online payment is reported as earning nothing. The reward table is headed 'Category-Based Cashback' and lists offline chains (Croma, Reliance Digital, Reliance Retail) without repeating the UPI condition, so the document is in tension with itself on a question worth the whole value of the card.",
+      "What happens to spend beyond the category, merchant and transaction caps. The T&C calls them 'Maximum Reward (in a statement cycle)' and says nothing about the excess. Modelled as earning nothing, which is the conservative reading; the alternative is that the excess drops to the 'Others' rate of 5 Jewels per Rs.100.",
+      "Rounding on a part-block spend is not stated; floor-blocks is assumed, so Rs.99 of shopping earns nothing rather than 49.5 Jewels.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 99900,
+    "annualPaise": 0,
+    "annualFeeWaiverSpendPaise": null,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "Jewel",
+    "displayName": "Jewels",
+    "valuations": [
+      {
+        "id": "standard",
+        "label": "Statement credit, bill payments and cash equivalent withdrawals",
+        "paisePerUnit": 14,
+        "basis": "contractual",
+        "note": "T&C redemption slab: 1 Jewel = Re. 0.14. Default because statement credit is the only redemption every cardholder can realise."
+      },
+      {
+        "id": "premium",
+        "label": "Jupiter Flights, Jupiter Store, brand vouchers and digital gold",
+        "paisePerUnit": 20,
+        "basis": "contractual",
+        "note": "T&C redemption slab: 1 Jewel = Re. 0.20. This is the rate Jupiter's own 'X% as Rs.' headline figures are computed at."
+      }
+    ],
+    "defaultValuationId": "standard"
+  },
+  "baseRuleId": "others",
+  "earnRules": [
+    {
+      "id": "others",
+      "label": "Others: 5 Jewels per Rs.100 (1% as Rs.) on Jupiter UPI app spends",
+      "when": {
+        "paymentModes": [
+          "upi-rupay-cc"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "travel-jupiter-flights",
+      "label": "Travel on Jupiter Flights: 35 Jewels per Rs.100 (7% as Rs.), uncapped",
+      "when": {
+        "merchants": {
+          "include": [
+            "jupiter-flights"
+          ]
+        },
+        "paymentModes": [
+          "upi-rupay-cc"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 35,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "travel-ota",
+      "label": "Travel on MakeMyTrip, EaseMyTrip, Yatra and ClearTrip: 25 Jewels per Rs.100 (5% as Rs.)",
+      "when": {
+        "merchants": {
+          "include": [
+            "makemytrip",
+            "easemytrip",
+            "yatra",
+            "cleartrip"
+          ]
+        },
+        "paymentModes": [
+          "upi-rupay-cc"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 25,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "travel-ota-cap"
+      ]
+    },
+    {
+      "id": "shopping-amazon",
+      "label": "Shopping at Amazon: 50 Jewels per Rs.100 (10% as Rs.)",
+      "when": {
+        "merchants": {
+          "include": [
+            "amazon"
+          ]
+        },
+        "paymentModes": [
+          "upi-rupay-cc"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 50,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "merchant-cap-amazon"
+      ]
+    },
+    {
+      "id": "shopping-flipkart",
+      "label": "Shopping at Flipkart: 50 Jewels per Rs.100 (10% as Rs.)",
+      "when": {
+        "merchants": {
+          "include": [
+            "flipkart"
+          ]
+        },
+        "paymentModes": [
+          "upi-rupay-cc"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 50,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "merchant-cap-flipkart"
+      ]
+    },
+    {
+      "id": "shopping-myntra",
+      "label": "Shopping at Myntra: 50 Jewels per Rs.100 (10% as Rs.)",
+      "when": {
+        "merchants": {
+          "include": [
+            "myntra"
+          ]
+        },
+        "paymentModes": [
+          "upi-rupay-cc"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 50,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "merchant-cap-myntra"
+      ]
+    },
+    {
+      "id": "shopping-tata-cliq",
+      "label": "Shopping at Tata Cliq: 50 Jewels per Rs.100 (10% as Rs.)",
+      "when": {
+        "merchants": {
+          "include": [
+            "tata-cliq"
+          ]
+        },
+        "paymentModes": [
+          "upi-rupay-cc"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 50,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "merchant-cap-tata-cliq"
+      ]
+    },
+    {
+      "id": "shopping-ajio",
+      "label": "Shopping at Ajio: 50 Jewels per Rs.100 (10% as Rs.)",
+      "when": {
+        "merchants": {
+          "include": [
+            "ajio"
+          ]
+        },
+        "paymentModes": [
+          "upi-rupay-cc"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 50,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "merchant-cap-ajio"
+      ]
+    },
+    {
+      "id": "shopping-nykaa",
+      "label": "Shopping at Nykaa: 50 Jewels per Rs.100 (10% as Rs.)",
+      "when": {
+        "merchants": {
+          "include": [
+            "nykaa"
+          ]
+        },
+        "paymentModes": [
+          "upi-rupay-cc"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 50,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "merchant-cap-nykaa"
+      ]
+    },
+    {
+      "id": "shopping-croma",
+      "label": "Shopping at Croma: 50 Jewels per Rs.100 (10% as Rs.)",
+      "when": {
+        "merchants": {
+          "include": [
+            "croma"
+          ]
+        },
+        "paymentModes": [
+          "upi-rupay-cc"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 50,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "merchant-cap-croma"
+      ]
+    },
+    {
+      "id": "shopping-reliance-digital",
+      "label": "Shopping at Reliance Digital: 50 Jewels per Rs.100 (10% as Rs.)",
+      "when": {
+        "merchants": {
+          "include": [
+            "reliance-digital"
+          ]
+        },
+        "paymentModes": [
+          "upi-rupay-cc"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 50,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "merchant-cap-reliance-digital"
+      ]
+    },
+    {
+      "id": "shopping-reliance-retail",
+      "label": "Shopping at Reliance Retail: 50 Jewels per Rs.100 (10% as Rs.)",
+      "when": {
+        "merchants": {
+          "include": [
+            "reliance-retail"
+          ]
+        },
+        "paymentModes": [
+          "upi-rupay-cc"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 50,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "merchant-cap-reliance-retail"
+      ]
+    },
+    {
+      "id": "shopping-trent-retail",
+      "label": "Shopping at Trent Retail / Tata Retail: 50 Jewels per Rs.100 (10% as Rs.)",
+      "when": {
+        "merchants": {
+          "include": [
+            "trent-retail",
+            "tata-retail"
+          ]
+        },
+        "paymentModes": [
+          "upi-rupay-cc"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 50,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "merchant-cap-trent-retail"
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "shopping-txn-cap",
+      "label": "Shopping: Rs.200 of reward per transaction, being 1,000 Jewels at Re.0.20",
+      "basis": "reward-units",
+      "limitUnits": 1000,
+      "period": "per-transaction",
+      "appliesTo": [
+        "shopping-amazon",
+        "shopping-flipkart",
+        "shopping-myntra",
+        "shopping-tata-cliq",
+        "shopping-ajio",
+        "shopping-nykaa",
+        "shopping-croma",
+        "shopping-reliance-digital",
+        "shopping-reliance-retail",
+        "shopping-trent-retail"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "merchant-cap-amazon",
+      "label": "Shopping at Amazon: Rs.600 of reward per statement cycle, being 3,000 Jewels at Re.0.20",
+      "basis": "reward-units",
+      "limitUnits": 3000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "shopping-amazon"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "merchant-cap-flipkart",
+      "label": "Shopping at Flipkart: Rs.600 of reward per statement cycle, being 3,000 Jewels at Re.0.20",
+      "basis": "reward-units",
+      "limitUnits": 3000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "shopping-flipkart"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "merchant-cap-myntra",
+      "label": "Shopping at Myntra: Rs.600 of reward per statement cycle, being 3,000 Jewels at Re.0.20",
+      "basis": "reward-units",
+      "limitUnits": 3000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "shopping-myntra"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "merchant-cap-tata-cliq",
+      "label": "Shopping at Tata Cliq: Rs.600 of reward per statement cycle, being 3,000 Jewels at Re.0.20",
+      "basis": "reward-units",
+      "limitUnits": 3000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "shopping-tata-cliq"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "merchant-cap-ajio",
+      "label": "Shopping at Ajio: Rs.600 of reward per statement cycle, being 3,000 Jewels at Re.0.20",
+      "basis": "reward-units",
+      "limitUnits": 3000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "shopping-ajio"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "merchant-cap-nykaa",
+      "label": "Shopping at Nykaa: Rs.600 of reward per statement cycle, being 3,000 Jewels at Re.0.20",
+      "basis": "reward-units",
+      "limitUnits": 3000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "shopping-nykaa"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "merchant-cap-croma",
+      "label": "Shopping at Croma: Rs.600 of reward per statement cycle, being 3,000 Jewels at Re.0.20",
+      "basis": "reward-units",
+      "limitUnits": 3000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "shopping-croma"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "merchant-cap-reliance-digital",
+      "label": "Shopping at Reliance Digital: Rs.600 of reward per statement cycle, being 3,000 Jewels at Re.0.20",
+      "basis": "reward-units",
+      "limitUnits": 3000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "shopping-reliance-digital"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "merchant-cap-reliance-retail",
+      "label": "Shopping at Reliance Retail: Rs.600 of reward per statement cycle, being 3,000 Jewels at Re.0.20",
+      "basis": "reward-units",
+      "limitUnits": 3000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "shopping-reliance-retail"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "merchant-cap-trent-retail",
+      "label": "Shopping at Trent Retail / Tata Retail: Rs.600 of reward per statement cycle, being 3,000 Jewels at Re.0.20",
+      "basis": "reward-units",
+      "limitUnits": 3000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "shopping-trent-retail"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "shopping-category-cap",
+      "label": "Shopping category: Rs.2,000 of reward per statement cycle, being 10,000 Jewels at Re.0.20",
+      "basis": "reward-units",
+      "limitUnits": 10000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "shopping-amazon",
+        "shopping-flipkart",
+        "shopping-myntra",
+        "shopping-tata-cliq",
+        "shopping-ajio",
+        "shopping-nykaa",
+        "shopping-croma",
+        "shopping-reliance-digital",
+        "shopping-reliance-retail",
+        "shopping-trent-retail"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "travel-ota-cap",
+      "label": "Travel on the four online agents: Rs.1,000 of reward per statement cycle, being 5,000 Jewels at Re.0.20",
+      "basis": "reward-units",
+      "limitUnits": 5000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "travel-ota"
+      ],
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel earns no Jewels",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C ineligible list: 'Fuel spends'. The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "government",
+      "label": "Government and tax payments earn no Jewels",
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "rent",
+      "label": "Rent payments earn no Jewels",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "utilities",
+      "label": "Utility bill payments earn no Jewels",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom and cable bill payments earn no Jewels",
+      "when": {
+        "categories": {
+          "include": [
+            "telecom"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "The ineligible-MCC table names 4814 telecommunications, 4816 computer network services and 4899 cable and other pay television."
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet, prepaid card and voucher loads earn no Jewels",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances and quasi-cash earn no Jewels",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "emi",
+      "label": "EMI transactions earn no Jewels",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums earn no Jewels",
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Card fees and payment of outstanding balances earn no Jewels",
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "ineligible-mcc",
+      "label": "Merchant category codes named as ineligible in the T&C earn no Jewels",
+      "when": {
+        "mcc": {
+          "include": [
+            "4784",
+            "4814",
+            "4816",
+            "4829",
+            "4899",
+            "4900",
+            "5172",
+            "5541",
+            "5542",
+            "5816",
+            "5817",
+            "5933",
+            "5935",
+            "5983",
+            "6010",
+            "6011",
+            "6012",
+            "6051",
+            "6211",
+            "6300",
+            "6381",
+            "6513",
+            "6540",
+            "7273",
+            "7276",
+            "7322",
+            "7800",
+            "7801",
+            "7802",
+            "7994",
+            "7995",
+            "8111",
+            "8351",
+            "8398",
+            "8641",
+            "8651",
+            "8661",
+            "8931",
+            "9211",
+            "9222",
+            "9223",
+            "9311",
+            "9399"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "The full MCC table published in the T&C. Reported as unresolved rather than applied when the transaction carries no MCC, since the engine cannot tell without one."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 300000,
+      "perTxnCapPaise": 10000,
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "This version is superseded. The T&C heads its table 'Applicable till 31st May, 2026' and publishes a replacement 'Applicable 1st June, 2026 onwards', which is the 2026-06-01 file.",
+    "Jupiter writes these rates as 'X% as Rs. or Nx reward points (Jewels)'. N is Jewels per Rs.100 and X is what those Jewels are worth in rupees at the premium redemption rate of Re.0.20: 5x is 1%, 25x is 5%, 35x is 7%, 50x is 10%. The Jewel figure is what is modelled, and the rupee figure falls out of the valuation, which is Re.0.14 as statement credit and Re.0.20 against flights, the store, vouchers and digital gold.",
+    "The caps in this table are stated in rupees of reward rather than in Jewels, so they are converted at Re.0.20. The conversion is not a guess: the June 2026 restatement of the same tiers replaces Rs.2,000 with 10,000 Jewels, Rs.600 with 3,000 and Rs.200 with 1,000, which is exactly Re.0.20 per Jewel.",
+    "Every earn rule is gated on the upi-rupay-cc payment mode because T&C clause 3(a) restricts Edge+ rewards to transactions made through the Jupiter UPI app. A swipe or a card-online payment therefore reports zero. This is the single largest modelling decision in the file and is listed as an open question.",
+    "The per-merchant cap of Rs.600 is the reason there are ten near-identical shopping rules. A cap's scope in this schema is 'card' or a list of rule ids, with no per-merchant scope, so the only faithful way to give each merchant its own budget is to give each merchant its own rule.",
+    "The Rs.1,000 travel cap is attached to the online travel agents alone. The table gives Jupiter Flights its own row with 'N/A' under Maximum Reward, so on this reading Jupiter Flights was uncapped until 1 June 2026, when a 5,000 Jewel cap was introduced.",
+    "MMT and EMT are read as MakeMyTrip and EaseMyTrip; the T&C uses only the abbreviations.",
+    "The T&C says the Shopping category is identified by the MCC the merchant or network assigns, and that a spend at a listed merchant outside that category earns the Others rate. That MCC test is not reproduced here; the rules key on merchant identity alone.",
+    "NOT MODELLED: the Rs.249 physical card replacement fee, which the fee schema has no field for, and the personal accident and permanent disability cover of up to Rs.2 lakh plus concierge, which the T&C limits to the Platinum variant (BIN 653038) without saying whether Edge+ is that variant.",
+    "Cardholders cannot withdraw cash from ATMs on this card at all, per the MITC. The 'Cash/Cash Equivalent withdrawals' redemption slab refers to redeeming Jewels, not to an ATM.",
+    "The joining fee of Rs.999 buys no stated welcome benefit for Edge+. The Rs.250 welcome voucher in the same T&C belongs to the Edge card, not to Edge+."
+  ]
+}

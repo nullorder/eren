@@ -1,0 +1,238 @@
+{
+  "cardId": "axis-rewards",
+  "effectiveFrom": "2025-06-20",
+  "cases": [
+    {
+      "id": "tnc-example-10x-7000",
+      "description": "Rs.7,000 at a department store earns the full 1,120 points, base and accelerator together.",
+      "basis": "issuer-terms",
+      "source": "REWARDS Credit Card T&C, section 5(ii) 'Illustrative example on rewards earn', row 1: Txn Type Purchase, Rewards Category 10X, Amount 7000, Total (Base + incremental) 1120",
+      "instance": { "cardId": "axis-rewards", "statementDay": 10 },
+      "transaction": {
+        "amountPaise": 700000,
+        "date": "2025-12-25",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5311",
+        "merchantId": "a-department-store"
+      },
+      "ledger": {
+        "caps": [
+          { "capId": "accelerated-spend", "periodKey": "cycle:2026-01-10", "consumed": 0 }
+        ]
+      },
+      "expect": {
+        "units": 1120,
+        "rupeeValuePaise": 22400,
+        "appliedRuleIds": ["apparel-departmental"]
+      }
+    },
+    {
+      "id": "tnc-example-10x-5000-after-cap",
+      "description": "A second Rs.5,000 apparel purchase in the same statement month, with the Rs.7,000 accelerator threshold already used up, earns 80 points at the base rate rather than nothing.",
+      "basis": "issuer-terms",
+      "source": "REWARDS Credit Card T&C, section 5(ii) example row 2 (10X, 5000, total 80) with the accompanying note 'The Transaction done on 29th December although eligible for 10X EDGE REWARD Points does not receive the same as the accelerated capping of 1008 points is hit', and the clause 'For net spends greater than INR 7000 under these categories, the customer will earn 2 EDGE REWARD points per INR 125 spent'",
+      "instance": { "cardId": "axis-rewards", "statementDay": 10 },
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2025-12-29",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5311",
+        "merchantId": "a-department-store"
+      },
+      "ledger": {
+        "caps": [
+          { "capId": "accelerated-spend", "periodKey": "cycle:2026-01-10", "consumed": 700000 }
+        ]
+      },
+      "expect": {
+        "units": 80,
+        "rupeeValuePaise": 1600,
+        "appliedRuleIds": ["apparel-departmental", "base"],
+        "cappedBy": ["accelerated-spend"]
+      }
+    },
+    {
+      "id": "tnc-example-1x-3000",
+      "description": "Rs.3,000 outside the accelerated categories earns 48 points at 2 per Rs.125.",
+      "basis": "issuer-terms",
+      "source": "REWARDS Credit Card T&C, section 5(ii) example row 3: Txn Type Purchase, Rewards Category 1X, Amount 3000, Total 48",
+      "instance": { "cardId": "axis-rewards", "statementDay": 10 },
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2025-12-31",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5732",
+        "merchantId": "an-electronics-store"
+      },
+      "expect": {
+        "units": 48,
+        "rupeeValuePaise": 960,
+        "appliedRuleIds": ["base"]
+      }
+    },
+    {
+      "id": "accelerator-splits-within-one-transaction",
+      "description": "With Rs.6,000 of the Rs.7,000 accelerator threshold already used, a Rs.3,000 apparel purchase earns 10X on the first Rs.1,000 and the base rate on the remaining Rs.2,000.",
+      "basis": "issuer-terms",
+      "source": "REWARDS Credit Card T&C, section 5(ii): 'Surplus amount is calculated as the balance cumulative net purchase amount in the accelerated category over Rs.7000 in the statement Month', with the base rate of 2 points per INR 125 applying to that surplus",
+      "instance": { "cardId": "axis-rewards", "statementDay": 10 },
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2025-12-30",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5651",
+        "merchantId": "a-family-clothing-store"
+      },
+      "ledger": {
+        "caps": [
+          { "capId": "accelerated-spend", "periodKey": "cycle:2026-01-10", "consumed": 600000 }
+        ]
+      },
+      "expect": {
+        "units": 192,
+        "rupeeValuePaise": 3840,
+        "appliedRuleIds": ["apparel-departmental", "base"],
+        "cappedBy": ["accelerated-spend"]
+      }
+    },
+    {
+      "id": "round-down-drops-the-part-block",
+      "description": "Rs.249 earns 2 points, not 3: the Rs.124 that does not complete a second Rs.125 block is discarded.",
+      "basis": "issuer-terms",
+      "source": "EDGE REWARDS T&C: 'EDGE REWARD Points / EDGE Miles are calculated by rounding down the transaction value to the nearest integer and as per the criteria set for each Axis Bank product', and the card T&C's 'on every INR 125 spent on the Credit Card and in multiples thereof'",
+      "transaction": {
+        "amountPaise": 24900,
+        "date": "2026-01-15",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5732",
+        "merchantId": "an-electronics-store"
+      },
+      "expect": { "units": 2, "rupeeValuePaise": 40, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-utilities-earn-nothing",
+      "description": "A Rs.25,000 utility bill earns no points at all.",
+      "basis": "issuer-terms",
+      "source": "REWARDS Credit Card T&C, section 5(i) Excluded MCCs: 'Utility and certain telecom'",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-01-16",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["utilities-and-telecom"] }
+    },
+    {
+      "id": "tnc-fuel-surcharge-waiver-without-gst",
+      "description": "A Rs.2,000 fuel transaction earns no points and saves exactly Rs.20 of surcharge, with no GST relief on top.",
+      "basis": "issuer-terms",
+      "source": "REWARDS product page: '1% fuel surcharge on fuel purchases at all fuel stations across India. Valid on transactions between Rs.400 to Rs.5,000 only; maximum benefit up to Rs.400 per statement cycle. GST charged on fuel surcharge is non-refundable. No reward points are earned on fuel transactions.'",
+      "instance": { "cardId": "axis-rewards", "statementDay": 10 },
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-01-17",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2000,
+        "netValuePaise": 2000,
+        "exclusionIds": ["fuel"]
+      }
+    },
+    {
+      "id": "tnc-fuel-above-the-band-gets-no-waiver",
+      "description": "A Rs.6,000 fuel transaction is above the Rs.5,000 ceiling, so the surcharge waiver does not apply at all.",
+      "basis": "issuer-terms",
+      "source": "Axis Bank MITC, Fuel Transaction Surcharge: '1% of transaction amount (Refunded for fuel transactions between INR 400 to INR 5,000. Maximum benefits up to INR 400 per Statement Cycle for REWARDS Credit Card...)'",
+      "instance": { "cardId": "axis-rewards", "statementDay": 10 },
+      "transaction": {
+        "amountPaise": 600000,
+        "date": "2026-01-18",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": { "units": 0, "adjustmentNetPaise": 0, "netValuePaise": 0 }
+    },
+    {
+      "id": "mitc-rent-example",
+      "description": "Rs.20,000 of rent earns nothing and costs Rs.200 of surcharge plus Rs.36 of GST.",
+      "basis": "issuer-terms",
+      "source": "Axis Bank MITC, note 3: 'For each rent payment identified through MCC 6513, a rent surcharge fee of 1% per transaction will be levied on the transaction amount. Taxes will be applicable... For example - If you pay INR 20,000 on a third-party rent payment platform using your Axis Bank credit card, 1% of transaction amount i.e., INR 200 plus taxes will be charged as surcharge fee.'",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-01-19",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6513",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -23600,
+        "netValuePaise": -23600,
+        "exclusionIds": ["rent"]
+      }
+    },
+    {
+      "id": "international-markup-outweighs-the-earn",
+      "description": "Rs.10,000 spent abroad earns 160 points worth Rs.32 and costs Rs.413 in markup and GST.",
+      "basis": "issuer-terms",
+      "source": "Axis Bank MITC, Foreign Currency Transaction Fee: '3.50% of the transaction value for all other cards'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-01-20",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 160,
+        "rupeeValuePaise": 3200,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -38100
+      }
+    },
+    {
+      "id": "tnc-statement-milestone",
+      "description": "Crossing Rs.30,000 of net spend in a statement month awards 1,500 bonus points worth Rs.300.",
+      "basis": "issuer-terms",
+      "source": "REWARDS Credit Card T&C, section 7 Milestone Rewards: 'Cardholder shall earn 1500 bonus EDGE REWARD Points on cumulative net spends (purchase net of refunds / reversals) of greater than or equal to INR 30,000 in a statement month.'",
+      "instance": { "cardId": "axis-rewards", "statementDay": 10 },
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-01-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5732",
+        "merchantId": "an-electronics-store"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "statement-spend-bonus",
+            "periodKey": "cycle:2026-01-10",
+            "spendPaise": 2800000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": { "units": 48, "rupeeValuePaise": 960, "netValuePaise": 30960 }
+    }
+  ]
+}

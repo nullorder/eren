@@ -1,0 +1,287 @@
+{
+  "cardId": "hdfc-diners-black",
+  "effectiveFrom": "2024-08-19",
+  "cases": [
+    {
+      "id": "base-earn-per-150",
+      "description": "Rs.1,500 of ordinary retail spend earns 50 Reward Points.",
+      "basis": "issuer-terms",
+      "source": "Diners Club Black Metal Edition T&C dated 3 July 2024, weekend dining clause: '2X Reward Points i.e. 10 Reward points per Rs. 150 spend', of which '5 Reward points will be credited on the same day as the settlement/posting date' and 'Additional 5 Reward Points will be credited within 2 days' — so the base award is 5 per Rs.150",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "mcc": "5812",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 50, "rupeeValuePaise": 5000, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "below-one-fifty-earns-nothing",
+      "description": "Rs.149 completes no Rs.150 block and earns nothing.",
+      "basis": "issuer-terms",
+      "source": "HDFC Bank MITC Version 4.5, section I: 'For Infinia / Infinia Metal, Diners Black / Diners Black Metal and Biz Black Cards, Reward Points are earned on transactions amounts in multiple of Rs.150, residual amounts or transactions below Rs.150 will not earn Reward Points'",
+      "transaction": {
+        "amountPaise": 14900,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "mcc": "5812",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 0 }
+    },
+    {
+      "id": "weekend-dining-doubles",
+      "description": "Rs.1,500 at a standalone restaurant on a Saturday earns 100 Reward Points instead of 50.",
+      "basis": "issuer-terms",
+      "source": "Diners Club Black Metal Edition T&C dated 3 July 2024: '2X Reward Points i.e. 10 Reward points per Rs. 150 spend at standalone restaurants during weekend - Saturday and Sunday', qualifying MCCs 5812, 5813, 5814",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-08",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "mcc": "5812",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 100, "rupeeValuePaise": 10000, "appliedRuleIds": ["weekend-dining"] }
+    },
+    {
+      "id": "weekday-dining-is-not-doubled",
+      "description": "The same restaurant on a Wednesday earns the base rate only.",
+      "basis": "issuer-terms",
+      "source": "Diners Club Black Metal Edition T&C dated 3 July 2024: 'Transactions done only on Saturday, Sunday will qualify for this benefit'",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "mcc": "5812",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 100, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "smartbuy-hotel-ten-x",
+      "description": "A Rs.15,000 hotel booking through SmartBuy earns the base 500 points plus 4,500 accelerated ones.",
+      "basis": "issuer-terms",
+      "source": "HDFC Bank SmartBuy accelerated earn rules: Hotels 10X for Diners Black, Diners Black Metal and Biz Black metal",
+      "transaction": {
+        "amountPaise": 1500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-hotel",
+        "merchantId": "smartbuy"
+      },
+      "expect": {
+        "units": 5000,
+        "rupeeValuePaise": 500000,
+        "appliedRuleIds": ["base", "smartbuy-hotels"]
+      }
+    },
+    {
+      "id": "smartbuy-flight-five-x",
+      "description": "Flights on SmartBuy accelerate at 5X, half the hotel rate.",
+      "basis": "issuer-terms",
+      "source": "HDFC Bank SmartBuy accelerated earn rules: Flights 5X for Diners Black, Diners Black Metal and Biz Black metal",
+      "transaction": {
+        "amountPaise": 1500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-airline",
+        "merchantId": "smartbuy"
+      },
+      "expect": {
+        "units": 2500,
+        "rupeeValuePaise": 250000,
+        "appliedRuleIds": ["base", "smartbuy-flights"]
+      }
+    },
+    {
+      "id": "smartbuy-cap-stops-the-bonus-not-the-base",
+      "description": "With 9,800 accelerated points already used this month, the same Rs.15,000 hotel booking takes the last 200 accelerated points and still earns the full base award.",
+      "basis": "issuer-terms",
+      "source": "HDFC Bank SmartBuy accelerated earn rules: 'Maximum benefit that could be earned per card in a calendar month' is 10,000 Reward Points for Diners Black Metal & BizBlack Metal",
+      "transaction": {
+        "amountPaise": 1500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-hotel",
+        "merchantId": "smartbuy"
+      },
+      "ledger": {
+        "caps": [{ "capId": "smartbuy-monthly", "periodKey": "2026-08", "consumed": 9800 }]
+      },
+      "expect": {
+        "units": 700,
+        "appliedRuleIds": ["base", "smartbuy-hotels"],
+        "cappedBy": ["smartbuy-monthly"]
+      }
+    },
+    {
+      "id": "utility-telecom-and-grocery-share-one-cap",
+      "description": "A Rs.60,000 grocery shop would earn 2,000 points but the shared monthly cap has 100 left.",
+      "basis": "issuer-terms",
+      "source": "Diners Black Metal Rewards T&C dated 19 August 2024: 'Rewards Points accrued for Utility, Telecom & Grocery transactions will have a maximum cap of 2,000 per month'",
+      "transaction": {
+        "amountPaise": 6000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "groceries",
+        "merchantId": "a-supermarket"
+      },
+      "ledger": {
+        "caps": [{ "capId": "utg-monthly", "periodKey": "2026-08", "consumed": 1900 }]
+      },
+      "expect": {
+        "units": 100,
+        "appliedRuleIds": ["utility-telecom-grocery"],
+        "cappedBy": ["utg-monthly"]
+      }
+    },
+    {
+      "id": "insurance-cap-is-daily-not-monthly",
+      "description": "Rs.2,00,000 of insurance in one day earns 6,665 points before the cap and 5,000 after it.",
+      "basis": "issuer-terms",
+      "source": "Diners Black Metal Rewards T&C dated 19 August 2024: 'Rewards Points accrued for Insurance transactions will have a maximum cap of 5,000 per day'",
+      "transaction": {
+        "amountPaise": 20000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "insurance",
+        "merchantId": "an-insurer"
+      },
+      "ledger": {
+        "caps": [{ "capId": "insurance-daily", "periodKey": "2026-08-05", "consumed": 0 }]
+      },
+      "expect": { "units": 5000, "appliedRuleIds": ["insurance"], "cappedBy": ["insurance-daily"] }
+    },
+    {
+      "id": "rent-earns-nothing",
+      "description": "Rent payments earn no Reward Points.",
+      "basis": "issuer-terms",
+      "source": "Diners Black Metal Rewards T&C dated 19 August 2024: 'Rent payments & government related transactions will NOT earn Reward Points'",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["rent"] }
+    },
+    {
+      "id": "government-earns-nothing",
+      "description": "Government transactions earn no Reward Points.",
+      "basis": "issuer-terms",
+      "source": "Diners Black Metal Rewards T&C dated 19 August 2024: 'Rent payments & government related transactions will NOT earn Reward Points'",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "government",
+        "merchantId": "a-tax-portal"
+      },
+      "expect": { "units": 0, "exclusionIds": ["government"] }
+    },
+    {
+      "id": "fuel-earns-nothing-and-has-no-waiver",
+      "description": "Rs.5,000 of fuel earns no points and, unusually for an HDFC card, saves no surcharge either.",
+      "basis": "issuer-terms",
+      "source": "Diners Black Metal Rewards T&C dated 19 August 2024: 'Fuel, EasyEMI, e-wallet loading and Education* Select Merchants transactions will not accrue Rewards Points'; HDFC Bank MITC Version 4.5 fee table: 'Fuel Surcharge waiver Not Applicable' for Diners Black Metal Edition",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 0,
+        "netValuePaise": 0,
+        "exclusionIds": ["fuel"]
+      }
+    },
+    {
+      "id": "statement-cycle-cap-is-seventy-five-thousand",
+      "description": "With 74,980 points already earned this cycle, a Rs.1,500 dinner takes the last 20.",
+      "basis": "issuer-terms",
+      "source": "Diners Black Metal Rewards T&C dated 19 August 2024: 'The maximum reward points that can be earned in a statement cycle is 75,000'",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "mcc": "5812",
+        "merchantId": "a-restaurant"
+      },
+      "instance": { "cardId": "hdfc-diners-black", "statementDay": 15 },
+      "ledger": {
+        "caps": [{ "capId": "cycle-cap", "periodKey": "cycle:2026-08-15", "consumed": 74980 }]
+      },
+      "expect": { "units": 20, "cappedBy": ["cycle-cap"] }
+    },
+    {
+      "id": "international-two-percent-markup",
+      "description": "Rs.1,00,000 abroad earns 3,330 points and pays a 2% markup plus GST.",
+      "basis": "issuer-terms",
+      "source": "Diners Club Black Metal Edition product page and MITC Version 4.5 fee table: foreign currency transactions 2% of transaction value",
+      "transaction": {
+        "amountPaise": 10000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "travel-hotel",
+        "merchantId": "an-overseas-hotel"
+      },
+      "expect": {
+        "units": 3330,
+        "rupeeValuePaise": 333000,
+        "adjustmentNetPaise": -236000,
+        "netValuePaise": 97000
+      }
+    },
+    {
+      "id": "quarterly-milestone-pays-ten-thousand-points",
+      "description": "The transaction that carries quarterly spend past Rs.4,00,000 also triggers the 10,000-point bonus.",
+      "basis": "issuer-terms",
+      "source": "Diners Club Black Metal Edition T&C dated 3 July 2024: 'Get 10,000 reward points upon spending Rs. 4,00,000 or more in a calendar quarter'",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "mcc": "5812",
+        "merchantId": "a-restaurant"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "quarterly-bonus",
+            "periodKey": "2026-Q3",
+            "spendPaise": 39600000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": { "units": 1665, "rupeeValuePaise": 166500, "netValuePaise": 1166500 }
+    }
+  ]
+}

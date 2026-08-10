@@ -98,6 +98,27 @@ was in a hurry.
 
 ## Current state
 
+41 of the 47 cards in `card-set.json` are modelled, each from dated issuer
+documents with sources cited, and **none of them clears the publish gate**.
+
+That is the intended outcome rather than a failure. Every ruleset names at
+least one material fact it could not verify, and `openQuestions` blocks
+publication until it is answered. The two recurring blockers are worth knowing
+before building anything on top:
+
+- **Reward-point valuations.** Eight cards rest on an assumed rate because the
+  issuer publishes none. Kotak and ICICI state no conversion anywhere; Amex
+  publishes a range spanning 33 to 58 paise. Rates are findable, valuations
+  usually are not.
+- **GST on fuel surcharge waivers.** Axis states plainly that taxes on the
+  surcharge are not waived. No other issuer says either way, so 26 rulesets
+  carry the assumption that they are, each inflating its fuel saving by 18%.
+
+Run `just status` for the live picture and `just cards diff` when a card gains
+a new version.
+
+## Historical note
+
 **`hdfc-millennia` is desk-checked and clears the gate.** Every rate, cap,
 exclusion and fee was read from HDFC's own FAQ (dated 06 Feb 2026) and T&C
 (published 27 Feb 2026), both cited in `provenance.sources`. Its cases are

@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "cardId": "hdfc-regalia-gold",
+  "issuer": "HDFC Bank",
+  "productName": "Regalia Gold",
+  "networks": ["visa", "mastercard"],
+  "status": "active",
+  "effectiveFrom": "2026-05-15",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/common/Credit-Cards/Regalia-Gold-Product-feature-change.pdf",
+        "title": "HDFC Bank Regalia Gold Credit Card product feature changes, effective 15 May 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/regalia-gold-credit-card/pdfs/regalia-gold-credit-card-reward-points-t-and-cs.pdf",
+        "title": "Regalia Gold Rewards Points Program Terms and Condition, current version carrying the 15 May 2026 changes",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/regalia-gold-credit-card/terms-and-conditions.pdf",
+        "title": "Regalia Gold Milestone Benefits Terms & Conditions",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+        "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, Version 4.5 dated August 2026, updated 05 August 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://offers.smartbuy.hdfc.bank.in/v2/accelerated-earn-rules",
+        "title": "HDFC Bank SmartBuy accelerated earn rules, offer valid till 31 March 2027",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+        "title": "HDFC Bank Regalia Gold Credit Card product page",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "The base rate of 5 Reward Points per Rs.200 and its 15 May 2026 effective date come from HDFC's own change notice, and are repeated on the product page and in the current rewards T&C, whose minimum eligible transaction moved from Rs.150 to Rs.200 in the same revision. The Rs.200 block size is confirmed independently by the MITC. Caps, exclusions and the 50,000-point statement-cycle ceiling come from the rewards T&C. The 5X select-merchant accelerator and both milestones come from the Milestone Benefits T&C. Fees, the fee-waiver spend, the 2% forex markup and the absence of a fuel surcharge waiver come from the MITC fee table. SmartBuy multipliers and their caps come from HDFC's SmartBuy accelerated earn rules page.",
+    "openQuestions": [
+      "Whether Regalia Gold is covered by the 'Regalia, Diners Privilege, BizPower' column of the SmartBuy earn-rules page. The page never names Regalia Gold, and the MITC fee table treats Regalia Gold and Regalia as separate variants with different fee-waiver thresholds. The product page links to that page as this card's SmartBuy terms and its redemption rate of 1 RP = Re.0.50 matches, which is why the column is used here, but the SmartBuy multipliers and the 4,000-point monthly ceiling on this card rest on that inference.",
+      "Whether the SmartBuy and select-brand ceilings count only the accelerated points or the whole accelerated award. The select-brand clause says the 5X points are capped at 5,000 RP a month while 'base reward points accrued on these will continue as is with no capping', which reads as a cap on the incremental award, and both accelerators are modelled that way. Neither document says so outright.",
+      "Whether the annual milestone is one voucher or two. The Milestone Benefits T&C states a single Rs.5,000 flight ticket at Rs.7,50,000 of anniversary-year spend, which is what is modelled; the product page advertises 'Rs.5,000 worth flight vouchers on spends of Rs.5 lakh and Rs.7.5 lakh'. The Rs.5 lakh tier appears in no terms document that was found.",
+      "What a Reward Point is worth in statement credit. The product page states 'up to Rs.0.20' in one section and 'up to Rs.0.15' in another, on the same page. The lower figure is used here.",
+      "Whether the 5X select-merchant accelerator survived the 15 May 2026 revision unchanged. The Milestone Benefits T&C that describes it was regenerated on 14 July 2026 but still states the pre-revision minimum transaction value of Rs.150, so at least part of that document is stale and it is not certain which part."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 250000,
+    "annualPaise": 250000,
+    "annualFeeWaiverSpendPaise": 40000000,
+    "forexMarkupBps": 200
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "RP",
+    "displayName": "Reward Points",
+    "valuations": [
+      {
+        "id": "smartbuy-travel",
+        "label": "Flights and hotels on SmartBuy",
+        "paisePerUnit": 50,
+        "basis": "contractual",
+        "note": "The product page and the SmartBuy earn-rules page both state 1 Reward Point = Re.0.50 for flight and hotel bookings. Points cover at most 70% of a booking and redemption is capped at 50,000 RP a calendar month."
+      },
+      {
+        "id": "gold-catalogue",
+        "label": "Exclusive Gold Catalogue",
+        "paisePerUnit": 65,
+        "basis": "contractual",
+        "note": "The product page states Rs.0.65 flatly, with no 'up to'. It is the highest published rate on this card."
+      },
+      {
+        "id": "products-vouchers",
+        "label": "Products and vouchers",
+        "paisePerUnit": 35,
+        "basis": "assumed",
+        "note": "The product page states 'up to Rs.0.35', a ceiling rather than a rate."
+      },
+      {
+        "id": "statement-credit",
+        "label": "Statement credit",
+        "paisePerUnit": 15,
+        "basis": "assumed",
+        "note": "The product page gives two different figures for this in two places, 'up to Rs.0.20' and 'up to Rs.0.15'. The lower one is used. Cashback redemption is capped at 50,000 RP a calendar month."
+      }
+    ],
+    "defaultValuationId": "smartbuy-travel"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "5 Reward Points per Rs.200 of retail spend",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": { "kind": "per-block", "units": 5, "perPaise": 20000, "rounding": "floor-blocks" }
+    },
+    {
+      "id": "insurance",
+      "label": "5 Reward Points per Rs.200 on insurance, capped monthly",
+      "when": { "categories": { "include": ["insurance"] } },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "per-block", "units": 5, "perPaise": 20000, "rounding": "floor-blocks" },
+      "capIds": ["insurance-monthly"]
+    },
+    {
+      "id": "groceries",
+      "label": "5 Reward Points per Rs.200 on groceries, capped monthly",
+      "when": { "categories": { "include": ["groceries"] } },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "per-block", "units": 5, "perPaise": 20000, "rounding": "floor-blocks" },
+      "capIds": ["grocery-monthly"]
+    },
+    {
+      "id": "select-brands-5x",
+      "label": "5X Reward Points at Myntra, Nykaa, Reliance Digital and Marks & Spencer",
+      "when": {
+        "merchants": { "include": ["myntra", "nykaa", "reliance-digital", "marks-and-spencer"] }
+      },
+      "stacking": "add",
+      "priority": 20,
+      "earn": { "kind": "multiple-of-base", "factorBps": 40000 },
+      "capIds": ["select-brands-monthly"]
+    },
+    {
+      "id": "smartbuy-hotels",
+      "label": "10X Reward Points on hotel bookings through SmartBuy",
+      "when": {
+        "merchants": { "include": ["smartbuy"] },
+        "categories": { "include": ["travel-hotel"] }
+      },
+      "stacking": "add",
+      "priority": 30,
+      "earn": { "kind": "multiple-of-base", "factorBps": 90000 },
+      "capIds": ["smartbuy-monthly", "smartbuy-daily"]
+    },
+    {
+      "id": "smartbuy-flights",
+      "label": "5X Reward Points on flight bookings through SmartBuy",
+      "when": {
+        "merchants": { "include": ["smartbuy"] },
+        "categories": { "include": ["travel-airline"] }
+      },
+      "stacking": "add",
+      "priority": 30,
+      "earn": { "kind": "multiple-of-base", "factorBps": 40000 },
+      "capIds": ["smartbuy-monthly", "smartbuy-daily"]
+    }
+  ],
+  "caps": [
+    {
+      "id": "smartbuy-monthly",
+      "label": "4,000 accelerated Reward Points a calendar month across SmartBuy",
+      "basis": "reward-units",
+      "limitUnits": 4000,
+      "period": "calendar-month",
+      "appliesTo": ["smartbuy-hotels", "smartbuy-flights"],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "smartbuy-daily",
+      "label": "2,000 accelerated Reward Points a day across SmartBuy",
+      "basis": "reward-units",
+      "limitUnits": 2000,
+      "period": "daily",
+      "appliesTo": ["smartbuy-hotels", "smartbuy-flights"],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "select-brands-monthly",
+      "label": "5,000 accelerated Reward Points a calendar month across the four 5X brands",
+      "basis": "reward-units",
+      "limitUnits": 5000,
+      "period": "calendar-month",
+      "appliesTo": ["select-brands-5x"],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "insurance-monthly",
+      "label": "2,000 Reward Points a month on insurance",
+      "basis": "reward-units",
+      "limitUnits": 2000,
+      "period": "calendar-month",
+      "appliesTo": ["insurance"],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "grocery-monthly",
+      "label": "2,000 Reward Points a calendar month on groceries",
+      "basis": "reward-units",
+      "limitUnits": 2000,
+      "period": "calendar-month",
+      "appliesTo": ["groceries"],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "cycle-cap",
+      "label": "50,000 Reward Points in a statement cycle across the card",
+      "basis": "reward-units",
+      "limitUnits": 50000,
+      "period": "statement-cycle",
+      "appliesTo": "card",
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "quarterly-voucher",
+      "label": "Rs.1,500 Myntra, Nykaa, Reliance Digital or Marriott voucher on Rs.1,50,000 of spend in a calendar quarter",
+      "period": "calendar-quarter",
+      "repeatable": false,
+      "when": {},
+      "threshold": { "kind": "spend", "paise": 15000000 },
+      "reward": {
+        "kind": "voucher",
+        "valuePaise": 150000,
+        "description": "One voucher worth Rs.1,500 from Myntra, Nykaa, Reliance Digital or Marriott, cardholder's choice"
+      }
+    },
+    {
+      "id": "annual-flight-voucher",
+      "label": "Complimentary flight ticket worth Rs.5,000 on Rs.7,50,000 of spend in a card anniversary year",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": { "kind": "spend", "paise": 75000000 },
+      "reward": {
+        "kind": "voucher",
+        "valuePaise": 500000,
+        "description": "One complimentary flight ticket worth Rs.5,000"
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel earns no Reward Points",
+      "when": { "categories": { "include": ["fuel"] } },
+      "effects": ["no-earn"],
+      "note": "There is no fuel surcharge waiver either: the MITC fee table records 'Fuel Surcharge waiver Not Applicable' for Regalia Gold, while the plain Regalia still carries one."
+    },
+    {
+      "id": "wallet-load",
+      "label": "E-wallet loading earns no Reward Points",
+      "when": { "categories": { "include": ["wallet-load"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "emi",
+      "label": "EasyEMI and SmartEMI earn no Reward Points",
+      "when": { "categories": { "include": ["emi"] } },
+      "effects": ["no-earn"],
+      "note": "Points accrued on a retail transaction are reversed if it is later converted to SmartEMI."
+    },
+    {
+      "id": "rent",
+      "label": "Rent and property management earn no Reward Points",
+      "when": { "categories": { "include": ["rent"] } },
+      "effects": ["no-earn"],
+      "note": "Covers rental pay, maintenance and packers and movers."
+    },
+    {
+      "id": "government",
+      "label": "Government transactions earn no Reward Points",
+      "when": { "categories": { "include": ["government"] } },
+      "effects": ["no-earn"]
+    }
+  ],
+  "adjustments": [],
+  "notes": [
+    "The base rate changed on 15 May 2026 from 4 Reward Points per Rs.150 to 5 per Rs.200 — from 2.67 to 2.50 points per hundred rupees, a 6% cut — and the minimum earning transaction rose from Rs.150 to Rs.200 at the same time. The product page's own savings calculator still advertises '4RPs on daily and retail spends' several sections below the line that states the new rate.",
+    "At the default valuation of 50 paise a point the headline rate is 1.25% back, and the caps bite early: groceries and insurance each stop at 2,000 points a month, which a Rs.80,000 grocery bill reaches.",
+    "The SmartBuy ceiling of 4,000 accelerated points a calendar month, with 2,000 in any one day, is the tightest of any HDFC super-premium card. At 10X on hotels the monthly ceiling is reached on about Rs.17,800 of hotel spend.",
+    "SmartBuy is modelled only for hotels at 10X and flights at 5X. The SmartBuy earn-rules page also gives this column 10X on IGP.com, Jockey and Pharmeasy, 5X on RedBus, Zoom Car, Nykaa, Myntra, instant vouchers, Apple Imagine Tresor and MMT holiday packages, and 3X on ConfirmTicket trains. Those need a merchant identifier below the SmartBuy platform, which the transaction shape does not carry.",
+    "The 5X select-brand accelerator is keyed on terminal and merchant IDs supplied by the four partners, and HDFC states that a transaction whose TID or MID is missing from the setup does not qualify. That uncertainty is not expressible in the rules.",
+    "A purchase at Myntra or Nykaa routed through SmartBuy is a SmartBuy transaction, not a select-brand one, and earns the SmartBuy rate under the SmartBuy caps. Callers should set merchantId to 'smartbuy' in that case.",
+    "NOT MODELLED: the 1% fee on rent paid through third-party merchants, which applies only from the second rental transaction of a calendar month. Conditions cannot express transaction ordinality, and rent already earns nothing here.",
+    "NOT MODELLED: the dynamic and static currency conversion markup on rupee transactions made at an international location or with an India-located merchant registered overseas, which was revised to 1.75% on 15 May 2026. That is distinct from the 2% forex markup and the schema has no way to describe a rupee transaction with a foreign-registered merchant.",
+    "NOT MODELLED: redemption-side limits. Points cover at most 70% of a flight, hotel or experience booking and at most 70% of select products and vouchers, SmartBuy flight and hotel redemption is capped at 50,000 RP a calendar month, statement credit at 50,000 RP a calendar month, miles transfer at 50,000 RP a month, and points expire after two years or if the card sits unused for 365 days.",
+    "Milestone benefits expire 60 days after they are unlocked, and EMI transactions do not count toward milestone spend. Neither is expressible here, so a modelled milestone is worth its face value where a real one may not be."
+  ]
+}

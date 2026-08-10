@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "cardId": "hdfc-infinia",
+  "issuer": "HDFC Bank",
+  "productName": "Infinia Metal Edition",
+  "networks": [
+    "visa",
+    "mastercard"
+  ],
+  "status": "active",
+  "effectiveFrom": "2026-07-01",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/rewards-points-program-terms-and-conditions.pdf",
+        "title": "Infinia Rewards Points Program - Terms and Conditions, dated 6 July 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+        "title": "HDFC Bank Infinia Metal Edition product page",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card/fees-and-charges",
+        "title": "Infinia Credit Card fees and charges",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+        "title": "HDFC Bank Most Important Terms and Conditions, Version 4.5, updated 5 August 2026",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Every cap, exclusion and effective date comes from the dated Rewards Points Program T&C. The base rate, fees, forex markup and fuel waiver window come from HDFC's product and fees pages.",
+    "openQuestions": [
+      "What a Reward Point is worth. The rewards T&C sets redemption caps and ceilings but states no conversion rate at all. The 100 paise used here for SmartBuy travel is the widely cited figure, not a verified one, and it drives every rupee figure this card produces.",
+      "The SmartBuy accelerated multiplier. The T&C confirms a 15,000 accelerated-RP monthly cap and a 3,000 sub-cap on brand vouchers, but the multiplier itself lives in the separate SmartBuy programme terms, which were not read. 10x is modelled and unconfirmed.",
+      "What happens to SmartBuy spend past the accelerated cap. Modelled as dropping to the base rate, which is the usual shape of an accelerator, but the T&C does not say.",
+      "The statement-credit redemption rate. The T&C caps cashback redemption at 50,000 RP per calendar month but never says what a point converts to.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 1250000,
+    "annualPaise": 1250000,
+    "annualFeeWaiverSpendPaise": 100000000,
+    "forexMarkupBps": 200
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "RP",
+    "displayName": "Reward Points",
+    "valuations": [
+      {
+        "id": "smartbuy-travel",
+        "label": "Flights and hotels on SmartBuy",
+        "paisePerUnit": 100,
+        "basis": "assumed",
+        "note": "Not stated anywhere in the rewards T&C. Points cover at most 70% of a travel booking and redemption is capped at 1,50,000 RP per calendar month, so even at this rate the value is not freely realisable."
+      },
+      {
+        "id": "airmiles",
+        "label": "Airmiles transfer to Turkish, Accor or Avianca",
+        "paisePerUnit": 50,
+        "basis": "assumed",
+        "note": "T&C: 2 Reward Points convert to 1 Loyalty Point from 15 January 2024. The rupee value of a Loyalty Point is not stated, so 50 paise here assumes a Loyalty Point is worth about Re.1."
+      }
+    ],
+    "defaultValuationId": "smartbuy-travel"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "5 Reward Points per Rs.150 of retail spend",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "cycle-cap"
+      ]
+    },
+    {
+      "id": "insurance",
+      "label": "5 Reward Points per Rs.150 on insurance, capped monthly",
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "insurance-monthly",
+        "cycle-cap"
+      ]
+    },
+    {
+      "id": "groceries",
+      "label": "5 Reward Points per Rs.150 on groceries, capped monthly",
+      "when": {
+        "categories": {
+          "include": [
+            "groceries"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "grocery-monthly",
+        "cycle-cap"
+      ]
+    },
+    {
+      "id": "utilities",
+      "label": "5 Reward Points per Rs.150 on utilities, capped monthly",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "utility-monthly",
+        "cycle-cap"
+      ]
+    },
+    {
+      "id": "telecom",
+      "label": "5 Reward Points per Rs.150 on telecom, capped monthly",
+      "when": {
+        "categories": {
+          "include": [
+            "telecom"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "telecom-monthly",
+        "cycle-cap"
+      ]
+    },
+    {
+      "id": "smartbuy",
+      "label": "10X Reward Points on SmartBuy",
+      "when": {
+        "merchants": {
+          "include": [
+            "smartbuy"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 100000
+      },
+      "capIds": [
+        "smartbuy-monthly",
+        "cycle-cap"
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "smartbuy-monthly",
+      "label": "15,000 accelerated Reward Points a calendar month on SmartBuy",
+      "basis": "reward-units",
+      "limitUnits": 15000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "smartbuy"
+      ],
+      "overflow": "base-rate"
+    },
+    {
+      "id": "insurance-monthly",
+      "label": "10,000 Reward Points a month on insurance",
+      "basis": "reward-units",
+      "limitUnits": 10000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "insurance"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "grocery-monthly",
+      "label": "2,000 Reward Points a calendar month on groceries",
+      "basis": "reward-units",
+      "limitUnits": 2000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "groceries"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "utility-monthly",
+      "label": "2,000 Reward Points a month on utilities",
+      "basis": "reward-units",
+      "limitUnits": 2000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "utilities"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "telecom-monthly",
+      "label": "2,000 Reward Points a month on telecom",
+      "basis": "reward-units",
+      "limitUnits": 2000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "telecom"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "cycle-cap",
+      "label": "2,00,000 Reward Points in a statement cycle across the card",
+      "basis": "reward-units",
+      "limitUnits": 200000,
+      "period": "statement-cycle",
+      "appliesTo": "card",
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel earns no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "wallet-load",
+      "label": "E-wallet loading earns no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "emi",
+      "label": "EasyEMI and SmartEMI earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Points accrued on a retail transaction are reversed if it is later converted to SmartEMI."
+    },
+    {
+      "id": "rent",
+      "label": "Rent and property management earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Effective 1 January 2023. Covers rental pay, maintenance and packers and movers."
+    },
+    {
+      "id": "government",
+      "label": "Government transactions earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Effective 1 January 2023."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver at all fuel stations",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 10000000,
+      "gstApplicable": true,
+      "periodCap": {
+        "limitPaise": 100000,
+        "period": "statement-cycle"
+      }
+    }
+  ],
+  "notes": [
+    "The capped categories are the whole story on this card. Insurance, groceries, utilities and telecom all earn the headline 5 RP per Rs.150, but stop at 10,000, 2,000, 2,000 and 2,000 points a month respectively. At 2,000 points the grocery cap is reached on Rs.60,000 of spend, so a large monthly grocery bill earns nothing past that point while appearing to earn 3.3%.",
+    "Education is a modelling gap the schema cannot close: payments made directly to a college or school earn, while the same payment through CRED, Cheq or MobiKwik earns nothing, and no transaction field distinguishes them.",
+    "NOT MODELLED: the 1% fee on rent paid through third-party merchants, which applies only from the second rental transaction of a calendar month. Conditions cannot express transaction ordinality, and rent already earns nothing here, so the fee is the only part lost.",
+    "NOT MODELLED: the 1% dynamic and static conversion markup on rupee transactions made at an international location or with an India-located merchant registered overseas. That is distinct from the 2% forex markup and the schema has no way to describe a rupee transaction with a foreign-registered merchant.",
+    "NOT MODELLED: redemption-side limits, which are unusually heavy here. Points cover at most 70% of a travel booking or an Apple or Tanishq voucher, flights and hotels are capped at 1,50,000 RP a month, statement credit at 50,000 RP a month, Apple at one product a quarter, Tanishq at 50,000 RP a quarter, and points expire after three years or if the card sits unused for 365 days.",
+    "The fuel surcharge waiver is 1% on transactions from Rs.400, capped at Rs.1,000 per statement cycle per the MITC. The product page states an upper transaction bound of Rs.1,00,000, which the MITC does not repeat."
+  ]
+}

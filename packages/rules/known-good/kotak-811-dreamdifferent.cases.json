@@ -1,0 +1,121 @@
+{
+  "cardId": "kotak-811-dreamdifferent",
+  "effectiveFrom": "2026-04-01",
+  "cases": [
+    {
+      "id": "nothing-earns-between-the-two-programmes",
+      "description": "Rs.1,500 of online shopping, which used to earn 4 Reward Points per Rs.100, now earns nothing at all.",
+      "basis": "issuer-terms",
+      "source": "Kotak Credit Cards MITC clause 2.2 note: 'Effective 1st April, 2026, the Reward Points Program on the Dream Different Credit Card will be discontinued'; MITC section F: the replacement cashback programme takes effect only 'with effect from Credit Card billing cycle commencing in September 2026'",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "ecommerce",
+        "merchantId": "an-online-retailer"
+      },
+      "expect": {
+        "units": 0,
+        "rupeeValuePaise": 0,
+        "netValuePaise": 0
+      }
+    },
+    {
+      "id": "fuel-earns-nothing-but-keeps-the-waiver",
+      "description": "Rs.2,000 of fuel saves the 1% surcharge plus GST, which is now among the only things this card returns.",
+      "basis": "issuer-terms",
+      "source": "Kotak Credit Cards MITC fuel surcharge waiver table: 'League Platinum, Dream Different, Kotak 811 Credit Card - Fuel transaction between Rs.500 to Rs.4,000, Maximum Waiver in an anniversary year is Rs.3,500'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2360,
+        "netValuePaise": 2360
+      }
+    },
+    {
+      "id": "fuel-above-4000-loses-the-waiver",
+      "description": "A Rs.5,000 fill is above the Rs.4,000 ceiling and returns nothing whatsoever.",
+      "basis": "issuer-terms",
+      "source": "Kotak Credit Cards MITC fuel surcharge waiver table: Dream Different, fuel transaction between Rs.500 to Rs.4,000",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 0,
+        "netValuePaise": 0
+      }
+    },
+    {
+      "id": "railway-booking-keeps-the-1-8-percent-waiver",
+      "description": "An IRCTC booking of Rs.1,500 saves Rs.27 plus GST.",
+      "basis": "issuer-terms",
+      "source": "Kotak811 Dream Different Credit Card features: '1.8% for transactions on irctc.co.in & 2.5% Indian railway booking counters (max Rs 500/year)'",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4112",
+        "merchantId": "irctc"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 3186,
+        "netValuePaise": 3186
+      }
+    },
+    {
+      "id": "rent-costs-2-percent-double-the-kotak-norm",
+      "description": "Rs.25,000 of rent is charged Rs.500 plus GST, twice what the League Platinum and IndianOil cards charge.",
+      "basis": "issuer-terms",
+      "source": "Kotak Credit Cards MITC fee table: '2% of the Transaction Amount + GST will be applicable on White Credit Card, Kotak811 Super Money Credit Card and Dream Different Credit Card'; repeated on the card's own fees and charges page",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -59000,
+        "netValuePaise": -59000
+      }
+    },
+    {
+      "id": "international-spend-is-pure-cost",
+      "description": "Rs.10,000 abroad costs Rs.350 plus GST and returns nothing at all.",
+      "basis": "issuer-terms",
+      "source": "Key Fact Statement KFSDD12032026: 'Foreign Currency Transaction Markup fee 3.50%'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -41300
+      }
+    }
+  ]
+}

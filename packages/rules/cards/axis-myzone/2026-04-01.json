@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "cardId": "axis-myzone",
+  "issuer": "Axis Bank",
+  "productName": "MY ZONE Credit Card",
+  "networks": ["visa", "mastercard"],
+  "status": "active",
+  "effectiveFrom": "2026-04-01",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card",
+        "title": "Axis Bank My Zone Credit Card product page (the earn rate of four EDGE REWARD Points per Rs.200, the reward exclusion list, the milestone, the fees table and the fuel surcharge band)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-myzone-credit-card.pdf",
+        "title": "Revision of MYZONE Credit Card Terms and Conditions, effective 1 April 2026 (SonyLIV renewal replaced by 1,000 EDGE REWARD Points on Rs.1.5 lakh anniversary-year spends), 20 June 2025 (exclusions moved to a spend-category basis) and 1 October 2025 (points forfeiture)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://campaign.axis.bank.in/generic/terms-and-conditions-myzone.pdf",
+        "title": "Revision of MYZONE Credit Card Terms and Conditions, effective 28 August 2026 and 1 November 2026 (not yet in force: DCC markup rises to 3.5%, gift cards move to their own spend category, no rewards on bridge fees, road fees and tolls)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-edge-rewards.pdf",
+        "title": "EDGE REWARDS - Terms and Conditions (the round-down rule with its Rs.259 to Rs.200 example, and the programme-wide earn exclusions)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+        "title": "Axis Bank Most Important Terms and Conditions for credit cards (Rs.500 joining and annual fee with no spend-based waiver listed for My Zone, 3.50% foreign currency fee, fuel surcharge band Rs.400 to Rs.4,000, 1% rent transaction fee on MCC 6513)",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "The point valuation is derived from Axis's own value chart for this card, which is internally consistent to the paisa: the chart assumes Rs.1,50,000 of eligible annual spend and puts the EDGE Rewards benefit at Rs.600, and Rs.1,50,000 at four points per Rs.200 is 3,000 points, so a point is Rs.0.20. That is the same rate Axis states outright for the sibling REWARDS card ('1EDGE rewards =INR 0.20') and for SELECT ('10,000 EDGE REWARD Points worth Rs.2000'). Fees, the fuel band and the rent fee come from the MITC and the product-page fee table.",
+    "openQuestions": [
+      "Axis publishes no standalone terms and conditions document for the My Zone earn structure. The only two Axis PDFs for this card are revision notices; the earn rate itself is stated only on the product page. Everything modelled here traces to an Axis source, but the primary earn rule rests on marketing copy rather than on a contract document.",
+      "The two Axis sources disagree on the reward exclusion list. The 20 June 2025 revision gives 'Utility & Telecom, Rent, Wallet, Government spends, Insurance, Gold & Jewellery, Fuel, Cash advances and Repayments'; the product page gives 'Movie, Fuel, Insurance, Wallet, Rent, Utilities, Jewellery, Education, Government Institutions and EMI transactions'. This ruleset excludes the union of both, so any category present in only one list may be wrongly zeroed.",
+      "The MITC fee table lists no spend-based annual fee waiver for My Zone, yet the 20 June 2025 revision refers to a 'spend based fee waiver calculation' for this card. Either the waiver has been withdrawn or its threshold is unpublished. annualFeeWaiverSpendPaise is set to null, which will understate the card if a waiver does exist.",
+      "Axis levies 1% fees on cumulative statement-cycle spends above thresholds - wallet loads over Rs.10,000, fuel over Rs.50,000, utilities over Rs.25,000, online skill-based gaming over Rs.10,000 - and 1% on education payments made through third-party apps. The cumulative ones depend on spend within a cycle rather than on the transaction, which the adjustment schema cannot express, so they are omitted.",
+      "A published revision takes effect on 28 August 2026, eighteen days after this ruleset's asOf date: the DCC markup rises from 1.5% to 3.5%, gift cards move out of the wallet category into their own, and bridge fees, road fees and tolls stop earning rewards. A successor version will be needed then.",
+      "The card networks are not stated in any current Axis document read here."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 50000,
+    "annualPaise": 50000,
+    "annualFeeWaiverSpendPaise": null,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "EDGE REWARD Point",
+    "displayName": "EDGE REWARD Points",
+    "valuations": [
+      {
+        "id": "catalogue",
+        "label": "EDGE REWARDS catalogue and gift vouchers",
+        "paisePerUnit": 20,
+        "basis": "contractual",
+        "note": "Not printed on the My Zone page as a rate, but forced by its value chart: Rs.1,50,000 of eligible spend at four points per Rs.200 is 3,000 points, which the chart values at Rs.600. Axis states the same Rs.0.20 rate outright for its other EDGE REWARD cards. Minimum 300 points per redemption."
+      }
+    ],
+    "defaultValuationId": "catalogue"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "4 EDGE REWARD Points per Rs.200 spent",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": { "kind": "per-block", "units": 4, "perPaise": 20000, "rounding": "floor-blocks" }
+    }
+  ],
+  "caps": [],
+  "milestones": [
+    {
+      "id": "anniversary-spend-bonus",
+      "label": "1,000 EDGE REWARD Points on Rs.1.5 lakh of eligible spend in a card anniversary year",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {
+        "categories": {
+          "exclude": [
+            "movies",
+            "fuel",
+            "insurance",
+            "utilities",
+            "rent",
+            "wallet-load",
+            "jewellery",
+            "education",
+            "government"
+          ]
+        }
+      },
+      "threshold": { "kind": "spend", "paise": 15000000 },
+      "reward": { "kind": "reward-units", "units": 1000 }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "utilities-and-telecom",
+      "label": "Utility and telecom spends earn no points",
+      "when": { "categories": { "include": ["utilities", "telecom"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance earns no points",
+      "when": { "categories": { "include": ["insurance"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "education",
+      "label": "Education earns no points",
+      "when": { "categories": { "include": ["education"] } },
+      "effects": ["no-earn"],
+      "note": "Listed on the product page but not in the 20 June 2025 revision's category list."
+    },
+    {
+      "id": "government",
+      "label": "Government institutions earn no points",
+      "when": { "categories": { "include": ["government"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no points",
+      "when": { "categories": { "include": ["wallet-load"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "rent",
+      "label": "Rent earns no points",
+      "when": { "categories": { "include": ["rent"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "jewellery",
+      "label": "Gold and jewellery earn no points",
+      "when": { "categories": { "include": ["jewellery"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "fuel",
+      "label": "Fuel earns no points",
+      "when": { "categories": { "include": ["fuel"] } },
+      "effects": ["no-earn"],
+      "note": "The 1% surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "movies",
+      "label": "Movie transactions earn no points",
+      "when": { "categories": { "include": ["movies"] } },
+      "effects": ["no-earn"],
+      "note": "Product page, under the District buy-one-get-one offer: 'Note: No reward points are earned on movie transactions.' The 20 June 2025 revision's category list does not mention movies."
+    },
+    {
+      "id": "emi",
+      "label": "EMI transactions earn no points",
+      "when": { "categories": { "include": ["emi"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances earn no points",
+      "when": { "categories": { "include": ["cash-advance"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Repayments, fees and charges earn no points",
+      "when": { "categories": { "include": ["fees-and-charges"] } },
+      "effects": ["no-earn"]
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver, Rs.400 to Rs.4,000 per transaction, up to Rs.400 per statement cycle",
+      "direction": "saving",
+      "when": { "categories": { "include": ["fuel"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 400000,
+      "periodCap": { "limitPaise": 40000, "period": "statement-cycle" },
+      "gstApplicable": false
+    },
+    {
+      "id": "rent-transaction-fee",
+      "label": "1% rent transaction fee on MCC 6513, plus GST",
+      "direction": "cost",
+      "when": { "mcc": { "include": ["6513"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "Four points per Rs.200 at Rs.0.20 a point is 0.4% back. Four points are worth 80 paise, so the headline point count is five times the rupee value and this is the weakest earner in the Axis EDGE REWARD range.",
+    "Rounding is floor-by-block, and on a Rs.200 block that bites hard. The EDGE REWARDS programme T&C gives the example directly: 'if the transaction value is INR. 259 it will be rounded down to the nearest integer INR. 200'. A Rs.199 purchase earns nothing.",
+    "My Zone's fuel surcharge waiver stops at a Rs.4,000 transaction, not the Rs.5,000 that Axis applies to REWARDS and HORIZON. The MITC lists the two bands separately and My Zone is in the lower one.",
+    "The fuel surcharge waiver does not carry its GST. The product page is explicit: 'GST charged on fuel surcharge is non-refundable.'",
+    "The Rs.1.5 lakh milestone replaced a complimentary SonyLIV renewal on 1 April 2026. The first-year SonyLIV subscription on a first purchase within 30 days survives but is not modelled, since it is conditioned on time since issuance rather than on spend.",
+    "The excluded set for the milestone threshold is not identical to the excluded set for earning: the milestone calculation drops movie, fuel, insurance, utility, rent, wallet, jewellery, education and government spends, but says nothing about telecom, EMI, cash advances or repayments.",
+    "Rent earns nothing and costs 1% plus GST, so a Rs.20,000 rent payment is a Rs.236 loss with no offsetting reward."
+  ]
+}

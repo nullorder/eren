@@ -1,0 +1,212 @@
+{
+  "cardId": "kotak-solitaire",
+  "effectiveFrom": "2026-06-04",
+  "cases": [
+    {
+      "id": "unbox-hotel-booking-is-10-percent",
+      "description": "Rs.1,00,000 of hotel booking through Kotak Unbox earns 10,000 Air Miles worth Rs.10,000, which is the exact figure in Kotak's own value chart.",
+      "basis": "issuer-terms",
+      "source": "Kotak Solitaire Credit Card: 'Get 10 Air Miles for every Rs.100 spent on flight and hotel bookings made through Kotak Unbox'; '1 Air Mile = Rs.1 when redeeming for flights, and hotels on Kotak Unbox'; value chart row 'Domestic Hotels, 100,000, 10%, 10,000'",
+      "transaction": {
+        "amountPaise": 10000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-hotel",
+        "merchantId": "kotak-unbox"
+      },
+      "expect": {
+        "units": 10000,
+        "rupeeValuePaise": 1000000,
+        "appliedRuleIds": ["unbox-travel"]
+      }
+    },
+    {
+      "id": "travel-booked-outside-unbox-falls-to-base",
+      "description": "The same hotel booked direct earns 3 Air Miles per Rs.100 rather than 10, so the channel is worth more than the category.",
+      "basis": "issuer-terms",
+      "source": "Kotak Solitaire Credit Card: the 10 mile rate is stated only for bookings 'made through Kotak Unbox'; 'Everyday purchases: Earn 3 Air Miles per Rs.100 spent on other purchases'",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-hotel",
+        "merchantId": "a-hotel-chain"
+      },
+      "expect": {
+        "units": 1500,
+        "rupeeValuePaise": 150000,
+        "appliedRuleIds": ["base"]
+      }
+    },
+    {
+      "id": "other-spends-are-3-percent",
+      "description": "Rs.10,000 of everyday spend earns 300 Air Miles worth Rs.300.",
+      "basis": "issuer-terms",
+      "source": "Kotak Solitaire Credit Card: 'Earn 3 Air Miles for every Rs.100 spent on other purchases'; value chart row 'Other Spends, 500,000, 3%, 15,000'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-clothing-store"
+      },
+      "expect": {
+        "units": 300,
+        "rupeeValuePaise": 30000,
+        "appliedRuleIds": ["base"]
+      }
+    },
+    {
+      "id": "unbox-cap-drops-the-excess-to-the-base-rate",
+      "description": "With 99,000 of the 1,00,000 mile cycle cap used, a Rs.50,000 booking takes the last 1,000 accelerated miles and earns the base rate on the remaining Rs.40,000.",
+      "basis": "issuer-terms",
+      "source": "Kotak Solitaire Credit Card: 'Earnings on travel spends via Kotak Unbox is capped at 1,00,000 Air Miles per statement cycle. Once capping is reached, customer will still continue to earn base air miles (i.e., 3 for every Rs.100 spent).'",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-airline",
+        "merchantId": "kotak-unbox"
+      },
+      "instance": {
+        "cardId": "kotak-solitaire",
+        "statementDay": 5
+      },
+      "ledger": {
+        "caps": [
+          {
+            "capId": "unbox-travel-cycle-cap",
+            "periodKey": "cycle:2026-08-05",
+            "consumed": 99000
+          }
+        ]
+      },
+      "expect": {
+        "units": 2200,
+        "rupeeValuePaise": 220000,
+        "cappedBy": ["unbox-travel-cycle-cap"],
+        "appliedRuleIds": ["unbox-travel", "base"]
+      }
+    },
+    {
+      "id": "residual-below-100-earns-nothing",
+      "description": "Rs.99 completes no Rs.100 block.",
+      "basis": "issuer-terms",
+      "source": "Kotak Credit Cards MITC clause 4.34: 'Air, Air+, Solitaire Credit Card: Miles earned on transaction amounts in integer multiples of Rs.100. Transactions below Rs.100 or residual amounts will not earn miles.'",
+      "transaction": {
+        "amountPaise": 9900,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": {
+        "units": 0
+      }
+    },
+    {
+      "id": "vouchers-are-worth-half-what-travel-is",
+      "description": "The same 300 Air Miles are worth Rs.300 against a flight and Rs.150 against a voucher.",
+      "basis": "issuer-terms",
+      "source": "Kotak Solitaire Credit Card: 'Other redemptions: 1 Air Mile = Rs.0.5 for vouchers'",
+      "valuationId": "vouchers",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-clothing-store"
+      },
+      "expect": {
+        "units": 300,
+        "rupeeValuePaise": 15000
+      }
+    },
+    {
+      "id": "fuel-earns-nothing-but-keeps-the-waiver",
+      "description": "Rs.2,000 of fuel earns no miles and saves the 1% surcharge plus GST.",
+      "basis": "issuer-terms",
+      "source": "Kotak Solitaire Credit Card: 'No Air Miles will be earned on Rent, Wallet, Fuel, Utility & Telecom, Insurance, Education, Government (except tax payments), Digital Gaming, and International spends'; 'Enjoy 1% fuel surcharge waiver across all petrol pumps in India ... on transactions between Rs.400-7,500'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2360,
+        "netValuePaise": 2360,
+        "exclusionIds": ["fuel"]
+      }
+    },
+    {
+      "id": "fuel-waiver-window-reaches-7500",
+      "description": "A Rs.7,500 fill is still inside this card's window, where the League Platinum's waiver stops at Rs.4,000.",
+      "basis": "issuer-terms",
+      "source": "Kotak Solitaire Credit Card: 'Fuel surcharge waiver will be applicable on transactions between Rs.400-7,500'",
+      "transaction": {
+        "amountPaise": 750000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 8850,
+        "netValuePaise": 8850
+      }
+    },
+    {
+      "id": "rent-earns-nothing-and-costs-nothing",
+      "description": "Rent earns no miles, but unlike every other Kotak card here it carries no 1% fee either, so the transaction is exactly neutral.",
+      "basis": "issuer-terms",
+      "source": "Kotak Solitaire Credit Card exclusion list (rent earns no Air Miles); Kotak Credit Cards MITC fee table, 'Fee on Rent Payments ... (not applicable on White Reserve and Kotak Solitaire Credit Cards)'",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 0,
+        "netValuePaise": 0,
+        "exclusionIds": ["rent"]
+      }
+    },
+    {
+      "id": "international-spend-earns-nothing-and-costs-nothing",
+      "description": "Rs.10,000 abroad earns no miles and pays no markup, so it is neutral where a 3.5% card would have cost Rs.413.",
+      "basis": "issuer-terms",
+      "source": "Kotak Solitaire Credit Card FAQ: 'There will be no mark-up fees on international transactions. No Air Miles will be accrued on International transactions.'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 0,
+        "netValuePaise": 0,
+        "exclusionIds": ["international"]
+      }
+    }
+  ]
+}

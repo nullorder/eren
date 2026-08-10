@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "cardId": "kotak-solitaire",
+  "issuer": "Kotak Mahindra Bank",
+  "productName": "Kotak Solitaire Credit Card",
+  "networks": [
+    "visa"
+  ],
+  "status": "active",
+  "effectiveFrom": "2026-06-04",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/features.html",
+        "title": "Kotak Solitaire Credit Card features, Air Miles rates, redemption rates, exclusions and value chart",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/key-fact-statement-kfs-solitaire.pdf",
+        "title": "Key Fact Statement - Kotak Solitaire Credit Card, version control KFSKS04062026 (04 June 2026)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+        "title": "Kotak Credit Cards MITC and Cardholder Agreement, KOTMITC/07/2026 Version 2, updated as of 31 July 2026",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Both earn rates, the 1,00,000 mile cycle cap and its explicit fall-back to the base rate, the exclusion list, the two redemption rates and the fuel surcharge waiver window come from the product page. The Rs.25,000 annual fee waived by Solitaire programme membership, the nil forex markup and the nil rent, utility, wallet, gaming and fuel transaction fees come from the KFS dated 04 June 2026 and the MITC fee tables, which name Kotak Solitaire as exempt from each. Mile accrual in integer multiples of Rs.100 comes from MITC clause 4.34.",
+    "openQuestions": [
+      "The effective date. Kotak states no date for this structure anywhere, so effectiveFrom is set to the version date of the card's Key Fact Statement rather than to a stated feature change. If the Air Miles rates changed before 04 June 2026 this version begins later than it should.",
+      "The government carve-out. Kotak excludes 'Government (except tax payments)' from earning, but a tax payment cannot be distinguished from other government spend by the condition set. Every government transaction is modelled as earning nothing, which understates tax payments at the base rate of 3 miles per Rs.100.",
+      "Kotak's own value chart credits 10% on 'International Hotel' and 'International Flights', while the terms below it say no Air Miles accrue on international spends and the FAQ repeats it. The reading modelled here is that an international trip booked through Kotak Unbox settles in rupees and therefore earns, while a card swipe abroad does not; the exclusion is keyed on foreign settlement rather than on the international channel. Kotak does not say this explicitly.",
+      "The partner transfer ratio. Kotak lets Air Miles convert to nine airline and hotel programmes and adds a 20% transfer bonus capped at 15,000 miles, but publishes the conversion ratios only behind a link that is not part of the terms. No partner valuation is carried, so the card is valued at its worst redemption rather than its best.",
+      "Whether the Rs.1,00,000-per-cycle accelerator cap is measured on miles awarded by the Unbox rule alone or across the card. Modelled as the former, which is the reading the wording supports.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 0,
+    "annualPaise": 2500000,
+    "annualFeeWaiverSpendPaise": null,
+    "forexMarkupBps": 0
+  },
+  "rewardCurrency": {
+    "kind": "miles",
+    "unit": "Air Mile",
+    "displayName": "Air Miles",
+    "valuations": [
+      {
+        "id": "unbox-travel",
+        "label": "Flights and hotels booked on Kotak Unbox",
+        "paisePerUnit": 100,
+        "basis": "contractual",
+        "note": "Kotak states '1 Air Mile = Rs.1 when redeeming for flights, and hotels on Kotak Unbox', and its own value chart reaches 10% and 3% only at this rate. A minimum of 500 miles is needed."
+      },
+      {
+        "id": "vouchers",
+        "label": "Voucher redemption",
+        "paisePerUnit": 50,
+        "basis": "contractual",
+        "note": "Kotak states '1 Air Mile = Rs.0.5 for vouchers'. Spending miles on anything but travel halves them."
+      }
+    ],
+    "defaultValuationId": "unbox-travel"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "3 Air Miles per Rs.100 on other purchases",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 3,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": []
+    },
+    {
+      "id": "unbox-travel",
+      "label": "10 Air Miles per Rs.100 on flights and hotels booked through Kotak Unbox",
+      "when": {
+        "merchants": {
+          "include": [
+            "kotak-unbox"
+          ]
+        },
+        "categories": {
+          "include": [
+            "travel-airline",
+            "travel-hotel"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 10,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "unbox-travel-cycle-cap"
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "unbox-travel-cycle-cap",
+      "label": "1,00,000 Air Miles per statement cycle on Kotak Unbox travel",
+      "basis": "reward-units",
+      "limitUnits": 100000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "unbox-travel"
+      ],
+      "overflow": "base-rate"
+    }
+  ],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel earns no Air Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "rent",
+      "label": "Rent earns no Air Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "Unlike most Kotak cards, rent carries no 1% fee here: the MITC names Kotak Solitaire as exempt."
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no Air Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ]
+    },
+    {
+      "id": "utilities-telecom",
+      "label": "Utilities and telecom earn no Air Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities",
+            "telecom"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ]
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance earns no Air Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education earns no Air Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "education"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ]
+    },
+    {
+      "id": "government",
+      "label": "Government spend earns no Air Miles",
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "Kotak excludes government spend 'except tax payments'. The exception cannot be expressed, so tax payments are understated here."
+    },
+    {
+      "id": "digital-gaming",
+      "label": "Digital gaming earns no Air Miles",
+      "when": {
+        "mcc": {
+          "include": [
+            "5816"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "There is no category enum member for gaming, so this can only be tested when the MCC is supplied."
+    },
+    {
+      "id": "international",
+      "label": "Spend settled in a foreign currency earns no Air Miles",
+      "when": {
+        "settlement": "foreign"
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "The forex markup is nil, so an international transaction on this card costs nothing and returns nothing."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver at every petrol pump in India",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 750000,
+      "periodCap": {
+        "limitPaise": 1000000,
+        "period": "membership-year"
+      },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "This card is issued by invitation to members of the Kotak Solitaire banking programme; there is no public application. It is modelled as active because it is a current product, not because anyone can apply for it. The Rs.25,000 annual fee is waived by programme membership rather than by spend, which is why annualFeeWaiverSpendPaise is null: no amount of spending waives it, and losing programme membership makes it payable.",
+    "Nil forex markup and nil Air Miles on foreign spend cancel out. Against a card charging 3.5% this is worth 3.5% on every international transaction, which is exactly how Kotak's value chart prices it, but it appears here as the absence of a cost rather than as a saving.",
+    "The accelerator cap is enormous and the fall-back is generous: 1,00,000 miles a cycle is Rs.10 lakh of Unbox travel before the rate drops, and Kotak states in terms that spend past it keeps earning the 3 mile base rate.",
+    "Miles redeem at Rs.1 on Kotak Unbox travel and 50 paise on vouchers, so the same balance is worth twice as much spent on travel. The default valuation is the travel rate because Kotak's own value chart uses it.",
+    "Air Miles expire three years after they are credited (MITC clause 4.24), a year longer than Kotak's reward points, which the schema does not model.",
+    "Cash withdrawals cost 1% with no interest until the payment due date, which is unusual enough to matter but sits outside what an earn ruleset describes; it is not modelled as an adjustment.",
+    "Kotak's value chart also prices lounge access, a luxury stay benefit and dining privileges at Rs.97,000 of the Rs.2,06,750 total. None of that is transaction-linked, so more than half of what Kotak claims for this card is outside anything this ruleset can compute."
+  ]
+}

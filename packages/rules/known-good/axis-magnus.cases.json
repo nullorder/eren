@@ -1,0 +1,211 @@
+{
+  "cardId": "axis-magnus",
+  "effectiveFrom": "2025-06-20",
+  "cases": [
+    {
+      "id": "accel-tnc-example-grocery-30000",
+      "description": "Rs.30,000 of groceries earns 1,800 base EDGE REWARD Points, row 1 of Axis's published May 2024 worked example.",
+      "basis": "issuer-terms",
+      "source": "Terms & Conditions for MAGNUS Credit Card Accelerated Reward Points Benefit, example table, 1 May'24 Grocery Rs. 30,000 at 12 EP/Rs.200, base earn 1,800",
+      "transaction": {
+        "amountPaise": 3000000,
+        "date": "2026-01-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5411",
+        "category": "groceries",
+        "merchantId": "a-supermarket"
+      },
+      "expect": { "units": 1800, "rupeeValuePaise": 36000, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "accel-tnc-example-shopping-145000",
+      "description": "Rs.1,45,000 of shopping earns 8,700 base EDGE REWARD Points, row 2 of the same example.",
+      "basis": "issuer-terms",
+      "source": "Terms & Conditions for MAGNUS Credit Card Accelerated Reward Points Benefit, example table, 2 May'24 Shopping Rs. 1,45,000 at 12 EP/Rs.200, base earn 8,700",
+      "transaction": {
+        "amountPaise": 14500000,
+        "date": "2026-01-06",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5311",
+        "category": "departmental-store",
+        "merchantId": "a-department-store"
+      },
+      "expect": { "units": 8700, "rupeeValuePaise": 174000, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "accel-tnc-example-travel-edge-210000",
+      "description": "Rs.2,10,000 on Travel EDGE earns 60,600 points: 5X on the first Rs.2,00,000 and the base rate on the remaining Rs.10,000. Axis states this as 12,600 base plus 48,000 accelerated.",
+      "basis": "issuer-terms",
+      "source": "Terms & Conditions for MAGNUS Credit Card Accelerated Reward Points Benefit, example table, 4 May'24 Travel EDGE Rs. 2,10,000: base earn 12,600 and other accelerated points 48,000; plus 'Upto 5X on spends upto Rs. 2 Lakhs in a calendar month'",
+      "transaction": {
+        "amountPaise": 21000000,
+        "date": "2026-01-07",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4722",
+        "merchantId": "axis-travel-edge"
+      },
+      "ledger": {
+        "caps": [{ "capId": "travel-edge-monthly", "periodKey": "2026-01", "consumed": 0 }]
+      },
+      "expect": {
+        "units": 60600,
+        "rupeeValuePaise": 1212000,
+        "appliedRuleIds": ["travel-edge", "base"],
+        "cappedBy": ["travel-edge-monthly"]
+      }
+    },
+    {
+      "id": "accel-tnc-example-insurance-150000",
+      "description": "Rs.1,50,000 of insurance earns nothing, row 5 of the same example.",
+      "basis": "issuer-terms",
+      "source": "Terms & Conditions for MAGNUS Credit Card Accelerated Reward Points Benefit, example table, 5 May'24 Insurance Rs. 1,50,000, 0 EP/Rs.200, No EP",
+      "transaction": {
+        "amountPaise": 15000000,
+        "date": "2026-01-08",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6300",
+        "category": "insurance",
+        "merchantId": "an-insurer"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": ["insurance", "excluded-mcc-list"]
+      }
+    },
+    {
+      "id": "accel-tnc-example-wallet-load-20000",
+      "description": "A Rs.20,000 wallet load earns nothing, row 7 of the same example.",
+      "basis": "issuer-terms",
+      "source": "Terms & Conditions for MAGNUS Credit Card Accelerated Reward Points Benefit, example table, 7 May'24 Wallet Load Rs. 20,000, 0 EP/Rs.200, No EP; wallet MCC 6540",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-01-09",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6540",
+        "category": "wallet-load",
+        "merchantId": "a-wallet"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": ["wallet-load", "excluded-mcc-list"]
+      }
+    },
+    {
+      "id": "accel-tnc-example-rent-70000",
+      "description": "Rs.70,000 of rent earns 3,000 points, because only the first Rs.50,000 of rent in a month is eligible. Row 8 of the same example.",
+      "basis": "issuer-terms",
+      "source": "Terms & Conditions for MAGNUS Credit Card Accelerated Reward Points Benefit, example table, 8 May'24 Rent Payment Rs. 70,000: 'Eligible on spends upto Rs. 50,000 in a calendar month', base earn 3,000",
+      "transaction": {
+        "amountPaise": 7000000,
+        "date": "2026-01-10",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6513",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "ledger": {
+        "caps": [{ "capId": "rent-monthly", "periodKey": "2026-01", "consumed": 0 }]
+      },
+      "expect": {
+        "units": 3000,
+        "rupeeValuePaise": 60000,
+        "appliedRuleIds": ["rent"],
+        "cappedBy": ["rent-monthly"],
+        "adjustmentNetPaise": -82600
+      }
+    },
+    {
+      "id": "rent-above-monthly-ceiling-earns-nothing",
+      "description": "With the Rs.50,000 monthly rent allowance already used, a further Rs.20,000 of rent earns nothing and still costs 1% plus GST.",
+      "basis": "issuer-terms",
+      "source": "Revision of MAGNUS Credit Card T&C effective 20 June 2025: 'Excluded spend categories for reward earn / spend based fee waiver: Transactions made on Utility & Telecom, Rent (capped at INR 50,000 per month), Wallet, ...'",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-01-28",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6513",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "ledger": {
+        "caps": [{ "capId": "rent-monthly", "periodKey": "2026-01", "consumed": 5000000 }]
+      },
+      "expect": {
+        "units": 0,
+        "rupeeValuePaise": 0,
+        "cappedBy": ["rent-monthly"],
+        "adjustmentNetPaise": -23600,
+        "netValuePaise": -23600
+      }
+    },
+    {
+      "id": "fuel-earns-nothing-but-waives-surcharge",
+      "description": "Rs.2,000 of fuel earns no points but saves the 1% surcharge plus the GST charged on it, Rs.23.60.",
+      "basis": "issuer-terms",
+      "source": "Magnus product page: 'Fuel surcharge waiver of 1% for transactions between Rs.400 to Rs.4000 (Capped at Rs.400 per month)', and the 20 April 2024 revision excluding fuel MCCs 5541, 5542, 5983 from base and accelerated points",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-01-11",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "rupeeValuePaise": 0,
+        "adjustmentNetPaise": 2360,
+        "netValuePaise": 2360,
+        "exclusionIds": ["fuel", "excluded-mcc-list"]
+      }
+    },
+    {
+      "id": "edge-rewards-block-rounding-259",
+      "description": "Rs.259 earns 12 points, since Axis rounds the transaction down to Rs.200 before calculating.",
+      "basis": "issuer-terms",
+      "source": "EDGE REWARDS T&C, Program Structure and Points: 'if the transaction value is INR. 259 it will be rounded down to the nearest integer INR. 200 for purpose of calculating EDGE REWARD Points / EDGE Miles'",
+      "transaction": {
+        "amountPaise": 25900,
+        "date": "2026-01-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5812",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 12, "rupeeValuePaise": 240, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "international-spend-net-of-markup",
+      "description": "Rs.10,000 spent abroad earns 600 points worth Rs.120 and costs Rs.236 in markup and GST, a net loss of Rs.116.",
+      "basis": "issuer-terms",
+      "source": "Key Fact Sheet dated 17 July 2026: 'Foreign Transaction Fee: ... 2% of Transaction Amount for MAGNUS and MAGNUS FOR BURGUNDY Credit Card'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-01-13",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 600,
+        "rupeeValuePaise": 12000,
+        "adjustmentNetPaise": -23600,
+        "netValuePaise": -11600
+      }
+    }
+  ]
+}

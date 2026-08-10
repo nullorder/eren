@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "cardId": "icici-hpcl-super-saver",
+  "issuer": "ICICI Bank",
+  "productName": "ICICI Bank HPCL Super Saver Credit Card",
+  "networks": [
+    "visa",
+    "rupay"
+  ],
+  "status": "active",
+  "effectiveFrom": "2026-01-15",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/hpcl-super-saver-credit-card-tnc-updated.pdf",
+        "title": "Terms and Conditions for ICICI Bank HPCL Super Saver Credit Card, last updated on Dec 16, 2025",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc_cc.pdf",
+        "title": "ICICI Bank Credit Cards - Most Important Terms and Conditions (MITC), last updated on Aug 2nd, 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver",
+        "title": "ICICI Bank HPCL Super Saver Credit Card product page (fees, earn rates and caps)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/credit-card-services/rewards/faqs",
+        "title": "ICICI Bank Credit Card Rewards Points Programme FAQs (no rupee value per point is published)",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Earn rates, caps, exclusions, the fuel cashback and the fuel surcharge waiver come from the card's own T&C dated 16 December 2025. Fees, the forex markup, the transaction-level fees and the insurance spend cap come from the MITC dated 2 August 2026. Not confirmed against a statement.",
+    "openQuestions": [
+      "What one ICICI Bank Reward Point is worth in rupees. ICICI publishes no redemption rate, and its own rewards page says the value of individual Reward Points may differ. The 25 paise per point used here is derived from this card's own T&C, which calls 20 points per Rs.100 a '5% benefit' - that fixes the earn-side value but is not a redemption guarantee, and the MITC charges a Rs.99 redemption handling fee on top. Every non-fuel rupee figure on this card scales directly with this number.",
+      "Whether the MITC's Rs.10,000 per statement cycle reward cap on Transportation spends, effective 1 February 2026, applies to this card. The MITC lists the variant only as 'HPCL', and elsewhere it names HPCL Coral and HPCL Platinum explicitly while giving HPCL Super Saver its own separate row. If it does apply, transportation spend above Rs.10,000 a cycle is overstated here.",
+      "Whether the fuel surcharge waiver is restricted to ICICI Merchant Services terminals. The MITC says the 1% waiver at HPCL pumps applies 'when the payment is made by swiping the card on ICICI Merchant Services swipe machines'; the card's own T&C says only that transactions at HPCL outlets qualify, and that the card used at any bank's POS machine counts. Modelled per the card T&C, which is the more specific document.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 50000,
+    "annualPaise": 50000,
+    "annualFeeWaiverSpendPaise": 15000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "point",
+    "displayName": "ICICI Bank Reward Points",
+    "valuations": [
+      {
+        "id": "icici-reward-points",
+        "label": "ICICI Bank Reward Points",
+        "paisePerUnit": 25,
+        "basis": "assumed",
+        "note": "Derived from the card's T&C, which describes 20 points per Rs.100 as a '5% benefit', implying 20 points = Rs.5. ICICI publishes no redemption rate and states that point values differ by redemption; a Rs.99 handling fee applies per redemption request. Treat as an upper bound, not a contract."
+      }
+    ],
+    "defaultValuationId": "icici-reward-points"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "2 Reward Points per Rs.100 on all other retail spends",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 2,
+        "perPaise": 10000,
+        "rounding": "proportional"
+      }
+    },
+    {
+      "id": "daily-essentials",
+      "label": "20 Reward Points per Rs.100 on utilities, groceries, telecom, government and tax payments and departmental stores",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities",
+            "groceries",
+            "telecom",
+            "government",
+            "departmental-store"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 20,
+        "perPaise": 10000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "daily-essentials-cycle"
+      ]
+    },
+    {
+      "id": "insurance",
+      "label": "2 Reward Points per Rs.100 on insurance, on the first Rs.40,000 of insurance spend each statement cycle",
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 2,
+        "perPaise": 10000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "insurance-spend-cycle"
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "daily-essentials-cycle",
+      "label": "400 Reward Points per statement cycle on the accelerated categories",
+      "basis": "reward-units",
+      "limitUnits": 400,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "daily-essentials"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "insurance-spend-cycle",
+      "label": "Rs.40,000 of insurance spend per statement cycle earns points",
+      "basis": "spend",
+      "limitPaise": 4000000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "insurance"
+      ],
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "joining-benefit",
+      "label": "2,000 Reward Points once Rs.5,000 has been spent",
+      "period": "lifetime",
+      "repeatable": false,
+      "threshold": {
+        "kind": "spend",
+        "paise": 500000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 2000
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel earns no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C section V.e lists 'Fuel transactions done using the Credit Card' among the spends that do not qualify for Reward Points. Fuel is instead paid 4% direct cashback at HPCL, modelled as an adjustment."
+    },
+    {
+      "id": "rent",
+      "label": "Rent earns no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "MITC: 'No reward points will be provided for transactions falling under the Cash and Rent categories.'"
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet and prepaid loads earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "MITC: 'No reward points will be provided for transactions falling under the E-Wallet Reload category.' The stated exception is the Amazon Pay card only."
+    },
+    {
+      "id": "emi",
+      "label": "EMI, balance transfer and personal-loan-on-card spend earns no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Fees, interest and late payment charges earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "hpcl-fuel-cashback",
+      "label": "4% cashback on fuel at HPCL pumps, capped at Rs.200 a month",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "hpcl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 400
+      },
+      "periodCap": {
+        "limitPaise": 20000,
+        "period": "calendar-month"
+      },
+      "gstApplicable": false
+    },
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver at HPCL pumps on transactions of Rs.400 to Rs.4,000",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "hpcl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 400000,
+      "periodCap": {
+        "limitPaise": 50000,
+        "period": "statement-cycle"
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "rent-fee",
+      "label": "1% fee on rent payments",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "fuel-fee-above-10k",
+      "label": "1% fee on fuel transactions above Rs.10,000",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 1000001,
+      "gstApplicable": true
+    },
+    {
+      "id": "utility-fee-above-50k",
+      "label": "1% fee on utility payments above Rs.50,000",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 5000001,
+      "gstApplicable": true
+    },
+    {
+      "id": "wallet-load-fee",
+      "label": "1% fee on wallet loads of Rs.5,000 or more",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 500000,
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "Effective-from is 15 January 2026, the most recent dated MITC change that certainly applies to this card (wallet load fee, skill-based gaming fee, transportation fee and dynamic currency conversion). The card's own T&C was last updated 16 December 2025 and has not changed since.",
+    "This is the first fuel-focused card in the set, and fuel behaves differently here than on every other card. Fuel earns no Reward Points, as elsewhere, but at HPCL pumps it earns 4% direct cashback capped at Rs.200 a month. That cashback is paid in rupees rather than in the card's reward currency, so it is modelled as a saving adjustment rather than an earn rule. The advertised '5% on fuel' is that 4% plus the 1% surcharge waiver.",
+    "SCHEMA GAP: the T&C rounds Reward Points 'off to the nearest integer at the time of posting', but per-block earn offers only floor-blocks, nearest-block and proportional, and proportional floors the unit total. Modelled as proportional, which never overstates and differs from the issuer by at most one point - 25 paise at the assumed valuation - on amounts that are not whole multiples of Rs.50 on the base rate or Rs.5 on the accelerated rate. A 'nearest' rounding on per-block would model this exactly.",
+    "SCHEMA GAP: the card pays in three currencies and the schema carries one. Reward Points are modelled; the 4% fuel cashback is carried as a rupee adjustment; the third is not modelled at all - see the Happy Coins note below.",
+    "NOT MODELLED: the additional 1.5% paid as 6 Happy Coins per Rs.100 into the HP Pay wallet on fuel bought through the HP Pay app at HPCL outlets. It is a third-party currency credited outside ICICI, and nothing in a transaction says the payment was routed through the HP Pay app rather than the pump terminal. The T&C's own arithmetic makes one Happy Coin 25 paise.",
+    "Spend past the 400-point statement-cycle cap on the accelerated categories earns nothing rather than dropping to the 2-point base rate. T&C section V is headed 'Reward points earned on spends other than Utilities and Departmental Store purchases' and its rate applies to 'all other retail spends (except fuel, utility and departmental store purchase)', so those categories are outside the base rate entirely.",
+    "The insurance cap is a spend cap of Rs.40,000 per statement cycle from the MITC, not a points cap. Insurance is not one of the accelerated categories, so it earns the 2-point base rate on the first Rs.40,000 and nothing beyond it; base-rate overflow would make the cap meaningless.",
+    "The 4% fuel cashback and the surcharge waiver both require an HPCL outlet, so they are keyed to the merchant id 'hpcl'. HP Pay app fuel spend at HPCL outlets qualifies on the same terms and belongs to the same merchant id. A fuel transaction with no merchant id is reported as unresolved rather than assumed to be HPCL.",
+    "The Rs.200 monthly fuel cashback cap is modelled on the calendar month, following the T&C's 'capped at Rs.200 per month'. The T&C separately says cashback eligibility is tracked by statement cycle posting date, so the two could disagree at a month boundary.",
+    "The fuel surcharge waiver carries a Rs.500 per statement cycle ceiling, which is 1% of the MITC's 'spends upto Rs.50,000 per statement cycle'.",
+    "The joining benefit requires Rs.5,000 of spend within 45 days of issuance, and the schema's milestone thresholds have no window. Modelled as a lifetime Rs.5,000 threshold, so a caller must only feed it spend from the first 45 days or it will award the bonus to someone who missed the deadline.",
+    "NOT MODELLED: the 1% fee on transportation spend above Rs.50,000, the 1% fee on education payments through third-party apps, and the 2% fee on skill-based gaming. The first two need category signals the MCC map does not carry, and the third cannot be detected. This follows the same decision made on the Amazon Pay ICICI ruleset.",
+    "NOT MODELLED, because none of them turn on a single transaction: the BookMyShow and INOX buy-one-get-one offer, one domestic lounge access a quarter on Rs.75,000 of previous-quarter spend, 24x7 roadside assistance, the RuPay-variant personal accident cover and the RuPay-variant concierge.",
+    "Networks: ICICI's own documents confirm a RuPay variant of this card and imply at least one other, and the product page states that ICICI's dual-network pairings are Mastercard-with-Amex and Visa-with-RuPay. Visa and RuPay is the reading that follows, but ICICI does not name this card's variants directly. Listing two networks also stops the engine inferring a network that a given cardholder may not hold."
+  ]
+}

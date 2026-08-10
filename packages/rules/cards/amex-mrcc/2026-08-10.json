@@ -3,7 +3,9 @@
   "cardId": "amex-mrcc",
   "issuer": "American Express",
   "productName": "Membership Rewards Credit Card",
-  "networks": ["amex"],
+  "networks": [
+    "amex"
+  ],
   "status": "active",
   "effectiveFrom": "2026-08-10",
   "effectiveTo": null,
@@ -27,7 +29,9 @@
       "What a Membership Rewards Point is actually worth. The product page lists e-voucher redemptions ranging from 18,000 to 24,000 points for vouchers worth Rs.6,000 to Rs.14,000, which spans roughly 33 to 58 paise per point depending on which voucher is taken. The default here is the conservative end. Until the redemption table is read properly, every rupee figure on this card carries that uncertainty.",
       "The date the current terms took effect is unknown, so effectiveFrom is the date the product page was read rather than a stated change.",
       "Whether the two monthly bonuses can both be earned in the same calendar month, and whether spend on excluded categories still counts toward either threshold.",
-      "Whether points accrue on a part-block of Rs.50 or only on completed blocks; floor-blocks is assumed."
+      "Whether points accrue on a part-block of Rs.50 or only on completed blocks; floor-blocks is assumed.",
+      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here.",
+      "Fuel convenience fees at pumps other than HPCL are not modelled. Amex’s Schedule of Fees and Charges reportedly sets a 1% fee at BPCL and IOCL and 2.5% elsewhere, which the four other Amex rulesets in this repo do model. This card therefore returns zero for a non-HPCL fill where the others return a cost. The schedule needs reading directly before the bands are copied across."
     ]
   },
   "fees": {
@@ -66,7 +70,12 @@
       "when": {},
       "stacking": "replace",
       "priority": 0,
-      "earn": { "kind": "per-block", "units": 1, "perPaise": 5000, "rounding": "floor-blocks" }
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 5000,
+        "rounding": "floor-blocks"
+      }
     }
   ],
   "caps": [],
@@ -77,8 +86,15 @@
       "period": "calendar-month",
       "repeatable": false,
       "when": {},
-      "threshold": { "kind": "transaction-count", "count": 4, "minTxnPaise": 150000 },
-      "reward": { "kind": "reward-units", "units": 1000 }
+      "threshold": {
+        "kind": "transaction-count",
+        "count": 4,
+        "minTxnPaise": 150000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 1000
+      }
     },
     {
       "id": "twenty-thousand-monthly",
@@ -86,41 +102,87 @@
       "period": "calendar-month",
       "repeatable": false,
       "when": {},
-      "threshold": { "kind": "spend", "paise": 2000000 },
-      "reward": { "kind": "reward-units", "units": 1000 }
+      "threshold": {
+        "kind": "spend",
+        "paise": 2000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 1000
+      }
     }
   ],
   "exclusions": [
     {
       "id": "fuel",
       "label": "Fuel earns no Membership Rewards Points",
-      "when": { "categories": { "include": ["fuel"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "The HPCL convenience-fee benefit is separate and is modelled as an adjustment."
     },
     {
       "id": "insurance",
       "label": "Insurance earns no Membership Rewards Points",
-      "when": { "categories": { "include": ["insurance"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "utilities",
       "label": "Utilities earn no Membership Rewards Points",
-      "when": { "categories": { "include": ["utilities"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "cash-advance",
       "label": "Cash transactions earn no Membership Rewards Points",
-      "when": { "categories": { "include": ["cash-advance"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "emi",
       "label": "EMI conversion at point of sale earns no Membership Rewards Points",
-      "when": { "categories": { "include": ["emi"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     }
   ],
   "adjustments": [
@@ -129,10 +191,21 @@
       "label": "No convenience fee on fuel at HPCL below Rs.5,000",
       "direction": "saving",
       "when": {
-        "categories": { "include": ["fuel"] },
-        "merchants": { "include": ["hpcl"] }
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "hpcl"
+          ]
+        }
       },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "maxTxnPaise": 499999,
       "gstApplicable": true
     }

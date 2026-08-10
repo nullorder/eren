@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "cardId": "hdfc-swiggy",
+  "issuer": "HDFC Bank",
+  "productName": "Swiggy HDFC Bank Credit Card",
+  "networks": ["mastercard"],
+  "status": "active",
+  "effectiveFrom": "2026-04-21",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/swiggy-hdfc-bank-credit-card/pdf/terms-and-conditions-swiggy-hdfc-bank-credit-card-26052026.pdf",
+        "title": "Terms and Conditions - Swiggy HDFC Bank Credit Card, published 22-05-2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/swiggy-hdfc-bank-credit-card/pdf/faqs-swiggy.pdf",
+        "title": "Frequently Asked Questions - Swiggy HDFC Bank Credit Card, published 06-05-2025",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+        "title": "Part I Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, Version 4.5, updated 05 August 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card/fees-and-charges",
+        "title": "Swiggy HDFC Bank Credit Card Fees & Charges",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "verifiedBy": "eren card-modelling pass, 2026-08-10",
+    "notes": "Rates, caps, minimum transaction values and exclusions read from HDFC's own T&C (published 22-05-2026); fees and the foreign-currency markup from the KFS/MITC (Version 4.5, 05 August 2026) and the card's fees page. Not confirmed against a real statement. The cashback is rupee statement credit, not Swiggy Money: FAQ Q16 and Q23 record that from 21 June 2024 the cashback is auto-redeemed against the card outstanding, and Swiggy Money survives only as a legacy balance for cashback earned before that date.",
+    "openQuestions": [
+      "The 5% online category is not decided by MCC alone. T&C Table 1.2 says 'Only select merchants mapped under the MCCs listed in Table 1.2 are eligible for 5% Cashback' and HDFC does not publish that merchant list. The 'online-categories' rule therefore pays 5% on any merchant carrying a listed MCC and will overstate the card wherever HDFC has not enrolled the merchant.",
+      "T&C Table 1.2 footnote ** says 'gift card and grocery purchased on the 5% eligible merchants and MCCs won't earn any cashback', while footnote *** says transactions on Amazon and Flipkart registered under MCC 5411 (grocery) earn 5% from 10 May 2025. These two footnotes contradict each other and both appear in the current T&C. The 'online-grocery-amazon-flipkart' rule follows the later, more specific footnote.",
+      "The FAQ published 06-05-2025 lists Education and Insurance among the categories that earn no cashback; the newer T&C published 22-05-2026 does not list either. Modelled per the newer T&C, so education and insurance currently earn 1% here and may in fact earn nothing."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 50000,
+    "annualPaise": 50000,
+    "annualFeeWaiverSpendPaise": 20000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "cashback",
+    "unit": "paise",
+    "displayName": "cashback",
+    "valuations": [
+      {
+        "id": "statement-credit",
+        "label": "CashBack auto-redeemed against the card outstanding",
+        "paisePerUnit": 1,
+        "basis": "contractual",
+        "note": "T&C 4.1.1: from 21 June 2024 the cashback earned in a billing cycle is auto-redeemed against the outstanding balance of the following cycle, so there is no redemption assumption. It is not applied to finance charges."
+      }
+    ],
+    "defaultValuationId": "statement-credit"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1% CashBack on other spends",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": { "kind": "rate", "rateBps": 100, "rounding": "nearest-rupee" },
+      "capIds": ["other-spends-cycle"]
+    },
+    {
+      "id": "swiggy-app",
+      "label": "10% CashBack on the Swiggy app",
+      "when": { "merchants": { "include": ["swiggy"] } },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": { "kind": "rate", "rateBps": 1000, "rounding": "nearest-rupee" },
+      "capIds": ["swiggy-app-cycle"]
+    },
+    {
+      "id": "online-categories",
+      "label": "5% CashBack on the listed online shopping MCCs",
+      "when": {
+        "channels": ["online"],
+        "mcc": {
+          "include": [
+            "1731", "4111", "4121", "4411", "4899",
+            "5045", "5046", "5065", "5099", "5122", "5137", "5139", "5192", "5193", "5198",
+            "5200", "5211", "5231", "5251", "5300", "5311", "5331", "5399",
+            "5511", "5521", "5611", "5621", "5631", "5641", "5651", "5655", "5661", "5691",
+            "5697", "5699", "5712", "5713", "5714", "5718", "5719", "5722", "5732", "5733",
+            "5734", "5735", "5912", "5941", "5942", "5945", "5946", "5948", "5949", "5950",
+            "5973", "5975", "5977", "5992", "5995",
+            "7032", "7033", "7230", "7297", "7298", "7333", "7372", "7512", "7622", "7623",
+            "7629", "7631", "7641", "7829", "7832", "7911", "7922", "7929", "7933", "7941",
+            "7991", "7996", "7997", "8042", "8043"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "rate", "rateBps": 500, "rounding": "nearest-rupee" },
+      "capIds": ["online-cycle"]
+    },
+    {
+      "id": "online-grocery-amazon-flipkart",
+      "label": "5% CashBack on Amazon and Flipkart grocery (MCC 5411)",
+      "when": {
+        "channels": ["online"],
+        "mcc": { "include": ["5411"] },
+        "merchants": { "include": ["amazon", "flipkart"] }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "rate", "rateBps": 500, "rounding": "nearest-rupee" },
+      "capIds": ["online-cycle"]
+    },
+    {
+      "id": "cleartrip",
+      "label": "5% CashBack on Cleartrip",
+      "when": { "merchants": { "include": ["cleartrip"] } },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": { "kind": "rate", "rateBps": 500, "rounding": "nearest-rupee" },
+      "capIds": ["online-cycle"]
+    }
+  ],
+  "caps": [
+    {
+      "id": "swiggy-app-cycle",
+      "label": "10% category capped at Rs.1,500 of cashback a billing cycle",
+      "basis": "reward-units",
+      "limitUnits": 150000,
+      "period": "statement-cycle",
+      "appliesTo": ["swiggy-app"],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "online-cycle",
+      "label": "5% category capped at Rs.1,500 of cashback a billing cycle",
+      "basis": "reward-units",
+      "limitUnits": 150000,
+      "period": "statement-cycle",
+      "appliesTo": ["online-categories", "online-grocery-amazon-flipkart", "cleartrip"],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "other-spends-cycle",
+      "label": "1% category capped at Rs.500 of cashback a billing cycle",
+      "basis": "reward-units",
+      "limitUnits": 50000,
+      "period": "statement-cycle",
+      "appliesTo": ["base"],
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "below-minimum-transaction",
+      "label": "Transactions under Rs.100 earn no cashback",
+      "when": { "amountPaise": { "max": 9999 } },
+      "effects": ["no-earn"],
+      "note": "T&C 4.1: 'Swiggy HDFC Bank Credit Cardholders will continue to earn 5% and 1% Cashback on eligible transactions ... the cardholder should make a minimum transaction of Rs. 100 using the card.'"
+    },
+    {
+      "id": "swiggy-below-minimum",
+      "label": "Swiggy app transactions under Rs.249 earn no cashback",
+      "when": {
+        "merchants": { "include": ["swiggy"] },
+        "amountPaise": { "max": 24899 }
+      },
+      "effects": ["no-earn"],
+      "note": "T&C 4.1, effective 21 April 2026. The section 4.2 illustration confirms that a Rs.150 Swiggy transaction earns nothing at all rather than dropping to the 1% rate."
+    },
+    {
+      "id": "fuel",
+      "label": "Fuel spends earn no cashback",
+      "when": { "categories": { "include": ["fuel"] } },
+      "effects": ["no-earn"],
+      "note": "T&C 2.1 exclusion list, FAQ Q29, and the KFS footnote ** which names this card among those that accrue nothing on fuel. HDFC publishes no fuel surcharge waiver for this card."
+    },
+    {
+      "id": "rent",
+      "label": "Rent payments earn no cashback",
+      "when": { "categories": { "include": ["rent"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "government",
+      "label": "Government and tax payments earn no cashback",
+      "when": { "categories": { "include": ["government"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "jewellery",
+      "label": "Jewellery earns no cashback",
+      "when": { "categories": { "include": ["jewellery"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no cashback",
+      "when": { "categories": { "include": ["wallet-load"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "prepaid-and-gift-loads",
+      "label": "Prepaid, gift card and voucher loads earn no cashback",
+      "when": { "mcc": { "include": ["6540"] } },
+      "effects": ["no-earn"],
+      "note": "T&C 2.1 names Prepaid Card/Gift Card/Wallet. MCC 6540 is HDFC's stated wallet and prepaid load code across its cards."
+    },
+    {
+      "id": "emi",
+      "label": "EMI transactions earn no cashback",
+      "when": { "categories": { "include": ["emi"] } },
+      "effects": ["no-earn"],
+      "note": "T&C 4.1: once a transaction is converted to EMI the cashback is reversed even if the EMI is later foreclosed or cancelled."
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances earn no cashback",
+      "when": { "categories": { "include": ["cash-advance"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Card fees, charges and interest earn no cashback",
+      "when": { "categories": { "include": ["fees-and-charges"] } },
+      "effects": ["no-earn"]
+    },
+    {
+      "id": "smartbuy-and-smartpay",
+      "label": "SmartBuy portal and SmartPay transactions earn no cashback",
+      "when": { "merchants": { "include": ["smartbuy", "smartpay"] } },
+      "effects": ["no-earn"],
+      "note": "T&C 2.1 lists 'Smartpay' and 'Smartbuy portal' among the transactions that accrue no cashback. Unlike Millennia, these earn nothing here rather than dropping to the base rate."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "rent-fee",
+      "label": "1% fee on rent payments",
+      "direction": "cost",
+      "when": { "categories": { "include": ["rent"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "perTxnCapPaise": 499900,
+      "gstApplicable": true
+    },
+    {
+      "id": "large-fuel-fee",
+      "label": "1% fee on fuel transactions above Rs.15,000",
+      "direction": "cost",
+      "when": { "categories": { "include": ["fuel"] } },
+      "calc": { "kind": "percent", "rateBps": 100 },
+      "minTxnPaise": 1500001,
+      "perTxnCapPaise": 499900,
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "effectiveFrom is 21 April 2026, the most recent dated feature change in the T&C: from that date a Swiggy app transaction must be at least Rs.249 to earn the 10% rate.",
+    "The reward unit is a paisa of rupee cashback, so the percentages are modelled as rate rules rather than per-block. Since 21 June 2024 the cashback is credited against the card statement, not as Swiggy Money on the Swiggy app; only balances earned before that date remain redeemable in the app.",
+    "ROUNDING GAP: HDFC rounds the cashback on each transaction to a whole rupee, and its examples of Rs.153 to Rs.15, Rs.156 to Rs.16 and Rs.187 to Rs.19 all reproduce under nearest-rupee. But the T&C's own illustration rounds Rs.650 at 1% (Rs.6.50) down to Rs.6, which is consistent with banker's rounding and not with round-half-up. The schema has no half-to-even rounding, so an exact half-rupee award is reported one rupee high. No case is written on an exact half.",
+    "The Rs.1,500, Rs.1,500 and Rs.500 caps are per billing cycle, so they are only enforced when the caller supplies a statement day and a ledger. The T&C illustration confirms the overflow: once the 5% cap is reached, further eligible online spend earns nothing at all rather than dropping to 1%.",
+    "NOT MODELLED: the Cleartrip instant discount (20% on hotels, 6.35% on flights, effective 17 April 2026) requires coupon CTSWHDFC to be applied at checkout, so it is a conditional discount rather than a property of the transaction. The 5% cashback on Cleartrip, which is unconditional, is modelled.",
+    "NOT MODELLED: the exclusion of Swiggy Money Wallet, Swiggy Liquor and Swiggy Minis from the 10% rate. Nothing in the transaction distinguishes those Swiggy surfaces from food delivery, Instamart, Genie and Dineout.",
+    "NOT MODELLED: the utility fee. The KFS levies 1% once utility spend exceeds Rs.50,000 in a calendar month and applies it to the whole month's utility spend; the schema's adjustments are per transaction with a period cap, not a period threshold. The education fee is likewise not modelled because nothing in the transaction distinguishes a third-party education app from a school's own website or POS.",
+    "NOT MODELLED: the welcome benefit (3 months of Swiggy One, extended to 12 months for applications made through the Swiggy app on or after 22 May 2025) and the birthday-week Dineout discount, both being one-off rather than per-transaction.",
+    "HDFC publishes no fuel surcharge waiver for this card: it is absent from the card T&C, from the fees page and from the KFS fee table, where the Swiggy rows leave that column blank. Nothing is modelled, which understates the card if a waiver does in fact apply.",
+    "The Dynamic Currency Conversion markup was cut to 1.75% on 15 May 2026, but that applies to rupee-denominated transactions at overseas merchants. forexMarkupBps carries the 3.5% foreign-currency markup, which is what a foreign-settled transaction attracts.",
+    "Cashback is computed on settlement date, and a reversal or EMI conversion claws back the cashback in a later cycle irrespective of the earlier cycle's cap. The engine evaluates single transactions and does not model refunds."
+  ]
+}

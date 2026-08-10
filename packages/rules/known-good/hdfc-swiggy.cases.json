@@ -1,0 +1,257 @@
+{
+  "cardId": "hdfc-swiggy",
+  "effectiveFrom": "2026-04-21",
+  "cases": [
+    {
+      "id": "tnc-swiggy-app-1000",
+      "description": "Rs.1,000 on the Swiggy app earns Rs.100 at 10%.",
+      "basis": "issuer-terms",
+      "source": "T&C published 22-05-2026, section 4.2 illustration, row '19th Jan Swiggy Transaction 1000 -> 100, transactions on Swiggy will earn 10% cashback'",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-06-01",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5814",
+        "category": "dining",
+        "merchantId": "swiggy"
+      },
+      "expect": { "units": 10000, "rupeeValuePaise": 10000, "appliedRuleIds": ["swiggy-app"] }
+    },
+    {
+      "id": "tnc-swiggy-below-249",
+      "description": "Rs.150 on the Swiggy app earns nothing at all, rather than dropping to the 1% rate.",
+      "basis": "issuer-terms",
+      "source": "T&C published 22-05-2026, section 4.1 'W.e.f. from 21st April 2026, In order to earn 10% Cashback ... the cardholder should make a minimum transaction of Rs. 249', confirmed by the 4.2 illustration row '21st Jan Swiggy Transaction 150 -> 0'",
+      "transaction": {
+        "amountPaise": 15000,
+        "date": "2026-06-02",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5814",
+        "category": "dining",
+        "merchantId": "swiggy"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": ["swiggy-below-minimum"]
+      }
+    },
+    {
+      "id": "tnc-below-minimum-100",
+      "description": "Any transaction under Rs.100 earns nothing.",
+      "basis": "issuer-terms",
+      "source": "T&C published 22-05-2026, section 4.1.1: 'In order to earn cashback using Swiggy HDFC Bank Credit Card, the cardholder should make a minimum transaction of Rs. 100 using the card.'",
+      "transaction": {
+        "amountPaise": 8000,
+        "date": "2026-06-03",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5814",
+        "category": "other",
+        "merchantId": "a-merchant-outlet"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["below-minimum-transaction"] }
+    },
+    {
+      "id": "tnc-offline-1800",
+      "description": "Rs.1,800 of offline spend earns Rs.18 at 1%.",
+      "basis": "issuer-terms",
+      "source": "T&C published 22-05-2026, section 4.2 illustration, row '25th Jan Offline Spends 1800 -> 18, transactions on offline spends earn 1% cashback'",
+      "transaction": {
+        "amountPaise": 180000,
+        "date": "2026-06-03",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5814",
+        "category": "other",
+        "merchantId": "a-merchant-outlet"
+      },
+      "expect": { "units": 1800, "rupeeValuePaise": 1800, "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tnc-online-personal-care-2500",
+      "description": "Rs.2,500 online at a personal care merchant (MCC 5977) earns Rs.125 at 5%.",
+      "basis": "issuer-terms",
+      "source": "T&C published 22-05-2026, section 4.2 illustration, row '28th Jan Online Transaction on Nykaa 2500 -> 125', with Personal Care MCC 5977 from Table 1.2",
+      "transaction": {
+        "amountPaise": 250000,
+        "date": "2026-06-04",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5977",
+        "merchantId": "nykaa"
+      },
+      "expect": { "units": 12500, "rupeeValuePaise": 12500, "appliedRuleIds": ["online-categories"] }
+    },
+    {
+      "id": "tnc-online-electronics-20000",
+      "description": "Rs.20,000 online at an electronics merchant (MCC 5732) earns Rs.1,000 at 5%.",
+      "basis": "issuer-terms",
+      "source": "T&C published 22-05-2026, section 4.2 illustration, row '28th Jan Online Transaction on Croma 20000 -> 1000', with Electronics MCC 5732 from Table 1.2",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-06-04",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5732",
+        "merchantId": "croma"
+      },
+      "expect": { "units": 100000, "rupeeValuePaise": 100000, "appliedRuleIds": ["online-categories"] }
+    },
+    {
+      "id": "tnc-online-cap-partially-consumed",
+      "description": "With Rs.250 of the 5% cap already used, a Rs.30,000 online purchase pays only the remaining Rs.1,250.",
+      "basis": "issuer-terms",
+      "source": "T&C published 22-05-2026, section 4.1 illustration: '4th Feb Online Order on Electronics 30000 -> 1250. Capping limit for 5% category is Rs. 1500 for the month, taking into account the Rs. 250 posted earlier only Rs. 1250 more can be posted'",
+      "transaction": {
+        "amountPaise": 3000000,
+        "date": "2026-06-04",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5732",
+        "merchantId": "an-electronics-store"
+      },
+      "instance": { "cardId": "hdfc-swiggy", "statementDay": 15 },
+      "ledger": {
+        "caps": [{ "capId": "online-cycle", "periodKey": "cycle:2026-06-15", "consumed": 25000 }]
+      },
+      "expect": {
+        "units": 125000,
+        "rupeeValuePaise": 125000,
+        "appliedRuleIds": ["online-categories"],
+        "cappedBy": ["online-cycle"]
+      }
+    },
+    {
+      "id": "tnc-online-cap-exhausted-earns-nothing",
+      "description": "Once the Rs.1,500 cap on the 5% category is used up, further eligible online spend earns nothing rather than falling back to 1%.",
+      "basis": "issuer-terms",
+      "source": "T&C published 22-05-2026, section 4.1 illustration: '8th Feb Online Order on Entertainment 1000 -> 0. Cashback for 5% category has hit the upper limit for the month'",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-06-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "7929",
+        "merchantId": "an-events-platform"
+      },
+      "instance": { "cardId": "hdfc-swiggy", "statementDay": 15 },
+      "ledger": {
+        "caps": [{ "capId": "online-cycle", "periodKey": "cycle:2026-06-15", "consumed": 150000 }]
+      },
+      "expect": {
+        "units": 0,
+        "rupeeValuePaise": 0,
+        "appliedRuleIds": ["online-categories"],
+        "cappedBy": ["online-cycle"]
+      }
+    },
+    {
+      "id": "faq-swiggy-app-cap-1500",
+      "description": "Rs.25,000 of Swiggy app spend pays the Rs.1,500 cap on the 10% category, not Rs.2,500.",
+      "basis": "issuer-terms",
+      "source": "FAQ published 06-05-2025, Q22 Scenario 2: 'Total spends on Swiggy app Rs. 25000 -> 1500. Cashback Capping for 10% category is 1500'",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-06-06",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5814",
+        "category": "dining",
+        "merchantId": "swiggy"
+      },
+      "instance": { "cardId": "hdfc-swiggy", "statementDay": 15 },
+      "ledger": {
+        "caps": [{ "capId": "swiggy-app-cycle", "periodKey": "cycle:2026-06-15", "consumed": 0 }]
+      },
+      "expect": {
+        "units": 150000,
+        "rupeeValuePaise": 150000,
+        "appliedRuleIds": ["swiggy-app"],
+        "cappedBy": ["swiggy-app-cycle"]
+      }
+    },
+    {
+      "id": "tnc-fuel-earns-nothing",
+      "description": "Rs.600 of fuel earns no cashback, and no fuel surcharge waiver is published for this card.",
+      "basis": "issuer-terms",
+      "source": "T&C published 22-05-2026, section 2.1 exclusion list; FAQ published 06-05-2025 Q29; KFS Version 4.5 footnote ** which names this card among those accruing nothing on fuel",
+      "transaction": {
+        "amountPaise": 60000,
+        "date": "2026-06-07",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 0,
+        "netValuePaise": 0,
+        "exclusionIds": ["fuel"]
+      }
+    },
+    {
+      "id": "tnc-rent-earns-nothing-and-costs-a-fee",
+      "description": "Rs.15,000 of rent earns no cashback and costs Rs.177 in fee plus GST.",
+      "basis": "issuer-terms",
+      "source": "T&C published 22-05-2026, section 4.1 illustration '1st Feb Rent payment 15000 -> Excluded MCC, hence no cashback'; KFS Version 4.5 section j, 1% rent fee w.e.f. 1 July 2025 capped at Rs.4,999 per transaction",
+      "transaction": {
+        "amountPaise": 1500000,
+        "date": "2026-06-08",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6513",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -17700,
+        "netValuePaise": -17700,
+        "exclusionIds": ["rent"]
+      }
+    },
+    {
+      "id": "tnc-smartbuy-earns-nothing",
+      "description": "A purchase routed through the SmartBuy portal earns nothing at all, not even the 1% base rate.",
+      "basis": "issuer-terms",
+      "source": "T&C published 22-05-2026, section 2.1: cashback will not be accrued for 'Smartpay' or 'Smartbuy portal' transactions",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-06-09",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5814",
+        "category": "other",
+        "merchantId": "smartbuy"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["smartbuy-and-smartpay"] }
+    },
+    {
+      "id": "kfs-international-markup",
+      "description": "Rs.10,000 spent abroad earns Rs.100 of cashback and costs Rs.413 in markup and GST, a net loss.",
+      "basis": "issuer-terms",
+      "source": "KFS Version 4.5 updated 05 August 2026, foreign currency transactions column; Swiggy HDFC Bank Credit Card fees page, 3.5% markup",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-06-10",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "mcc": "5814",
+        "category": "other",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 10000,
+        "rupeeValuePaise": 10000,
+        "adjustmentNetPaise": -41300,
+        "netValuePaise": -31300
+      }
+    }
+  ]
+}
