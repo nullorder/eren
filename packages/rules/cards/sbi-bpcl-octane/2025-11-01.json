@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "cardId": "sbi-bpcl-octane",
+  "issuer": "SBI Card",
+  "productName": "BPCL SBI Card OCTANE",
+  "networks": [
+    "visa",
+    "rupay"
+  ],
+  "status": "active",
+  "effectiveFrom": "2025-11-01",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/BPCLOctanetnc.pdf",
+        "title": "Terms & Conditions BPCL SBI CARD (digital membership kit, BPCL SBI Card OCTANE; clause 11 Reward Point Program; the booklet carries no publication date on its face)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/en/personal/credit-cards/travel/bpcl-sbi-card-octane.page",
+        "title": "BPCL SBI Credit Card OCTANE product page, retrieved 10 August 2026 (value back, reward, milestone, fuel surcharge waiver and fee panels)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/kfs/key-fact-statement.pdf",
+        "title": "SBI Card Key Fact Statement, document code SI30072026 (foreign currency transaction fee, fuel surcharge, rent, wallet-load and utility fees)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/en/tnc.page",
+        "title": "SBI Card Shop & Smile Rewards Program Terms & Conditions, including the Reward Accrual Capping Policy and the redemption clauses, retrieved 10 August 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/list-of-credit-card-mar24.pdf",
+        "title": "List of SBI Credit Cards where Reward Points will not be applicable on Rent Payments w.e.f. 15 Apr'24 (BPCL SBI Card OCTANE is listed)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/List-of-Credit-Cards-Co-brands-june24.pdf",
+        "title": "List of SBI Credit Cards where Reward Points will not be applicable on Government related transactions w.e.f. 15 July'24 (BPCL SBI Card OCTANE is NOT listed)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/en/customer-notices.page",
+        "title": "SBI Card Notices for Cardholders, retrieved 10 August 2026 (1% wallet load fee w.e.f. 1 Nov 2025; 1% education payment fee w.e.f. 1 Nov 2025; statement-credit redemption revisions w.e.f. 1 Apr 2026)",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "verifiedBy": "eren card-modelling pass, 2026-08-10",
+    "notes": "Earn rates, caps, exclusions and the reward-point conversion come from clause 11.4 of the BPCL SBI Card OCTANE T&C booklet, cross-checked line by line against the product page's Value Back, Reward and Fuel Surcharge Waiver panels. Fees, the 3.5% foreign currency markup and the rent and wallet-load fees come from the Key Fact Statement (SI30072026). The GST question that blocks most fuel waivers in this repository is settled here: the Key Fact Statement says the waiver is '1% fuel surcharge waiver (excluding GST)' and the product page says the benefit is 'exclusive of GST and other Charges', so gstApplicable is false on the waiver. Not confirmed against a real statement.",
+    "openQuestions": [
+      "Whether the 25X applies to the fuel value or to the full amount debited. The T&C says '25 Reward Points per Rs.100 on BPCL Fuel spends' without saying which figure, and the Key Fact Statement says the acquiring bank levies the 1% surcharge and its GST on top of the transaction value, so 'the transaction value on charge slip will differ from the credit card statement'. This ruleset earns on whatever amount the caller passes, so passing the statement amount rather than the pump value overstates the award by roughly the surcharge, about 1.2%.",
+      "Whether spend past the 7,500 Reward Point monthly cap on the 10X categories drops to 1 Reward Point per Rs.100 or earns nothing. SBI's Shop & Smile Reward Accrual Capping Policy states the drop-to-base behaviour explicitly for the sibling BPCL SBI Card ('After the cap limit of 5,000 Reward points is achieved, 1 Reward Point for every Rs. 100 spent, as per the card policy, will continue to accrue', w.e.f. 1 September 2020), but that policy's list does not name BPCL SBI Card OCTANE and the OCTANE booklet is silent. Modelled as base-rate, which is the more generous reading and overstates the card if it is wrong.",
+      "T&C clause 11.4(a)6, 'Reward Points can be earned for a maximum spend of Rs.10000/- per month', is not modelled. It is read here as a restatement of the fuel cap, since Rs.10,000 of BPCL fuel at 25 Reward Points per Rs.100 is exactly the stated 2,500 Reward Points. That is the only reading consistent with the 7,500 Reward Point monthly cap on the 10X categories, which needs Rs.75,000 of spend to reach. If it is instead a card-wide monthly spend cap, this ruleset overstates every month in which more than Rs.10,000 is spent.",
+      "Whether Bharat Gas spend past its 500 Reward Point cycle cap falls back to 1 Reward Point per Rs.100 or earns nothing. Modelled as nothing, on the reading that an LPG booking sits inside the base rule's 'except fuel' carve-out. If it drops to the base rate this understates the card by up to 1 Reward Point per Rs.100 beyond Rs.2,000 of Bharat Gas spend a cycle.",
+      "Whether government-related transactions and digital gaming spend still earn on this card. SBI's dated exclusion notices - government w.e.f. 15 July 2024 and digital gaming w.e.f. 1 December 2024 - list a great many cards but not BPCL SBI Card OCTANE, and the OCTANE booklet excludes neither. Both are therefore modelled as earning the 1 Reward Point per Rs.100 base rate, which is the opposite of what every other SBI ruleset in this repository does and will overstate the card if OCTANE was simply omitted from those lists.",
+      "Whether the exclusion of accelerated Reward Points at Metro Cash & Carry and Walmart extends past Departmental Stores and Grocery Stores to Dining and Movies. The T&C sentence lists 'Departmental Stores (MCC 5311), Grocery Stores (MCC 5411) for merchants - Metro Cash & Carry and Walmart, Dining (MCC 5812, MCC 5813, MCC 5814) and Movies/Entertainment (MCC 7832, MCC7922)' in one breath. Read here as the merchant qualifier governing the whole list, because the alternative reading would withdraw 10X from all dining and all movies and contradict the headline benefit.",
+      "Whether lubricants bought at a BPCL outlet earn 25X. The product page groups 'BPCL Fuel, Lubricants & Bharat Gas' under the 25 Reward Points per Rs.100 line, while the T&C's 25X clause says 'BPCL Fuel spends' only and its exclusion list denies points to 'Any purchases at petrol pumps/ service stations'. Modelled on the fuel category at merchant bpcl, so a lubricant purchase carrying a fuel MCC earns 25X.",
+      "The T&C booklet carries no publication or revision date anywhere on its face, so there is no way to tell which of its clauses are current. effectiveFrom is set to 1 November 2025, the most recent dated SBI change to anything this ruleset models - the 1% fee on wallet loads above Rs.1,000. The card's own last dated feature change was the rent exclusion of 15 April 2024."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 149900,
+    "annualPaise": 149900,
+    "annualFeeWaiverSpendPaise": 20000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "reward-point",
+    "displayName": "Reward Points",
+    "valuations": [
+      {
+        "id": "bpcl-free-fuel",
+        "label": "Instant redemption for free fuel at BPCL outlets",
+        "paisePerUnit": 25,
+        "basis": "contractual",
+        "note": "T&C clause 11.4(a): '1 RP = Rs.0.25' and '4 Reward Point gives you Rs.1 of free fuel. There is No minimum limit of Reward Points required for Instant Redemption'; clause 11.5(d) repeats 'Redemption conversion will be 4 Reward Points for Rs.1'. The product page's welcome gift gives the same arithmetic independently: '6000 bonus reward points worth Rs. 1,500'."
+      }
+    ],
+    "defaultValuationId": "bpcl-free-fuel"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1 Reward Point per Rs.100 on all other retail spends",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "ten-x",
+      "label": "10X Reward Points on groceries, departmental stores, movies and dining",
+      "when": {
+        "mcc": {
+          "include": [
+            "5311",
+            "5411",
+            "5812",
+            "5813",
+            "5814",
+            "7832",
+            "7922"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 100000
+      },
+      "capIds": [
+        "ten-x-monthly"
+      ]
+    },
+    {
+      "id": "bpcl-fuel",
+      "label": "25X Reward Points on fuel at BPCL petrol pumps",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "bpcl"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 250000
+      },
+      "capIds": [
+        "bpcl-fuel-cycle"
+      ]
+    },
+    {
+      "id": "bharat-gas",
+      "label": "25X Reward Points on Bharat Gas LPG bookings made on the website or app",
+      "when": {
+        "merchants": {
+          "include": [
+            "bharat-gas"
+          ]
+        },
+        "channels": [
+          "online"
+        ]
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 250000
+      },
+      "capIds": [
+        "bharat-gas-cycle"
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "bpcl-fuel-cycle",
+      "label": "BPCL fuel capped at 2,500 Reward Points a statement cycle",
+      "basis": "reward-units",
+      "limitUnits": 2500,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "bpcl-fuel"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "bharat-gas-cycle",
+      "label": "Bharat Gas capped at 500 Reward Points a billing cycle",
+      "basis": "reward-units",
+      "limitUnits": 500,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "bharat-gas"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "ten-x-monthly",
+      "label": "10X categories capped at 7,500 Reward Points a calendar month, cumulatively",
+      "basis": "reward-units",
+      "limitUnits": 7500,
+      "period": "calendar-month",
+      "appliesTo": [
+        "ten-x"
+      ],
+      "overflow": "base-rate"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "annual-3-lakh-voucher",
+      "label": "e-Gift Vouchers worth Rs.2,000 on annual spends of Rs.3 lakh",
+      "period": "membership-year",
+      "repeatable": false,
+      "threshold": {
+        "kind": "spend",
+        "paise": 30000000
+      },
+      "reward": {
+        "kind": "voucher",
+        "valuePaise": 200000,
+        "description": "Aditya Birla Fashion, Yatra or Bata/Hush Puppies e-Gift Voucher, brand chosen by SBI Card"
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "non-bpcl-fuel",
+      "label": "Fuel and other purchases at petrol pumps away from BPCL earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "exclude": [
+            "bpcl",
+            "bharat-gas"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause 11.4(b) excludes 'Any purchases at petrol pumps/ service stations' from the Program, and clause 11.4(a)4 restricts the base rate to 'all other retail spends, except fuel'. The 25X and the 1% surcharge waiver are BPCL-only carve-outs from that exclusion. This card has no surcharge waiver away from BPCL, unlike most SBI cards."
+    },
+    {
+      "id": "petroleum-wholesale-mcc",
+      "label": "Petroleum and petroleum products under MCC 5172 earn no Reward Points",
+      "when": {
+        "mcc": {
+          "include": [
+            "5172"
+          ]
+        },
+        "merchants": {
+          "exclude": [
+            "bpcl",
+            "bharat-gas"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "MCC 5172 is not in this repository's MCC map, so it carries no category and would otherwise fall through to the base rate. SBI names 5172 alongside 5541, 5542 and 5983 as a petrol pump code on its other cards."
+    },
+    {
+      "id": "fuel-upi-rupay",
+      "label": "BPCL fuel paid by UPI on the RuPay variant earns no Reward Points and no surcharge waiver",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "paymentModes": [
+          "upi-rupay-cc"
+        ]
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause 11.4(b): 'Fuel spends done using UPI functionality on SBI Credit Card (on RuPay platform) at BPCL petrol pumps' earn nothing, and clause 11.4(a)1.1 adds that the 'Surcharge waiver will not be applicable' on them either. The waiver adjustment is separately restricted to a swipe or tap."
+    },
+    {
+      "id": "accelerated-partner-merchants",
+      "label": "Metro Cash & Carry and Walmart drop to the base rate in the 10X categories",
+      "when": {
+        "mcc": {
+          "include": [
+            "5311",
+            "5411",
+            "5812",
+            "5813",
+            "5814",
+            "7832",
+            "7922"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "metro-cash-and-carry",
+            "walmart"
+          ]
+        }
+      },
+      "effects": [
+        "base-rate-only"
+      ],
+      "note": "T&C clause 11.4(b): 'Accelerated Reward Points under Departmental Stores (MCC 5311), Grocery Stores (MCC 5411) for merchants - Metro Cash & Carry and Walmart, Dining (MCC 5812, MCC 5813, MCC 5814) and Movies/Entertainment (MCC 7832, MCC7922).'"
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause 11.4(b) lists cash advances and balance transfers."
+    },
+    {
+      "id": "emi",
+      "label": "Flexipay and merchant EMI earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause 11.4(b), both w.e.f. 20 November 2020. Points already awarded are reversed when a transaction is converted to Flexipay or merchant EMI."
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause 11.4(b): e-Wallet loading/recharge identified under MCCs 6540 and 6541, w.e.f. 1 July 2020. Only 6540 is in this repository's MCC map."
+    },
+    {
+      "id": "rent",
+      "label": "Rent payments earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause 11.4(b), w.e.f. 15 April 2024, MCC 6513. BPCL SBI Card OCTANE is named in SBI's dated list for that change."
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Fees, interest and other financial charges earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause 11.4(b): 'Financial charges (e.g., late payment fee, dishonored cheque charges, service fee, transaction charges)'."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "bpcl-fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver at BPCL pumps on transactions up to Rs.4,000",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "bpcl"
+          ]
+        },
+        "paymentModes": [
+          "card-swipe",
+          "card-tap"
+        ]
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "maxTxnPaise": 400000,
+      "periodCap": {
+        "limitPaise": 10000,
+        "period": "statement-cycle"
+      },
+      "gstApplicable": false
+    },
+    {
+      "id": "rent-processing-fee",
+      "label": "Rs.199 processing fee on every rent payment",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "fixed",
+        "paise": 19900
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "wallet-load-fee",
+      "label": "1% fee on wallet loads above Rs.1,000",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 100001,
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "A Reward Point is worth Rs.0.25, so '25X' at a BPCL pump is 6.25% back in points, not 25%, and '10X' on groceries is 2.5%. The base rate is 0.25%. SBI's own headline arithmetic confirms it: the product page advertises '7.25% value back' and spells it out as '6.25% + 1% Fuel surcharge waiver'.",
+    "SBI's Key Fact Statement says the waiver is '1% fuel surcharge waiver (excluding GST)' and the product page says the benefit is 'exclusive of GST and other Charges', so the surcharge waiver is modelled without a GST gross-up. The GST the acquiring bank charges on the surcharge is not waived. This is the same wording that settles the question on SimplyCLICK, and it contradicts the assumption 26 other rulesets in this repository carry.",
+    "Fuel is the whole point of this card, so it behaves opposite to every other card in this set: fuel at a BPCL pump is the single best-paying category rather than an exclusion, and fuel anywhere else earns nothing at all AND gets no surcharge waiver, because SBI restricts the waiver to 'all BPCL petrol pumps in India'. A fuel transaction with no merchant id is reported as unresolved rather than assumed to be BPCL.",
+    "The surcharge waiver has no lower threshold on this card. The T&C says 'No Minimum Threshold', where most SBI cards start at Rs.400 or Rs.500. Its ceiling is Rs.4,000 a transaction and Rs.100 a statement cycle, which the product page prices at 'an annual savings of Rs. 1,200'.",
+    "The 25X requires a swipe or tap at the pump. The product page restricts the waiver to 'swiping card at POS machines' and the T&C excludes fuel spends made through UPI on the RuPay variant from both the points and the waiver.",
+    "The three caps are independent and use two different periods, as SBI writes them: BPCL fuel 2,500 Reward Points per statement cycle, Bharat Gas 500 Reward Points per billing cycle, and the 10X categories 7,500 Reward Points per calendar month, cumulative across groceries, departmental stores, movies and dining.",
+    "Spend past the BPCL fuel cap earns nothing rather than dropping to the base rate, because the base rate is written as '1 Reward Point on all other retail spends, except fuel'. The 10X cap does drop to base; see the open question about which of the two SBI intends.",
+    "NOT MODELLED: the welcome gift of 6,000 Reward Points worth Rs.1,500 on payment of the annual fee, being one-off rather than spend-linked. Its arithmetic is used only to corroborate the 4 points to Rs.1 conversion.",
+    "NOT MODELLED: 4 complimentary domestic Visa lounge visits a calendar year, capped at 1 a quarter, and the Rs.1 lakh fraud liability cover. Neither turns on a single transaction.",
+    "NOT MODELLED: the 1% fee SBI levies when a billing cycle's utility payments exceed Rs.50,000, and the 1% fee on education payments made through third-party apps. Neither can be decided from one transaction, which follows the decision already made on SimplyCLICK.",
+    "NOT MODELLED: redemption-side limits. From 1 April 2026 statement-credit redemption is only in multiples of 4,000 points and capped at 60,000 points a month, and a Rs.99 plus tax fee applies to physical-product and statement-credit redemptions. None of that touches the default free-fuel valuation, which SBI states has no minimum and no fee.",
+    "Unlike almost every other SBI ruleset here, this card carries no government and no digital-gaming exclusion, because SBI's dated lists for those two changes do not name it. See the open question."
+  ]
+}

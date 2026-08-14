@@ -3,79 +3,316 @@
   "effectiveFrom": "2026-03-20",
   "cases": [
     {
-      "id": "base-earn-offline",
-      "description": "Rs.1,000 at a shop earns 1 Reward Point per completed Rs.100.",
-      "basis": "engine-behaviour",
+      "id": "base-one-point-per-100",
+      "description": "Rs.1,000 at a restaurant earns 1 Reward Point per Rs.100, worth Rs.2.50.",
+      "basis": "issuer-terms",
+      "source": "SBI Card Shop & Smile Rewards Program T&C: 'SimplyCLICK SBI Cardholders will earn 1 Reward Point for every Rs. 100 spends 5 Reward Points for every Rs. 100 spent on online spends 10 Reward Points for every Rs. 100 spent for online spends with exclusive partners.' Product page: 'Earn 1 Reward Point per Rs. 100 on all other spends'.",
       "transaction": {
         "amountPaise": 100000,
         "date": "2026-08-05",
         "channel": "offline",
         "paymentMode": "card-swipe",
+        "mcc": "5812",
         "category": "dining",
         "merchantId": "a-restaurant"
       },
-      "expect": { "units": 10, "rupeeValuePaise": 250, "appliedRuleIds": ["base"] }
+      "expect": {
+        "units": 10,
+        "rupeeValuePaise": 250,
+        "appliedRuleIds": ["base"]
+      }
     },
     {
-      "id": "online-other-five-times-base",
-      "description": "Rs.1,000 online at a non-partner earns five times the base award.",
-      "basis": "engine-behaviour",
+      "id": "other-online-five-points-per-100",
+      "description": "Rs.1,000 online at a non-partner earns 5 Reward Points per Rs.100, worth Rs.12.50.",
+      "basis": "issuer-terms",
+      "source": "SBI Card Shop & Smile Rewards Program T&C: '5 Reward Points for every Rs. 100 spent on online spends'. SimplyCLICK T&C clause (g): '5X Reward Points are applicable for all online spends made other than on exclusive partner brands'. Product page: 'Earn 5X Reward Points on all other online spends'.",
       "transaction": {
         "amountPaise": 100000,
         "date": "2026-08-05",
         "channel": "online",
         "paymentMode": "card-online",
-        "category": "ecommerce",
+        "mcc": "5732",
+        "category": "electronics",
         "merchantId": "some-website"
       },
-      "expect": { "units": 50, "appliedRuleIds": ["online-other"] }
+      "expect": {
+        "units": 50,
+        "rupeeValuePaise": 1250,
+        "appliedRuleIds": ["online-other"]
+      }
     },
     {
-      "id": "online-partner-ten-times-base",
-      "description": "The same Rs.1,000 at an exclusive partner earns ten times the base award.",
-      "basis": "engine-behaviour",
+      "id": "exclusive-partner-ten-points-per-100",
+      "description": "The same Rs.1,000 spent online at Swiggy earns 10 Reward Points per Rs.100, worth Rs.25.",
+      "basis": "issuer-terms",
+      "source": "SBI Card Shop & Smile Rewards Program T&C: '10 Reward Points for every Rs. 100 spent for online spends with exclusive partners'. Product page: 'Earn 10X Reward Points on online spends with exclusive partners: Apollo 24x7, BookMyShow, Cleartrip, Dominos, IGP, Myntra, Netmeds, Swiggy, Yatra, Gyftr, Tata Cliq'.",
       "transaction": {
         "amountPaise": 100000,
         "date": "2026-08-05",
         "channel": "online",
         "paymentMode": "card-online",
+        "mcc": "5812",
         "category": "dining",
         "merchantId": "swiggy"
       },
-      "expect": { "units": 100, "appliedRuleIds": ["online-partners"] }
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 2500,
+        "appliedRuleIds": ["online-partners"]
+      }
     },
     {
-      "id": "part-block-earns-nothing-extra",
-      "description": "Rs.1,099 online still earns on ten completed blocks, not eleven.",
-      "basis": "engine-behaviour",
-      "transaction": {
-        "amountPaise": 109900,
-        "date": "2026-08-05",
-        "channel": "online",
-        "paymentMode": "card-online",
-        "category": "ecommerce",
-        "merchantId": "some-website"
-      },
-      "expect": { "units": 50 }
-    },
-    {
-      "id": "partner-cap-then-base-rate",
-      "description": "With 9,900 partner points already earned this month, the last 100 are awarded and the rest of the spend drops to the base rate.",
-      "basis": "engine-behaviour",
+      "id": "other-online-cap-then-one-point-per-100",
+      "description": "With the 10,000-point monthly cap already used, a Rs.10,000 online spend earns the base rate instead: 100 points, not 500.",
+      "basis": "issuer-terms",
+      "source": "SBI Card Reward Accrual Capping Policy, effective 01 October 2020: 'Cumulative 5X Reward Points accrued on other online spends on your SimplyCLICK SBI Card will have a maximum cap of 10,000 Reward Points per month. After the cap limit of 10,000 Reward points is achieved, 1 Reward Point for every Rs. 100 spent, as per the card policy, will continue to accrue.' SimplyCLICK T&C clause (g) repeats it: 'Post that, every Rs.100 spent will accrue 1 Reward Point.'",
       "transaction": {
         "amountPaise": 1000000,
         "date": "2026-08-05",
         "channel": "online",
         "paymentMode": "card-online",
-        "category": "dining",
-        "merchantId": "swiggy"
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "some-website"
       },
       "ledger": {
         "caps": [
-          { "capId": "online-partners-monthly", "periodKey": "2026-08", "consumed": 9900 }
+          { "capId": "online-other-monthly", "periodKey": "2026-08", "consumed": 10000 }
         ]
       },
-      "expect": { "cappedBy": ["online-partners-monthly"] }
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 2500,
+        "cappedBy": ["online-other-monthly"]
+      }
+    },
+    {
+      "id": "utilities-on-sbi-card-platform-drop-to-the-base-rate",
+      "description": "A Rs.1,000 utility bill paid on SBI Card's own website earns the base rate, not 5X.",
+      "basis": "issuer-terms",
+      "source": "SimplyCLICK T&C clause (c): 'Utility Bill Payments done using SimplyCLICK SBI Card on SBI Card website/mobile app will not accrue 5X Reward Points.'",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4900",
+        "category": "utilities",
+        "merchantId": "sbi-card-platform"
+      },
+      "expect": {
+        "units": 10,
+        "exclusionIds": ["sbi-card-platform-utility"]
+      }
+    },
+    {
+      "id": "fuel-earns-nothing-but-keeps-the-waiver",
+      "description": "Rs.2,000 of fuel earns no Reward Points and receives a Rs.20 surcharge waiver with no GST on top.",
+      "basis": "issuer-terms",
+      "source": "SimplyCLICK T&C clause (e): 'Cash Advance, Balance Transfer, Encash, Flexipay and Offline Fuel transaction (5172, 5541, 5983, 5542) are not included in Reward Points program.' SimplyCLICK T&C Fuel Surcharge Waiver: 'Maximum Fuel Surcharge waiver of Rs.100 per month for transactions between Rs.500 & Rs.3000 (exclusive of all applicable taxes).' Key Fact Statement: '1% fuel surcharge waiver (excluding GST) shall be provided for eligible transaction value.'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "a-petrol-pump"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2000,
+        "netValuePaise": 2000,
+        "exclusionIds": ["fuel"]
+      }
+    },
+    {
+      "id": "fuel-waiver-floor-is-500",
+      "description": "A Rs.499 fuel transaction sits below the stated floor and is waived nothing.",
+      "basis": "issuer-terms",
+      "source": "SimplyCLICK T&C Fuel Surcharge Waiver: 'for transactions between Rs.500 & Rs.3000'. Product page: 'on every transaction between Rs. 500 and Rs. 3,000 at all petrol pumps across India'.",
+      "transaction": {
+        "amountPaise": 49900,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "a-petrol-pump"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 0
+      }
+    },
+    {
+      "id": "fuel-waiver-ceiling-is-3000",
+      "description": "One rupee above Rs.3,000 and the whole waiver is lost.",
+      "basis": "issuer-terms",
+      "source": "SimplyCLICK T&C Fuel Surcharge Waiver: 'for transactions between Rs.500 & Rs.3000'. This ceiling is Rs.1,000 lower than the Rs.4,000 SBI allows on its IRCTC and BPCL co-brands.",
+      "transaction": {
+        "amountPaise": 300100,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "a-petrol-pump"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 0
+      }
+    },
+    {
+      "id": "fuel-waiver-capped-at-100-a-cycle",
+      "description": "With Rs.94 of waiver already used this cycle, a Rs.2,000 fuel spend is waived only the remaining Rs.6.",
+      "basis": "issuer-terms",
+      "source": "SimplyCLICK T&C Fuel Surcharge Waiver: 'Maximum Fuel Surcharge waiver of Rs.100 per month'. Product page: 'Maximum waiver of Rs. 100 per statement cycle, per credit card account'.",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "a-petrol-pump"
+      },
+      "instance": { "cardId": "sbi-simplyclick", "statementDay": 11 },
+      "ledger": {
+        "adjustments": [
+          { "adjustmentId": "fuel-surcharge-waiver", "periodKey": "cycle:2026-08-11", "consumed": 9400 }
+        ]
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 600
+      }
+    },
+    {
+      "id": "rent-earns-nothing-and-pays-199-plus-gst",
+      "description": "A Rs.20,000 rent payment earns nothing and costs Rs.199 plus GST.",
+      "basis": "issuer-terms",
+      "source": "SimplyCLICK T&C clause (m): 'W.e.f. 01 Apr 2024, accrual of Reward Points on Rent Payment transactions with SimplyCLICK will be discontinued. Rent Payment transactions shall be identified under Merchant Category Code (MCC) 6513.' Key Fact Statement: 'Processing Fee on all Rent Payment Transactions - Rs.199'.",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6513",
+        "merchantId": "a-rent-app"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -23482,
+        "exclusionIds": ["rent"]
+      }
+    },
+    {
+      "id": "government-earns-nothing",
+      "description": "A Rs.5,000 government payment earns nothing.",
+      "basis": "issuer-terms",
+      "source": "SimplyCLICK T&C clause (n): 'W.e.f. 01 Jun 2024, accrual of Reward Points on Govt Related transactions with SimplyCLICK will be discontinued ... MCC 9399 and 9311'. SBI's dated list 'List of SBI Credit Cards where Reward Points will not be applicable on Government related transactions w.e.f. 1 Jun'24' names SimplyCLICK.",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "9399",
+        "merchantId": "a-government-portal"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": ["government"]
+      }
+    },
+    {
+      "id": "digital-gaming-earns-nothing",
+      "description": "A Rs.2,000 spend on a digital gaming platform earns nothing.",
+      "basis": "issuer-terms",
+      "source": "SimplyCLICK T&C clause (o): 'W.e.f. 1 Dec 2024, accrual of Reward Points on spends done on Digital Gaming Platforms/Merchants with SimplyCLICK will be discontinued ... Merchant Category Codes 5816, 7993 and 7994'.",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "7994",
+        "merchantId": "a-gaming-platform"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": ["digital-gaming"]
+      }
+    },
+    {
+      "id": "wallet-load-earns-nothing-and-pays-one-percent",
+      "description": "A Rs.5,000 wallet load earns nothing and costs 1% plus GST.",
+      "basis": "issuer-terms",
+      "source": "SimplyCLICK T&C clause (b): 'e-Wallet loading transactions done using SimplyCLICK SBI Card on any partner brand website/app identified under MCCs 6540 and 6541 (on best effort basis) will not accrue Reward Points.' Key Fact Statement: 'Fee on Wallet Load - W.e.f 1st Nov 2025, 1% of the transaction amount. Applicable on every wallet load transaction exceeding Rs.1,000'.",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6540",
+        "merchantId": "a-wallet"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -5900,
+        "exclusionIds": ["wallet-load"]
+      }
+    },
+    {
+      "id": "one-lakh-online-milestone-awards-a-2000-rupee-voucher",
+      "description": "A Rs.10,000 online spend that carries the year past Rs.1 lakh of online spend awards the Rs.2,000 e-Voucher on top of its 500 points.",
+      "basis": "issuer-terms",
+      "source": "SimplyCLICK T&C Milestone Gift clause (a): 'SimplyCLICK / SimplyCLICK Advantage SBI Cardholders will get e-Vouchers worth Rs.2,000 each on reaching annual online spends of Rs.1 Lakh and Rs.2 Lakh respectively'. Product page: 'E-Vouchers worth Rs. 2,000 each on reaching annual online spends of 1 Lakh and 2 Lakhs respectively'.",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "some-website"
+      },
+      "instance": { "cardId": "sbi-simplyclick", "openedOn": "2026-01-15" },
+      "ledger": {
+        "milestones": [
+          { "milestoneId": "online-1-lakh-voucher", "periodKey": "member:2026-01-15", "spendPaise": 9950000, "timesAwarded": 0 }
+        ]
+      },
+      "expect": {
+        "units": 500,
+        "rupeeValuePaise": 12500,
+        "netValuePaise": 212500
+      }
+    },
+    {
+      "id": "international-takes-the-base-rate-and-the-markup",
+      "description": "Rs.10,000 abroad earns the base rate and pays the 3.5% foreign currency fee plus GST.",
+      "basis": "issuer-terms",
+      "source": "Key Fact Statement: 'Foreign Currency Transaction Fee - 3.5% (For all cards Except AURUM, Elite, Prime NRI Secured, Tata Neu Infinity SBI Credit Card and SBI Card Miles Elite/Miles Prime/Miles)'. SimplyCLICK T&C clause (a): '10X Reward Points are applicable only when payment is done in INR (Indian Rupee)'.",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 2500,
+        "adjustmentNetPaise": -41300,
+        "appliedRuleIds": ["base"]
+      }
     },
     {
       "id": "caps-untracked-show-the-full-figure",
@@ -86,25 +323,14 @@
         "date": "2026-08-05",
         "channel": "online",
         "paymentMode": "card-online",
+        "mcc": "5812",
         "category": "dining",
         "merchantId": "swiggy"
       },
-      "expect": { "units": 1000, "cappedBy": [] }
-    },
-    {
-      "id": "international-markup",
-      "description": "Rs.10,000 abroad earns the base rate and pays the 3.5% markup plus GST.",
-      "basis": "engine-behaviour",
-      "transaction": {
-        "amountPaise": 1000000,
-        "date": "2026-08-05",
-        "channel": "international",
-        "paymentMode": "card-online",
-        "settlement": "foreign",
-        "category": "other",
-        "merchantId": "an-overseas-shop"
-      },
-      "expect": { "adjustmentNetPaise": -41300 }
+      "expect": {
+        "units": 1000,
+        "cappedBy": []
+      }
     }
   ]
 }

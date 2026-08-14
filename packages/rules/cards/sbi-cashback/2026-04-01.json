@@ -34,8 +34,7 @@
       "The annual fee is modelled at Rs.999 and the waiver at Rs.2,00,000 of annual spend, neither of which was confirmed from an SBI document. The fee does not affect per-transaction evaluation, but it should not be shown as fact until checked.",
       "Whether international spend counts as online for the 5% rate. It is modelled as taking the 1% base rate, which is the conservative reading.",
       "Whether the card is issued on networks other than Visa. The T&C booklet's boilerplate lists four networks while its FAQ describes Visa throughout.",
-      "The pre-April-2026 version of this card, which carried a single Rs.5,000 aggregate cycle cap and none of the gaming, toll or government exclusions, has not been modelled because its start date is unknown. Transactions before 1 April 2026 will correctly report a version mismatch rather than being valued under the wrong rules.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+      "The pre-April-2026 version of this card, which carried a single Rs.5,000 aggregate cycle cap and none of the gaming, toll or government exclusions, has not been modelled because its start date is unknown. Transactions before 1 April 2026 will correctly report a version mismatch rather than being valued under the wrong rules."
     ]
   },
   "fees": {
@@ -329,7 +328,7 @@
         "limitPaise": 10000,
         "period": "statement-cycle"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     }
   ],
   "notes": [
@@ -337,6 +336,7 @@
     "Three caps operate at once: Rs.2,000 on online, Rs.2,000 on offline, and Rs.4,000 across the card, all on the statement cycle. The aggregate is not merely the sum, because a cardholder who only spends online is stopped at Rs.2,000 rather than Rs.4,000.",
     "All three caps reset on the billing cycle, so none of them can be resolved without the cardholder's statement day.",
     "The fuel surcharge waiver starts at Rs.500 here rather than the Rs.400 common elsewhere, and is capped at Rs.100 per statement rather than the Rs.250 most cards allow.",
-    "This card previously carried a single Rs.5,000 aggregate cap. The 1 April 2026 revision split it into three tighter caps and added three exclusions, which is a material reduction in value that a snapshot taken before that date would completely miss."
+    "This card previously carried a single Rs.5,000 aggregate cap. The 1 April 2026 revision split it into three tighter caps and added three exclusions, which is a material reduction in value that a snapshot taken before that date would completely miss.",
+    "The GST on the fuel surcharge is not waived. SBI states the waiver excludes GST in its Key Fact Statement, and Axis says the same for its own cards. SBI product pages phrase it as the Rs.500 to Rs.3,000 band being measured exclusive of GST, which reads ambiguously on its own; the KFS wording is what this follows."
   ]
 }

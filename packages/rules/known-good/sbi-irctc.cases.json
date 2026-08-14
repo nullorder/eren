@@ -1,0 +1,326 @@
+{
+  "cardId": "sbi-irctc",
+  "effectiveFrom": "2025-11-01",
+  "cases": [
+    {
+      "id": "base-one-point-per-125",
+      "description": "Rs.1,250 at an electronics shop earns 1 Reward Point per Rs.125, worth Rs.10.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.3(c)(iii): 'Cardholder shall earn 1 Point for every eligible Rs.125 charged to your IRCTC SBI Card Premier for Domestic as well as International Transactions'. Product page: '1 Reward Point per Rs. 125 spent on other non-fuel retail purchases'. FAQ: '1 Reward Point = Rs.1'.",
+      "transaction": {
+        "amountPaise": 125000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "an-electronics-shop"
+      },
+      "expect": {
+        "units": 10,
+        "rupeeValuePaise": 1000,
+        "appliedRuleIds": ["base"]
+      }
+    },
+    {
+      "id": "dining-three-points-per-125",
+      "description": "Rs.1,250 at a restaurant earns 3 Reward Points per Rs.125, worth Rs.30.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.3(c)(ii): 'Cardholder shall earn 3 reward Point for Rs.125 spent on Dining and Standing Instruction on Utility Spends', with clause 11.3(b) giving Dining as MCC 5812, 5813 and 5814. Product page: '3 Reward Points per Rs. 125 spent on Dining and standing instructions on Utility spends'.",
+      "transaction": {
+        "amountPaise": 125000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5812",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": {
+        "units": 30,
+        "rupeeValuePaise": 3000,
+        "appliedRuleIds": ["dining"]
+      }
+    },
+    {
+      "id": "air-five-points-per-125",
+      "description": "Rs.1,250 of air tickets on air.irctc.co.in earns 5 Reward Points per Rs.125, and the 1.8% transaction charge is waived apart from its GST.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.3(c)(i): 'Cardholder shall earn 5 reward Point for Rs.125 spent on Air and E-Catering through www.air.irctc.co.in and www.ecatering.irctc.in'. FAQ 15: 'There is also a 1.8% transaction fee + GST on credit card transactions on IRCTC'. Product page: 'Save 1.8% transaction charges on airline ticket bookings on www.air.irctc.co.in'.",
+      "transaction": {
+        "amountPaise": 125000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4511",
+        "category": "travel-airline",
+        "merchantId": "irctc-air"
+      },
+      "expect": {
+        "units": 50,
+        "rupeeValuePaise": 5000,
+        "adjustmentNetPaise": -405,
+        "appliedRuleIds": ["irctc-air"]
+      }
+    },
+    {
+      "id": "ecatering-five-points-per-125",
+      "description": "Rs.1,250 of e-catering earns 5 Reward Points per Rs.125 and attracts no IRCTC transaction charge.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.3(c)(i), which covers 'Air and E-Catering through www.air.irctc.co.in and www.ecatering.irctc.in'. Product page: '5% back on e-catering purchases on www.ecatering.irctc.co.in'.",
+      "transaction": {
+        "amountPaise": 125000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5812",
+        "category": "dining",
+        "merchantId": "irctc-ecatering"
+      },
+      "expect": {
+        "units": 50,
+        "adjustmentNetPaise": 0,
+        "appliedRuleIds": ["irctc-ecatering"]
+      }
+    },
+    {
+      "id": "railway-booking-earns-ten-percent-on-top-of-the-base-rate",
+      "description": "A Rs.1,000 AC railway booking earns 100 travel points plus 8 base points, and pays IRCTC's 1.8% charge less the 1% waived.",
+      "basis": "issuer-terms",
+      "source": "T&C FAQ 8(h): '10% value back i.e. 10 Reward Points per Rs. 100 on all AC ticket purchases'. FAQ 8 'On Non-Fuel Retail Purchases': '1 Reward point on every Rs.125 spent on non-fuel retail transactions including railway ticket purchases at www.irctc.co.in'. FAQ 15: '1.8% transaction fee + GST on credit card transactions on IRCTC'. Product page: 'Save 1% transaction charges on railway ticket bookings on www.irctc.co.in'.",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4112",
+        "category": "travel-general",
+        "merchantId": "irctc"
+      },
+      "expect": {
+        "units": 108,
+        "rupeeValuePaise": 10800,
+        "adjustmentNetPaise": -1124,
+        "netValuePaise": 9676,
+        "appliedRuleIds": ["base", "railway-value-back"]
+      }
+    },
+    {
+      "id": "fuel-earns-nothing-but-keeps-the-waiver",
+      "description": "Rs.2,000 of fuel earns no points and receives a Rs.20 surcharge waiver with no GST on top.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.3(c): 'Any purchase at petrol pumps/service stations identified under MCC 5172, 5541, 5983, 5542'. Product page: 'Enjoy a 1% fuel surcharge waiver across all petrol pumps in India, on transactions of Rs. 500 to Rs. 4,000'. Key Fact Statement: '1% fuel surcharge waiver (excluding GST) shall be provided for eligible transaction value'.",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "a-petrol-pump"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2000,
+        "netValuePaise": 2000,
+        "exclusionIds": ["fuel"]
+      }
+    },
+    {
+      "id": "fuel-waiver-floor-is-500",
+      "description": "A Rs.499 fuel transaction is below the stated floor and receives nothing.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 12.4: 'On purchase of fuel between Rs. 500/- and Rs. 4,000/- each time, get 1% surcharge waiver upto Rs.250 monthly'.",
+      "transaction": {
+        "amountPaise": 49900,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "a-petrol-pump"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 0
+      }
+    },
+    {
+      "id": "fuel-waiver-capped-at-250-a-cycle",
+      "description": "With Rs.240 of waiver already used this cycle, a Rs.2,000 fuel spend is waived only the remaining Rs.10.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 12.4: '1% surcharge waiver upto Rs.250 monthly'. Product page: 'Maximum waiver of Rs. 250 per statement cycle, per credit card account'.",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "a-petrol-pump"
+      },
+      "instance": { "cardId": "sbi-irctc", "statementDay": 11 },
+      "ledger": {
+        "adjustments": [
+          { "adjustmentId": "fuel-surcharge-waiver", "periodKey": "cycle:2026-08-11", "consumed": 24000 }
+        ]
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 1000
+      }
+    },
+    {
+      "id": "air-cap-binds-at-750-a-cycle",
+      "description": "With 700 air points already earned this cycle, a Rs.25,000 air booking is stopped by the 750-point cap.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.3(c)(i): 'Earning on Air ticket booking is capped at 750 Reward Points in each monthly statement cycle'.",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4511",
+        "category": "travel-airline",
+        "merchantId": "irctc-air"
+      },
+      "instance": { "cardId": "sbi-irctc", "statementDay": 11 },
+      "ledger": {
+        "caps": [
+          { "capId": "irctc-air-cycle", "periodKey": "cycle:2026-08-11", "consumed": 700 }
+        ]
+      },
+      "expect": {
+        "cappedBy": ["irctc-air-cycle"]
+      }
+    },
+    {
+      "id": "spend-past-the-air-cap-drops-to-the-base-rate",
+      "description": "Modelled behaviour of the air cap: the last 50 accelerated points are paid and the rest earns the 1-point base rate, giving 240 in total.",
+      "basis": "engine-behaviour",
+      "source": "Not evidenced. SBI states the cap but not what happens past it; see the ruleset's open question.",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4511",
+        "category": "travel-airline",
+        "merchantId": "irctc-air"
+      },
+      "instance": { "cardId": "sbi-irctc", "statementDay": 11 },
+      "ledger": {
+        "caps": [
+          { "capId": "irctc-air-cycle", "periodKey": "cycle:2026-08-11", "consumed": 700 }
+        ]
+      },
+      "expect": {
+        "units": 240
+      }
+    },
+    {
+      "id": "rent-earns-nothing-and-pays-199-plus-gst",
+      "description": "A Rs.20,000 rent payment earns nothing and costs Rs.199 plus GST.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.3(c): 'W.e.f. 15 Apr 2024, accrual of Reward Points on Rent Payment transactions with IRCTC SBI Card Premier will be discontinued ... MCC 6513, 7349'. Key Fact Statement: 'Processing Fee on all Rent Payment Transactions - Rs.199'.",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6513",
+        "merchantId": "a-rent-app"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -23482,
+        "exclusionIds": ["rent"]
+      }
+    },
+    {
+      "id": "government-earns-nothing",
+      "description": "A Rs.5,000 government payment earns nothing.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.3(c): 'W.e.f. 15 July 2024, accrual of Reward Points on Govt. Related transactions for your IRCTC SBI Card Premier will be discontinued ... MCC 9399 and 9311'. SBI's dated list of 15 July'24 names IRCTC SBI Card Premier.",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "9399",
+        "merchantId": "a-government-portal"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": ["government"]
+      }
+    },
+    {
+      "id": "travel-milestone-awards-2500-points",
+      "description": "A Rs.5,000 travel-agent spend that carries the membership year past Rs.50,000 of travel awards 2,500 Reward Points worth Rs.2,500.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 12.2: 'Earn 2,500 Reward points on annual travel spends of Rs.50,000 or above. Eligible Travel spends for milestone includes Visa/RuPay defined MCC category: Travel Agents, Railways'. Clause 11.2(g): 'Product milestones and spend based waivers are calculated from account set up date for a period of 12 months'.",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4722",
+        "category": "travel-general",
+        "merchantId": "a-travel-agent"
+      },
+      "instance": { "cardId": "sbi-irctc", "openedOn": "2026-01-15" },
+      "ledger": {
+        "milestones": [
+          { "milestoneId": "travel-50k", "periodKey": "member:2026-01-15", "spendPaise": 4900000, "timesAwarded": 0 }
+        ]
+      },
+      "expect": {
+        "units": 40,
+        "rupeeValuePaise": 4000,
+        "netValuePaise": 254000
+      }
+    },
+    {
+      "id": "international-takes-the-base-rate-and-the-markup",
+      "description": "Rs.10,000 abroad earns the same 1 Reward Point per Rs.125 and pays the 3.5% foreign currency fee plus GST.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.3(c)(iii): '1 Point for every eligible Rs.125 charged ... for Domestic as well as International Transactions'. Key Fact Statement: 'Foreign Currency Transaction Fee - 3.5% (For all cards Except AURUM, Elite, Prime NRI Secured, Tata Neu Infinity SBI Credit Card and SBI Card Miles Elite/Miles Prime/Miles)'.",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 80,
+        "rupeeValuePaise": 8000,
+        "adjustmentNetPaise": -41300,
+        "appliedRuleIds": ["base"]
+      }
+    },
+    {
+      "id": "caps-untracked-show-the-full-figure",
+      "description": "Without a statement day the air cap cannot be applied, so the uncapped 1,000 points are shown and flagged.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 2500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "4511",
+        "category": "travel-airline",
+        "merchantId": "irctc-air"
+      },
+      "expect": {
+        "units": 1000,
+        "cappedBy": []
+      }
+    }
+  ]
+}

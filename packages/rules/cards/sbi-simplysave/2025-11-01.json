@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "cardId": "sbi-simplysave",
+  "issuer": "SBI Card",
+  "productName": "SimplySAVE SBI Card",
+  "networks": [
+    "visa",
+    "mastercard",
+    "rupay"
+  ],
+  "status": "active",
+  "effectiveFrom": "2025-11-01",
+  "effectiveTo": null,
+  "asOf": "2026-08-14",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/SimplySAVE-TnC.pdf",
+        "title": "SimplySAVE SBI Card, Know Your Card (Network Agnostic) Terms & Conditions booklet, PDF dated 5 March 2026",
+        "retrievedAt": "2026-08-14"
+      },
+      {
+        "url": "https://www.sbicard.com/en/tnc.page",
+        "title": "SBI Card Shop-and-Smile Rewards Program Terms & Conditions, including the Reward Accrual Capping Policy for SimplySAVE SBI Card effective 1 March 2022 and the statement-credit redemption changes effective 1 April 2026, retrieved 10 August 2026",
+        "retrievedAt": "2026-08-14"
+      },
+      {
+        "url": "https://www.sbicard.com/en/personal/credit-cards/compare-cards.page",
+        "title": "SBI Card compare-cards product data for SimplySAVE SBI Card, retrieved 10 August 2026",
+        "retrievedAt": "2026-08-14"
+      },
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/kfs/key-fact-statement.pdf",
+        "title": "SBI Card Key Fact Statement, document code SI3007.2026, PDF dated 30 July 2026",
+        "retrievedAt": "2026-08-14"
+      },
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf",
+        "title": "SBI Card Most Important Terms & Conditions, fuel surcharge clause",
+        "retrievedAt": "2026-08-14"
+      },
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/CardName.pdf",
+        "title": "List of SBI Credit Cards where Reward Points will not be applicable on Rent Payments w.e.f. 01 Apr'24",
+        "retrievedAt": "2026-08-14"
+      },
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/List-of-SBI-Credit-Cards-apr24.pdf",
+        "title": "List of SBI Credit Cards where Reward Points will not be applicable on Government related transactions w.e.f. 1 Jun'24",
+        "retrievedAt": "2026-08-14"
+      },
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/list-of-cards-oct24.pdf",
+        "title": "List of SBI Credit Cards where Reward Points will not be applicable on Digital Gaming Platforms/Merchants w.e.f. 1 Dec'24",
+        "retrievedAt": "2026-08-14"
+      },
+      {
+        "url": "https://www.sbicard.com/en/customer-notices.page",
+        "title": "SBI Card Notices for Cardholders, including the 01 Mar 2022 revision of SimplySAVE accrual and the 1 Nov 2025 wallet-load fee, retrieved 10 August 2026",
+        "retrievedAt": "2026-08-14"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Rates, the accelerated MCC list, the 5,000-point monthly cap and its fall-back to 1 Reward Point per Rs.150 are read from SBI's own SimplySAVE booklet (PDF dated 5 March 2026) and restated word for word in the Shop-and-Smile Reward Accrual Capping Policy. Fees, the 3.5% forex markup, the rent and wallet-load fees and the 'excluding GST' wording of the fuel surcharge waiver come from the Key Fact Statement dated 30 July 2026. The three exclusion lists are SBI's own dated notices. No revision notice for this card was found on SBI's cardholder-notices page beyond 01 Mar 2022; the CASHBACK-style revision notice has no SimplySAVE counterpart.",
+    "openQuestions": [
+      "Whether a Reward Point is worth exactly Rs.0.25 in practice. SBI states '4 Reward Points = Rs. 1' for statement credit, but from 1 Apr 2026 statement credit may only be redeemed in multiples of 4,000 points and a Rs.99 + GST redemption fee applies per redemption batch, so small balances are worth less than 25 paise a point and the modelled value is the ceiling.",
+      "Whether the 5,000-point monthly cap is the only cap. Neither the booklet nor the capping policy states any cap on base-rate accrual, but the absence of a stated cap is not the same as a confirmed absence.",
+      "The welcome offer of 2,000 bonus Reward Points on Rs.2,000 of spend within 60 days of receiving the card is not modelled: the schema has no period anchored to card receipt, so it cannot be expressed as a milestone.",
+      "Whether the government exclusion covers the same MCCs SBI uses. SBI's notice names no codes for this card; this repository's government category covers 9211, 9222, 9223, 9311, 9399 and 9402, which may be wider than SBI's list.",
+      "MCC 5172 (petroleum products) is excluded by the booklet but is absent from this repository's MCC map, so a fuel transaction carrying only that code and no category will not be caught by the fuel exclusion."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 49900,
+    "annualPaise": 49900,
+    "annualFeeWaiverSpendPaise": 10000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "reward-point",
+    "displayName": "Reward Points",
+    "valuations": [
+      {
+        "id": "statement-credit",
+        "label": "Statement credit against card outstanding",
+        "paisePerUnit": 25,
+        "basis": "contractual",
+        "note": "SBI Card states '4 Reward Points = Rs. 1' for this card on its compare-cards product data, and the Shop-and-Smile programme allows Reward Points to be redeemed as statement credit against the card outstanding."
+      }
+    ],
+    "defaultValuationId": "statement-credit"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1 Reward Point per Rs.150 spent",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "accelerated",
+      "label": "10X Reward Points on dining, movies, groceries and departmental stores",
+      "when": {
+        "mcc": {
+          "include": [
+            "5311",
+            "5411",
+            "5812",
+            "5813",
+            "5814",
+            "7832"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 100000
+      },
+      "capIds": [
+        "accelerated-monthly"
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "accelerated-monthly",
+      "label": "10X Reward Points capped at 5,000 a calendar month",
+      "basis": "reward-units",
+      "limitUnits": 5000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "accelerated"
+      ],
+      "overflow": "base-rate"
+    }
+  ],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel earns no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Booklet: 'Transactions are not included in the Reward Point program (Fuel MCCs Excluded: 5172, 5541, 5542, 5983).' The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances and ATM withdrawals earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Shop-and-Smile programme T&C: balance transfers, cash advances, Easymoney, Encash, Dial a Draft and ATM withdrawals are not eligible for accruing points."
+    },
+    {
+      "id": "emi",
+      "label": "Flexipay and merchant EMI earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "SBI's notice of 20 Nov 2020 reverses Reward Points on any transaction converted to Flexipay EMI or merchant EMI."
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Fees, interest and other charges earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Shop-and-Smile programme T&C: financial charges such as late payment fees, dishonoured cheque charges, service fees and transaction charges are not eligible."
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Shop-and-Smile programme T&C, w.e.f. 1 July 2020: e-wallet loading under MCC 6540 and 6541. Only 6540 is in this repository's MCC map."
+    },
+    {
+      "id": "rent",
+      "label": "Rent payments earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "SBI's list of cards where Reward Points do not apply to rent payments, w.e.f. 01 Apr'24, names SimplySAVE SBI Card. Rent is identified under MCC 6513."
+    },
+    {
+      "id": "government",
+      "label": "Government-related transactions earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "SBI's list of cards where Reward Points do not apply to government related transactions, w.e.f. 1 Jun'24, names SimplySAVE SBI Card."
+    },
+    {
+      "id": "digital-gaming",
+      "label": "Digital gaming platforms earn no Reward Points",
+      "when": {
+        "mcc": {
+          "include": [
+            "5816",
+            "7993",
+            "7994"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "SBI's list of cards where Reward Points do not apply to digital gaming platforms and merchants, w.e.f. 1 Dec'24, names SimplySAVE SBI Card."
+    },
+    {
+      "id": "wholesale-clubs",
+      "label": "Wholesale clubs earn only the base rate, not 10X",
+      "when": {
+        "categories": {
+          "include": [
+            "departmental-store",
+            "groceries"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "metro-cash-and-carry",
+            "flipkart-wholesale",
+            "walmart"
+          ]
+        }
+      },
+      "effects": [
+        "base-rate-only"
+      ],
+      "note": "Shop-and-Smile programme T&C: accelerated Reward Points under MCC 5311 and 5411 are not given for Metro Cash & Carry, Flipkart Wholesale and Walmart on SimplySAVE SBI Card, on a best-effort basis."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver at all petrol pumps",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 50000,
+      "maxTxnPaise": 300000,
+      "periodCap": {
+        "limitPaise": 10000,
+        "period": "statement-cycle"
+      },
+      "gstApplicable": false
+    },
+    {
+      "id": "rent-processing-fee",
+      "label": "Rs.199 processing fee on every rent payment",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "fixed",
+        "paise": 19900
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "wallet-load-fee",
+      "label": "1% fee on wallet loads above Rs.1,000",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 100001,
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "A Reward Point is worth Rs.0.25, so '10X' is 1.67% back on a completed Rs.150 block and the base rate is 0.167%. The headline is ten times the real percentage, not the percentage itself.",
+    "The block is Rs.150 on this card, not Rs.100 as on SBI Card PRIME and ELITE. Rs.149 earns nothing and Rs.299 earns one block's worth, so the effective rate falls as the transaction moves away from a multiple of Rs.150.",
+    "Spend past the 5,000-point monthly cap falls back to 1 Reward Point per Rs.150 rather than earning nothing, which both the booklet and the Shop-and-Smile capping policy state explicitly.",
+    "The cap resets on the calendar month, not on the statement cycle, so it can be resolved without knowing the cardholder's statement day.",
+    "SBI's Key Fact Statement says the fuel surcharge waiver is '1% ... (excluding GST)' and the booklet's range is '(exclusive of all applicable taxes)', so no GST gross-up is applied to the waiver. The GST on the surcharge is not waived.",
+    "NOT MODELLED: the 1% fee SBI levies when a billing cycle's utility payments exceed Rs.50,000, and the 1% fee on education payments made through third-party apps, since neither can be decided from a single transaction.",
+    "NOT MODELLED: the welcome offer of 2,000 bonus Reward Points for Rs.2,000 of spend in the first 60 days, which is anchored to card receipt rather than to any period the schema carries.",
+    "SBI's compare-cards data lists this card as Mastercard while the booklet describes VISA payWave and RuPay contactless; all three are listed here and no rule depends on the network.",
+    "The accelerator matches SBI's exact merchant category codes (5311, 5411, 5812, 5813, 5814, 7832) rather than this repository's spend categories, which are wider. Matching on categories paid the accelerated rate on codes SBI excludes, overstating a grocery or department-store spend by up to tenfold. A transaction carrying only a category and no MCC now reports the accelerator as unresolved rather than granting it."
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "cardId": "sbi-prime",
+  "effectiveFrom": "2025-11-01",
+  "cases": [
+    {
+      "id": "base-2-points-per-100",
+      "description": "Rs.1,000 at a clothing store earns 20 Reward Points, worth Rs.5.",
+      "basis": "issuer-terms",
+      "source": "PRIME T&C booklet clause 11.3(a): 'SBI Card PRIME Cardholders shall earn 2 Reward Points for every Rs.100 charged to his/her SBI Card PRIME'; value at the stated '4 Reward Points = Rs. 1'.",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-clothing-store"
+      },
+      "expect": {
+        "units": 20,
+        "rupeeValuePaise": 500,
+        "effectiveRateBps": 50,
+        "appliedRuleIds": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "accelerated-10-points-per-100",
+      "description": "The same Rs.1,000 at a restaurant earns 100 Reward Points, worth Rs.25.",
+      "basis": "issuer-terms",
+      "source": "PRIME T&C booklet clause 11.3(a): 'Cardholder shall earn total of 10 Reward Points for every Rs.100 spent on the following categories: - 1. Dining 2. Departmental stores 3. Grocery 4. Movies'.",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant",
+        "mcc": "5812"
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 2500,
+        "effectiveRateBps": 250,
+        "appliedRuleIds": [
+          "accelerated"
+        ]
+      }
+    },
+    {
+      "id": "accelerated-cap-falls-back-to-base",
+      "description": "Rs.1,00,000 of dining in one calendar month pays 7,500 accelerated points and then 2 points per Rs.100 on the rest.",
+      "basis": "issuer-terms",
+      "source": "Shop-and-Smile Reward Accrual Capping Policy, SBI CARD PRIME: 'Maximum Cap of 7,500 Reward Points/Month ... After the cap limit of 7,500 Reward points is achieved, 2 Reward Points for every Rs. 100 spent, as per the card policy, will continue to accrue.'",
+      "transaction": {
+        "amountPaise": 10000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant",
+        "mcc": "5812"
+      },
+      "ledger": {
+        "caps": [
+          {
+            "capId": "accelerated-monthly",
+            "periodKey": "2026-08",
+            "consumed": 0
+          }
+        ]
+      },
+      "expect": {
+        "units": 8000,
+        "rupeeValuePaise": 200000,
+        "effectiveRateBps": 200,
+        "appliedRuleIds": [
+          "accelerated",
+          "base"
+        ],
+        "cappedBy": [
+          "accelerated-monthly"
+        ]
+      }
+    },
+    {
+      "id": "quarterly-pizza-hut-milestone",
+      "description": "The Rs.10,000 transaction that takes the quarter past Rs.50,000 also pays the Rs.1,000 Pizza Hut voucher.",
+      "basis": "issuer-terms",
+      "source": "SBI Card PRIME product data, Milestone Benefits: 'Get a Pizza Hut e-Voucher worth Rs. 1,000 on achieving spends of Rs.50,000 in a calendar quarter.'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-clothing-store"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "quarterly-pizza-hut-voucher",
+            "periodKey": "2026-Q3",
+            "spendPaise": 4500000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": {
+        "units": 200,
+        "rupeeValuePaise": 5000,
+        "netValuePaise": 105000
+      }
+    },
+    {
+      "id": "fuel-earns-nothing-but-waives-the-surcharge",
+      "description": "Rs.2,000 of fuel earns no Reward Points; the only value is the Rs.20 surcharge waiver, with its GST not waived.",
+      "basis": "issuer-terms",
+      "source": "PRIME T&C booklet clause 11.3(b) excludes 'any purchases at petrol pumps/ service stations (MCCs excluded-5172, 5541, 5542, 5983)'; SBI Card PRIME product data: '1% Fuel Surcharge Waiver on transaction amount ranging from Rs. 500-Rs.4000 across all petrol pumps. (Govt. Service Tax extra, as applicable).'",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-petrol-pump"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 2000,
+        "adjustmentNetPaise": 2000,
+        "exclusionIds": [
+          "fuel"
+        ]
+      }
+    },
+    {
+      "id": "fuel-above-the-waiver-band",
+      "description": "Rs.5,000 of fuel is above the Rs.4,000 ceiling, so there is no surcharge waiver at all.",
+      "basis": "issuer-terms",
+      "source": "SBI Card PRIME product data: 'transaction amount ranging from Rs. 500-Rs.4000'.",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-petrol-pump"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "adjustmentNetPaise": 0,
+        "exclusionIds": [
+          "fuel"
+        ]
+      }
+    },
+    {
+      "id": "government-payments-earn-nothing",
+      "description": "Rs.2,000 of government payment earns no Reward Points.",
+      "basis": "issuer-terms",
+      "source": "SBI's list of SBI Credit Cards where Reward Points will not be applicable on Government related transactions w.e.f. 1 Jun'24 names SBI Card PRIME.",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "government",
+        "merchantId": "a-government-portal"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": [
+          "government"
+        ]
+      }
+    },
+    {
+      "id": "rent-earns-nothing-and-costs-199-plus-gst",
+      "description": "Rs.50,000 of rent earns no points and costs Rs.234.82 in processing fee and GST.",
+      "basis": "issuer-terms",
+      "source": "SBI's list of cards where Reward Points will not apply to Rent Payments w.e.f. 01 Apr'24 names SBI Card PRIME; the Key Fact Statement sets the rent processing fee at 'Rs.199 + Applicable Taxes' per transaction under MCC 6513.",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": -23482,
+        "adjustmentNetPaise": -23482,
+        "exclusionIds": [
+          "rent"
+        ]
+      }
+    },
+    {
+      "id": "category-outside-the-issuer-mcc-list-earns-base",
+      "description": "A grocery store on MCC 5499 sits inside this repository's groceries category but outside SBI's accelerator list, so it earns the base rate rather than the accelerated one.",
+      "basis": "issuer-terms",
+      "source": "SBI names the accelerated merchant category codes explicitly; 5499 is not among them",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5499",
+        "category": "groceries",
+        "merchantId": "a-corner-shop"
+      },
+      "expect": {
+        "appliedRuleIds": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "category-without-an-mcc-is-unresolved",
+      "description": "Knowing only that a purchase was groceries decides neither the accelerator nor the digital-gaming exclusion, because both are keyed on merchant category codes. Both are reported rather than assumed either way.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "groceries",
+        "merchantId": "a-shop"
+      },
+      "expect": {
+        "appliedRuleIds": [
+          "base"
+        ],
+        "unresolvedIds": [
+          "accelerated",
+          "digital-gaming"
+        ]
+      }
+    }
+  ]
+}

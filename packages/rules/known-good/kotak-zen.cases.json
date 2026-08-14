@@ -17,7 +17,6 @@
       },
       "expect": {
         "units": 100,
-        "rupeeValuePaise": 2500,
         "appliedRuleIds": [
           "shopping"
         ]
@@ -38,7 +37,6 @@
       },
       "expect": {
         "units": 50,
-        "rupeeValuePaise": 1250,
         "appliedRuleIds": [
           "base"
         ]
@@ -96,7 +94,6 @@
       },
       "expect": {
         "units": 0,
-        "netValuePaise": 0,
         "exclusionIds": [
           "rent"
         ]
@@ -238,8 +235,7 @@
         ]
       },
       "expect": {
-        "units": 665,
-        "netValuePaise": 204125
+        "units": 665
       }
     },
     {
@@ -255,8 +251,7 @@
         "merchantId": "a-restaurant"
       },
       "expect": {
-        "units": 665,
-        "netValuePaise": 16625
+        "units": 665
       }
     },
     {
@@ -274,8 +269,109 @@
       },
       "expect": {
         "units": 330,
-        "adjustmentNetPaise": -41300,
-        "netValuePaise": -33050
+        "adjustmentNetPaise": -41300
+      }
+    },
+    {
+      "id": "cash-and-category-redemption-differ",
+      "description": "The same 100 points are worth Rs.20 as cash and Rs.25 against a category redemption.",
+      "basis": "issuer-terms",
+      "source": "Kotak Zen rewards redemption page: cash value Re.0.20 per Zen Point with effect from 1 June 2025; Re.0.25 for mobile recharge, shopping, e-vouchers, movies and travel",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-clothing-store"
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 2000
+      }
+    },
+    {
+      "id": "category-redemption-valuation",
+      "description": "Valued against a category redemption the same 100 points come to Rs.25.",
+      "basis": "issuer-terms",
+      "source": "Kotak Zen rewards redemption page: cash value Re.0.20 per Zen Point with effect from 1 June 2025; Re.0.25 for mobile recharge, shopping, e-vouchers, movies and travel",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-clothing-store"
+      },
+      "valuationId": "category",
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 2500
+      }
+    },
+    {
+      "id": "utility-spend-cap-binds",
+      "description": "Utilities earn on the first Rs.50,000 of cycle spend; with Rs.48,000 already spent only Rs.2,000 still earns.",
+      "basis": "issuer-terms",
+      "source": "Kotak Zen features page: 'Zen points will only be earned on spends up to Rs.70,000 per statement cycle' for education and insurance, Rs.50,000 for utilities and Rs.40,000 for government",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "instance": {
+        "cardId": "kotak-zen",
+        "statementDay": 5
+      },
+      "ledger": {
+        "caps": [
+          {
+            "capId": "utility-cycle",
+            "periodKey": "cycle:2026-08-05",
+            "consumed": 4800000
+          }
+        ]
+      },
+      "expect": {
+        "units": 65,
+        "cappedBy": [
+          "utility-cycle"
+        ]
+      }
+    },
+    {
+      "id": "government-spend-cap-is-tightest",
+      "description": "Government spend carries the tightest ceiling of the four capped categories at Rs.40,000 a cycle.",
+      "basis": "issuer-terms",
+      "source": "Kotak Zen features page: 'Zen points will only be earned on spends up to Rs.70,000 per statement cycle' for education and insurance, Rs.50,000 for utilities and Rs.40,000 for government",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "government",
+        "merchantId": "a-tax-portal"
+      },
+      "instance": {
+        "cardId": "kotak-zen",
+        "statementDay": 5
+      },
+      "ledger": {
+        "caps": [
+          {
+            "capId": "government-cycle",
+            "periodKey": "cycle:2026-08-05",
+            "consumed": 0
+          }
+        ]
+      },
+      "expect": {
+        "cappedBy": [
+          "government-cycle"
+        ]
       }
     }
   ]

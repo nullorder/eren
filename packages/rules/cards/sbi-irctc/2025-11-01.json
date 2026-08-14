@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "cardId": "sbi-irctc",
+  "issuer": "SBI Card",
+  "productName": "IRCTC SBI Card Premier",
+  "networks": [
+    "visa",
+    "rupay"
+  ],
+  "status": "active",
+  "effectiveFrom": "2025-11-01",
+  "effectiveTo": null,
+  "asOf": "2026-08-10",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/IRCTCPremiertnc.pdf",
+        "title": "TERMS & CONDITIONS IRCTC SBI CARD PREMIER (digital membership kit; clause 11 Reward Point Program, Value Back on Railway Ticket booking, SBI Card Travel Reward Point Calculation and the loyalty FAQ; the booklet carries no publication date on its face)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/en/personal/credit-cards/travel/irctc-premier-card.page",
+        "title": "IRCTC SBI Card Premier product page, retrieved 10 August 2026 (Value Back, Reward, Milestone, Travel Offers from IRCTC, Fuel Surcharge Waiver and Fees panels)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/kfs/key-fact-statement.pdf",
+        "title": "SBI Card Key Fact Statement, document code SI30072026 (foreign currency transaction fee, fuel surcharge, railway ticket surcharge, rent and wallet-load fees)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/list-of-credit-card-mar24.pdf",
+        "title": "List of SBI Credit Cards where Reward Points will not be applicable on Rent Payments w.e.f. 15 Apr'24 (IRCTC SBI Card Premier is listed)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/List-of-Credit-Cards-Co-brands-june24.pdf",
+        "title": "List of SBI Credit Cards where Reward Points will not be applicable on Government related transactions w.e.f. 15 July'24 (IRCTC SBI Card Premier is listed)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/en/customer-notices.page",
+        "title": "SBI Card Notices for Cardholders, retrieved 10 August 2026 (IRCTC payment gateway surcharge waiver reduced to 1% w.e.f. 11 Jun'20; 1% wallet load fee w.e.f. 1 Nov 2025; rail and air accident cover withdrawn 26 Jul'25)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/en/tnc.page",
+        "title": "SBI Card Shop & Smile Rewards Program Terms & Conditions and Reward Accrual Capping Policy, retrieved 10 August 2026",
+        "retrievedAt": "2026-08-10"
+      }
+    ],
+    "verification": "desk-checked",
+    "verifiedBy": "eren card-modelling pass, 2026-08-10",
+    "notes": "Earn rates, exclusions, the air cap and the milestones come from clause 11 of the IRCTC SBI Card Premier T&C booklet and its loyalty FAQ, cross-checked against the product page's Value Back, Reward, Milestone and Travel Offers panels. The rupee value of a point is contractual on this card and stated twice: FAQ 'What is the value of one Reward Point? 1 Reward Point = Rs.1' and clause 11.3(k) 'the conversion value of such points shall be: 1 Reward point = INR 1'. Fees, the 3.5% markup and the rent and wallet-load fees come from the Key Fact Statement (SI30072026), which also settles the GST question on the fuel waiver: '1% fuel surcharge waiver (excluding GST)'. The IRCTC transaction charge is modelled as a cost adjustment, not an exclusion, per FAQ 15. Not confirmed against a real statement.",
+    "openQuestions": [
+      "The booklet states two different railway earn rates. Its 'SBI Card Travel Reward Point Calculation' section says '10 SBI Card Travel Reward Points will be given for every Rs.125', which is 8% at 1 Reward Point = Rs.1, while its 'Value Back on Railway Ticket booking' section, FAQ 8(e) and FAQ 8(h) all say 10%, and 8(h) gives the equation outright: '10% value back i.e. 10 Reward Points per Rs. 100 on all AC ticket purchases'. The product page also says 'Up to 10% value back'. This ruleset follows the 10 per Rs.100 reading because it is the one SBI states as an equation and the one three separate places agree on. If the Rs.125 clause is the operative one, every railway booking here is overstated by 25%.",
+      "The air and e-catering rate is contradicted in the same way and is NOT resolved. T&C clause 11.3(c)(i) says 'Cardholder shall earn 5 reward Point for Rs.125 spent on Air and E-Catering', which is 4%, while the product page says '5% back on Air ticket purchases on www.air.irctc.co.in' and '5% back on e-catering purchases'. This ruleset follows the T&C's precise per-rupee clause, because unlike the railway rate there is no issuer statement reconciling the percentage to a rate. If the product page is right, air and e-catering bookings are understated by 20%.",
+      "Reward Points on railway bookings accrue only on the base fare. FAQ 8(f): 'Reward Points shall accrue only on Base Fare of the passenger's ticket. Reward Points shall not accrue on Reservation Charges, Superfast Charges and Other Charges or taxes'. The engine earns on whatever amount the caller passes, and the amount actually debited also carries IRCTC's convenience fee, the courier charge of up to Rs.60 and the 1.8% transaction fee. Passing the debited total rather than the base fare overstates the award, typically by 5 to 10% of it.",
+      "The engine cannot tell an AC booking from a non-AC one. SBI awards the 10% only on 1st Class AC, AC 2 Tier, AC 3 Tier, Executive Chair Car and AC Chair Car; Sleeper and Second Sitting earn nothing extra. Nothing in a transaction payload carries the class of travel, so this ruleset awards the accelerator on any online booking at merchant id 'irctc' and will overstate a non-AC booking by the whole 10%. A caller who cannot vouch for the class should not pass the 'irctc' merchant id.",
+      "Whether the 1.8% IRCTC transaction charge is still 1.8% on railway bookings. FAQ 15 of the booklet says 'There is also a 1.8% transaction fee + GST on credit card transactions on IRCTC', but SBI's own notice of 11 June 2020 says 'in line with the reduction in Payment Gateway Surcharge on IRCTC bookings, the surcharge waiver will be reduced to 1%', which implies the underlying surcharge fell at the same time. If the railway surcharge is now 1% rather than 1.8%, the 1% waiver cancels it entirely and this ruleset overstates the cost of every railway booking by about 0.8% plus GST.",
+      "Whether the GST charged on the IRCTC transaction fee is credited back along with the waived percentage. The waivers are modelled without GST, so a railway booking carries the GST on the full 1.8% while only 1% of the principal is returned. If SBI credits the GST too, the modelled cost is about 0.18% of the booking too high.",
+      "Whether spend past the 750 Reward Point monthly cap on air bookings falls back to 1 Reward Point per Rs.125 or earns nothing. The booklet says only 'Earning on Air ticket booking is capped at 750 Reward Points in each monthly statement cycle'. Modelled as base-rate, following the drop-to-base wording SBI uses throughout its Shop & Smile Reward Accrual Capping Policy for other cards. If it is no-earn this overstates air bookings above Rs.18,750 a cycle.",
+      "The 3 Reward Points per Rs.125 on 'Standing Instruction on Utility Spends' is not modelled, because nothing in a transaction payload says a payment was made under a standing instruction. Only the dining half of that rule is modelled, so a utility bill paid by standing instruction is understated to the 1-point base rate.",
+      "Whether tickets booked in the IRCTC mobile app earn the travel points. The booklet's Travel Reward Point Calculation says 'No SBI Cards Travel Reward Points shall accrue on tickets booked through Mobile Phone', while FAQ 14 says 'Yes, the cardholder will be eligible for Travel Reward Points on tickets booked on mobile App' and the product page says 'through IRCTC App and Website'. Modelled as earning, following the FAQ and the product page.",
+      "The T&C booklet carries no publication or revision date on its face. effectiveFrom is set to 1 November 2025, the most recent dated SBI change to anything this ruleset models - the 1% fee on wallet loads above Rs.1,000. The card's own last dated feature changes were the government exclusion of 15 July 2024 and the 26 December 2024 revision that moved accrual onto the whole booking amount."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 149900,
+    "annualPaise": 149900,
+    "annualFeeWaiverSpendPaise": 20000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "reward-point",
+    "displayName": "Reward Points",
+    "valuations": [
+      {
+        "id": "irctc-ticket-fare",
+        "label": "Redemption against IRCTC ticket fares",
+        "paisePerUnit": 100,
+        "basis": "contractual",
+        "note": "T&C FAQ: 'What is the value of one Reward Point? 1 Reward Point = Rs.1', and 'Each Reward Point is equivalent to Rs.1 of your ticket fares when redeeming these Reward Points'. Clause 11.3(k) repeats it for statement-debit adjustment. The product page's welcome benefit gives the same arithmetic independently: 'Get 1,500 reward points worth Rs. 1,500'. Points are transferred to the IRCTC loyalty account on the 15th of each month and are redeemable in multiples of Rs.1 against confirmed, RAC or waitlisted AC tickets, so this is one of the few genuinely contractual valuations in this set."
+      }
+    ],
+    "defaultValuationId": "irctc-ticket-fare"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1 Reward Point per Rs.125 on all non-fuel retail spends, domestic and international",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 12500,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "dining",
+      "label": "3 Reward Points per Rs.125 on dining",
+      "when": {
+        "mcc": {
+          "include": [
+            "5812",
+            "5813",
+            "5814"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 3,
+        "perPaise": 12500,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "irctc-air",
+      "label": "5 Reward Points per Rs.125 on air tickets booked at air.irctc.co.in",
+      "when": {
+        "merchants": {
+          "include": [
+            "irctc-air"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 12500,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "irctc-air-cycle"
+      ]
+    },
+    {
+      "id": "irctc-ecatering",
+      "label": "5 Reward Points per Rs.125 on e-catering at ecatering.irctc.in",
+      "when": {
+        "merchants": {
+          "include": [
+            "irctc-ecatering"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 12500,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "railway-value-back",
+      "label": "10% value back as 10 Reward Points per Rs.100 on AC railway bookings at irctc.co.in, on top of the base rate",
+      "when": {
+        "merchants": {
+          "include": [
+            "irctc"
+          ]
+        },
+        "channels": [
+          "online"
+        ]
+      },
+      "stacking": "add",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 10,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      }
+    }
+  ],
+  "caps": [
+    {
+      "id": "irctc-air-cycle",
+      "label": "Air ticket earning capped at 750 Reward Points a monthly statement cycle",
+      "basis": "reward-units",
+      "limitUnits": 750,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "irctc-air"
+      ],
+      "overflow": "base-rate"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "travel-50k",
+      "label": "2,500 Reward Points on annual travel spends of Rs.50,000",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {
+        "categories": {
+          "include": [
+            "travel-general",
+            "travel-airline"
+          ]
+        }
+      },
+      "threshold": {
+        "kind": "spend",
+        "paise": 5000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 2500
+      }
+    },
+    {
+      "id": "travel-1-lakh",
+      "label": "5,000 Reward Points on annual travel spends of Rs.1 lakh",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {
+        "categories": {
+          "include": [
+            "travel-general",
+            "travel-airline"
+          ]
+        }
+      },
+      "threshold": {
+        "kind": "spend",
+        "paise": 10000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 5000
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Purchases at petrol pumps and service stations earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause 11.3(c): 'Any purchase at petrol pumps/service stations identified under MCC 5172, 5541, 5983, 5542'. The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "petroleum-wholesale-mcc",
+      "label": "Petroleum and petroleum products under MCC 5172 earn no Reward Points",
+      "when": {
+        "mcc": {
+          "include": [
+            "5172"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "MCC 5172 is named by SBI but is not in this repository's MCC map, so it carries no category and would otherwise fall through to the base rate."
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances, balance transfers and Encash earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause 11.3(c)."
+    },
+    {
+      "id": "emi",
+      "label": "Flexipay and merchant EMI earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause 11.3(c). Points already awarded are reversed, and are not restored on foreclosure."
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause 11.3(c): 'E-wallet loading transactions under MCCs 6540 & 6541 w.e.f 1st July 2020'. Only 6540 is in this repository's MCC map."
+    },
+    {
+      "id": "rent",
+      "label": "Rent payments earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause 11.3(c), w.e.f. 15 April 2024, MCC 6513 and 7349. IRCTC SBI Card Premier is named in SBI's dated list for that change. MCC 7349 is not in this repository's MCC map and is covered by a separate exclusion."
+    },
+    {
+      "id": "rent-mcc-7349",
+      "label": "Cleaning and maintenance services under MCC 7349 earn no Reward Points",
+      "when": {
+        "mcc": {
+          "include": [
+            "7349"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "SBI identifies rent payments on this card under MCC 6513 and 7349. Only 6513 is in this repository's MCC map."
+    },
+    {
+      "id": "government",
+      "label": "Government-related transactions earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause 11.3(c), w.e.f. 15 July 2024, MCC 9399 and 9311. This repository's government category also covers 9211, 9222, 9223 and 9402, so the exclusion is slightly wider than the issuer's list."
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Fees, interest and other financial charges earn no Reward Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C clause 11.3(c): 'Financial charges (e.g. late payment fee, dishonored cheque charges, service fee, transaction charges)'."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "irctc-transaction-charge",
+      "label": "IRCTC's 1.8% transaction charge on credit card bookings",
+      "direction": "cost",
+      "when": {
+        "merchants": {
+          "include": [
+            "irctc",
+            "irctc-air"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 180
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "irctc-rail-charge-waiver",
+      "label": "1% of the IRCTC transaction charge waived on railway bookings at irctc.co.in",
+      "direction": "saving",
+      "when": {
+        "merchants": {
+          "include": [
+            "irctc"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "gstApplicable": false
+    },
+    {
+      "id": "irctc-air-charge-waiver",
+      "label": "1.8% transaction charge waived on air bookings at air.irctc.co.in",
+      "direction": "saving",
+      "when": {
+        "merchants": {
+          "include": [
+            "irctc-air"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 180
+      },
+      "gstApplicable": false
+    },
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver at all petrol pumps on transactions of Rs.500 to Rs.4,000",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 50000,
+      "maxTxnPaise": 400000,
+      "periodCap": {
+        "limitPaise": 25000,
+        "period": "statement-cycle"
+      },
+      "gstApplicable": false
+    },
+    {
+      "id": "rent-processing-fee",
+      "label": "Rs.199 processing fee on every rent payment",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "fixed",
+        "paise": 19900
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "wallet-load-fee",
+      "label": "1% fee on wallet loads above Rs.1,000",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 100001,
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "An IRCTC Reward Point is worth Rs.1, not Rs.0.25 as on SBI's core cards, and SBI says so twice in the booklet. That makes '10 Reward Points per Rs.100' genuinely 10% back and the base '1 Reward Point per Rs.125' 0.8%. Do not carry the 4-points-to-a-rupee rate across from any other SBI ruleset in this repository.",
+    "A railway booking earns twice. The travel points are the 10% accelerator, and SBI's own FAQ confirms the base rate also applies: '1 Reward point on every Rs.125 spent on non-fuel retail transactions including railway ticket purchases at www.irctc.co.in'. The accelerator is therefore an 'add' rule rather than a 'replace' one, which is rare in this set.",
+    "The two point streams are credited at different times. The base points post to the SBI Card account and transfer to the IRCTC loyalty account on the 15th of each month; the travel points post only five days after the journey, and are lost if the ticket is cancelled, advanced, postponed or modified. The engine reports one figure for a transaction and cannot express that timing.",
+    "SBI's Key Fact Statement says the fuel surcharge waiver is '1% fuel surcharge waiver (excluding GST)', so the waiver is modelled without a GST gross-up. The GST the acquiring bank charges on the surcharge is not waived. The waiver runs from Rs.500 to Rs.4,000 with a Rs.250 statement-cycle ceiling, which is the widest of any SBI card modelled here.",
+    "The IRCTC transaction charge is a cost, not an exclusion: the booking still earns points on the fare, and the 1.8% fee is simply debited alongside. It is modelled as a cost adjustment with the stated waiver netted against it, so a railway booking shows a small net cost and an air booking on air.irctc.co.in shows only the unrefunded GST.",
+    "The milestone thresholds count travel spend as SBI defines it - 'Travel Agents' and 'Railways' - which this repository's MCC map spells as travel-general (4112, 4722, 4111, 4121, 4131) plus travel-airline. They run on the membership year, which the booklet states directly: 'Product milestones and spend based waivers are calculated from account set up date for a period of 12 months'.",
+    "NOT MODELLED: the welcome benefit of 1,500 Reward Points worth Rs.1,500 on payment of the first annual fee, being one-off rather than spend-linked. Its arithmetic is used only to corroborate the 1 point to Rs.1 conversion.",
+    "NOT MODELLED: 8 complimentary railway lounge visits a year capped at 2 a quarter, and the Rs.1 lakh fraud liability cover. The air accident cover of Rs.50 lakh and the rail accident cover of Rs.10 lakh were both withdrawn on 26 July 2025 and are not benefits of this card any more.",
+    "NOT MODELLED: the 1% charge on the refund amount when a railway ticket booked on this card is cancelled, since it is triggered by a cancellation rather than by a purchase.",
+    "NOT MODELLED: the 1% fee on utility payments once a billing cycle exceeds Rs.50,000, and the 1% fee on education payments through third-party apps. Neither can be decided from one transaction.",
+    "NOT MODELLED: redemption-side limits. Points expire two years from the date of membership registration, half are forfeited if a redeemed ticket is cancelled, and a shortfall can be topped up by buying points at Rs.1.50 plus taxes each - which is worth knowing, because it means the issuer sells the same point for six times what it credits it at on a base-rate purchase."
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "cardId": "sbi-simplysave",
+  "effectiveFrom": "2025-11-01",
+  "cases": [
+    {
+      "id": "accelerated-10-points-per-150",
+      "description": "Rs.1,500 at a restaurant earns 100 Reward Points, worth Rs.25.",
+      "basis": "issuer-terms",
+      "source": "SimplySAVE SBI Card T&C booklet: 'Earn 10 Reward Points for every Rs.150 spent on Dining, Movies, Groceries & Departmental stores'; value at the stated '4 Reward Points = Rs. 1'.",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant",
+        "mcc": "5812"
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 2500,
+        "effectiveRateBps": 167,
+        "appliedRuleIds": [
+          "accelerated"
+        ]
+      }
+    },
+    {
+      "id": "base-1-point-per-150",
+      "description": "The same Rs.1,500 at a clothing store earns 1 Reward Point per Rs.150, so 10 points worth Rs.2.50.",
+      "basis": "issuer-terms",
+      "source": "SimplySAVE SBI Card T&C booklet: '1 Reward Point for every Rs. 150 spent on all other categories'.",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-clothing-store"
+      },
+      "expect": {
+        "units": 10,
+        "rupeeValuePaise": 250,
+        "effectiveRateBps": 17,
+        "appliedRuleIds": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "accelerated-cap-falls-back-to-base",
+      "description": "Rs.1,00,000 of dining in one calendar month pays 5,000 accelerated points and then 1 point per Rs.150 on the rest, not nothing.",
+      "basis": "issuer-terms",
+      "source": "SimplySAVE SBI Card T&C booklet and the Shop-and-Smile Reward Accrual Capping Policy: 'Maximum Cap of 5,000 Reward Point/Month ... After the cap limit of 5,000 Reward points is achieved, 1 Reward Point for every Rs.150 spent, as per the card policy, will continue to accrue.'",
+      "transaction": {
+        "amountPaise": 10000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant",
+        "mcc": "5812"
+      },
+      "ledger": {
+        "caps": [
+          {
+            "capId": "accelerated-monthly",
+            "periodKey": "2026-08",
+            "consumed": 0
+          }
+        ]
+      },
+      "expect": {
+        "units": 5166,
+        "rupeeValuePaise": 129150,
+        "appliedRuleIds": [
+          "accelerated",
+          "base"
+        ],
+        "cappedBy": [
+          "accelerated-monthly"
+        ]
+      }
+    },
+    {
+      "id": "fuel-earns-nothing-but-waives-the-surcharge",
+      "description": "Rs.2,000 of fuel earns no Reward Points; the only value is the Rs.20 surcharge waiver, with its GST not waived.",
+      "basis": "issuer-terms",
+      "source": "SimplySAVE SBI Card T&C booklet: 'Transactions are not included in the Reward Point program (Fuel MCCs Excluded: 5172, 5541, 5542, 5983)' and 'Maximum Fuel Surcharge waiver of Rs.100 per month for transactions between Rs.500 & Rs.3000 (exclusive of all applicable taxes)'.",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-petrol-pump"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 2000,
+        "adjustmentNetPaise": 2000,
+        "exclusionIds": [
+          "fuel"
+        ]
+      }
+    },
+    {
+      "id": "fuel-above-the-waiver-band",
+      "description": "Rs.3,500 of fuel is above the Rs.3,000 ceiling, so there is no surcharge waiver at all.",
+      "basis": "issuer-terms",
+      "source": "SimplySAVE SBI Card T&C booklet: 'for transactions between Rs.500 & Rs.3000'.",
+      "transaction": {
+        "amountPaise": 350000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-petrol-pump"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "adjustmentNetPaise": 0,
+        "exclusionIds": [
+          "fuel"
+        ]
+      }
+    },
+    {
+      "id": "rent-earns-nothing-and-costs-199-plus-gst",
+      "description": "Rs.50,000 of rent earns no points and costs Rs.234.82 in processing fee and GST.",
+      "basis": "issuer-terms",
+      "source": "SBI's list of cards where Reward Points will not apply to Rent Payments w.e.f. 01 Apr'24 names SimplySAVE SBI Card; the Key Fact Statement sets the rent processing fee at 'Rs.199 + Applicable Taxes' per transaction under MCC 6513.",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": -23482,
+        "adjustmentNetPaise": -23482,
+        "exclusionIds": [
+          "rent"
+        ]
+      }
+    },
+    {
+      "id": "wholesale-club-pays-only-the-base-rate",
+      "description": "Rs.3,000 of groceries at Metro Cash & Carry earns 20 points, not 200.",
+      "basis": "issuer-terms",
+      "source": "Shop-and-Smile Rewards Program T&C: accelerated Reward Points under Departmental Stores (MCC 5311) and Grocery Stores & Supermarkets (MCC 5411) are not eligible 'for merchants - Metro Cash & Carry, Flipkart Wholesale and Walmart on SBI Card Elite / Signature, SimplySAVE SBI Card, SBI Card Prime / Platinum'.",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "groceries",
+        "merchantId": "metro-cash-and-carry",
+        "mcc": "5411"
+      },
+      "expect": {
+        "units": 20,
+        "rupeeValuePaise": 500,
+        "appliedRuleIds": [
+          "base"
+        ],
+        "exclusionIds": [
+          "wholesale-clubs"
+        ]
+      }
+    },
+    {
+      "id": "below-one-block-earns-nothing",
+      "description": "Rs.149 of dining completes no Rs.150 block, so it earns nothing at all.",
+      "basis": "engine-behaviour",
+      "source": "SBI states the rate as points 'for every Rs.150 spent' but does not say what happens to a part block; this case pins the floor-blocks reading rather than proving it.",
+      "transaction": {
+        "amountPaise": 14900,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant",
+        "mcc": "5812"
+      },
+      "expect": {
+        "units": 0,
+        "rupeeValuePaise": 0
+      }
+    },
+    {
+      "id": "category-outside-the-issuer-mcc-list-earns-base",
+      "description": "A grocery store on MCC 5499 sits inside this repository's groceries category but outside SBI's accelerator list, so it earns the base rate rather than the accelerated one.",
+      "basis": "issuer-terms",
+      "source": "SBI names the accelerated merchant category codes explicitly; 5499 is not among them",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5499",
+        "category": "groceries",
+        "merchantId": "a-corner-shop"
+      },
+      "expect": {
+        "appliedRuleIds": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "category-without-an-mcc-is-unresolved",
+      "description": "Knowing only that a purchase was groceries decides neither the accelerator nor the digital-gaming exclusion, because both are keyed on merchant category codes. Both are reported rather than assumed either way.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "groceries",
+        "merchantId": "a-shop"
+      },
+      "expect": {
+        "appliedRuleIds": [
+          "base"
+        ],
+        "unresolvedIds": [
+          "accelerated",
+          "digital-gaming"
+        ]
+      }
+    }
+  ]
+}

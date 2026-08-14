@@ -30,6 +30,16 @@
         "retrievedAt": "2026-08-10"
       },
       {
+        "url": "https://www.sbicard.com/en/tnc.page",
+        "title": "SBI Card Shop & Smile Rewards Program Terms & Conditions, which state the SimplyCLICK earn rates outright and carry the Reward Accrual Capping Policy effective 01 October 2020, retrieved 10 August 2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.sbicard.com/en/personal/credit-cards/shopping/simplyclick-sbi-card.page",
+        "title": "SimplyCLICK SBI Card product page, retrieved 10 August 2026 (E-Shopping Rewards, Milestone, Fuel Surcharge Waiver and Fees panels)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
         "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/CardName.pdf",
         "title": "List of SBI Credit Cards where Reward Points will not be applicable on Rent Payments w.e.f. 01 Apr'24",
         "retrievedAt": "2026-08-10"
@@ -51,10 +61,15 @@
       }
     ],
     "verification": "desk-checked",
-    "notes": "Rates, caps and the exclusive-partner list come from the SimplyCLICK T&C booklet; the 10,000-point monthly caps and their fall-back to the base rate come from SBI's dated cardholder notices of 01 Oct'20, restated by the booklet's own '5X ... capped at 10,000 Reward Points per calendar month. Post that, every Rs.100 spent will accrue 1 Reward Point.' Fees, the forex markup and the rent, wallet and utility fees come from the Key Fact Statement.",
+    "notes": "Re-checked on 2026-08-10 after the ruleset was found to carry no open questions and no evidenced cases. The three earn rates are now anchored to SBI's own Shop & Smile Rewards Program T&C, which states them in one sentence: 'SimplyCLICK SBI Cardholders will earn 1 Reward Point for every Rs. 100 spends 5 Reward Points for every Rs. 100 spent on online spends 10 Reward Points for every Rs. 100 spent for online spends with exclusive partners.' The 10,000-point monthly cap on the 5X and its fall-back to the base rate come from the same page's Reward Accrual Capping Policy, effective 1 October 2020, and are restated by the booklet's clause (g). The exclusive-partner list comes from the booklet's dated table and is confirmed brand for brand by the product page. Fees, the forex markup and the rent, wallet and utility fees come from the Key Fact Statement (SI30072026), which also settles the GST question on the fuel waiver: '1% fuel surcharge waiver (excluding GST)'. Not confirmed against a real statement.",
     "openQuestions": [
-      "This ruleset was produced by an agent that terminated before finishing, so its open questions were never recorded. It reads as fully verified only because that field was left empty. Everything here needs a second pass before it is believed.",
-      "Its known-good cases were written from the ruleset rather than from SBI documents, so all seven are basis engine-behaviour and none of them independently checks the rules against the issuer."
+      "No SBI document supports the 10,000-point monthly cap this ruleset places on the 10X exclusive-partner spend. SBI's Reward Accrual Capping Policy caps only the 5X - 'Cumulative 5X Reward Points accrued on other online spends on your SimplyCLICK SBI Card will have a maximum cap of 10,000 Reward Points per month' - and the booklet's clause (g) likewise caps only the 5X. The cap is left in place because removing it would be an unevidenced change in the other direction, but as it stands the ruleset understates partner spend above Rs.1,00,000 a month by 7.5 points per Rs.100, and the earlier provenance note claiming SBI's 01 Oct'20 notice states both caps was wrong.",
+      "What one SimplyCLICK Reward Point is actually worth. The valuation is recorded as contractual, but no SimplyCLICK document states a conversion: SBI's Shop & Smile T&C reserves the right 'to decide the Reward points required by the Cardholder to avail the Reward Catalog offerings for each segment of credit cards'. The 25 paise used here is inferred from bonus-point statements on sbicard.com ('2,000 Bonus Reward Points worth Rs. 500' on SimplySAVE, '2,000 reward points worth Rs. 500' on Landmark Rewards, '6000 bonus reward points worth Rs.1,500' on BPCL OCTANE) and from the BPCL OCTANE booklet's '1 RP = Rs.0.25', which is a BPCL fuel redemption rate rather than a Shop & Smile catalogue rate. A Rs.99 plus tax fee also applies per redemption request for physical products and statement credit, and from 1 April 2026 statement credit is only redeemable in multiples of 4,000 points and capped at 60,000 points a month. Every rupee figure on this card scales directly with this number.",
+      "Whether the fuel surcharge waiver ceiling resets on the calendar month or the statement cycle. The booklet says 'Maximum Fuel Surcharge waiver of Rs.100 per month for transactions between Rs.500 & Rs.3000', while the product page says 'Maximum waiver of Rs. 100 per statement cycle, per credit card account'. Modelled on the statement cycle, following the product page.",
+      "Whether online fuel earns Reward Points. The booklet's clause (e) excludes 'Offline Fuel transaction (5172, 5541, 5983, 5542)' specifically, and no other SBI document for this card qualifies fuel by channel. Fuel is modelled here as earning nothing regardless of channel, which understates the card if an online fuel payment really does earn 5X.",
+      "Whether Gyftr earns 10X anywhere or only on the SBI-specific storefront. Clause (p): '10X Reward Points on e-Gift Voucher purchases shall be applicable only on transactions made at GyFTR portal using SimplyCLICK Credit Card. The portal can be accessed at: https://www.gyftr.com/sbicsimplyclick'. The merchant id 'gyftr' here does not distinguish that storefront from the general Gyftr site, so a purchase on the general site is overstated by 7.5 points per Rs.100. The same gap applies to clauses (h) and (l), which withhold 10X from Cleartrip and Yatra transactions routed through affiliate channels - nothing in a transaction payload identifies an affiliate channel.",
+      "Whether the milestone e-Vouchers are counted over the membership year or the calendar year. The booklet says only 'annual online spends of Rs.1 Lakh and Rs.2 Lakh respectively'. Modelled on the membership year, which is how SBI defines the annual period for the spend-based fee reversal.",
+      "Which networks this card is actually issued on. SBI's compare-cards data lists it as Mastercard, the booklet describes Visa ATM access, and a SimplyCLICK American Express variant exists. All three are listed and no rule depends on the network, so this affects reporting rather than any rupee figure."
     ]
   },
   "fees": {
@@ -72,8 +87,8 @@
         "id": "shop-and-smile",
         "label": "SBI Card Shop & Smile redemption",
         "paisePerUnit": 25,
-        "basis": "contractual",
-        "note": "SBI Card states the conversion for this card as 'Approx. 4 reward points = Rs.1' on its own compare-cards page, matching the '1 RP = Rs.0.25' clause in the BPCL SBI Card OCTANE T&C booklet for the same Shop & Smile programme."
+        "basis": "assumed",
+        "note": "SBI Card states the conversion for this card as 'Approx. 4 reward points = Rs.1' on its own compare-cards page, matching the '1 RP = Rs.0.25' clause in the BPCL SBI Card OCTANE T&C booklet for the same Shop & Smile programme. Downgraded from contractual: no SimplyCLICK document states a conversion, and SBI reserves the right to set redemption per card segment. The 25 paise is inferred from bonus-point \"worth Rs.\" lines and from the OCTANE booklet."
       }
     ],
     "defaultValuationId": "shop-and-smile"
@@ -399,9 +414,9 @@
   ],
   "notes": [
     "A SimplyCLICK Reward Point is worth Rs.0.25, so the headline '10X' is 2.5% back and '5X' is 1.25% back, not 10% and 5%. The base rate is 0.25%.",
-    "The two 10,000-point monthly caps are separate: partner spend and other online spend each get their own, so the card can pay 20,000 points a month across the two.",
-    "Spend past either cap falls back to 1 Reward Point per Rs.100 rather than earning nothing, which the booklet states explicitly for the 5X cap and SBI's 01 Oct'20 notice states for both.",
-    "The exclusive-partner list is taken from the T&C booklet's table, which is dated per brand and includes Tata CLiQ from 20 March 2026. The product page's shorter list omits Tata CLiQ and is the older of the two. Amazon, Lenskart and EazyDiner were all demoted from 10X to 5X between 2023 and 2025 and are no longer partners; they earn the ordinary 5X online rate.",
+    "The two 10,000-point monthly caps are modelled as separate, so partner spend and other online spend each get their own and the card can pay 20,000 points a month across the two. Only the cap on other online spend is evidenced; see the open question about the partner cap.",
+    "Spend past the 5X cap falls back to 1 Reward Point per Rs.100 rather than earning nothing. The booklet's clause (g) says so - 'Post that, every Rs.100 spent will accrue 1 Reward Point' - and SBI's Reward Accrual Capping Policy of 01 Oct'20 repeats it. Neither document says anything about the partner cap, whose overflow is modelled the same way by analogy.",
+    "The exclusive-partner list is taken from the T&C booklet's table, which is dated per brand and includes Tata CLiQ from 20 March 2026. The product page lists the same eleven brands - Apollo 24x7, BookMyShow, Cleartrip, Dominos, IGP, Myntra, Netmeds, Swiggy, Yatra, Gyftr and Tata Cliq - so the two agree. Amazon, Lenskart and EazyDiner were all demoted from 10X to 5X between 2023 and 2025 and are no longer partners; they earn the ordinary 5X online rate.",
     "The T&C excludes 'Offline Fuel' specifically, but every other SBI card excludes all petrol-pump MCCs and the Key Fact Statement treats fuel uniformly, so fuel is modelled as earning nothing regardless of channel. This understates the card if online fuel really does earn.",
     "SBI's Key Fact Statement says the fuel surcharge waiver is '1% ... (excluding GST)', so the waiver is modelled without a GST gross-up. The surcharge itself attracts GST that is not waived.",
     "Also on this card but not modelled: a one-time Amazon Pay gift card worth Rs.500 on payment of the first annual fee, since it is not spend-linked.",

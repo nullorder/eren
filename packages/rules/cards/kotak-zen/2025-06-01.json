@@ -21,14 +21,17 @@
         "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/zen-signature-credit-card/fees-and-charges.html",
         "title": "Kotak Zen Signature Credit Card fees and charges",
         "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/zen-signature-credit-card/rewards-redemption.html",
+        "title": "Kotak Zen Credit Card rewards redemption, stating the cash value revision effective 1 June 2025",
+        "retrievedAt": "2026-08-14"
       }
     ],
     "verification": "desk-checked",
     "notes": "Earn rates, the per-cycle cap, the exclusions effective 1 June 2025, both annual milestones, the fuel waiver and the fee structure come from Kotak's own product pages. The MITC, which the fees page points to for anything further, was not read.",
     "openQuestions": [
-      "What a Zen Point is worth. Kotak publishes no rupee conversion on either page, saying only that points redeem for 'rewards'. The 25 paise used here is an assumption, so every rupee figure this card produces is provisional.",
       "The forex markup. Kotak documents 3.5% for its debit cards, which is not the same product and has not been carried across. The 3.5% here is a placeholder and needs the MITC.",
-      "Education, insurance, utilities and government transactions are described as facing earning caps rather than exclusions, but the cap amounts are not published. They currently earn the uncapped base rate here, which overstates them.",
       "Whether the Rs.3 lakh and Rs.6 lakh milestones run on the card anniversary or the calendar year. Modelled as the anniversary, so without an opening date they report as untracked rather than guessing.",
       "Whether 'Lifestyle goods' in the shopping category maps to anything the category enum can express. Only apparel, departmental stores and jewellery are modelled.",
       "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
@@ -46,14 +49,21 @@
     "displayName": "Zen Points",
     "valuations": [
       {
-        "id": "assumed-catalogue",
-        "label": "Rewards catalogue, assumed rate",
+        "id": "cash",
+        "label": "Cash value redemption",
+        "paisePerUnit": 20,
+        "basis": "contractual",
+        "note": "Kotak: cash value revised from Re.0.25 to Re.0.20 per Zen Point with effect from 1 June 2025, minimum 2,000 points. Default because cash is the redemption every cardholder can realise."
+      },
+      {
+        "id": "category",
+        "label": "Mobile recharge, shopping, e-vouchers, movies and travel",
         "paisePerUnit": 25,
-        "basis": "assumed",
-        "note": "Kotak publishes no conversion rate for Zen Points on the product pages. 25 paise is a placeholder pending the MITC and is the single largest source of error on this card."
+        "basis": "contractual",
+        "note": "Kotak: 1 Zen Point = Re.0.25 for redemption against these categories. 25% more than the cash rate for the same point."
       }
     ],
-    "defaultValuationId": "assumed-catalogue"
+    "defaultValuationId": "cash"
   },
   "baseRuleId": "base",
   "earnRules": [
@@ -96,6 +106,76 @@
       "capIds": [
         "cycle-cap"
       ]
+    },
+    {
+      "id": "education-insurance",
+      "label": "5 Zen Points per Rs.150 on education and insurance, capped by spend each cycle",
+      "when": {
+        "categories": {
+          "include": [
+            "education",
+            "insurance"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 5,
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "education-insurance-cycle",
+        "cycle-cap"
+      ]
+    },
+    {
+      "id": "utilities",
+      "label": "5 Zen Points per Rs.150 on utilities, capped by spend each cycle",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 5,
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "utility-cycle",
+        "cycle-cap"
+      ]
+    },
+    {
+      "id": "government",
+      "label": "5 Zen Points per Rs.150 on government spend, capped by spend each cycle",
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 5,
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "government-cycle",
+        "cycle-cap"
+      ]
     }
   ],
   "caps": [
@@ -106,6 +186,39 @@
       "limitUnits": 6500,
       "period": "statement-cycle",
       "appliesTo": "card",
+      "overflow": "no-earn"
+    },
+    {
+      "id": "education-insurance-cycle",
+      "label": "Education and insurance earn on spend up to Rs.70,000 a statement cycle",
+      "basis": "spend",
+      "limitPaise": 7000000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "education-insurance"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "utility-cycle",
+      "label": "Utilities earn on spend up to Rs.50,000 a statement cycle",
+      "basis": "spend",
+      "limitPaise": 5000000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "utilities"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "government-cycle",
+      "label": "Government spend earns on spend up to Rs.40,000 a statement cycle",
+      "basis": "spend",
+      "limitPaise": 4000000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "government"
+      ],
       "overflow": "no-earn"
     }
   ],
@@ -208,7 +321,7 @@
       "maxTxnPaise": 500000,
       "periodCap": {
         "limitPaise": 350000,
-        "period": "calendar-year"
+        "period": "membership-year"
       },
       "gstApplicable": true
     }

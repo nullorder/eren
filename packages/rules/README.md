@@ -73,15 +73,30 @@ faults with file paths.
    - `exclusions` — `no-earn`, `base-rate-only`, `no-milestone-credit`. Fuel is
      usually excluded from earning while the surcharge waiver still applies, so
      those are modelled separately.
-   - `adjustments` — surcharge waivers, rent fees. `gstApplicable` matters:
-     waiving a 1% surcharge waives the GST on it too.
+   - `adjustments` — surcharge waivers, rent fees. `gstApplicable` decides
+     whether the tax rides along. On a fuel waiver it usually does not: Axis and
+     SBI both state the tax on the surcharge is not waived, so setting it true
+     inflates the saving by 18%. Check before assuming either way.
    - `fees.forexMarkupBps` is required on every card. A forgotten markup
      silently oversells every international transaction, so the field cannot be
      omitted and the engine synthesises the adjustment from it.
-3. Write `known-good/<card-id>.cases.json`. Each case cites its `basis`:
+3. **Match the way the issuer wrote the rule.** If the issuer names merchant
+   category codes, key the rule on `mcc`. If it describes the category in words
+   — "insurance transactions", "grocery spends" — key it on `categories`.
+
+   The two are not interchangeable and choosing wrongly overstates the card.
+   This repository's `groceries` spans 5411 and 5412 through 5499, while SBI's
+   grocery accelerator is 5411 alone; matching on the category paid ten times
+   the correct rate on every code in the gap. Three SBI rulesets carried that
+   error.
+
+   Keying on `mcc` means a transaction that supplies only a category reports the
+   rule as unresolved rather than granting it. That is the right outcome: the
+   category genuinely does not settle whether the issuer's rule applies.
+4. Write `known-good/<card-id>.cases.json`. Each case cites its `basis`:
    `issuer-terms`, `statement`, or `engine-behaviour`. Only the first two are
    evidence.
-4. Run `just test` from the repository root. Cases run as tests.
+5. Run `just test` from the repository root. Cases run as tests.
 
 All money is integer **paise**. Field names carry their unit (`limitPaise`,
 `limitUnits`) because unit confusion is the failure mode that quietly produces a
@@ -119,23 +134,17 @@ a new version.
 
 ## Historical note
 
-**`hdfc-millennia` is desk-checked and clears the gate.** Every rate, cap,
-exclusion and fee was read from HDFC's own FAQ (dated 06 Feb 2026) and T&C
-(published 27 Feb 2026), both cited in `provenance.sources`. Its cases are
-built from the twelve worked examples the issuer publishes in FAQ Q12, so the
-suite fails if HDFC's stated arithmetic and ours ever diverge. It is not yet
-`statement-verified`, and the gate still warns about that.
+The first two cards modelled here were hand-drafted placeholders, replaced once
+their issuers' documents were read. Three lessons from that pass still hold and
+still catch people:
 
-**`axis-ace` is still an unverified draft and is correctly blocked.** Its
-structure was sketched from general familiarity with the product, not read from
-any issuer document. It is here to exercise the pipeline, not to be believed.
-
-Two things learned while verifying the first card, both worth expecting again:
-
-- HDFC still serves a marketing PDF describing the pre-2021 structure (5% on
-  PayZapp and SmartBuy, 2.5% online). Issuer collateral goes stale in place, so
-  prefer dated documents and record the date in `asOf`.
+- Issuer collateral goes stale in place. HDFC serves a marketing PDF describing
+  its pre-2021 structure alongside the current terms, and SBI's T&C booklet
+  still describes a cap its own April 2026 notice replaced. Prefer a dated
+  document and record the date in `asOf`.
 - A card's reward unit decides how its rate is modelled. A CashPoint is worth
-  ₹1, so 5% is five points per completed ₹100 block — not a `rate` in basis
-  points of paise, which would overstate by 100×. Check any percentage against a
-  published worked example before believing it.
+  ₹1, so 5% is five points per completed ₹100 block, not a `rate` in basis
+  points of paise — which would overstate by 100x.
+- Take any worked example the issuer publishes. Millennia's twelve rows caught
+  that unit error, and Axis ACE's single example overturned a cap-overflow rule
+  and revealed rounding to whole rupees.

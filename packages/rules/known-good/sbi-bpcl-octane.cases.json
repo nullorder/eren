@@ -1,0 +1,362 @@
+{
+  "cardId": "sbi-bpcl-octane",
+  "effectiveFrom": "2025-11-01",
+  "cases": [
+    {
+      "id": "bpcl-fuel-is-7-25-percent-value-back",
+      "description": "Rs.1,000 of fuel swiped at a BPCL pump returns SBI's advertised 7.25%: 250 Reward Points worth Rs.62.50 plus the Rs.10 surcharge waiver.",
+      "basis": "issuer-terms",
+      "source": "BPCL SBI Card OCTANE T&C clause 11.4(a)1.1: '7.25% Value back - 25X Reward Points on fuel purchases. 25 Reward Points per Rs.100 on BPCL Fuel spends'. Product page: 'Enjoy 7.25% value back ~25X Reward Points on fuel purchases at BPCL petrol pumps' and '6.25% + 1% Fuel surcharge waiver on every BPCL transaction up to Rs. 4,000 (exclusive of GST and other Charges)'.",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "bpcl"
+      },
+      "expect": {
+        "units": 250,
+        "rupeeValuePaise": 6250,
+        "adjustmentNetPaise": 1000,
+        "netValuePaise": 7250,
+        "effectiveRateBps": 725,
+        "appliedRuleIds": ["bpcl-fuel"]
+      }
+    },
+    {
+      "id": "ten-x-on-groceries",
+      "description": "Rs.1,000 at a supermarket earns 10 Reward Points per Rs.100.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.4(a)2: '10X Reward Points on every Rs.100 spent on Groceries, Departmental stores, Movies & Dining ... Groceries: 5411'. Product page: '10 Reward Points on every Rs. 100 spent at Dining, Departmental Stores, Grocery & Movies'.",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5411",
+        "category": "groceries",
+        "merchantId": "a-supermarket"
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 2500,
+        "appliedRuleIds": ["ten-x"]
+      }
+    },
+    {
+      "id": "base-one-point-per-hundred",
+      "description": "Rs.1,000 at an electronics shop earns 1 Reward Point per Rs.100.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.4(a)4: '1 Reward Point on all other retail spends, except fuel ( 1 RP = Rs.0.25)'.",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "an-electronics-shop"
+      },
+      "expect": {
+        "units": 10,
+        "rupeeValuePaise": 250,
+        "appliedRuleIds": ["base"]
+      }
+    },
+    {
+      "id": "bharat-gas-earns-twenty-five-per-hundred",
+      "description": "Rs.1,000 of LPG booked on the Bharat Gas website earns 25 Reward Points per Rs.100, and no surcharge waiver.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.4(a)1.2: '25X Reward Points on spends at Bharat Gas (Website & App only) for LPG cylinder bookings. 25 Reward Points on every Rs.100 spent on Bharat Gas (Website and app only) is capped at 500 Reward Points per billing cycle'. The waiver is stated only 'across all BPCL petrol pumps in India'.",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "5983",
+        "merchantId": "bharat-gas"
+      },
+      "expect": {
+        "units": 250,
+        "rupeeValuePaise": 6250,
+        "adjustmentNetPaise": 0,
+        "appliedRuleIds": ["bharat-gas"]
+      }
+    },
+    {
+      "id": "fuel-away-from-bpcl-earns-nothing-and-gets-no-waiver",
+      "description": "Rs.2,000 of fuel at a non-BPCL pump earns nothing and receives no surcharge waiver.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.4(b) excludes 'Any purchases at petrol pumps/ service stations'; clause 11.4(a)5: 'Fuel Surcharge Waiver applicable only on BPCL Fuel transactions'. Product page: 'a 1% fuel surcharge waiver across all BPCL petrol pumps in India'.",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "hpcl"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 0,
+        "netValuePaise": 0,
+        "exclusionIds": ["non-bpcl-fuel"]
+      }
+    },
+    {
+      "id": "waiver-applies-at-exactly-four-thousand",
+      "description": "A Rs.4,000 BPCL fuel swipe is the largest transaction that still receives the 1% waiver, worth Rs.40.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.4(a)5: 'No Minimum Threshold. Fuel Surcharge Waiver applicable only on BPCL Fuel transactions upto Rs.4000/- for a max of Rs.100/- per month'. Product page: 'on transactions up to Rs. 4,000'.",
+      "transaction": {
+        "amountPaise": 400000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "bpcl"
+      },
+      "expect": {
+        "units": 1000,
+        "adjustmentNetPaise": 4000,
+        "netValuePaise": 29000
+      }
+    },
+    {
+      "id": "waiver-stops-above-four-thousand",
+      "description": "One rupee more and the whole waiver is lost, while the 25X points continue.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.4(a)5: 'Fuel Surcharge Waiver applicable only on BPCL Fuel transactions upto Rs.4000/-'.",
+      "transaction": {
+        "amountPaise": 400100,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "bpcl"
+      },
+      "expect": {
+        "units": 1000,
+        "adjustmentNetPaise": 0
+      }
+    },
+    {
+      "id": "waiver-capped-at-one-hundred-a-cycle",
+      "description": "With Rs.94 of waiver already used this cycle, a Rs.1,000 fuel swipe is waived only the remaining Rs.6.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.4(a)5: 'for a max of Rs.100/- per month'. Product page: 'Maximum waiver of Rs. 100 per statement cycle, per credit card account, which is equivalent to an annual savings of Rs. 1,200'.",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "bpcl"
+      },
+      "instance": { "cardId": "sbi-bpcl-octane", "statementDay": 11 },
+      "ledger": {
+        "adjustments": [
+          { "adjustmentId": "bpcl-fuel-surcharge-waiver", "periodKey": "cycle:2026-08-11", "consumed": 9400 }
+        ]
+      },
+      "expect": {
+        "units": 250,
+        "adjustmentNetPaise": 600
+      }
+    },
+    {
+      "id": "bpcl-fuel-cap-stops-at-2500-a-cycle",
+      "description": "With 2,400 fuel points already earned this cycle, only the last 100 are awarded and the excess earns nothing.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.4(a)1.1: '(Max. of 2500 Reward Points per statement cycle)'. Product page: 'Maximum 2,500 Reward points per billing cycle'. The excess earns nothing because clause 11.4(a)4 confines the base rate to 'all other retail spends, except fuel'.",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "bpcl"
+      },
+      "instance": { "cardId": "sbi-bpcl-octane", "statementDay": 11 },
+      "ledger": {
+        "caps": [
+          { "capId": "bpcl-fuel-cycle", "periodKey": "cycle:2026-08-11", "consumed": 2400 }
+        ]
+      },
+      "expect": {
+        "units": 100,
+        "cappedBy": ["bpcl-fuel-cycle"]
+      }
+    },
+    {
+      "id": "ten-x-cap-binds-at-7500-a-month",
+      "description": "With 7,400 accelerated points already earned this month, a Rs.10,000 grocery spend is stopped by the 7,500 cap.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.4(a)3: 'Cumulative 10X Reward Points accrued per Rs.100 spent on Groceries, Departmental Stores, Movies & Dining with your BPCL SBI Card OCTANE will have a maximum cap of 7,500 Reward Points per month'.",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5411",
+        "category": "groceries",
+        "merchantId": "a-supermarket"
+      },
+      "ledger": {
+        "caps": [
+          { "capId": "ten-x-monthly", "periodKey": "2026-08", "consumed": 7400 }
+        ]
+      },
+      "expect": {
+        "cappedBy": ["ten-x-monthly"]
+      }
+    },
+    {
+      "id": "spend-past-the-ten-x-cap-drops-to-the-base-rate",
+      "description": "Modelled behaviour of the 7,500 cap: the last 100 accelerated points are paid and the remaining Rs.9,000 earns the 1-point base rate, giving 190 in total.",
+      "basis": "engine-behaviour",
+      "source": "Not evidenced for this card. SBI states the drop-to-base behaviour only for the sibling BPCL SBI Card in its Shop & Smile Reward Accrual Capping Policy; see the ruleset's open question.",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5411",
+        "category": "groceries",
+        "merchantId": "a-supermarket"
+      },
+      "ledger": {
+        "caps": [
+          { "capId": "ten-x-monthly", "periodKey": "2026-08", "consumed": 7400 }
+        ]
+      },
+      "expect": {
+        "units": 190
+      }
+    },
+    {
+      "id": "metro-and-walmart-drop-to-the-base-rate",
+      "description": "A Rs.1,000 grocery spend at Walmart earns the base rate rather than 10X.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.4(b): 'Accelerated Reward Points under Departmental Stores (MCC 5311), Grocery Stores (MCC 5411) for merchants - Metro Cash & Carry and Walmart ...' are excluded.",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5411",
+        "category": "groceries",
+        "merchantId": "walmart"
+      },
+      "expect": {
+        "units": 10,
+        "exclusionIds": ["accelerated-partner-merchants"]
+      }
+    },
+    {
+      "id": "fuel-over-upi-rupay-earns-nothing",
+      "description": "The same BPCL fuel spend routed over UPI on the RuPay variant earns no points and gets no waiver.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.4(b) excludes 'Fuel spends done using UPI functionality on SBI Credit Card (on RuPay platform) at BPCL petrol pumps'; clause 11.4(a)1.1: 'Surcharge waiver will not be applicable on fuel spends done using UPI functionality on SBI Credit Card (on RuPay platform) at BPCL petrol pumps'.",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "upi-rupay-cc",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "bpcl"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 0,
+        "exclusionIds": ["fuel-upi-rupay"]
+      }
+    },
+    {
+      "id": "rent-earns-nothing-and-pays-199-plus-gst",
+      "description": "A Rs.20,000 rent payment earns nothing and costs Rs.199 plus GST.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.4(b): 'W.e.f. 15 Apr 2024, accrual of Reward Points on Rent Payment transactions with BPCL SBI Card Octane will be discontinued ... MCC 6513'. Key Fact Statement: 'Processing Fee on all Rent Payment Transactions - Rs.199'.",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6513",
+        "merchantId": "a-rent-app"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -23482,
+        "exclusionIds": ["rent"]
+      }
+    },
+    {
+      "id": "wallet-load-earns-nothing-and-pays-one-percent",
+      "description": "A Rs.5,000 wallet load earns nothing and costs 1% plus GST.",
+      "basis": "issuer-terms",
+      "source": "T&C clause 11.4(b): 'e-Wallet loading/recharge transactions identified under MCCs 6540 and 6541 (W.e.f. 1st July 2020)'. Key Fact Statement: 'Fee on Wallet Load - W.e.f 1st Nov 2025, 1% of the transaction amount. Applicable on every wallet load transaction exceeding Rs.1,000'.",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "mcc": "6540",
+        "merchantId": "a-wallet"
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -5900,
+        "exclusionIds": ["wallet-load"]
+      }
+    },
+    {
+      "id": "international-takes-the-base-rate-and-the-markup",
+      "description": "Rs.10,000 abroad earns the base rate and pays the 3.5% foreign currency fee plus GST.",
+      "basis": "issuer-terms",
+      "source": "Key Fact Statement: 'Foreign Currency Transaction Fee - 3.5% (For all cards Except AURUM, Elite, Prime NRI Secured, Tata Neu Infinity SBI Credit Card and SBI Card Miles Elite/Miles Prime/Miles)'.",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "international",
+        "paymentMode": "card-online",
+        "settlement": "foreign",
+        "mcc": "5732",
+        "category": "electronics",
+        "merchantId": "an-overseas-shop"
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 2500,
+        "adjustmentNetPaise": -41300,
+        "appliedRuleIds": ["base"]
+      }
+    },
+    {
+      "id": "caps-untracked-show-the-full-figure",
+      "description": "Without a statement day the cycle caps cannot be applied, so Rs.20,000 of BPCL fuel reports the uncapped 5,000 points and is flagged.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5541",
+        "category": "fuel",
+        "merchantId": "bpcl"
+      },
+      "expect": {
+        "units": 5000,
+        "cappedBy": []
+      }
+    }
+  ]
+}

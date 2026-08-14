@@ -19,7 +19,9 @@
         "units": 5000,
         "rupeeValuePaise": 5000,
         "effectiveRateBps": 500,
-        "appliedRuleIds": ["online"]
+        "appliedRuleIds": [
+          "online"
+        ]
       }
     },
     {
@@ -35,7 +37,13 @@
         "category": "groceries",
         "merchantId": "a-shop"
       },
-      "expect": { "units": 1000, "effectiveRateBps": 100, "appliedRuleIds": ["base"] }
+      "expect": {
+        "units": 1000,
+        "effectiveRateBps": 100,
+        "appliedRuleIds": [
+          "base"
+        ]
+      }
     },
     {
       "id": "online-cap-stops-at-2000",
@@ -50,14 +58,25 @@
         "category": "ecommerce",
         "merchantId": "any-website"
       },
-      "instance": { "cardId": "sbi-cashback", "statementDay": 11 },
+      "instance": {
+        "cardId": "sbi-cashback",
+        "statementDay": 11
+      },
       "ledger": {
-        "caps": [{ "capId": "online-cycle", "periodKey": "cycle:2026-08-11", "consumed": 0 }]
+        "caps": [
+          {
+            "capId": "online-cycle",
+            "periodKey": "cycle:2026-08-11",
+            "consumed": 0
+          }
+        ]
       },
       "expect": {
         "units": 200000,
         "rupeeValuePaise": 200000,
-        "cappedBy": ["online-cycle"]
+        "cappedBy": [
+          "online-cycle"
+        ]
       }
     },
     {
@@ -73,14 +92,31 @@
         "category": "ecommerce",
         "merchantId": "any-website"
       },
-      "instance": { "cardId": "sbi-cashback", "statementDay": 11 },
+      "instance": {
+        "cardId": "sbi-cashback",
+        "statementDay": 11
+      },
       "ledger": {
         "caps": [
-          { "capId": "online-cycle", "periodKey": "cycle:2026-08-11", "consumed": 0 },
-          { "capId": "total-cycle", "periodKey": "cycle:2026-08-11", "consumed": 350000 }
+          {
+            "capId": "online-cycle",
+            "periodKey": "cycle:2026-08-11",
+            "consumed": 0
+          },
+          {
+            "capId": "total-cycle",
+            "periodKey": "cycle:2026-08-11",
+            "consumed": 350000
+          }
         ]
       },
-      "expect": { "units": 50000, "cappedBy": ["online-cycle", "total-cycle"] }
+      "expect": {
+        "units": 50000,
+        "cappedBy": [
+          "online-cycle",
+          "total-cycle"
+        ]
+      }
     },
     {
       "id": "caps-untracked-without-a-statement-day",
@@ -94,7 +130,10 @@
         "category": "ecommerce",
         "merchantId": "any-website"
       },
-      "expect": { "units": 500000, "cappedBy": [] }
+      "expect": {
+        "units": 500000,
+        "cappedBy": []
+      }
     },
     {
       "id": "utilities-earn-nothing",
@@ -109,7 +148,13 @@
         "category": "utilities",
         "merchantId": "an-electricity-board"
       },
-      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["utilities"] }
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": [
+          "utilities"
+        ]
+      }
     },
     {
       "id": "digital-gaming-excluded-from-april-2026",
@@ -124,7 +169,13 @@
         "mcc": "7994",
         "merchantId": "a-gaming-platform"
       },
-      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["digital-gaming"] }
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": [
+          "digital-gaming"
+        ]
+      }
     },
     {
       "id": "tolls-excluded-from-april-2026",
@@ -139,11 +190,16 @@
         "mcc": "4784",
         "merchantId": "a-toll-plaza"
       },
-      "expect": { "units": 0, "exclusionIds": ["tolls"] }
+      "expect": {
+        "units": 0,
+        "exclusionIds": [
+          "tolls"
+        ]
+      }
     },
     {
       "id": "fuel-waiver-applies-above-500",
-      "description": "Rs.2,000 of fuel earns no cashback but saves the 1% surcharge plus GST.",
+      "description": "Rs.2,000 of fuel earns no cashback but saves the 1% surcharge. The GST on that surcharge is not waived.",
       "basis": "issuer-terms",
       "source": "SBI Card: 1% fuel surcharge waiver across all petrol pumps on transactions from Rs.500 to Rs.3,000, maximum Rs.100 per billing statement",
       "transaction": {
@@ -154,7 +210,11 @@
         "category": "fuel",
         "merchantId": "a-fuel-station"
       },
-      "expect": { "units": 0, "adjustmentNetPaise": 2360, "netValuePaise": 2360 }
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 2000,
+        "netValuePaise": 2000
+      }
     },
     {
       "id": "fuel-waiver-floor-is-500-not-400",
@@ -169,7 +229,11 @@
         "category": "fuel",
         "merchantId": "a-fuel-station"
       },
-      "expect": { "units": 0, "adjustmentNetPaise": 0, "netValuePaise": 0 }
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 0,
+        "netValuePaise": 0
+      }
     },
     {
       "id": "fuel-waiver-capped-at-100-per-statement",
@@ -184,7 +248,10 @@
         "category": "fuel",
         "merchantId": "a-fuel-station"
       },
-      "instance": { "cardId": "sbi-cashback", "statementDay": 11 },
+      "instance": {
+        "cardId": "sbi-cashback",
+        "statementDay": 11
+      },
       "ledger": {
         "adjustments": [
           {
@@ -194,7 +261,10 @@
           }
         ]
       },
-      "expect": { "units": 0, "adjustmentNetPaise": 708 }
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": 600
+      }
     },
     {
       "id": "international-takes-the-base-rate-and-the-markup",
@@ -214,7 +284,9 @@
         "units": 10000,
         "adjustmentNetPaise": -41300,
         "netValuePaise": -31300,
-        "appliedRuleIds": ["base"]
+        "appliedRuleIds": [
+          "base"
+        ]
       }
     }
   ]

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "cardId": "kotak-white",
+  "cardId": "kotak-white-reserve",
   "issuer": "Kotak Mahindra Bank",
   "productName": "White Reserve Credit Card",
   "networks": [
@@ -303,6 +303,7 @@
     "White Pass value is capped at Rs.2,50,000 an anniversary year and the wallet resets to zero on the anniversary date, with a 90-day grace period to claim the balance. The reset is not modelled; the schema tracks award events rather than an expiring balance.",
     "Kotak states that a customer may hold only one active White or White Reserve card and that White Pass will not be credited at all if they hold more than one. The schema has no way to express a benefit voided by another product.",
     "White Reserve is the only Kotak card besides Solitaire and Infinite that pays no rent fee, no utility fee, no education fee, no wallet loading fee, no gaming fee and no fuel transaction fee. On a card where nothing earns, that absence of cost is most of what distinguishes it.",
-    "The card id 'kotak-white' is modelled here as White Reserve, the Rs.12,500 variant. Kotak also sells a distinct 'White Credit Card' at Rs.3,000 with its own five-step White Pass grid topping out at Rs.27,000, which is a different product and is not covered by this file."
+    "The card id 'kotak-white' is modelled here as White Reserve, the Rs.12,500 variant. Kotak also sells a distinct 'White Credit Card' at Rs.3,000 with its own five-step White Pass grid topping out at Rs.27,000, which is a different product and is not covered by this file.",
+    "Kotak sells two distinct cards: the White Credit Card and the White Reserve Credit Card. This ruleset models White Reserve, and the id says so, leaving kotak-white free for the other product."
   ]
 }
