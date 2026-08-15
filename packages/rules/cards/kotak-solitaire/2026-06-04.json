@@ -35,8 +35,7 @@
       "The government carve-out. Kotak excludes 'Government (except tax payments)' from earning, but a tax payment cannot be distinguished from other government spend by the condition set. Every government transaction is modelled as earning nothing, which understates tax payments at the base rate of 3 miles per Rs.100.",
       "Kotak's own value chart credits 10% on 'International Hotel' and 'International Flights', while the terms below it say no Air Miles accrue on international spends and the FAQ repeats it. The reading modelled here is that an international trip booked through Kotak Unbox settles in rupees and therefore earns, while a card swipe abroad does not; the exclusion is keyed on foreign settlement rather than on the international channel. Kotak does not say this explicitly.",
       "The partner transfer ratio. Kotak lets Air Miles convert to nine airline and hotel programmes and adds a 20% transfer bonus capped at 15,000 miles, but publishes the conversion ratios only behind a link that is not part of the terms. No partner valuation is carried, so the card is valued at its worst redemption rather than its best.",
-      "Whether the Rs.1,00,000-per-cycle accelerator cap is measured on miles awarded by the Unbox rule alone or across the card. Modelled as the former, which is the reading the wording supports.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+      "Whether the Rs.1,00,000-per-cycle accelerator cap is measured on miles awarded by the Unbox rule alone or across the card. Modelled as the former, which is the reading the wording supports."
     ]
   },
   "fees": {
@@ -287,7 +286,7 @@
         "limitPaise": 1000000,
         "period": "membership-year"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     }
   ],
   "notes": [
@@ -297,6 +296,7 @@
     "Miles redeem at Rs.1 on Kotak Unbox travel and 50 paise on vouchers, so the same balance is worth twice as much spent on travel. The default valuation is the travel rate because Kotak's own value chart uses it.",
     "Air Miles expire three years after they are credited (MITC clause 4.24), a year longer than Kotak's reward points, which the schema does not model.",
     "Cash withdrawals cost 1% with no interest until the payment due date, which is unusual enough to matter but sits outside what an earn ruleset describes; it is not modelled as an adjustment.",
-    "Kotak's value chart also prices lounge access, a luxury stay benefit and dining privileges at Rs.97,000 of the Rs.2,06,750 total. None of that is transaction-linked, so more than half of what Kotak claims for this card is outside anything this ruleset can compute."
+    "Kotak's value chart also prices lounge access, a luxury stay benefit and dining privileges at Rs.97,000 of the Rs.2,06,750 total. None of that is transaction-linked, so more than half of what Kotak claims for this card is outside anything this ruleset can compute.",
+    "Kotak does not reverse the tax. Its Key Fact Statements say \"GST on fuel surcharge as per standard rate shall be applicable and borne by the customer\" - identical wording on League Platinum, Indian Oil and Cashback+. The saving is the surcharge alone."
   ]
 }

@@ -52,8 +52,7 @@
       "Whether Atlas is still open to new applicants. Axis's own Key Fact Sheet of 17 July 2026 still lists ATLAS among current Affluent Cards and the product page still carries eligibility criteria and a document checklist, so status is recorded as active. However the product page carries no card-specific Apply Now control, unlike the Magnus page, and several third-party reports say Axis stopped accepting new Atlas applications during 2026. No Axis notice confirming or denying this was found.",
       "The 1% Education Transaction Fee applies only to education payments 'made via third party apps'. The schema cannot express whether a payment was routed through a third-party app, so that fee is not modelled and education spend through such an app will be overstated by 1% plus GST.",
       "The 1% Wallet Load, Fuel and Utility transaction fees are levied on cumulative spend per statement cycle (thresholds of Rs.10,000, Rs.50,000 and Rs.25,000). A per-transaction evaluation cannot know the cycle total, so these are not modelled.",
-      "Effective 28 August 2026 Axis will stop paying rewards on Bridge Fees, Road Fees and Tolls and will reclassify gift card purchases into a new 'Gift Card' spend category. That change is after this version's effective date and needs a new version once it lands.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+      "Effective 28 August 2026 Axis will stop paying rewards on Bridge Fees, Road Fees and Tolls and will reclassify gift card purchases into a new 'Gift Card' spend category. That change is after this version's effective date and needs a new version once it lands."
     ]
   },
   "fees": {
@@ -468,7 +467,7 @@
         "limitPaise": 40000,
         "period": "statement-cycle"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     },
     {
       "id": "rent-transaction-fee",
@@ -496,6 +495,7 @@
     "The Miles Transfer programme is capped at 1,50,000 EDGE Miles per customer ID per calendar year, split 30,000 to Group A partners and 1,20,000 to Group B. The schema has no place for a redemption-side cap, and since the transfer ratio is no longer published the transfer route is not valued at all here.",
     "Atlas tiers (Silver, Gold, Platinum on Rs.7.5 lakh and Rs.15 lakh of anniversary-year spend) change the annual Miles bonus and the lounge allowance but not the earn rate, so they are not modelled as rules. The Gold and Platinum annual bonuses of 2,500 and 5,000 Miles are conditional on paying the annual fee and cannot be expressed as a spend milestone.",
     "Axis levies 1% plus GST on rent transactions on every one of its credit cards, and Atlas also earns nothing on rent, so rent on this card is a straight loss.",
-    "The 5 EDGE Mile rate is modelled as two rules, one keyed on MCC and one on the Travel EDGE merchant id, because the schema ANDs conditions across fields and Axis identifies its own portal by merchant id (MID VERNMAKRUPCYB21) rather than by MCC."
+    "The 5 EDGE Mile rate is modelled as two rules, one keyed on MCC and one on the Travel EDGE merchant id, because the schema ANDs conditions across fields and Axis identifies its own portal by merchant id (MID VERNMAKRUPCYB21) rather than by MCC.",
+    "Axis does not reverse the tax. MITC: \"Taxes levied on fuel surcharge (if any) will not be waived\", and the product pages add that \"Service tax charged on fuel surcharge is non-refundable\". The saving is the surcharge alone."
   ]
 }

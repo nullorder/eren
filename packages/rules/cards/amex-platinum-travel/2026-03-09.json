@@ -45,8 +45,7 @@
       "This card's milestone points are not ordinary Membership Rewards Points: all three awards are described as redeemable on the 'Platinum Travel Collection', a catalogue whose contents and prices Amex does not publish. Valuing them at the Gold Collection e-voucher rate is a stand-in, and the milestones are where nearly all of this card's value sits, so the error is not marginal. Amex's own Membership Rewards page still advertises 'Vouchers worth upto Rs. 25,800 on spend of Rs. 4 lacs' for this card, which cannot be reconciled with 17,500 points at any rate in the Gold Collection range; that line appears to be stale collateral for a superseded voucher structure, which is itself a reason not to trust any figure here until the Platinum Travel Collection catalogue is read.",
       "Whether the annual fee can be waived on spend. Neither the product page nor the MITC states a waiver for this card, while the MITC does state one for the Membership Rewards and SmartEarn cards, so 'no waiver' is inferred from silence rather than read.",
       "Whether points accrue on a part-block of Rs.50 or only on completed blocks; floor-blocks is assumed and no issuer example shows a part block.",
-      "Whether card fees and charges earn points. The milestone terms exclude them from eligible spend explicitly, but nothing addresses earning, so no-earn is assumed as the conservative reading.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+      "Whether card fees and charges earn points. The milestone terms exclude them from eligible spend explicitly, but nothing addresses earning, so no-earn is assumed as the conservative reading."
     ]
   },
   "fees": {

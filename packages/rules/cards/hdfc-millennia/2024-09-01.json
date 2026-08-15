@@ -31,9 +31,7 @@
     ],
     "verification": "desk-checked",
     "notes": "Read from HDFC's own FAQ (06 Feb 2026) and T&C (published 27 Feb 2026). Not yet confirmed against a real statement, so rounding behaviour and the wallet/education edge cases below are inferred from the wording rather than observed.",
-    "openQuestions": [
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
-    ]
+    "openQuestions": []
   },
   "fees": {
     "joiningPaise": 100000,
@@ -339,7 +337,7 @@
         "limitPaise": 25000,
         "period": "statement-cycle"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     }
   ],
   "notes": [
@@ -351,6 +349,7 @@
     "NOT MODELLED: the 1,000 CashPoint welcome benefit on paying the joining fee, being one-off rather than per-transaction. Domestic lounge access was withdrawn on 1 December 2023 and is correctly absent.",
     "A CashPoint is worth Rs.1, so the earn is modelled per completed Rs.100 block rather than as a percentage of paise. All twelve worked examples in FAQ Q12 reproduce exactly under this reading.",
     "Every issuer example divides cleanly into Rs.100, so nothing published shows what happens to a part block. floor-blocks is the conservative reading and needs a statement to confirm.",
-    "Reversals reduce the month's CashPoints and can claw back points in a later month. The engine evaluates single transactions and does not model refunds."
+    "Reversals reduce the month's CashPoints and can claw back points in a later month. The engine evaluates single transactions and does not model refunds.",
+    "HDFC does not reverse the tax. MITC: \"GST on Fuel surcharge will not be reversed\", and \"The 1% surcharge waiver (excluding GST) for eligible transactions would reflect separately in the monthly credit card statement.\" The saving is the surcharge alone."
   ]
 }

@@ -91,7 +91,7 @@
     },
     {
       "id": "fuel-earns-nothing-but-waives-surcharge",
-      "description": "Rs.2,000 of fuel earns no EDGE Miles, but the 1% surcharge waiver plus the GST charged on it is worth Rs.23.60.",
+      "description": "Rs.2,000 of fuel earns no EDGE Miles and saves the 1% surcharge, Rs.20 flat. Axis does not waive the tax on the surcharge, so nothing is added to that.",
       "basis": "issuer-terms",
       "source": "Atlas features T&C excluded category table (fuel), plus Key Fact Sheet dated 17 July 2026: 'Fuel Transaction Surcharge: 1% of transaction amount (Refunded for fuel transactions Between INR 400 to INR 4,000. Maximum benefits up to INR 400 per Statement Cycle'",
       "transaction": {
@@ -106,8 +106,8 @@
       "expect": {
         "units": 0,
         "rupeeValuePaise": 0,
-        "adjustmentNetPaise": 2360,
-        "netValuePaise": 2360,
+        "adjustmentNetPaise": 2000,
+        "netValuePaise": 2000,
         "exclusionIds": ["fuel", "excluded-mcc-list"]
       }
     },

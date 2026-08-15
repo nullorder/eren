@@ -35,8 +35,7 @@
       "Whether the welcome benefit of 1,000 Reward Points, awarded for a single transaction of Rs.500 or more within 30 days of issuance, is worth modelling at all. The schema has no one-off award, so it is omitted and the first year is understated by Rs.250.",
       "Whether railway bookings earn. MITC clause 4.2 withholds points wherever a railway surcharge waiver is given, but neither the product page nor the KFS states a railway waiver for this card, so no railway exclusion is modelled.",
       "The KFS levies 1% plus GST on cumulative wallet loads over Rs.10,000, online gaming over Rs.10,000 and utilities over a threshold per statement cycle. An adjustment cannot be limited to spend past a per-period threshold, so these costs are not modelled and the card is overstated on those categories. The fuel fee explicitly does not apply to this card.",
-      "Whether 'IndianOil outlets', which Kotak identifies by merchant and terminal ID, can be recognised from a transaction at all. Both the accelerated fuel rate and the fuel surcharge waiver are keyed on merchantId 'indianoil'; a fuel transaction that does not carry it falls to the base rate and reports the rules as unresolved rather than guessing.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+      "Whether 'IndianOil outlets', which Kotak identifies by merchant and terminal ID, can be recognised from a transaction at all. Both the accelerated fuel rate and the fuel surcharge waiver are keyed on merchantId 'indianoil'; a fuel transaction that does not carry it falls to the base rate and reports the rules as unresolved rather than guessing."
     ]
   },
   "fees": {
@@ -386,7 +385,7 @@
         "limitPaise": 10000,
         "period": "statement-cycle"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     },
     {
       "id": "rent-fee",
@@ -412,6 +411,7 @@
     "Points accrue only in integer multiples of Rs.150 (MITC clause 4.34). Kotak's value chart divides straight through instead, which is why its Rs.2,400 figure for Rs.10,000 of monthly grocery and dining sits Rs.24 above what this ruleset returns.",
     "Redeeming as cashback costs a fifth of the value: 20 paise against 25 paise in the catalogue, so the '4% back' on fuel is 3.2% if taken as statement credit.",
     "Reward points expire two years after they are earned (MITC clause 4.24), which the schema does not model.",
-    "The grocery and dining accelerator matches Kotak's published merchant category codes (5812, 5814, 5813, 5411, 5311, 5399, 5422, 5451, 5499, 5441) rather than this repository's spend categories, which are wider. A transaction carrying only a category now reports the rule unresolved rather than granting it."
+    "The grocery and dining accelerator matches Kotak's published merchant category codes (5812, 5814, 5813, 5411, 5311, 5399, 5422, 5451, 5499, 5441) rather than this repository's spend categories, which are wider. A transaction carrying only a category now reports the rule unresolved rather than granting it.",
+    "Kotak does not reverse the tax. Its Key Fact Statements say \"GST on fuel surcharge as per standard rate shall be applicable and borne by the customer\" - identical wording on League Platinum, Indian Oil and Cashback+. The saving is the surcharge alone."
   ]
 }

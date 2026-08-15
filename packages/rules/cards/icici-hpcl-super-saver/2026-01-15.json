@@ -40,7 +40,6 @@
       "What one ICICI Bank Reward Point is worth in rupees. ICICI publishes no redemption rate anywhere, and its master credit-card T&C explains why rather than leaving it an oversight: clause XXV grants redemption only 'against redemption offers made by ICICI Bank from time to time' and makes ICICI's computation of points 'final, conclusive and binding'. This card is nonetheless the best-founded of the ICICI set, because its own T&C calls 20 points per Rs.100 a '5% benefit', which fixes 20 points at Rs.5 on the earn side. That is an issuer figure but not a redemption guarantee, and the MITC charges a Rs.99 handling fee per redemption request on top. Every non-fuel rupee figure on this card scales directly with this number.",
       "Whether the MITC's Rs.10,000 per statement cycle reward cap on Transportation spends, effective 1 February 2026, applies to this card. The MITC lists the variant only as 'HPCL', and elsewhere it names HPCL Coral and HPCL Platinum explicitly while giving HPCL Super Saver its own separate row. If it does apply, transportation spend above Rs.10,000 a cycle is overstated here.",
       "Whether the fuel surcharge waiver is restricted to ICICI Merchant Services terminals. The MITC says the 1% waiver at HPCL pumps applies 'when the payment is made by swiping the card on ICICI Merchant Services swipe machines'; the card's own T&C says only that transactions at HPCL outlets qualify, and that the card used at any bank's POS machine counts. Modelled per the card T&C, which is the more specific document.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here.",
       "Which merchant category codes make up the accelerated 'daily essentials' set. Clause IV(e) of the card T&C says 'The spend categories (MCC codes) mentioned above shall be deemed to be final', so ICICI is asserting that this benefit is defined by a code list and that its list is not open to argument - but the list appears nowhere in the T&C, the MITC or the product page. The five categories matched here are this repository's reading of the words in clause IV(a), not ICICI's codes. This is the largest unquantified exposure on the card: the rule pays ten times the base rate and forfeits the excess, so any code that ICICI's list omits is overstated tenfold until the cap absorbs it."
     ]
   },
@@ -311,7 +310,7 @@
         "limitPaise": 50000,
         "period": "statement-cycle"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     },
     {
       "id": "rent-fee",
@@ -400,6 +399,7 @@
     "The joining benefit requires Rs.5,000 of spend within 45 days of issuance, and the schema's milestone thresholds have no window. Modelled as a lifetime Rs.5,000 threshold, so a caller must only feed it spend from the first 45 days or it will award the bonus to someone who missed the deadline.",
     "NOT MODELLED: the 1% fee on transportation spend above Rs.50,000, the 1% fee on education payments through third-party apps, and the 2% fee on skill-based gaming. The first two need category signals the MCC map does not carry, and the third cannot be detected. This follows the same decision made on the Amazon Pay ICICI ruleset.",
     "NOT MODELLED, because none of them turn on a single transaction: the BookMyShow and INOX buy-one-get-one offer, one domestic lounge access a quarter on Rs.75,000 of previous-quarter spend, 24x7 roadside assistance, the RuPay-variant personal accident cover and the RuPay-variant concierge.",
-    "Networks: ICICI's own documents confirm a RuPay variant of this card and imply at least one other, and the product page states that ICICI's dual-network pairings are Mastercard-with-Amex and Visa-with-RuPay. Visa and RuPay is the reading that follows, but ICICI does not name this card's variants directly. Listing two networks also stops the engine inferring a network that a given cardholder may not hold."
+    "Networks: ICICI's own documents confirm a RuPay variant of this card and imply at least one other, and the product page states that ICICI's dual-network pairings are Mastercard-with-Amex and Visa-with-RuPay. Visa and RuPay is the reading that follows, but ICICI does not name this card's variants directly. Listing two networks also stops the engine inferring a network that a given cardholder may not hold.",
+    "ICICI does not reverse the tax on the ordinary case. MITC: \"On fuel purchase at Offus terminals and non HPCL outlets, the surcharge reversal will not include Goods and Service tax.\" That carve-out implies the reversal does include GST at an ICICI Merchant Services terminal in an HPCL outlet, which is a narrower case than a transaction can identify, so the saving is modelled as the surcharge alone and never overstates."
   ]
 }

@@ -48,8 +48,7 @@
       "Whether card fees and charges earn points, and whether they count toward the Rs.20 lakh renewal threshold. Nothing addresses either, so the Rs.66,000 renewal fee is currently credited at the base rate and counted toward the threshold, both of which are unlikely to be right.",
       "Whether a fuel purchase made abroad earns the reduced fuel rate or the 3X overseas rate. As modelled the overseas rule wins, on the grounds that the fuel wording refers to Indian Oil Marketing Companies.",
       "Whether EMI conversions earn points on this card, as they do not on the Amex credit cards. Nothing states it either way and no EMI exclusion is modelled.",
-      "The date the current terms took effect is unknown. The only dated statement about earning on this card is 'with effect from 1st March 2015' for the fuel, insurance and utility treatment, which plainly predates the current Rs.66,000 fee, so effectiveFrom is the date the pages were read rather than a stated change.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+      "The date the current terms took effect is unknown. The only dated statement about earning on this card is 'with effect from 1st March 2015' for the fuel, insurance and utility treatment, which plainly predates the current Rs.66,000 fee, so effectiveFrom is the date the pages were read rather than a stated change."
     ]
   },
   "fees": {

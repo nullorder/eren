@@ -43,8 +43,7 @@
       "ICICI states two different MCC sets for rent. The MITC dated 2 August 2026 lists the Rent category as 7014, 7407, 5271 and 6513 for reward purposes but levies the 1% rent fee only on 6513, while the Features and Charges FAQ says rent covers 6513 and 7349. The MITC lists are modelled and 7349 is not.",
       "Whether the Coral card pays an accelerated rate on international spend. Its product page lists only 2 points per Rs.100 on retail and 1 on utility and insurance, while the Sapphiro and Rubyx pages both list 4 points per Rs.100 on international spend. Coral is modelled with no international accelerator on the strength of that omission alone.",
       "The milestone tiers beyond the first. Only 'get 2,000 reward points on Rs.2 lakh spend' is modelled. 'and 1,000 for every additional Rs.1 lakh spend (max 10,000 points per Anniversary year)' cannot be expressed as a threshold, so the card is understated above Rs.3 lakh of annual spend.",
-      "Whether the fuel surcharge waiver requires an ICICI Merchant Services terminal. The MITC conditions the HPCL waiver on 'payment ... made by swiping the card on ICICI Merchant Services swipe machines'; the product page says only 'at HPCL pumps'. Modelled without the terminal condition, which may overstate.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+      "Whether the fuel surcharge waiver requires an ICICI Merchant Services terminal. The MITC conditions the HPCL waiver on 'payment ... made by swiping the card on ICICI Merchant Services swipe machines'; the product page says only 'at HPCL pumps'. Modelled without the terminal condition, which may overstate."
     ]
   },
   "fees": {
@@ -506,7 +505,7 @@
         "limitPaise": 50000,
         "period": "statement-cycle"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     },
     {
       "id": "rent-fee",
@@ -640,6 +639,7 @@
     "Government payments are folded into utility payments from 05 February 2024 and therefore earn 1 point per Rs.100 rather than nothing. They are still excluded from the milestone and annual-fee-waiver spend threshold.",
     "The per-cycle caps are stated by ICICI as rupees of spend, not as points, so they are modelled with basis 'spend'. Utility Rs.40,000, insurance Rs.40,000, grocery and departmental Rs.20,000, transportation Rs.10,000.",
     "The fuel surcharge waiver's per-cycle ceiling is stated as 'spends upto Rs.50,000 per statement cycle'. At 1% that is exactly Rs.500 of waiver, which is how periodCap is expressed.",
-    "NOT MODELLED: the American Express network variant's withdrawn BookMyShow cashback, revoked 01 January 2025."
+    "NOT MODELLED: the American Express network variant's withdrawn BookMyShow cashback, revoked 01 January 2025.",
+    "ICICI does not reverse the tax on the ordinary case. MITC: \"On fuel purchase at Offus terminals and non HPCL outlets, the surcharge reversal will not include Goods and Service tax.\" That carve-out implies the reversal does include GST at an ICICI Merchant Services terminal in an HPCL outlet, which is a narrower case than a transaction can identify, so the saving is modelled as the surcharge alone and never overstates."
   ]
 }

@@ -35,8 +35,7 @@
       "Whether the 1 April 2026 change excluding Education and Transportation from White Pass milestone spend applies to White Reserve. MITC clause 4.34 states it 'for White Pass on Kotak White Credit Cards', which may mean the whole White family or only the Rs.3,000 White card. It is not modelled, so milestone progress here may be overstated on education spend.",
       "The card's network variants. The product page evidences a RuPay variant, obtainable only by asking customer care or a relationship manager, which implies an unnamed default variant. The single 'rupay' entry is incomplete.",
       "Whether the fuel surcharge waiver ceiling runs on the calendar year or the card anniversary year. The product page and the fees page both say calendar year and are modelled that way, but the MITC's fuel waiver table uses anniversary years for every other Kotak card and does not list White Reserve at all.",
-      "Which spend categories count toward the White Pass milestones. MITC clause 4.34 excludes fees, EMI, cash advances, demand drafts and service charges by name and then adds 'certain category of transactions as listed by the Bank from time to time' without listing them. Only the named ones are excluded here.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+      "Which spend categories count toward the White Pass milestones. MITC clause 4.34 excludes fees, EMI, cash advances, demand drafts and service charges by name and then adds 'certain category of transactions as listed by the Bank from time to time' without listing them. Only the named ones are excluded here."
     ]
   },
   "fees": {
@@ -294,7 +293,7 @@
         "limitPaise": 450000,
         "period": "calendar-year"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     }
   ],
   "notes": [
@@ -304,6 +303,7 @@
     "Kotak states that a customer may hold only one active White or White Reserve card and that White Pass will not be credited at all if they hold more than one. The schema has no way to express a benefit voided by another product.",
     "White Reserve is the only Kotak card besides Solitaire and Infinite that pays no rent fee, no utility fee, no education fee, no wallet loading fee, no gaming fee and no fuel transaction fee. On a card where nothing earns, that absence of cost is most of what distinguishes it.",
     "The card id 'kotak-white' is modelled here as White Reserve, the Rs.12,500 variant. Kotak also sells a distinct 'White Credit Card' at Rs.3,000 with its own five-step White Pass grid topping out at Rs.27,000, which is a different product and is not covered by this file.",
-    "Kotak sells two distinct cards: the White Credit Card and the White Reserve Credit Card. This ruleset models White Reserve, and the id says so, leaving kotak-white free for the other product."
+    "Kotak sells two distinct cards: the White Credit Card and the White Reserve Credit Card. This ruleset models White Reserve, and the id says so, leaving kotak-white free for the other product.",
+    "Kotak does not reverse the tax. Its Key Fact Statements say \"GST on fuel surcharge as per standard rate shall be applicable and borne by the customer\" - identical wording on League Platinum, Indian Oil and Cashback+. The saving is the surcharge alone."
   ]
 }

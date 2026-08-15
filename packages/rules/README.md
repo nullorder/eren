@@ -138,13 +138,17 @@ was in a hurry.
 ## Current state
 
 All 46 cards in `card-set.json` are modelled across 56 effective-dated
-versions, each from dated issuer documents with sources cited, and **none of
-them clears the publish gate**.
+versions, each from dated issuer documents with sources cited. **Three clear the
+publish gate**: `hdfc-millennia`, `hdfc-tata-neu-infinity` and
+`icici-amazon-pay`.
 
-That is the intended outcome rather than a failure. Every ruleset names at
-least one material fact it could not verify, and `openQuestions` blocks
-publication until it is answered. The two recurring blockers are worth knowing
-before building anything on top:
+What those three have in common is that their reward unit has a contractual
+rupee value — a CashPoint, a NeuCoin and Amazon Pay balance are each worth a
+stated amount — so none of them rests on a valuation nobody publishes. That is
+what still blocks most of the rest. Every other ruleset names at least one
+material fact it could not verify, and `openQuestions` blocks publication until
+it is answered. The recurring blocker is worth knowing before building anything
+on top:
 
 - **Reward-point valuations.** 6 cards still default to an assumed rate. Where
   they land depends on how the issuer chooses to publish, and the three patterns
@@ -164,10 +168,23 @@ before building anything on top:
     and its catalogue is behind a cardholder login. Five ICICI cards are blocked
     on this and cannot be unblocked from anything ICICI publishes. Amex is
     similar in effect, publishing a range spanning 33 to 58 paise.
-- **GST on fuel surcharge waivers.** Axis and SBI both state plainly that the
-  tax on the surcharge is not waived, and their cards are corrected. The other
-  issuers say nothing either way, so 24 rulesets still assume it is waived and
-  each inflates its fuel saving by 18%.
+
+**GST on fuel surcharge waivers is settled.** A 1% waiver saves the surcharge
+and not the tax on it, on every card here. Four issuers say so in their own
+words — HDFC's MITC ("GST on Fuel surcharge will not be reversed", and the
+waiver is "excluding GST"), Kotak's Key Fact Statements ("GST on fuel surcharge
+... shall be applicable and borne by the customer"), Axis's MITC ("Taxes levied
+on fuel surcharge (if any) will not be waived") and SBI's. ICICI answers it
+conditionally: the reversal excludes tax "at Offus terminals and non HPCL
+outlets", which implies it includes tax at an ICICI terminal inside an HPCL
+outlet — a distinction a transaction cannot carry, so the tax is never counted
+as saved. Only CSB is silent, and its two Jupiter cards keep a narrowed question
+saying so.
+
+That correction moved 25 cases. It also changed a fact worth remembering: on
+`icici-amazon-pay` a fuel bill over ₹10,000 attracts a 1% fee and a 1% waiver,
+which used to look like a wash. The fee carries GST and the waiver does not, so
+it is a small loss.
 
 Run `just status` for the live picture and `just cards diff` when a card gains
 a new version.

@@ -109,7 +109,7 @@
     },
     {
       "id": "fuel-earns-nothing-but-waives-surcharge",
-      "description": "Rs.2,000 of fuel earns no points but saves the 1% surcharge plus the GST charged on it, Rs.23.60.",
+      "description": "Rs.2,000 of fuel earns no points and saves the 1% surcharge, Rs.20 flat. Axis does not waive the tax on the surcharge.",
       "basis": "issuer-terms",
       "source": "Revision of Axis Bank RESERVE Credit Card T&C w.e.f. 20 April 2024 excluding fuel MCCs 5541, 5542 and 5983, plus Key Fact Sheet dated 17 July 2026 fuel surcharge refund of 1% between Rs.400 and Rs.4,000, capped at Rs.400 per statement cycle",
       "transaction": {
@@ -124,8 +124,8 @@
       "expect": {
         "units": 0,
         "rupeeValuePaise": 0,
-        "adjustmentNetPaise": 2360,
-        "netValuePaise": 2360,
+        "adjustmentNetPaise": 2000,
+        "netValuePaise": 2000,
         "exclusionIds": ["fuel", "excluded-mcc-list"]
       }
     },

@@ -18,8 +18,8 @@
       "expect": {
         "units": 240,
         "rupeeValuePaise": 6000,
-        "adjustmentNetPaise": 1770,
-        "netValuePaise": 7770,
+        "adjustmentNetPaise": 1500,
+        "netValuePaise": 7500,
         "appliedRuleIds": [
           "indianoil-fuel"
         ]

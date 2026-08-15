@@ -58,7 +58,6 @@
       "The 1% Education Transaction Fee applies only to education payments 'made via third party apps'. The schema cannot express whether a payment was routed through a third-party app, so that fee is not modelled and education spend through such an app will be overstated by 1% plus GST.",
       "The 1% Wallet Load, Fuel and Utility transaction fees are levied on cumulative spend per statement cycle (thresholds of Rs.10,000, Rs.50,000 and Rs.25,000). A per-transaction evaluation cannot know the cycle total, so these are not modelled.",
       "Effective 28 August 2026 Axis will stop paying rewards on Bridge Fees, Road Fees and Tolls and will reclassify gift card purchases into a new 'Gift Card' spend category. That change is after this version's effective date and needs a new version once it lands.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here.",
       "The dynamic currency conversion markup rises from 1.5% to 3.5% on 28 August 2026. It applies to rupee-billed transactions at an international location or with an India-located merchant registered overseas, which the schema cannot distinguish from an ordinary rupee transaction, so this ruleset does not charge it.",
       "The late payment fee gains a Rs.1,300 band above Rs.50,000 outstanding on 28 August 2026. The schema carries no late fee schedule, so this ruleset does not charge it."
     ]
@@ -490,7 +489,7 @@
         "limitPaise": 40000,
         "period": "statement-cycle"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     },
     {
       "id": "rent-transaction-fee",
@@ -520,6 +519,7 @@
     "Axis levies 1% plus GST on rent transactions on every one of its credit cards, and Atlas also earns nothing on rent, so rent on this card is a straight loss.",
     "The 5 EDGE Mile rate is modelled as two rules, one keyed on MCC and one on the Travel EDGE merchant id, because the schema ANDs conditions across fields and Axis identifies its own portal by merchant id (MID VERNMAKRUPCYB21) rather than by MCC.",
     "Gift card purchases move from the Wallet spend category to a separate Gift card category on 28 August 2026. They were already excluded from earning and remain so, so the reclassification changes no rupee figure here; wallet-load continues to cover them.",
-    "NOT MODELLED: from 28 August 2026 a payment is appropriated first to fees and charges, then EMIs, interest, purchases and cash advances. That governs how a revolving balance is settled rather than what a transaction earns, and the engine evaluates single transactions."
+    "NOT MODELLED: from 28 August 2026 a payment is appropriated first to fees and charges, then EMIs, interest, purchases and cash advances. That governs how a revolving balance is settled rather than what a transaction earns, and the engine evaluates single transactions.",
+    "Axis does not reverse the tax. MITC: \"Taxes levied on fuel surcharge (if any) will not be waived\", and the product pages add that \"Service tax charged on fuel surcharge is non-refundable\". The saving is the surcharge alone."
   ]
 }

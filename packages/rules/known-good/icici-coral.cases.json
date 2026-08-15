@@ -124,7 +124,7 @@
     },
     {
       "id": "fuel-earns-nothing-but-the-hpcl-waiver-applies",
-      "description": "Rs.2,000 of fuel at an HPCL pump earns no points and returns the 1% surcharge with its GST.",
+      "description": "Rs.2,000 of fuel at an HPCL pump earns no points and returns the 1% surcharge, Rs.20 flat. The MITC excludes the tax from the reversal at off-us terminals and non-HPCL outlets, and a transaction cannot say which terminal was used, so the tax is never counted as saved.",
       "basis": "issuer-terms",
       "source": "ICICI Bank Credit Cards MITC, last updated Aug 2nd, 2026: 'No reward points will be provided for transactions falling under the Fuel category' and Coral page: '1% waiver on fuel transactions worth Rs.400 - Rs.4,000 at HPCL pumps'",
       "transaction": {
@@ -137,8 +137,8 @@
       },
       "expect": {
         "units": 0,
-        "adjustmentNetPaise": 2360,
-        "netValuePaise": 2360
+        "adjustmentNetPaise": 2000,
+        "netValuePaise": 2000
       }
     },
     {

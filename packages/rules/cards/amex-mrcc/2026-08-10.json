@@ -30,7 +30,6 @@
       "The date the current terms took effect is unknown, so effectiveFrom is the date the product page was read rather than a stated change.",
       "Whether the two monthly bonuses can both be earned in the same calendar month, and whether spend on excluded categories still counts toward either threshold.",
       "Whether points accrue on a part-block of Rs.50 or only on completed blocks; floor-blocks is assumed.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here.",
       "Fuel convenience fees at pumps other than HPCL are not modelled. Amex’s Schedule of Fees and Charges reportedly sets a 1% fee at BPCL and IOCL and 2.5% elsewhere, which the four other Amex rulesets in this repo do model. This card therefore returns zero for a non-HPCL fill where the others return a cost. The schedule needs reading directly before the bands are copied across."
     ]
   },

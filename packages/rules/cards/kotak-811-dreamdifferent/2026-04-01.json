@@ -36,7 +36,7 @@
       "Whether cashback will require payments to be made through Kotak's own app or net banking to be earned at all. MITC section F clause 7 says it will, which is a condition on the cardholder rather than on the transaction and which the schema cannot express.",
       "The fuel surcharge waiver window. The MITC dated 31 July 2026 gives Rs.500 to Rs.4,000 with a Rs.3,500 ceiling in an anniversary year, and the product page agrees on the range. The card's own fees-and-charges page still says Rs.500 to Rs.3,000 with a Rs.3,500 ceiling in a calendar year. The MITC is modelled because it is the newer dated document, but the two disagree on both the upper bound and the period.",
       "Reward points earned before 1 April 2026 remain redeemable only until 30 September 2026 and expire after that. The schema has no way to carry an expiring legacy balance, so the two valuations below describe a currency that can no longer be earned and will shortly stop being spendable.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+      "Whether Kotak reverses the GST charged on the railway booking surcharge when it waives the surcharge. Kotak's Key Fact Statement answers this for fuel - \"GST on fuel surcharge as per standard rate shall be applicable and borne by the customer\" - and lists the railway surcharge as a separate line without repeating it. Modelled the same way as fuel, which understates the waiver by 18% if Kotak in fact reverses it."
     ]
   },
   "fees": {
@@ -108,7 +108,7 @@
         "limitPaise": 350000,
         "period": "membership-year"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     },
     {
       "id": "railway-surcharge-waiver-online",
@@ -133,7 +133,7 @@
         "limitPaise": 50000,
         "period": "calendar-year"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     },
     {
       "id": "railway-surcharge-waiver-counter",
@@ -158,7 +158,7 @@
         "limitPaise": 50000,
         "period": "calendar-year"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     },
     {
       "id": "rent-fee",
@@ -183,6 +183,8 @@
     "The rent fee is double the Kotak norm: 2% plus GST on MCC 6513 against 1% on most of the range, and it is the one adjustment on this card that is unambiguously large.",
     "This is a secured card issued against a term deposit, with a credit limit up to 90% of the deposit. The joining fee is waived when the credit limit is at least Rs.18,000 at activation, which is a card property rather than a spend threshold, so annualFeeWaiverSpendPaise carries no meaning here; the annual fee is nil in any case.",
     "The joining fee is Rs.250 for the standard variant, nil for some sourcing and Rs.3,500 for the Metal Dream Different variant. From 1 September 2026 it becomes Rs.424 and the credit-limit waiver is withdrawn entirely, and a Rs.170 cancellation fee begins to apply to cards closed within 90 days of issuance. Only the Rs.250 standard variant is modelled.",
-    "The card was rebranded from Aqua Gold on 15 July 2020 and the product page still describes 'rewards on all purchases' in its opening paragraph, which is now simply untrue. Marketing copy outliving the terms it describes is the reason the MITC rather than the product page decides this file."
+    "The card was rebranded from Aqua Gold on 15 July 2020 and the product page still describes 'rewards on all purchases' in its opening paragraph, which is now simply untrue. Marketing copy outliving the terms it describes is the reason the MITC rather than the product page decides this file.",
+    "Kotak does not reverse the tax. Its Key Fact Statements say \"GST on fuel surcharge as per standard rate shall be applicable and borne by the customer\" - identical wording on League Platinum, Indian Oil and Cashback+. The saving is the surcharge alone.",
+    "Kotak states that GST on a fuel surcharge is borne by the customer but says nothing about the railway booking surcharge, which its Key Fact Statement lists as a separate line. The tax is treated the same way here, by inference from the same issuer's wording on the analogous benefit. It is the reading that cannot overstate the card; see the open question."
   ]
 }

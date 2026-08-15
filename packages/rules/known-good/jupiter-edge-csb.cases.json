@@ -90,7 +90,7 @@
     },
     {
       "id": "fuel-waiver-capped-at-100",
-      "description": "Rs.3,000 of fuel earns no Jewels but saves the 1% surcharge, which at this amount is Rs.30 plus GST.",
+      "description": "Rs.3,000 of fuel earns no Jewels but saves the 1% surcharge, Rs.30. CSB does not say whether the tax on the surcharge is reversed, so it is treated the way every issuer that does say treats it: not reversed.",
       "basis": "issuer-terms",
       "source": "MITC: '1% (Maximum Rs.100/-) Fuel Surcharge Waiver upon spend of minimum Rs.400/- and maximum spend of Rs.3,000/-'",
       "transaction": {
@@ -101,7 +101,7 @@
         "category": "fuel",
         "merchantId": "a-fuel-station"
       },
-      "expect": { "units": 0, "adjustmentNetPaise": 3540, "netValuePaise": 3540 }
+      "expect": { "units": 0, "adjustmentNetPaise": 3000, "netValuePaise": 3000 }
     },
     {
       "id": "fuel-waiver-window-closes-above-3000",

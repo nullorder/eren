@@ -41,8 +41,7 @@
       "Whether EMI conversions earn points on this card. Amex publishes an EMI exclusion for its credit cards but the Gold Card page states only insurance, cash and fuel, so no EMI exclusion is modelled and a point-of-sale EMI will be credited at the full rate. If the credit-card treatment in fact applies, this ruleset overstates EMI spend.",
       "Whether points accrue on a part-block of Rs.50 or only on completed blocks; floor-blocks is assumed and no issuer example shows a part block.",
       "Whether card fees and charges earn points. Nothing addresses it either way, so the Rs.4,500 renewal fee is currently credited at the base rate, which is unlikely to be right.",
-      "Whether the annual fee can be waived on spend. The Charge Card MITC states a flat first-year and renewal fee with no waiver, so 'no waiver' is inferred from silence.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+      "Whether the annual fee can be waived on spend. The Charge Card MITC states a flat first-year and renewal fee with no waiver, so 'no waiver' is inferred from silence."
     ]
   },
   "fees": {

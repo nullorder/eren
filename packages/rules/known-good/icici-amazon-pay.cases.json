@@ -114,11 +114,11 @@
         "merchantId": "a-fuel-station"
       },
       "instance": { "cardId": "icici-amazon-pay", "traits": ["amazon-prime"] },
-      "expect": { "units": 0, "netValuePaise": 2360, "exclusionIds": ["fuel"] }
+      "expect": { "units": 0, "netValuePaise": 2000, "exclusionIds": ["fuel"] }
     },
     {
       "id": "fuel-large-waiver-cancelled-by-fee",
-      "description": "Above Rs.10,000 the 1% fee cancels the 1% waiver exactly, leaving the transaction worth nothing either way.",
+      "description": "Above Rs.10,000 the fee and the waiver are both 1%, but only the fee carries GST, so a Rs.12,000 fill is a Rs.21.60 loss rather than a wash. The whole loss is the tax on the fee.",
       "basis": "issuer-terms",
       "source": "MITC dated 10 July 2026: 'A fee of 1% of the transaction amount will be charged for fuel transactions exceeding Rs.10,000.'",
       "transaction": {
@@ -130,7 +130,7 @@
         "merchantId": "a-fuel-station"
       },
       "instance": { "cardId": "icici-amazon-pay", "traits": ["amazon-prime"] },
-      "expect": { "units": 0, "netValuePaise": 0 }
+      "expect": { "units": 0, "netValuePaise": -2160 }
     },
     {
       "id": "international-markup-1-99",

@@ -39,8 +39,7 @@
     "notes": "Rates, caps and the Fuel Point conversion read from HDFC's Indian Oil T&C and reproduced against the worked example it publishes; fees, the fuel surcharge waiver and the 3.5% foreign-currency markup from the KFS/MITC Version 4.5 (05 August 2026) and the card's fees page. Not confirmed against a real statement. HDFC's change mailer for 15 May 2026, which moved most of its cards from Rs.150 to Rs.200 blocks, explicitly excludes IOCL, so 1 Fuel Point per Rs.150 is current.",
     "openQuestions": [
       "The T&C contradicts itself about grocery. Table 1.1 grants 5% Fuel Points on MCCs 5411, 5499, 5921 and 5462, and the worked example duly awards 100 Fuel Points on a Rs.2,000 grocery purchase. Section 2.1 then lists Supermarkets (5411), Vending Machine - Miscellaneous foods (5499), Package Stores, beer, wine, liquor (5921) and Bakeries (5462) among the transactions that accrue no Reward Points at all. Every one of the four grocery MCCs appears on both lists. The grocery rule follows Table 1.1 and the worked example, and will overstate the card by the whole 5% if the exclusion list is the operative one.",
-      "The T&C PDF carries no publication or revision date anywhere on its face, so there is no way to tell which of its clauses are current. effectiveFrom is set to the date the PDF file was authored, 05 December 2025, which is the only date associated with the document.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+      "The T&C PDF carries no publication or revision date anywhere on its face, so there is no way to tell which of its clauses are current. effectiveFrom is set to the date the PDF file was authored, 05 December 2025, which is the only date associated with the document."
     ]
   },
   "fees": {
@@ -397,7 +396,7 @@
         "limitPaise": 25000,
         "period": "statement-cycle"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     },
     {
       "id": "rent-fee",
@@ -446,6 +445,7 @@
     "Caps are stated as calendar-month, matching the T&C: points are posted on a calendar month basis, in the first week of the following month.",
     "NOT MODELLED: the Rs.250 activation voucher for transacting within 37 days of issuance, being one-off rather than per-transaction.",
     "NOT MODELLED: the utility fee and the education fee from the KFS. Both are levied on a calendar month's aggregate or on transactions that nothing in the payload distinguishes.",
-    "NOT MODELLED: redemption-side limits. Free fuel needs a minimum of 500 Fuel Points in multiples of 500, statement credit needs 12,500 Fuel Points and carries a Rs.50 fee, catalogue redemption carries Rs.99 plus tax, redemption is capped at 50,000 points a calendar month, and points expire after two years."
+    "NOT MODELLED: redemption-side limits. Free fuel needs a minimum of 500 Fuel Points in multiples of 500, statement credit needs 12,500 Fuel Points and carries a Rs.50 fee, catalogue redemption carries Rs.99 plus tax, redemption is capped at 50,000 points a calendar month, and points expire after two years.",
+    "HDFC does not reverse the tax. MITC: \"GST on Fuel surcharge will not be reversed\", and \"The 1% surcharge waiver (excluding GST) for eligible transactions would reflect separately in the monthly credit card statement.\" The saving is the surcharge alone."
   ]
 }

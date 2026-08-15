@@ -58,7 +58,6 @@
       "The 1% Education Transaction Fee applies only to education payments made through third-party apps, which the schema cannot express, so it is not modelled.",
       "The 1% Wallet Load, Fuel and Utility transaction fees are charged on cumulative spend per statement cycle above Rs.10,000, Rs.50,000 and Rs.25,000 respectively. A per-transaction evaluation cannot see the cycle total, so they are not modelled.",
       "Effective 28 August 2026 Axis stops paying rewards on Bridge Fees, Road Fees and Tolls and reclassifies gift card purchases under a new 'Gift Card' spend category. That falls after this version and needs a new version once it lands.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here.",
       "The late payment fee gains a Rs.1,300 band above Rs.50,000 outstanding on 28 August 2026. The schema carries no late fee schedule, so this ruleset does not charge it."
     ]
   },
@@ -367,7 +366,7 @@
         "limitPaise": 40000,
         "period": "statement-cycle"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     },
     {
       "id": "rent-transaction-fee",
@@ -396,6 +395,7 @@
     "Axis splits the international award in two: 15 base points arrive within seven days and the accelerated 15 arrive on the 45th day after month end. The schema models the total and has no notion of when a reward is credited.",
     "The annual fee is Rs.50,000 and is waived only on Rs.35,00,000 of preceding-year spend, with rent, wallet, utilities, government, insurance, gold, jewellery, fuel, EMI conversions, cash withdrawals and fee reversals all excluded from that threshold. The schema records the threshold but not its exclusions.",
     "Gift card purchases move from the Wallet spend category to a separate Gift card category on 28 August 2026. They were already excluded from earning and remain so, so the reclassification changes no rupee figure here; wallet-load continues to cover them.",
-    "NOT MODELLED: from 28 August 2026 a payment is appropriated first to fees and charges, then EMIs, interest, purchases and cash advances. That governs how a revolving balance is settled rather than what a transaction earns, and the engine evaluates single transactions."
+    "NOT MODELLED: from 28 August 2026 a payment is appropriated first to fees and charges, then EMIs, interest, purchases and cash advances. That governs how a revolving balance is settled rather than what a transaction earns, and the engine evaluates single transactions.",
+    "Axis does not reverse the tax. MITC: \"Taxes levied on fuel surcharge (if any) will not be waived\", and the product pages add that \"Service tax charged on fuel surcharge is non-refundable\". The saving is the surcharge alone."
   ]
 }

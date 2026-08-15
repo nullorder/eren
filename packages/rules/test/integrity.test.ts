@@ -98,10 +98,11 @@ describe("publish gate", () => {
    * Asserted as an explicit list rather than derived, so that a card becoming
    * publishable is a deliberate decision rather than a side effect.
    *
-   * The list is currently empty. Every card in the repository names at least
-   * one material fact it could not verify — most often what a reward point is
-   * worth, which issuers rarely publish. That is the honest state, not a
-   * regression: an empty list beats a populated one built on guesses.
+   * These three cleared once the GST-on-fuel-surcharge question was answered
+   * from HDFC's and ICICI's own documents. They have in common that their
+   * reward unit has a contractual rupee value — a CashPoint, a NeuCoin and
+   * Amazon Pay balance are each worth a stated amount — so none of them rests
+   * on a valuation nobody publishes, which is what blocks most of the rest.
    */
   it("clears exactly the cards that have been checked against the issuer", () => {
     const publishable = [
@@ -111,18 +112,33 @@ describe("publish gate", () => {
           .map(({ card }) => card.cardId),
       ),
     ].sort();
-    expect(publishable).toEqual([]);
+    expect(publishable).toEqual(["hdfc-millennia", "hdfc-tata-neu-infinity", "icici-amazon-pay"]);
   });
 
-  it("blocks every card for a stated reason rather than by omission", () => {
+  it("blocks every blocked card for a stated reason rather than by omission", () => {
     for (const { card } of loadCardFiles()) {
       const issues = issuesForVersion(card).filter((i) => i.severity === "blocking");
-      expect(issues.length, `${card.cardId} is blocked by nothing`).toBeGreaterThan(0);
       for (const issue of issues) {
         expect(issue.message.length, `${card.cardId}/${issue.code} has no message`).toBeGreaterThan(
           20,
         );
       }
+    }
+  });
+
+  /**
+   * The counterpart to the list above: a card may only clear by having nothing
+   * left to declare. This catches a card that clears because someone deleted an
+   * open question rather than because someone answered it — the deletion would
+   * have to be paired with an edit to the list, which is reviewable.
+   */
+  it("lets a card clear only when it has no open questions left", () => {
+    for (const { card } of loadCardFiles()) {
+      if (!isPublishable(issuesForVersion(card))) continue;
+      expect(
+        card.provenance.openQuestions,
+        `${card.cardId} clears the gate while still naming open questions`,
+      ).toEqual([]);
     }
   });
 

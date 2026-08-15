@@ -121,7 +121,7 @@
     },
     {
       "id": "fuel-earns-nothing-but-keeps-the-waiver",
-      "description": "Rs.2,000 of fuel earns no points and still saves the 1% surcharge plus GST.",
+      "description": "Rs.2,000 of fuel earns no points and still saves the 1% surcharge, Rs.20. Kotak's Key Fact Statement leaves the GST on the surcharge with the cardholder.",
       "basis": "issuer-terms",
       "source": "Kotak Zen Signature features: '1% fuel surcharge waiver is applicable on transactions that range between Rs.500 and Rs.5000'",
       "transaction": {
@@ -134,8 +134,8 @@
       },
       "expect": {
         "units": 0,
-        "adjustmentNetPaise": 2360,
-        "netValuePaise": 2360
+        "adjustmentNetPaise": 2000,
+        "netValuePaise": 2000
       }
     },
     {

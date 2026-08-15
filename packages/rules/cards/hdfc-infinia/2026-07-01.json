@@ -39,8 +39,7 @@
     "openQuestions": [
       "What a Reward Point is worth on an airmiles transfer, which is the one redemption route HDFC does not price. The rewards T&C says 2 Reward Points become 1 Loyalty Point for Turkish Miles, Accor and Avianca; the product page's redemption table says 'Airmiles conversion Upto 1 Airmile' per Reward Point. Those are ratios that differ by a factor of two, and neither document values the resulting mile in rupees. The 50 paise carried here follows the T&C ratio. It is not the default valuation, so no headline figure depends on it.",
       "The SmartBuy accelerated multiplier. The T&C confirms a 15,000 accelerated-RP monthly cap and a 3,000 sub-cap on brand vouchers, but the multiplier itself lives in the separate SmartBuy programme terms, which were not read. 10x is modelled and unconfirmed.",
-      "What happens to SmartBuy spend past the accelerated cap. Modelled as dropping to the base rate, which is the usual shape of an accelerator, but the T&C does not say.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+      "What happens to SmartBuy spend past the accelerated cap. Modelled as dropping to the base rate, which is the usual shape of an accelerator, but the T&C does not say."
     ]
   },
   "fees": {
@@ -385,7 +384,7 @@
       },
       "minTxnPaise": 40000,
       "maxTxnPaise": 10000000,
-      "gstApplicable": true,
+      "gstApplicable": false,
       "periodCap": {
         "limitPaise": 100000,
         "period": "statement-cycle"
@@ -398,6 +397,7 @@
     "NOT MODELLED: the 1% fee on rent paid through third-party merchants, which applies only from the second rental transaction of a calendar month. Conditions cannot express transaction ordinality, and rent already earns nothing here, so the fee is the only part lost.",
     "NOT MODELLED: the 1% dynamic and static conversion markup on rupee transactions made at an international location or with an India-located merchant registered overseas. That is distinct from the 2% forex markup and the schema has no way to describe a rupee transaction with a foreign-registered merchant.",
     "NOT MODELLED: redemption-side limits, which are unusually heavy here. Points cover at most 70% of a travel booking or an Apple or Tanishq voucher, flights and hotels are capped at 1,50,000 RP a month, statement credit at 50,000 RP a month, Apple at one product a quarter, Tanishq at 50,000 RP a quarter, and points expire after three years or if the card sits unused for 365 days.",
-    "The fuel surcharge waiver is 1% on transactions from Rs.400, capped at Rs.1,000 per statement cycle per the MITC. The product page states an upper transaction bound of Rs.1,00,000, which the MITC does not repeat."
+    "The fuel surcharge waiver is 1% on transactions from Rs.400, capped at Rs.1,000 per statement cycle per the MITC. The product page states an upper transaction bound of Rs.1,00,000, which the MITC does not repeat.",
+    "HDFC does not reverse the tax. MITC: \"GST on Fuel surcharge will not be reversed\", and \"The 1% surcharge waiver (excluding GST) for eligible transactions would reflect separately in the monthly credit card statement.\" The saving is the surcharge alone."
   ]
 }

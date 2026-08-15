@@ -32,9 +32,7 @@
     "verification": "desk-checked",
     "verifiedBy": "eren card-modelling pass, 2026-08-10",
     "notes": "Rates, caps, the fair usage policy and exclusions read from HDFC's T&C (updated 03-Jan-2026); fees, the 2% foreign-currency markup and the Rs.500 fuel surcharge waiver from the KFS/MITC (Version 4.5, 05 August 2026), which agrees with the card's own T&C and FAQ. Not confirmed against a real statement. A NeuCoin is worth Rs.1 by contract, so the percentages are modelled as NeuCoins per completed block of spend rather than as a rate in basis points of paise.",
-    "openQuestions": [
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
-    ]
+    "openQuestions": []
   },
   "fees": {
     "joiningPaise": 149900,
@@ -832,7 +830,7 @@
         "limitPaise": 50000,
         "period": "statement-cycle"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     },
     {
       "id": "rent-fee",
@@ -886,6 +884,7 @@
     "NOT MODELLED: the utility fee and the online skill-based gaming fee. The KFS applies both to a calendar month's aggregate spend once it crosses a threshold, and the schema's adjustments are per transaction with a period cap, not a period threshold.",
     "NOT MODELLED: the 1,499 NeuCoin welcome benefit, the domestic lounge voucher earned on Rs.50,000 of spend in a calendar quarter (HDFC publishes no rupee value for the voucher), Priority Pass and the NeuPass additional 5% on Tata Neu, which depends on the Tata Neu account rather than the card transaction.",
     "The card's own fees page states the fuel surcharge waiver as Rs.250 per statement cycle. Both dated primary documents -- the card T&C updated 03-Jan-2026 and the KFS Version 4.5 -- say Rs.500, which is what is modelled.",
-    "NeuCoins are transferred to Tata Neu within seven working days of statement generation and expire twelve months from the end of the month they are credited. The engine models accrual, not expiry."
+    "NeuCoins are transferred to Tata Neu within seven working days of statement generation and expire twelve months from the end of the month they are credited. The engine models accrual, not expiry.",
+    "HDFC does not reverse the tax. MITC: \"GST on Fuel surcharge will not be reversed\", and \"The 1% surcharge waiver (excluding GST) for eligible transactions would reflect separately in the monthly credit card statement.\" The saving is the surcharge alone."
   ]
 }

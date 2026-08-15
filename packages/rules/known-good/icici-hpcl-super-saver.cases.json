@@ -83,7 +83,7 @@
     },
     {
       "id": "tnc-fuel-hpcl-2000",
-      "description": "Rs.2,000 of fuel at an HPCL pump earns no Reward Points but pays Rs.80 of cashback and saves Rs.23.60 of surcharge and the GST on it.",
+      "description": "Rs.2,000 of fuel at an HPCL pump earns no Reward Points but pays Rs.80 of cashback and saves Rs.20 of surcharge, for Rs.100 in total. The MITC excludes the tax from the reversal at off-us terminals and non-HPCL outlets, so it is not counted here.",
       "basis": "issuer-terms",
       "source": "T&C last updated Dec 16, 2025, section III.a '4% cashback on fuel purchases, where such a cashback shall be capped at Rs. (INR) 200 per month', III.e minimum Rs.400 and maximum Rs.4,000 for the surcharge waiver, and section V.e which makes fuel a non-qualifying spend for Reward Points",
       "instance": { "cardId": "icici-hpcl-super-saver", "statementDay": 20 },
@@ -97,8 +97,8 @@
       },
       "expect": {
         "units": 0,
-        "adjustmentNetPaise": 10360,
-        "netValuePaise": 10360,
+        "adjustmentNetPaise": 10000,
+        "netValuePaise": 10000,
         "exclusionIds": ["fuel"]
       }
     },

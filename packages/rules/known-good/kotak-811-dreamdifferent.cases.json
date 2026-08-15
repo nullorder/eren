@@ -23,7 +23,7 @@
     },
     {
       "id": "fuel-earns-nothing-but-keeps-the-waiver",
-      "description": "Rs.2,000 of fuel saves the 1% surcharge plus GST, which is now among the only things this card returns.",
+      "description": "Rs.2,000 of fuel saves the 1% surcharge, Rs.20, which is now among the only things this card returns. Kotak's Key Fact Statement leaves the GST on the surcharge with the cardholder.",
       "basis": "issuer-terms",
       "source": "Kotak Credit Cards MITC fuel surcharge waiver table: 'League Platinum, Dream Different, Kotak 811 Credit Card - Fuel transaction between Rs.500 to Rs.4,000, Maximum Waiver in an anniversary year is Rs.3,500'",
       "transaction": {
@@ -36,8 +36,8 @@
       },
       "expect": {
         "units": 0,
-        "adjustmentNetPaise": 2360,
-        "netValuePaise": 2360
+        "adjustmentNetPaise": 2000,
+        "netValuePaise": 2000
       }
     },
     {
@@ -61,7 +61,7 @@
     },
     {
       "id": "railway-booking-keeps-the-1-8-percent-waiver",
-      "description": "An IRCTC booking of Rs.1,500 saves Rs.27 plus GST.",
+      "description": "An IRCTC booking of Rs.1,500 saves the 1.8% surcharge, Rs.27. Kotak states that the tax stays with the cardholder on a fuel surcharge and says nothing about the railway one, so it is treated the same way.",
       "basis": "issuer-terms",
       "source": "Kotak811 Dream Different Credit Card features: '1.8% for transactions on irctc.co.in & 2.5% Indian railway booking counters (max Rs 500/year)'",
       "transaction": {
@@ -74,8 +74,8 @@
       },
       "expect": {
         "units": 0,
-        "adjustmentNetPaise": 3186,
-        "netValuePaise": 3186
+        "adjustmentNetPaise": 2700,
+        "netValuePaise": 2700
       }
     },
     {

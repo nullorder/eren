@@ -20,7 +20,7 @@
         "units": 150,
         "rupeeValuePaise": 14400,
         "appliedRuleIds": ["iocl-fuel"],
-        "adjustmentNetPaise": 3540
+        "adjustmentNetPaise": 3000
       }
     },
     {
@@ -177,7 +177,7 @@
     },
     {
       "id": "tnc-non-indianoil-fuel-earns-nothing",
-      "description": "Rs.2,000 of fuel at a station that is not IndianOil earns no Fuel Points, but still saves the 1% surcharge and its GST.",
+      "description": "Rs.2,000 of fuel at a station that is not IndianOil earns no Fuel Points, but still saves the 1% surcharge. HDFC does not reverse the GST on it, so the saving is Rs.20 flat.",
       "basis": "issuer-terms",
       "source": "T&C Table 1.1, inclusions 'All IOCL fuel pumps & outlets basis TIDs / MIDs shared by IndianOil' and section 2.4 excluding fuel from the base category; product page: '1% Fuel Surcharge waiver at all Indian fuel stations (min Rs.400/transaction, max Rs.250/cycle)'; KFS Version 4.5 gives the Rs.5,000 transaction ceiling",
       "transaction": {
@@ -191,8 +191,8 @@
       },
       "expect": {
         "units": 0,
-        "adjustmentNetPaise": 2360,
-        "netValuePaise": 2360,
+        "adjustmentNetPaise": 2000,
+        "netValuePaise": 2000,
         "exclusionIds": ["non-indianoil-fuel"]
       }
     },

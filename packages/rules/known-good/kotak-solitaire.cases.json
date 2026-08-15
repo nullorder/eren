@@ -130,7 +130,7 @@
     },
     {
       "id": "fuel-earns-nothing-but-keeps-the-waiver",
-      "description": "Rs.2,000 of fuel earns no miles and saves the 1% surcharge plus GST.",
+      "description": "Rs.2,000 of fuel earns no miles and saves the 1% surcharge, Rs.20. Kotak's Key Fact Statement leaves the GST on the surcharge with the cardholder.",
       "basis": "issuer-terms",
       "source": "Kotak Solitaire Credit Card: 'No Air Miles will be earned on Rent, Wallet, Fuel, Utility & Telecom, Insurance, Education, Government (except tax payments), Digital Gaming, and International spends'; 'Enjoy 1% fuel surcharge waiver across all petrol pumps in India ... on transactions between Rs.400-7,500'",
       "transaction": {
@@ -143,8 +143,8 @@
       },
       "expect": {
         "units": 0,
-        "adjustmentNetPaise": 2360,
-        "netValuePaise": 2360,
+        "adjustmentNetPaise": 2000,
+        "netValuePaise": 2000,
         "exclusionIds": ["fuel"]
       }
     },
@@ -163,8 +163,8 @@
       },
       "expect": {
         "units": 0,
-        "adjustmentNetPaise": 8850,
-        "netValuePaise": 8850
+        "adjustmentNetPaise": 7500,
+        "netValuePaise": 7500
       }
     },
     {

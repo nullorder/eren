@@ -118,7 +118,7 @@
     },
     {
       "id": "fuel-waiver-window-reaches-7500",
-      "description": "Rs.7,500 of fuel saves the 1% surcharge plus GST; the window here is far wider than the Rs.500 to Rs.4,000 the League Platinum allows.",
+      "description": "Rs.7,500 of fuel saves the 1% surcharge, Rs.75; the window here is far wider than the Rs.500 to Rs.4,000 the League Platinum allows. The GST on the surcharge stays with the cardholder.",
       "basis": "issuer-terms",
       "source": "Kotak White Reserve Credit Card: '1% fuel surcharge waiver across all petrol pumps in India. Applicable on transactions between value of Rs.400 and Rs.7,500, allowing you to avail a maximum fuel surcharge waiver of up to Rs.4,500 in a calendar year.'",
       "transaction": {
@@ -131,8 +131,8 @@
       },
       "expect": {
         "units": 0,
-        "adjustmentNetPaise": 8850,
-        "netValuePaise": 8850
+        "adjustmentNetPaise": 7500,
+        "netValuePaise": 7500
       }
     },
     {
@@ -159,8 +159,8 @@
       },
       "expect": {
         "units": 0,
-        "adjustmentNetPaise": 5900,
-        "netValuePaise": 5900
+        "adjustmentNetPaise": 5000,
+        "netValuePaise": 5000
       }
     },
     {

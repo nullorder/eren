@@ -167,7 +167,7 @@
     },
     {
       "id": "fuel-earns-nothing-but-keeps-the-waiver",
-      "description": "Rs.5,000 of fuel earns no points and saves the 1% surcharge plus GST.",
+      "description": "Rs.5,000 of fuel earns no points and saves the 1% surcharge, Rs.50 flat. HDFC's MITC says the GST on the surcharge is not reversed.",
       "basis": "issuer-terms",
       "source": "Infinia rewards T&C: reward points will not be accrued for fuel transactions; product page: 1% fuel surcharge waiver on transactions between Rs.400 and Rs.1,00,000",
       "transaction": {
@@ -178,7 +178,7 @@
         "category": "fuel",
         "merchantId": "a-fuel-station"
       },
-      "expect": { "units": 0, "adjustmentNetPaise": 5900, "netValuePaise": 5900 }
+      "expect": { "units": 0, "adjustmentNetPaise": 5000, "netValuePaise": 5000 }
     },
     {
       "id": "airmiles-valuation-halves-the-figure",

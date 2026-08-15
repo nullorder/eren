@@ -59,7 +59,6 @@
       "The 1% Wallet Load, Fuel and Utility transaction fees are charged on cumulative spend per statement cycle above Rs.10,000, Rs.50,000 and Rs.25,000 respectively. A per-transaction evaluation cannot see the cycle total, so they are not modelled.",
       "Effective 28 August 2026 Axis stops paying rewards on Bridge Fees, Road Fees and Tolls and reclassifies gift card purchases under a new 'Gift Card' spend category. That falls after this version and needs a new version once it lands.",
       "From 1 July 2026 Axis issues a lifetime-free Magnus to new Burgundy Salary customers, with no joining or annual fee and no welcome benefit. The schema holds one fee per card, so the paid variant's Rs.12,500 is what is recorded here; the LTF variant's fees are overstated.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here.",
       "The dynamic currency conversion markup rises from 1.5% to 2% on 28 August 2026. It applies to rupee-billed transactions at an international location or with an India-located merchant registered overseas, which the schema cannot distinguish from an ordinary rupee transaction, so this ruleset does not charge it.",
       "The late payment fee gains a Rs.1,300 band above Rs.50,000 outstanding on 28 August 2026. The schema carries no late fee schedule, so this ruleset does not charge it."
     ]
@@ -386,7 +385,7 @@
         "limitPaise": 40000,
         "period": "statement-cycle"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     },
     {
       "id": "rent-transaction-fee",
@@ -415,6 +414,7 @@
     "Points are awarded on completed Rs.200 blocks. Axis's EDGE REWARDS T&C gives the example directly: a Rs.259 transaction is treated as Rs.200.",
     "Points expire three years after they are earned, and also after 365 days with no earning, redemption or login. Since 1 October 2025 Axis may also forfeit them 30 days after card closure or after 90 days of overdue minimum payment. None of that is expressible in the schema and none of it is reflected in the valuation.",
     "Gift card purchases move from the Wallet spend category to a separate Gift card category on 28 August 2026. They were already excluded from earning and remain so, so the reclassification changes no rupee figure here; wallet-load continues to cover them.",
-    "NOT MODELLED: from 28 August 2026 a payment is appropriated first to fees and charges, then EMIs, interest, purchases and cash advances. That governs how a revolving balance is settled rather than what a transaction earns, and the engine evaluates single transactions."
+    "NOT MODELLED: from 28 August 2026 a payment is appropriated first to fees and charges, then EMIs, interest, purchases and cash advances. That governs how a revolving balance is settled rather than what a transaction earns, and the engine evaluates single transactions.",
+    "Axis does not reverse the tax. MITC: \"Taxes levied on fuel surcharge (if any) will not be waived\", and the product pages add that \"Service tax charged on fuel surcharge is non-refundable\". The saving is the surcharge alone."
   ]
 }

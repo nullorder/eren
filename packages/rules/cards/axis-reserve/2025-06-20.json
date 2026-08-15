@@ -52,8 +52,7 @@
       "Whether Reserve is open to application at all. Axis's Key Fact Sheet of 17 July 2026 lists it among current Affluent Cards and its terms are still being revised, but the product page offers only a call-back rather than an application, and third-party sources describe it as invitation-only. No Axis document states the position either way.",
       "The 1% Education Transaction Fee applies only to education payments made through third-party apps, which the schema cannot express, so it is not modelled.",
       "The 1% Wallet Load, Fuel and Utility transaction fees are charged on cumulative spend per statement cycle above Rs.10,000, Rs.50,000 and Rs.25,000 respectively. A per-transaction evaluation cannot see the cycle total, so they are not modelled.",
-      "Effective 28 August 2026 Axis stops paying rewards on Bridge Fees, Road Fees and Tolls and reclassifies gift card purchases under a new 'Gift Card' spend category. That falls after this version and needs a new version once it lands.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+      "Effective 28 August 2026 Axis stops paying rewards on Bridge Fees, Road Fees and Tolls and reclassifies gift card purchases under a new 'Gift Card' spend category. That falls after this version and needs a new version once it lands."
     ]
   },
   "fees": {
@@ -346,7 +345,7 @@
         "limitPaise": 40000,
         "period": "statement-cycle"
       },
-      "gstApplicable": true
+      "gstApplicable": false
     },
     {
       "id": "rent-transaction-fee",
@@ -373,6 +372,7 @@
     "The 50,000-point annual renewal benefit was discontinued on 20 April 2024, and the airport transfer service with it. Any snapshot older than that materially overstates the card.",
     "Points are awarded on completed Rs.200 blocks. Axis's EDGE REWARDS T&C gives the example directly: a Rs.259 transaction is treated as Rs.200.",
     "Axis splits the international award in two: 15 base points arrive within seven days and the accelerated 15 arrive on the 45th day after month end. The schema models the total and has no notion of when a reward is credited.",
-    "The annual fee is Rs.50,000 and is waived only on Rs.35,00,000 of preceding-year spend, with rent, wallet, utilities, government, insurance, gold, jewellery, fuel, EMI conversions, cash withdrawals and fee reversals all excluded from that threshold. The schema records the threshold but not its exclusions."
+    "The annual fee is Rs.50,000 and is waived only on Rs.35,00,000 of preceding-year spend, with rent, wallet, utilities, government, insurance, gold, jewellery, fuel, EMI conversions, cash withdrawals and fee reversals all excluded from that threshold. The schema records the threshold but not its exclusions.",
+    "Axis does not reverse the tax. MITC: \"Taxes levied on fuel surcharge (if any) will not be waived\", and the product pages add that \"Service tax charged on fuel surcharge is non-refundable\". The saving is the surcharge alone."
   ]
 }

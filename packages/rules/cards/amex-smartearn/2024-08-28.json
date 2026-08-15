@@ -52,8 +52,7 @@
       "Whether the two 10X buckets (Zomato plus EaseMyTrip, and the eight other partners) really are separate caps rather than one shared 500-point cap. The wording is 'capped at 500 Points per month ... jointly for Flipkart, Uber, BookMyShow, Ajio, Nykaa, PVR, BlinkIt and Myntra put together, and ... capped at 500 points per month ... for both Zomato and EaseMytrip together', which reads as two caps, and the 1,250-point monthly maximum only works if they are separate.",
       "Whether points accrue on a part-block of Rs.50 or only on completed blocks; floor-blocks is assumed and no issuer example shows a part block.",
       "Whether card fees and charges earn points. The terms exclude them from 'eligible spends' for the milestone and the fee waiver but say nothing about earning, so no-earn is assumed as the conservative reading.",
-      "effectiveFrom is set to 28 August 2024, the date Amex itself puts on the participating merchant list that states the current accelerator structure. Amex states no effective date for the base rate, the caps or the milestone vouchers, so the true start of these terms may be earlier or later.",
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
+      "effectiveFrom is set to 28 August 2024, the date Amex itself puts on the participating merchant list that states the current accelerator structure. Amex states no effective date for the base rate, the caps or the milestone vouchers, so the true start of these terms may be earlier or later."
     ]
   },
   "fees": {

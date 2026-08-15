@@ -225,7 +225,7 @@
     },
     {
       "id": "tnc-fuel-surcharge-waiver",
-      "description": "A Rs.2,000 fuel transaction earns no CashPoints but saves the 1% surcharge plus the GST charged on it.",
+      "description": "A Rs.2,000 fuel transaction earns no CashPoints but saves the 1% surcharge, Rs.20 flat. HDFC's MITC says the waiver is 'excluding GST'.",
       "basis": "issuer-terms",
       "source": "T&C published 27 Feb 2026, Other Benefits: '1% Fuel Surcharge waiver on fuel transactions (Minimum transaction of Rs.400, Maximum transaction of Rs.5,000 & Maximum waiver of Rs.250 per statement cycle)'",
       "transaction": {
@@ -238,8 +238,8 @@
       },
       "expect": {
         "units": 0,
-        "adjustmentNetPaise": 2360,
-        "netValuePaise": 2360,
+        "adjustmentNetPaise": 2000,
+        "netValuePaise": 2000,
         "exclusionIds": ["fuel"]
       }
     },

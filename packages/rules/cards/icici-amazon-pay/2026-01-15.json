@@ -25,9 +25,7 @@
     ],
     "verification": "desk-checked",
     "notes": "Fees and the transaction-level charges come from the MITC dated 10 July 2026. Earn rates come from ICICI's own FAQ. Not confirmed against a statement.",
-    "openQuestions": [
-      "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
-    ]
+    "openQuestions": []
   },
   "fees": {
     "joiningPaise": 0,
@@ -221,7 +219,7 @@
         "kind": "percent",
         "rateBps": 100
       },
-      "gstApplicable": true
+      "gstApplicable": false
     },
     {
       "id": "rent-fee",
@@ -302,6 +300,7 @@
     "Amazon Pay partner merchants are represented by the single id 'amazon-pay-partner'. The real list runs past a hundred merchants and belongs in the merchant mapping layer, not in this file.",
     "NOT MODELLED: the 2% tier on digital products, gift cards, e-books, Amazon Pay load, bill payments and recharges, which applies regardless of Prime status. Nothing in a transaction distinguishes a digital Amazon purchase from a physical one.",
     "NOT MODELLED: the 1% fee on education payments through third-party apps, the 1% fee on transportation above Rs.50,000, and the 2% fee on skill-based gaming. The first cannot be detected, and the other two need category signals the MCC map does not yet carry.",
-    "Rewards have no cap and no expiry, so this card has no caps at all. That is unusual and worth preserving accurately."
+    "Rewards have no cap and no expiry, so this card has no caps at all. That is unusual and worth preserving accurately.",
+    "ICICI does not reverse the tax on the ordinary case. MITC: \"On fuel purchase at Offus terminals and non HPCL outlets, the surcharge reversal will not include Goods and Service tax.\" That carve-out implies the reversal does include GST at an ICICI Merchant Services terminal in an HPCL outlet, which is a narrower case than a transaction can identify, so the saving is modelled as the surcharge alone and never overstates."
   ]
 }
