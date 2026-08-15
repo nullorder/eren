@@ -13,6 +13,11 @@
   "provenance": {
     "sources": [
       {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/tnc_english.pdf",
+        "title": "ICICI Bank Credit Card Terms and Conditions, clause XXV 'ICICI Bank Credit Card Rewards', which states no rupee conversion for a Reward Point",
+        "retrievedAt": "2026-08-15"
+      },
+      {
         "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc_cc.pdf",
         "title": "ICICI Bank Credit Cards - Most Important Terms and Conditions, last updated Aug 2nd, 2026",
         "retrievedAt": "2026-08-10"
@@ -31,7 +36,7 @@
     "verification": "desk-checked",
     "notes": "Earn rate and reward caps from the product page and confirmed against the Emeralde Private Metal section of the MITC last updated 2 August 2026. Not confirmed against a statement.",
     "openQuestions": [
-      "What an ICICI Bank Reward Point is worth on this card. ICICI publishes no conversion rate anywhere. Two assumed valuations are carried here and they differ by a factor of four, so the card's rupee output is uncertain by that factor until an issuer figure is found.",
+      "What an ICICI Bank Reward Point is worth on this card. This is a closed search rather than an unfinished one: ICICI publishes no conversion rate on its card pages, its rewards pages, its rewards FAQ, the MITC dated 2 August 2026 or the master credit-card T&C, and the last of those explains why. Clause XXV grants redemption only 'against redemption offers made by ICICI Bank from time to time' and makes ICICI's computation of points 'final, conclusive and binding', so the bank has contracted out of stating a rate rather than merely omitted one. Its rewards portal prices the catalogue but serves nothing without a cardholder login. Two assumed valuations are carried here and they differ by a factor of four, so the card's rupee output is uncertain by that factor and cannot be narrowed from anything ICICI publishes.",
       "Rounding on a part-block spend. Floor-blocks is assumed, so Rs.399 is modelled as earning one block of 6 points rather than two or a proportional share. ICICI does not say.",
       "What happens to spend past the per-cycle point caps. Modelled as earning nothing; the MITC says only that points 'will be capped'.",
       "Whether the Rs.20,000 per statement cycle transportation reward cap applies. The MITC's transportation table names 'Rubyx, Sapphiro, Emeralde and Emeralde Private', while the Emeralde Private Metal card has its own cap list elsewhere in the same document that does not mention transportation. Not modelled, which may overstate.",
@@ -56,7 +61,7 @@
         "label": "Redemption on the ICICI Bank Rewards catalogue",
         "paisePerUnit": 25,
         "basis": "assumed",
-        "note": "ICICI states no rupee value for a Reward Point anywhere it publishes. 25 paise is the rate commonly reported for catalogue redemption and is used only so the card can be evaluated at all. Points expire 36 months after issuance and a Rs.99 redemption handling fee plus GST applies to each catalogue redemption request, so the realisable rate is lower still."
+        "note": "ICICI states no rupee value for a Reward Point anywhere it publishes, and its master credit-card T&C shows this is deliberate: clause XXV lets a Card member redeem points only 'against redemption offers made by ICICI Bank from time to time' and makes ICICI's computation 'final, conclusive and binding'. 25 paise is the rate commonly reported for catalogue redemption and is used only so the card can be evaluated at all. Points expire 36 months after issuance. Unlike the rest of the range this card pays no redemption handling fee: the MITC's fee table lists 'ICICI Bank Emeralde Private Metal Credit Card - Nil' as an exception to the Rs.99 charged elsewhere, so 25 paise is realised in full here rather than eroded by a per-request fee."
       },
       {
         "id": "travel-and-brand-vouchers",

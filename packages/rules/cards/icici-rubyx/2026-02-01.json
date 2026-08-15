@@ -16,6 +16,11 @@
   "provenance": {
     "sources": [
       {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/tnc_english.pdf",
+        "title": "ICICI Bank Credit Card Terms and Conditions, clause XXV 'ICICI Bank Credit Card Rewards', which states no rupee conversion for a Reward Point",
+        "retrievedAt": "2026-08-15"
+      },
+      {
         "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc_cc.pdf",
         "title": "ICICI Bank Credit Cards - Most Important Terms and Conditions, last updated Aug 2nd, 2026",
         "retrievedAt": "2026-08-10"
@@ -34,7 +39,7 @@
     "verification": "desk-checked",
     "notes": "Earn rates from the product page; fees, exclusions, per-cycle caps and transaction-level charges from the MITC last updated 2 August 2026. Not confirmed against a statement.",
     "openQuestions": [
-      "What an ICICI Bank Reward Point is worth. ICICI publishes no conversion rate on its card pages, its rewards pages, its rewards FAQ or the MITC dated 2 August 2026. The 25 paise used here is the figure commonly quoted for catalogue redemption, not an issuer figure, and every rupee amount this card produces scales linearly with it.",
+      "What an ICICI Bank Reward Point is worth. This is a closed search rather than an unfinished one. ICICI publishes no conversion rate on its card pages, its rewards pages, its rewards FAQ, the MITC dated 2 August 2026 or the master credit-card T&C - and the last of those explains why: clause XXV grants redemption only 'against redemption offers made by ICICI Bank from time to time' and makes ICICI's computation of points 'final, conclusive and binding', so the bank has contracted out of stating a rate rather than merely omitted one. Its rewards portal prices the catalogue but serves nothing without a cardholder login. The 25 paise used here is the figure commonly quoted for catalogue redemption, not an issuer figure, and every rupee amount this card produces scales linearly with it.",
       "Rounding on a part-block spend. Floor-blocks is assumed; nothing ICICI publishes says whether a spend that misses a clean block boundary earns the lower whole block or a proportional share.",
       "What happens to spend past the per-statement-cycle category caps. Modelled as earning nothing, which is the plain reading of 'Reward Points accrued per statement cycle will be capped', but the MITC does not say so explicitly.",
       "ICICI states two different MCC sets for rent. The MITC dated 2 August 2026 lists the Rent category as 7014, 7407, 5271 and 6513 for reward purposes but levies the 1% rent fee only on 6513, while the Features and Charges FAQ says rent covers 6513 and 7349. The MITC lists are modelled and 7349 is not.",
@@ -59,7 +64,7 @@
         "label": "Redemption on the ICICI Bank Rewards catalogue",
         "paisePerUnit": 25,
         "basis": "assumed",
-        "note": "ICICI states no rupee value for a Reward Point anywhere it publishes. 25 paise is the rate commonly reported for catalogue redemption and is used only so the card can be evaluated at all. Points expire 36 months after issuance and a Rs.99 redemption handling fee plus GST applies to each catalogue redemption request, so the realisable rate is lower still."
+        "note": "ICICI states no rupee value for a Reward Point anywhere it publishes, and its master credit-card T&C shows this is deliberate: clause XXV lets a Card member redeem points only 'against redemption offers made by ICICI Bank from time to time' and makes ICICI's computation 'final, conclusive and binding'. 25 paise is the rate commonly reported for catalogue redemption and is used only so the card can be evaluated at all. Points expire 36 months after issuance and a Rs.99 redemption handling fee plus GST applies to each catalogue redemption request, so the realisable rate is lower still."
       }
     ],
     "defaultValuationId": "catalogue-redemption"

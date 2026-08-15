@@ -20,8 +20,8 @@
       },
       {
         "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
-        "title": "HDFC Bank Infinia Metal Edition product page",
-        "retrievedAt": "2026-08-10"
+        "title": "HDFC Bank Infinia Metal Edition product page, including the 'Card Reward and Redemption Program' redemption-value table",
+        "retrievedAt": "2026-08-15"
       },
       {
         "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card/fees-and-charges",
@@ -35,12 +35,11 @@
       }
     ],
     "verification": "desk-checked",
-    "notes": "Every cap, exclusion and effective date comes from the dated Rewards Points Program T&C. The base rate, fees, forex markup and fuel waiver window come from HDFC's product and fees pages.",
+    "notes": "Every cap, exclusion and effective date comes from the dated Rewards Points Program T&C. The base rate, fees, forex markup and fuel waiver window come from HDFC's product and fees pages, which also carry the redemption-value table behind the four priced valuations.",
     "openQuestions": [
-      "What a Reward Point is worth. The rewards T&C sets redemption caps and ceilings but states no conversion rate at all. The 100 paise used here for SmartBuy travel is the widely cited figure, not a verified one, and it drives every rupee figure this card produces.",
+      "What a Reward Point is worth on an airmiles transfer, which is the one redemption route HDFC does not price. The rewards T&C says 2 Reward Points become 1 Loyalty Point for Turkish Miles, Accor and Avianca; the product page's redemption table says 'Airmiles conversion Upto 1 Airmile' per Reward Point. Those are ratios that differ by a factor of two, and neither document values the resulting mile in rupees. The 50 paise carried here follows the T&C ratio. It is not the default valuation, so no headline figure depends on it.",
       "The SmartBuy accelerated multiplier. The T&C confirms a 15,000 accelerated-RP monthly cap and a 3,000 sub-cap on brand vouchers, but the multiplier itself lives in the separate SmartBuy programme terms, which were not read. 10x is modelled and unconfirmed.",
       "What happens to SmartBuy spend past the accelerated cap. Modelled as dropping to the base rate, which is the usual shape of an accelerator, but the T&C does not say.",
-      "The statement-credit redemption rate. The T&C caps cashback redemption at 50,000 RP per calendar month but never says what a point converts to.",
       "Whether the GST charged on the fuel surcharge is waived along with the surcharge itself. This ruleset assumes it is, which inflates the saving by 18%. Axis states explicitly for its own cards that taxes levied on fuel surcharge are not waived, so the assumption is issuer-specific and unverified here."
     ]
   },
@@ -59,15 +58,36 @@
         "id": "smartbuy-travel",
         "label": "Flights and hotels on SmartBuy",
         "paisePerUnit": 100,
+        "basis": "contractual",
+        "note": "Product page, 'Card Reward and Redemption Program': '1 Reward point Equivalent to ... Flights and hotel bookings Rs.1'. Stated flat, with no 'up to' qualifier, unlike the voucher and cashback rows below it. Points still cover at most 70% of a travel booking and redemption is capped at 1,50,000 RP per calendar month, so the rate is contractual but the value is not freely realisable."
+      },
+      {
+        "id": "apple-and-tanishq",
+        "label": "Apple products and Tanishq vouchers on SmartBuy",
+        "paisePerUnit": 100,
+        "basis": "contractual",
+        "note": "Product page: '1 Reward point Equivalent to Apple products and Tanishq vouchers purchased via SmartBuy Rs.1'. Also stated flat. Points cover at most 70% of the bill, Apple redemption is one product per calendar quarter and Tanishq vouchers are capped at 50,000 RP per quarter, so the throughput is far lower than on travel."
+      },
+      {
+        "id": "products-and-vouchers",
+        "label": "Rewards catalogue products and vouchers",
+        "paisePerUnit": 50,
         "basis": "assumed",
-        "note": "Not stated anywhere in the rewards T&C. Points cover at most 70% of a travel booking and redemption is capped at 1,50,000 RP per calendar month, so even at this rate the value is not freely realisable."
+        "note": "Product page: 'Products and Voucher up to Rs.0.50'. HDFC publishes a ceiling rather than a rate here, so 50 paise is the best case and not a figure the cardholder is owed."
+      },
+      {
+        "id": "statement-credit",
+        "label": "Cashback against the statement balance",
+        "paisePerUnit": 30,
+        "basis": "assumed",
+        "note": "Product page: 'Cashback against statement Balance up to Rs.0.30'. A ceiling, like the catalogue rate. Statement redemption is capped at 50,000 RP a calendar month. This is the floor of the four published routes and the one available without a qualifying purchase, so it is the conservative way to value an unspent balance."
       },
       {
         "id": "airmiles",
         "label": "Airmiles transfer to Turkish, Accor or Avianca",
         "paisePerUnit": 50,
         "basis": "assumed",
-        "note": "T&C: 2 Reward Points convert to 1 Loyalty Point from 15 January 2024. The rupee value of a Loyalty Point is not stated, so 50 paise here assumes a Loyalty Point is worth about Re.1."
+        "note": "The rewards T&C says 2 Reward Points convert to 1 Loyalty Point from 15 January 2024, while the product page's redemption table says 'Airmiles conversion Upto 1 Airmile' per Reward Point. The two cannot both describe the same transfer, and neither states what a Loyalty Point or an Airmile is worth in rupees. 50 paise follows the T&C ratio and assumes a Loyalty Point is worth about Re.1; see the open question."
       }
     ],
     "defaultValuationId": "smartbuy-travel"

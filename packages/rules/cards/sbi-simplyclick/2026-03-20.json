@@ -25,6 +25,26 @@
         "retrievedAt": "2026-08-10"
       },
       {
+        "url": "https://www.sbicard.com/en/personal/rewards/amazon-e-voucher-rs-500-click",
+        "title": "SBI Card Shop & Smile catalogue: Amazon E-Voucher INR-500, item VGS001, 2,000 Reward Points",
+        "retrievedAt": "2026-08-15"
+      },
+      {
+        "url": "https://www.sbicard.com/en/personal/rewards/flipkart-e-voucher",
+        "title": "SBI Card Shop & Smile catalogue: Flipkart e Voucher, item VG0158, 3,450 Reward Points for Rs.500 and the same rate at Rs.1,000, Rs.2,500 and Rs.5,000",
+        "retrievedAt": "2026-08-15"
+      },
+      {
+        "url": "https://www.sbicard.com/en/personal/rewards/more-e-voucher",
+        "title": "SBI Card Shop & Smile catalogue: More e Voucher Rs 500, item VG0159, 4,000 Reward Points",
+        "retrievedAt": "2026-08-15"
+      },
+      {
+        "url": "https://www.sbicard.com/en/personal/rewards/landmark-point-trnf-web-200",
+        "title": "SBI Card Shop & Smile catalogue: Landmark point transfer, item LMRWP0T4, 480 Reward Points for 200 Landmark points at 1 LMR = 60 paise",
+        "retrievedAt": "2026-08-15"
+      },
+      {
         "url": "https://www.sbicard.com/en/customer-notices.page",
         "title": "SBI Card Notices for Cardholders, retrieved 10 August 2026",
         "retrievedAt": "2026-08-10"
@@ -64,7 +84,7 @@
     "notes": "Re-checked on 2026-08-10 after the ruleset was found to carry no open questions and no evidenced cases. The three earn rates are now anchored to SBI's own Shop & Smile Rewards Program T&C, which states them in one sentence: 'SimplyCLICK SBI Cardholders will earn 1 Reward Point for every Rs. 100 spends 5 Reward Points for every Rs. 100 spent on online spends 10 Reward Points for every Rs. 100 spent for online spends with exclusive partners.' The 10,000-point monthly cap on the 5X and its fall-back to the base rate come from the same page's Reward Accrual Capping Policy, effective 1 October 2020, and are restated by the booklet's clause (g). The exclusive-partner list comes from the booklet's dated table and is confirmed brand for brand by the product page. Fees, the forex markup and the rent, wallet and utility fees come from the Key Fact Statement (SI30072026), which also settles the GST question on the fuel waiver: '1% fuel surcharge waiver (excluding GST)'. Not confirmed against a real statement.",
     "openQuestions": [
       "No SBI document supports the 10,000-point monthly cap this ruleset places on the 10X exclusive-partner spend. SBI's Reward Accrual Capping Policy caps only the 5X - 'Cumulative 5X Reward Points accrued on other online spends on your SimplyCLICK SBI Card will have a maximum cap of 10,000 Reward Points per month' - and the booklet's clause (g) likewise caps only the 5X. The cap is left in place because removing it would be an unevidenced change in the other direction, but as it stands the ruleset understates partner spend above Rs.1,00,000 a month by 7.5 points per Rs.100, and the earlier provenance note claiming SBI's 01 Oct'20 notice states both caps was wrong.",
-      "What one SimplyCLICK Reward Point is actually worth. The valuation is recorded as contractual, but no SimplyCLICK document states a conversion: SBI's Shop & Smile T&C reserves the right 'to decide the Reward points required by the Cardholder to avail the Reward Catalog offerings for each segment of credit cards'. The 25 paise used here is inferred from bonus-point statements on sbicard.com ('2,000 Bonus Reward Points worth Rs. 500' on SimplySAVE, '2,000 reward points worth Rs. 500' on Landmark Rewards, '6000 bonus reward points worth Rs.1,500' on BPCL OCTANE) and from the BPCL OCTANE booklet's '1 RP = Rs.0.25', which is a BPCL fuel redemption rate rather than a Shop & Smile catalogue rate. A Rs.99 plus tax fee also applies per redemption request for physical products and statement credit, and from 1 April 2026 statement credit is only redeemable in multiples of 4,000 points and capped at 60,000 points a month. Every rupee figure on this card scales directly with this number.",
+      "What a Reward Point converts to as statement credit, which is the one redemption route SBI does not price for this card. SBI states '4 Reward Points = Rs. 1' for statement credit on Elite, Prime and SimplySAVE but says nothing of the kind for SimplyCLICK, on the product page, the compare-cards data or the card T&C, and the Shop & Smile T&C reserves the right 'to decide the Reward points required by the Cardholder to avail the Reward Catalog offerings for each segment of credit cards'. From 1 April 2026 statement credit is redeemable only in multiples of 4,000 points and capped at 60,000 points a month, with a Rs.99 plus tax fee per redemption batch. The catalogue prices a Rs.500 voucher at anywhere between 2,000 and 4,000 points, so the same 4,000-point block is worth either Rs.1,000 or Rs.500 depending on which end of that range statement credit sits at, and SBI does not say which.",
       "Whether the fuel surcharge waiver ceiling resets on the calendar month or the statement cycle. The booklet says 'Maximum Fuel Surcharge waiver of Rs.100 per month for transactions between Rs.500 & Rs.3000', while the product page says 'Maximum waiver of Rs. 100 per statement cycle, per credit card account'. Modelled on the statement cycle, following the product page.",
       "Whether online fuel earns Reward Points. The booklet's clause (e) excludes 'Offline Fuel transaction (5172, 5541, 5983, 5542)' specifically, and no other SBI document for this card qualifies fuel by channel. Fuel is modelled here as earning nothing regardless of channel, which understates the card if an online fuel payment really does earn 5X.",
       "Whether Gyftr earns 10X anywhere or only on the SBI-specific storefront. Clause (p): '10X Reward Points on e-Gift Voucher purchases shall be applicable only on transactions made at GyFTR portal using SimplyCLICK Credit Card. The portal can be accessed at: https://www.gyftr.com/sbicsimplyclick'. The merchant id 'gyftr' here does not distinguish that storefront from the general Gyftr site, so a purchase on the general site is overstated by 7.5 points per Rs.100. The same gap applies to clauses (h) and (l), which withhold 10X from Cleartrip and Yatra transactions routed through affiliate channels - nothing in a transaction payload identifies an affiliate channel.",
@@ -84,14 +104,21 @@
     "displayName": "Reward Points",
     "valuations": [
       {
-        "id": "shop-and-smile",
-        "label": "SBI Card Shop & Smile redemption",
+        "id": "shop-and-smile-best",
+        "label": "Shop & Smile catalogue, best rate available",
         "paisePerUnit": 25,
-        "basis": "assumed",
-        "note": "SBI Card states the conversion for this card as 'Approx. 4 reward points = Rs.1' on its own compare-cards page, matching the '1 RP = Rs.0.25' clause in the BPCL SBI Card OCTANE T&C booklet for the same Shop & Smile programme. Downgraded from contractual: no SimplyCLICK document states a conversion, and SBI reserves the right to set redemption per card segment. The 25 paise is inferred from bonus-point \"worth Rs.\" lines and from the OCTANE booklet."
+        "basis": "observed",
+        "note": "Priced from SBI's own Shop & Smile catalogue rather than from any conversion statement, because SBI publishes none for this card. The Amazon e-voucher (item VGS001) costs 2,000 Reward Points for Rs.500, and the Landmark point transfer (LMRWP0T4) costs 480 Reward Points for 200 Landmark points at SBI's stated 1 LMR = 60 paise, which is Rs.120. Both give exactly 25 paise. This is the top of the catalogue's range and it matches the '4 Reward Points = Rs. 1' that SBI does state for Elite, Prime and SimplySAVE, which is why it is the default. Read as a ceiling: a Rs.99 plus tax fee applies per redemption batch."
+      },
+      {
+        "id": "shop-and-smile-typical",
+        "label": "Shop & Smile catalogue, mid-range voucher",
+        "paisePerUnit": 14.5,
+        "basis": "observed",
+        "note": "The Flipkart e-voucher (VG0158) costs 3,450 Reward Points for Rs.500 and holds that rate across its Rs.1,000, Rs.2,500 and Rs.5,000 denominations, giving 14.5 paise. The More e-voucher (VG0159) is worse still at 4,000 points for Rs.500, or 12.5 paise. The catalogue therefore runs from 12.5 to 25 paise depending on the brand, so anything this card earns is worth roughly half the headline figure if the cardholder redeems at Flipkart rather than at Amazon. Carried as a second valuation so that spread is visible rather than buried in a note."
       }
     ],
-    "defaultValuationId": "shop-and-smile"
+    "defaultValuationId": "shop-and-smile-best"
   },
   "baseRuleId": "base",
   "earnRules": [

@@ -146,11 +146,24 @@ least one material fact it could not verify, and `openQuestions` blocks
 publication until it is answered. The two recurring blockers are worth knowing
 before building anything on top:
 
-- **Reward-point valuations.** 8 cards rest on an assumed rate because the
-  issuer publishes none. ICICI states no conversion anywhere and Amex publishes
-  a range spanning 33 to 58 paise. Kotak and SBI both turned out to publish
-  theirs, but on a sub-page rather than where anyone looked first — so search
-  properly before recording an assumption.
+- **Reward-point valuations.** 6 cards still default to an assumed rate. Where
+  they land depends on how the issuer chooses to publish, and the three patterns
+  are worth knowing before valuing a new card:
+  - *A rate exists, off the terms page.* HDFC prices Infinia in a redemption
+    table on the product page, not in the rewards T&C, which states no rate at
+    all. It commits to a flat Re.1 where the redemption is a booking it controls
+    and to a ceiling — "up to ₹0.50", "up to ₹0.30" — everywhere else. Kotak and
+    SBI likewise publish on sub-pages. Look past the obvious document.
+  - *No rate, but a public catalogue.* SBI prices Shop & Smile in the open, and
+    it prices a ₹500 voucher anywhere from 2,000 points at Amazon to 4,000 at
+    More. The honest output is a range — 12.5 to 25 paise — carried as several
+    `observed` valuations, not one number.
+  - *No rate by construction.* ICICI's master T&C grants redemption only
+    "against redemption offers made by ICICI Bank from time to time" and makes
+    its computation "final, conclusive and binding". There is nothing to find,
+    and its catalogue is behind a cardholder login. Five ICICI cards are blocked
+    on this and cannot be unblocked from anything ICICI publishes. Amex is
+    similar in effect, publishing a range spanning 33 to 58 paise.
 - **GST on fuel surcharge waivers.** Axis and SBI both state plainly that the
   tax on the surcharge is not waived, and their cards are corrected. The other
   issuers say nothing either way, so 25 rulesets still assume it is waived and
