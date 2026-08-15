@@ -94,6 +94,15 @@ faults with file paths.
    rule as unresolved rather than granting it. That is the right outcome: the
    category genuinely does not settle whether the issuer's rule applies.
 
+   When the issuer uses words, check whether it names codes *elsewhere in the
+   same document*. HDFC does, constantly — education 8211 onwards, wallet 6540,
+   rent 6513, gaming 5816, standalone restaurants 5812/5813/5814 — so its worded
+   grocery, utility, telecom and insurance caps are a deliberate choice and the
+   category is the right key. ICICI's HPCL card is the opposite case: clause
+   IV(e) says "The spend categories (MCC codes) mentioned above shall be deemed
+   to be final" and then lists no codes. That is a rule keyed on a code list
+   nobody outside the bank can see, and it belongs in `openQuestions`.
+
    How much this matters depends on how wide the category is. `fuel` covers
    5541, 5542 and 5983, `rent` covers 6513 alone, and `wallet-load`,
    `travel-airline` and `travel-hotel` are single codes — for those the category
