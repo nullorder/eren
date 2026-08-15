@@ -3,7 +3,10 @@
   "cardId": "axis-horizon",
   "issuer": "Axis Bank",
   "productName": "HORIZON Credit Card",
-  "networks": ["visa", "mastercard"],
+  "networks": [
+    "visa",
+    "mastercard"
+  ],
   "status": "active",
   "effectiveFrom": "2025-06-20",
   "effectiveTo": null,
@@ -39,7 +42,7 @@
     "verification": "desk-checked",
     "notes": "Both earn rates, the excluded-category list and the fuel surcharge terms are read from Axis's own Horizon T&C, which publishes a seven-row worked example; five of its rows are reproduced here as cases. The mile valuation is the issuer's own: the product-page value chart states '1 EDGE Mile = Rs.1' and computes every row of the chart at that rate, and the renewal benefit is described as '1500 EDGE Miles worth Rs.1,500'. Fees come from the MITC and the product-page fee table.",
     "openQuestions": [
-      "The T&C excludes 'Transportation & Tolls' from earning but publishes no MCC list, and the repository has no matching spend category. The exclusion is therefore not modelled, so transport and toll spends are overstated at 2 EDGE Miles per Rs.100.",
+      "The T&C excludes \"Transportation & Tolls\" from earning. The toll half is now modelled on MCC 4784, which Axis confirmed by naming Bridge Fees, Road Fees and Tolls in its 28 August 2026 revision. The transportation half is still unmodelled: Axis publishes no MCC list for it and travel-general cannot be used because online travel agent spend under 4722 must keep earning.",
       "Airlines are identified only as 'based on Merchant Category Codes (MCC) allotted by Visa and Mastercard', with no list. This ruleset matches the repository's travel-airline category, which covers MCC 4511 alone; the airline-specific MCC range is not modelled because Axis does not publish it. Airline spend carrying an airline-carrier MCC rather than 4511 will be scored at the base rate.",
       "The T&C says bookings through travel agents and online travel agencies earn only 2 EDGE Miles per Rs.100 even when they are airline bookings. The engine cannot distinguish an airline booking made through an agent from one made direct if both settle on the same MCC, so an OTA airline booking may be overstated.",
       "The issuer's own worked example is internally inconsistent: a Rs.600 airline reversal is labelled '5 Miles/INR 100' but valued at -12 miles, which is the 2-mile rate. The 903-mile total the example prints depends on that -12. The reversal row is therefore not reproduced as a case, and the correct treatment of reversals at the accelerated rate is unresolved.",
@@ -84,24 +87,51 @@
       "when": {},
       "stacking": "replace",
       "priority": 0,
-      "earn": { "kind": "per-block", "units": 2, "perPaise": 10000, "rounding": "floor-blocks" }
+      "earn": {
+        "kind": "per-block",
+        "units": 2,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      }
     },
     {
       "id": "airline-direct",
       "label": "5 EDGE Miles per Rs.100 on airline spends",
-      "when": { "categories": { "include": ["travel-airline"] } },
+      "when": {
+        "categories": {
+          "include": [
+            "travel-airline"
+          ]
+        }
+      },
       "stacking": "replace",
       "priority": 10,
-      "earn": { "kind": "per-block", "units": 5, "perPaise": 10000, "rounding": "floor-blocks" },
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
       "countsTowardMilestones": true
     },
     {
       "id": "travel-edge",
       "label": "5 EDGE Miles per Rs.100 on the Axis Bank Travel Edge website",
-      "when": { "merchants": { "include": ["travel-edge"] } },
+      "when": {
+        "merchants": {
+          "include": [
+            "travel-edge"
+          ]
+        }
+      },
       "stacking": "replace",
       "priority": 10,
-      "earn": { "kind": "per-block", "units": 5, "perPaise": 10000, "rounding": "floor-blocks" }
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      }
     }
   ],
   "caps": [],
@@ -110,65 +140,161 @@
     {
       "id": "utilities-and-telecom",
       "label": "Utilities and telecom earn no miles",
-      "when": { "categories": { "include": ["utilities", "telecom"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "utilities",
+            "telecom"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "The card T&C lists 'Utilities and Telecom'; the 20 June 2025 revision restates the same line as 'Utilities'. Both are excluded here."
     },
     {
       "id": "insurance",
       "label": "Insurance earns no miles",
-      "when": { "categories": { "include": ["insurance"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "education",
       "label": "Educational institutions earn no miles",
-      "when": { "categories": { "include": ["education"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "education"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "government",
       "label": "Government institutions earn no miles",
-      "when": { "categories": { "include": ["government"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "wallet-load",
       "label": "Wallet loads earn no miles",
-      "when": { "categories": { "include": ["wallet-load"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "rent",
       "label": "Rent earns no miles",
-      "when": { "categories": { "include": ["rent"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "fuel",
       "label": "Fuel earns no miles",
-      "when": { "categories": { "include": ["fuel"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "The 1% surcharge waiver still applies and is modelled as an adjustment."
     },
     {
       "id": "emi",
       "label": "EMI conversions and balance transfers earn no miles",
-      "when": { "categories": { "include": ["emi"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "T&C 11(a): 'Qualifying purchase value for miles earning will exclude all EMIs about Loan on credit card, EMI, Balance conversion and Balance transfer programs, cash withdrawals, fees, charges and Goods and Services Tax (GST).'"
     },
     {
       "id": "cash-advance",
       "label": "Cash withdrawals and cash advances earn no miles",
-      "when": { "categories": { "include": ["cash-advance"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "fees-and-charges",
       "label": "Fees, charges and GST earn no miles",
-      "when": { "categories": { "include": ["fees-and-charges"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "tolls-and-bridge-fees",
+      "label": "Tolls and bridge fees earn no rewards",
+      "when": {
+        "mcc": {
+          "include": [
+            "4784"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Axis, revision effective 28 August 2026: \"no rewards shall be earned on spends made on Bridge Fees, Road Fees & Tolls\". MCC 4784 is the tolls and bridge fees code. This card already excluded Transportation & Tolls under its 20 June 2025 terms; only the toll half is expressible."
     }
   ],
   "adjustments": [
@@ -176,19 +302,40 @@
       "id": "fuel-surcharge-waiver",
       "label": "1% fuel surcharge waiver, Rs.400 to Rs.5,000 per transaction, up to Rs.400 per statement month",
       "direction": "saving",
-      "when": { "categories": { "include": ["fuel"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "minTxnPaise": 40000,
       "maxTxnPaise": 500000,
-      "periodCap": { "limitPaise": 40000, "period": "statement-cycle" },
+      "periodCap": {
+        "limitPaise": 40000,
+        "period": "statement-cycle"
+      },
       "gstApplicable": false
     },
     {
       "id": "rent-transaction-fee",
       "label": "1% rent transaction fee on MCC 6513, plus GST",
       "direction": "cost",
-      "when": { "mcc": { "include": ["6513"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "mcc": {
+          "include": [
+            "6513"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "gstApplicable": true
     }
   ],

@@ -3,7 +3,10 @@
   "cardId": "axis-rewards",
   "issuer": "Axis Bank",
   "productName": "REWARDS Credit Card",
-  "networks": ["visa", "mastercard"],
+  "networks": [
+    "visa",
+    "mastercard"
+  ],
   "status": "active",
   "effectiveFrom": "2025-06-20",
   "effectiveTo": null,
@@ -34,7 +37,7 @@
     "verification": "desk-checked",
     "notes": "Earn rates, the 10X MCC table, the Rs.7,000 accelerated threshold and its base-rate overflow all come from Axis's own REWARDS T&C, which publishes a five-row worked example that this ruleset reproduces exactly. The point valuation is the issuer's own stated redemption value, given twice: 'Cardholder shall earn 2 EDGE REWARD points (1EDGE rewards =INR 0.20)' in the T&C, and 'The Redemption Value of Each EDGE REWARD Point = Rs.0.20' in the product-page value chart. Fees and the fuel and rent surcharges were read from the MITC and the product-page fee table.",
     "openQuestions": [
-      "The T&C excludes 'Transportation & Tolls' from earning but publishes no MCC list for it, and the repository has no matching spend category. That exclusion is therefore not modelled at all, so transport and toll spends are currently overstated at the base rate. It cannot be added without inventing the MCC list.",
+      "The T&C excludes \"Transportation & Tolls\" from earning. The toll half is now modelled on MCC 4784, which Axis confirmed by naming Bridge Fees, Road Fees and Tolls in its 28 August 2026 revision. The transportation half is still unmodelled: Axis publishes no MCC list for it and travel-general cannot be used because online travel agent spend under 4722 must keep earning.",
       "The T&C excludes 'Utility and certain telecom'. Which telecom merchants are the 'certain' ones is not defined anywhere Axis publishes, so this ruleset excludes all telecom, which may understate the card on some telecom spends.",
       "Axis levies 1% fees on cumulative statement-cycle spends above thresholds - wallet loads over Rs.10,000, fuel over Rs.50,000, utilities over Rs.25,000 and online skill-based gaming over Rs.10,000. These depend on cumulative spend within a cycle rather than on the transaction, which the adjustment schema cannot express, so they are omitted and the card is overstated on those categories.",
       "The MITC states that the terms of all Axis credit cards will be updated with effect from 28 August 2026. That revision has not been published in full and has not been read, so this version may be superseded within weeks.",
@@ -77,7 +80,12 @@
       "when": {},
       "stacking": "replace",
       "priority": 0,
-      "earn": { "kind": "per-block", "units": 2, "perPaise": 12500, "rounding": "floor-blocks" }
+      "earn": {
+        "kind": "per-block",
+        "units": 2,
+        "perPaise": 12500,
+        "rounding": "floor-blocks"
+      }
     },
     {
       "id": "apparel-departmental",
@@ -100,8 +108,15 @@
       },
       "stacking": "replace",
       "priority": 10,
-      "earn": { "kind": "per-block", "units": 20, "perPaise": 12500, "rounding": "floor-blocks" },
-      "capIds": ["accelerated-spend"]
+      "earn": {
+        "kind": "per-block",
+        "units": 20,
+        "perPaise": 12500,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "accelerated-spend"
+      ]
     }
   ],
   "caps": [
@@ -111,7 +126,9 @@
       "basis": "spend",
       "limitPaise": 700000,
       "period": "statement-cycle",
-      "appliesTo": ["apparel-departmental"],
+      "appliesTo": [
+        "apparel-departmental"
+      ],
       "overflow": "base-rate"
     }
   ],
@@ -122,75 +139,184 @@
       "period": "statement-cycle",
       "repeatable": false,
       "when": {
-        "categories": { "exclude": ["insurance", "wallet-load", "rent", "cash-advance"] }
+        "categories": {
+          "exclude": [
+            "insurance",
+            "wallet-load",
+            "rent",
+            "cash-advance"
+          ]
+        }
       },
-      "threshold": { "kind": "spend", "paise": 3000000 },
-      "reward": { "kind": "reward-units", "units": 1500 }
+      "threshold": {
+        "kind": "spend",
+        "paise": 3000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 1500
+      }
     }
   ],
   "exclusions": [
     {
       "id": "utilities-and-telecom",
       "label": "Utility and telecom spends earn no points",
-      "when": { "categories": { "include": ["utilities", "telecom"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "utilities",
+            "telecom"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "The T&C says 'Utility and certain telecom'. The qualifier is undefined, so all telecom is excluded here."
     },
     {
       "id": "insurance",
       "label": "Insurance earns no points",
-      "when": { "categories": { "include": ["insurance"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "education",
       "label": "Educational institutions earn no points",
-      "when": { "categories": { "include": ["education"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "education"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "government",
       "label": "Government institutions earn no points",
-      "when": { "categories": { "include": ["government"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "wallet-load",
       "label": "Wallet loads and wire transfers earn no points",
-      "when": { "categories": { "include": ["wallet-load"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "rent",
       "label": "Rent earns no points",
-      "when": { "categories": { "include": ["rent"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "fuel",
       "label": "Fuel earns no points",
-      "when": { "categories": { "include": ["fuel"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "Card T&C and the EDGE REWARDS programme T&C agree: 'Any purchases made at petrol pumps/ service stations' are outside the programme. The 1% surcharge waiver still applies and is modelled as an adjustment."
     },
     {
       "id": "emi",
       "label": "Transactions converted to EMI earn no points",
-      "when": { "categories": { "include": ["emi"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "EDGE REWARDS T&C: 'EDGE REWARD Points / EDGE Miles will be debited for credit card transactions which are converted to EMI. On cancellation of the EMI transaction, EDGE REWARD Points / EDGE Miles shall not be credited back for the original transaction.'"
     },
     {
       "id": "cash-advance",
       "label": "Cash advances and balance transfers earn no points",
-      "when": { "categories": { "include": ["cash-advance"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "fees-and-charges",
       "label": "Fees, charges, GST and repayments earn no points",
-      "when": { "categories": { "include": ["fees-and-charges"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "tolls-and-bridge-fees",
+      "label": "Tolls and bridge fees earn no rewards",
+      "when": {
+        "mcc": {
+          "include": [
+            "4784"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Axis, revision effective 28 August 2026: \"no rewards shall be earned on spends made on Bridge Fees, Road Fees & Tolls\". MCC 4784 is the tolls and bridge fees code. This card already excluded Transportation & Tolls under its 20 June 2025 terms; only the toll half is expressible."
     }
   ],
   "adjustments": [
@@ -198,19 +324,40 @@
       "id": "fuel-surcharge-waiver",
       "label": "1% fuel surcharge waiver, Rs.400 to Rs.5,000 per transaction, up to Rs.400 per statement cycle",
       "direction": "saving",
-      "when": { "categories": { "include": ["fuel"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "minTxnPaise": 40000,
       "maxTxnPaise": 500000,
-      "periodCap": { "limitPaise": 40000, "period": "statement-cycle" },
+      "periodCap": {
+        "limitPaise": 40000,
+        "period": "statement-cycle"
+      },
       "gstApplicable": false
     },
     {
       "id": "rent-transaction-fee",
       "label": "1% rent transaction fee on MCC 6513, plus GST",
       "direction": "cost",
-      "when": { "mcc": { "include": ["6513"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "mcc": {
+          "include": [
+            "6513"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "gstApplicable": true
     }
   ],

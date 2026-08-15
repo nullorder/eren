@@ -3,10 +3,13 @@
   "cardId": "axis-select",
   "issuer": "Axis Bank",
   "productName": "SELECT Credit Card",
-  "networks": ["visa", "mastercard"],
+  "networks": [
+    "visa",
+    "mastercard"
+  ],
   "status": "active",
   "effectiveFrom": "2025-06-20",
-  "effectiveTo": null,
+  "effectiveTo": "2026-08-27",
   "asOf": "2026-08-10",
   "provenance": {
     "sources": [
@@ -34,6 +37,11 @@
         "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
         "title": "Axis Bank Most Important Terms and Conditions for credit cards (Rs.3,000 joining and annual fee waived on spends of Rs.8 lakhs in the preceding card anniversary year, 3.50% foreign currency fee, fuel surcharge band Rs.400 to Rs.4,000, 1% rent transaction fee on MCC 6513)",
         "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://campaign.axis.bank.in/generic/terms-and-conditions-select.pdf",
+        "title": "Revision of SELECT Credit Card Terms and Conditions, effective 28-08-2026, 01-10-2026 and 01-11-2026",
+        "retrievedAt": "2026-08-15"
       }
     ],
     "verification": "desk-checked",
@@ -77,18 +85,36 @@
       "when": {},
       "stacking": "replace",
       "priority": 0,
-      "earn": { "kind": "per-block", "units": 10, "perPaise": 20000, "rounding": "floor-blocks" }
+      "earn": {
+        "kind": "per-block",
+        "units": 10,
+        "perPaise": 20000,
+        "rounding": "floor-blocks"
+      }
     },
     {
       "id": "retail-shopping",
       "label": "2X - 20 EDGE REWARD Points per Rs.200 on retail shopping",
       "when": {
-        "categories": { "include": ["departmental-store", "groceries", "apparel"] }
+        "categories": {
+          "include": [
+            "departmental-store",
+            "groceries",
+            "apparel"
+          ]
+        }
       },
       "stacking": "replace",
       "priority": 10,
-      "earn": { "kind": "per-block", "units": 20, "perPaise": 20000, "rounding": "floor-blocks" },
-      "capIds": ["retail-shopping-monthly"]
+      "earn": {
+        "kind": "per-block",
+        "units": 20,
+        "perPaise": 20000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "retail-shopping-monthly"
+      ]
     }
   ],
   "caps": [
@@ -98,7 +124,9 @@
       "basis": "spend",
       "limitPaise": 2000000,
       "period": "statement-cycle",
-      "appliesTo": ["retail-shopping"],
+      "appliesTo": [
+        "retail-shopping"
+      ],
       "overflow": "base-rate"
     }
   ],
@@ -108,93 +136,174 @@
       "label": "5,000 EDGE REWARD Points on Rs.3 lakh of eligible spend in a card anniversary year",
       "period": "membership-year",
       "repeatable": false,
-      "when": {
-        "categories": {
-          "exclude": [
-            "insurance",
-            "rent",
-            "fuel",
-            "education",
-            "utilities",
-            "telecom",
-            "wallet-load",
-            "jewellery",
-            "government"
-          ]
-        }
+      "when": {},
+      "threshold": {
+        "kind": "spend",
+        "paise": 30000000
       },
-      "threshold": { "kind": "spend", "paise": 30000000 },
-      "reward": { "kind": "reward-units", "units": 5000 }
+      "reward": {
+        "kind": "reward-units",
+        "units": 5000
+      }
     }
   ],
   "exclusions": [
     {
       "id": "utilities-and-telecom",
       "label": "Utility and telecom spends earn no points",
-      "when": { "categories": { "include": ["utilities", "telecom"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "utilities",
+            "telecom"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "insurance",
       "label": "Insurance earns no points",
-      "when": { "categories": { "include": ["insurance"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "education",
       "label": "Educational services earn no points",
-      "when": { "categories": { "include": ["education"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "education"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "government",
       "label": "Government services earn no points",
-      "when": { "categories": { "include": ["government"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "wallet-load",
       "label": "Wallet loads earn no points",
-      "when": { "categories": { "include": ["wallet-load"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "rent",
       "label": "Rent earns no points",
-      "when": { "categories": { "include": ["rent"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "jewellery",
       "label": "Gold and jewellery earn no points",
-      "when": { "categories": { "include": ["jewellery"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "jewellery"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "fuel",
       "label": "Fuel earns no points",
-      "when": { "categories": { "include": ["fuel"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "Product page: 'No reward points are earned on fuel transactions.' The 1% surcharge waiver still applies and is modelled as an adjustment."
     },
     {
       "id": "emi",
       "label": "Transactions converted to EMI earn no points",
-      "when": { "categories": { "include": ["emi"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "Product page: 'EDGE REWARD Points will be debited for credit card transactions which are converted to EMI. On cancellation of the EMI transaction, points shall not be credited back for the original transaction.'"
     },
     {
       "id": "cash-advance",
       "label": "Cash advances earn no points",
-      "when": { "categories": { "include": ["cash-advance"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "fees-and-charges",
       "label": "Fees, charges and repayments earn no points",
-      "when": { "categories": { "include": ["fees-and-charges"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     }
   ],
   "adjustments": [
@@ -202,19 +311,40 @@
       "id": "fuel-surcharge-waiver",
       "label": "1% fuel surcharge waiver, Rs.400 to Rs.4,000 per transaction, up to Rs.400 per statement cycle",
       "direction": "saving",
-      "when": { "categories": { "include": ["fuel"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "minTxnPaise": 40000,
       "maxTxnPaise": 400000,
-      "periodCap": { "limitPaise": 40000, "period": "statement-cycle" },
+      "periodCap": {
+        "limitPaise": 40000,
+        "period": "statement-cycle"
+      },
       "gstApplicable": false
     },
     {
       "id": "rent-transaction-fee",
       "label": "1% rent transaction fee on MCC 6513, plus GST",
       "direction": "cost",
-      "when": { "mcc": { "include": ["6513"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "mcc": {
+          "include": [
+            "6513"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "gstApplicable": true
     }
   ],
@@ -226,6 +356,7 @@
     "The fuel surcharge waiver does not carry its GST. The product page says 'Service tax charged on fuel surcharge is non-refundable', and the MITC generalises it: 'Taxes levied on fuel surcharge (if any) will not be waived'.",
     "The annual fee waiver needs Rs.8 lakh of spend in the preceding anniversary year, and since 1 September 2023 that threshold excludes rent, wallet, utilities, government, EMI conversions, cash withdrawals, reversals and fees; insurance, gold and fuel were added to the exclusion list on 20 April 2024. The waiver threshold is recorded as a fee field, but the exclusions applied to it are not modelled.",
     "The card is complimentary for Burgundy customers. On losing Burgundy status the Rs.3,000 annual fee applies, which is a relationship condition rather than a spend one and is not modelled.",
-    "Rent earns nothing and costs 1% plus GST, so a Rs.20,000 rent payment is a Rs.236 loss."
+    "Rent earns nothing and costs 1% plus GST, so a Rs.20,000 rent payment is a Rs.236 loss.",
+    "Spend on excluded categories still counts toward the anniversary milestone in this version. Axis's revision notice states that from 1 October 2026 such spend \"will no longer be considered towards meeting the anniversary year spend threshold\", which establishes that before that date it is counted. An earlier revision of this file excluded it and understated milestone progress."
   ]
 }

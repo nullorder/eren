@@ -1,0 +1,67 @@
+{
+  "cardId": "axis-select",
+  "effectiveFrom": "2026-08-28",
+  "cases": [
+    {
+      "id": "tolls-stop-earning-on-28-august-2026",
+      "description": "A toll on MCC 4784 earns nothing under the terms effective 28 August 2026.",
+      "basis": "issuer-terms",
+      "source": "Revision of SELECT Credit Card Terms and Conditions, effective 28-08-2026: 'no rewards shall be earned on spends made on Bridge Fees, Road Fees & Tolls'",
+      "transaction": {
+        "amountPaise": 20000,
+        "date": "2026-09-01",
+        "channel": "offline",
+        "paymentMode": "card-tap",
+        "mcc": "4784",
+        "merchantId": "a-toll-plaza"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": ["tolls-bridge-and-road-fees"]
+      }
+    },
+    {
+      "id": "ordinary-retail-is-unchanged-by-the-revision",
+      "description": "The revision touches tolls, gift card classification, currency conversion and late fees. Ordinary retail spend earns exactly what it did before.",
+      "basis": "issuer-terms",
+      "source": "Revision of SELECT Credit Card Terms and Conditions, effective 28-08-2026, which lists no change to the base earn rate",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-09-01",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5812",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "excluded-spend-still-counts-toward-the-milestone-until-october",
+      "description": "Between 28 August and 30 September 2026 spend on an excluded category still counts toward the anniversary threshold, even though it earns nothing.",
+      "basis": "issuer-terms",
+      "source": "Revision of SELECT Credit Card Terms and Conditions, effective 01-10-2026: from that date excluded categories 'will no longer be considered towards meeting the anniversary year spend threshold', which establishes that before it they are",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-09-01",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "insurance",
+        "merchantId": "an-insurer"
+      },
+      "instance": { "cardId": "axis-select", "openedOn": "2025-06-20" },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "anniversary-spend-bonus",
+            "periodKey": "member:2026-06-20",
+            "spendPaise": 28000000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": { "units": 0, "exclusionIds": ["insurance"] }
+    }
+  ]
+}

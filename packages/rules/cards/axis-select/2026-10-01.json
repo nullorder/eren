@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "cardId": "axis-select",
+  "issuer": "Axis Bank",
+  "productName": "SELECT Credit Card",
+  "networks": [
+    "visa",
+    "mastercard"
+  ],
+  "status": "active",
+  "effectiveFrom": "2026-10-01",
+  "effectiveTo": null,
+  "asOf": "2026-08-15",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
+        "title": "Axis Bank SELECT Credit Card product page (the 10 points per Rs.200 base rate, the 2X retail shopping accelerator and its Rs.20,000 monthly ceiling, the exclusion list, the milestone, the fees table and the fuel surcharge band)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-select-credit-card.pdf",
+        "title": "Revision of SELECT Credit Card Terms and Conditions, effective 20 June 2025 (exclusions moved to a spend-category basis; District movie offer)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://campaign.axis.bank.in/generic/terms-and-conditions-select.pdf",
+        "title": "Revision of SELECT Credit Card Terms and Conditions, effective 28 August 2026, 1 October 2026, 1 November 2026 and 15 November 2026 (not yet in force)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-edge-rewards.pdf",
+        "title": "EDGE REWARDS - Terms and Conditions (the round-down rule with its Rs.259 to Rs.200 example, and the programme-wide earn exclusions)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+        "title": "Axis Bank Most Important Terms and Conditions for credit cards (Rs.3,000 joining and annual fee waived on spends of Rs.8 lakhs in the preceding card anniversary year, 3.50% foreign currency fee, fuel surcharge band Rs.400 to Rs.4,000, 1% rent transaction fee on MCC 6513)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://campaign.axis.bank.in/generic/terms-and-conditions-select.pdf",
+        "title": "Revision of SELECT Credit Card Terms and Conditions, effective 28-08-2026, 01-10-2026 and 01-11-2026",
+        "retrievedAt": "2026-08-15"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "SELECT is live on axis.bank.in with an active application flow, at a Rs.3,000 joining fee or free for Burgundy customers. Nothing read here states that it replaced a Citi product, so that lineage is not asserted. The point valuation is the issuer's own, stated on this card's page as a welcome benefit of '10,000 EDGE REWARD Points worth Rs.2000', which is exactly Rs.0.20 a point and matches the rate Axis prints for the sibling REWARDS card. Fees, the annual fee waiver threshold, the fuel band and the rent fee come from the MITC and the product-page fee table.",
+    "openQuestions": [
+      "Axis publishes no standalone terms and conditions document for the SELECT earn structure; the only SELECT PDFs are revision notices and a Priority Pass annexe. The earn rates, the 2X accelerator and its ceiling are stated only on the product page.",
+      "The 2X 'Retail Shopping' category is defined by merchant-type names - 'Dept Stores, Grocery Stores, Clothing and Accessory Stores, Women's Wear Stores, Children's Wear Stores, Family Clothing Stores, Misc Apparel and Accessory Stores' - with no MCC list. This ruleset approximates it with the departmental-store, groceries and apparel categories, which is broader than Axis's wording in places (the apparel category here also covers sporting goods and cosmetics MCCs) and narrower in others. Any 2X figure is therefore approximate until Axis publishes the MCC list.",
+      "The Rs.20,000 ceiling on 2X spend is described as 'per month'. Axis's own card terms define 'Month' as the statement month, and the sibling REWARDS card states its equivalent cap 'per statement month', so statement-cycle is used here. If Axis in fact means the calendar month, cap timing will be wrong near a statement boundary.",
+      "Whether spend beyond the Rs.20,000 ceiling falls to the base rate or earns nothing is inferred from the product page's phrasing 'For transaction above Rs.20,000 per month earn 10 EDGE REWARD Points', read against the identical construction in the REWARDS T&C where the fallback to base is explicit and demonstrated in a worked example. Axis does not state it for SELECT directly.",
+      "Axis levies 1% fees on cumulative statement-cycle spends above thresholds - wallet loads over Rs.10,000, fuel over Rs.50,000, utilities over Rs.25,000, online skill-based gaming over Rs.10,000 - and 1% on education payments through third-party apps. These depend on cumulative rather than per-transaction spend and cannot be expressed as adjustments.",
+      "Four dated revisions take effect between 28 August 2026 and 15 November 2026, the first of them eighteen days after this ruleset's asOf date. The 1 October 2026 change alters which spends count toward the Rs.3 lakh anniversary threshold. A successor version will be needed.",
+      "The card networks are not stated in any current Axis document read here.",
+      "The dynamic currency conversion markup rises from 1.5% to 3.5% on 28 August 2026. It applies to rupee-billed transactions at international locations and is distinct from the forex markup, which the schema cannot express, so this ruleset does not charge it.",
+      "The late payment fee gains a Rs.1,300 band above Rs.50,000 outstanding on 28 August 2026. The schema carries no late fee schedule."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 300000,
+    "annualPaise": 300000,
+    "annualFeeWaiverSpendPaise": 80000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "EDGE REWARD Point",
+    "displayName": "EDGE REWARD Points",
+    "valuations": [
+      {
+        "id": "catalogue",
+        "label": "EDGE REWARDS catalogue and gift vouchers",
+        "paisePerUnit": 20,
+        "basis": "contractual",
+        "note": "Product page, welcome benefit: 'Get 10,000 EDGE REWARD Points worth Rs.2000 on your first card transaction', which fixes a point at Rs.0.20. Axis states the same rate outright for the REWARDS card. Minimum 300 points per redemption; a Rs.99 redemption fee applies on this card."
+      }
+    ],
+    "defaultValuationId": "catalogue"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "10 EDGE REWARD Points per Rs.200 spent",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 10,
+        "perPaise": 20000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "retail-shopping",
+      "label": "2X - 20 EDGE REWARD Points per Rs.200 on retail shopping",
+      "when": {
+        "categories": {
+          "include": [
+            "departmental-store",
+            "groceries",
+            "apparel"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 20,
+        "perPaise": 20000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "retail-shopping-monthly"
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "retail-shopping-monthly",
+      "label": "Rs.20,000 of retail shopping spend per statement month carries the 2X rate",
+      "basis": "spend",
+      "limitPaise": 2000000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "retail-shopping"
+      ],
+      "overflow": "base-rate"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "anniversary-spend-bonus",
+      "label": "5,000 EDGE REWARD Points on Rs.3 lakh of eligible spend in a card anniversary year",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {
+        "categories": {
+          "exclude": [
+            "insurance",
+            "rent",
+            "fuel",
+            "education",
+            "utilities",
+            "telecom",
+            "wallet-load",
+            "jewellery",
+            "government"
+          ]
+        }
+      },
+      "threshold": {
+        "kind": "spend",
+        "paise": 30000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 5000
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "utilities-and-telecom",
+      "label": "Utility and telecom spends earn no points",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities",
+            "telecom"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance earns no points",
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Educational services earn no points",
+      "when": {
+        "categories": {
+          "include": [
+            "education"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "government",
+      "label": "Government services earn no points",
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no points",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "rent",
+      "label": "Rent earns no points",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "jewellery",
+      "label": "Gold and jewellery earn no points",
+      "when": {
+        "categories": {
+          "include": [
+            "jewellery"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "fuel",
+      "label": "Fuel earns no points",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Product page: 'No reward points are earned on fuel transactions.' The 1% surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "emi",
+      "label": "Transactions converted to EMI earn no points",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Product page: 'EDGE REWARD Points will be debited for credit card transactions which are converted to EMI. On cancellation of the EMI transaction, points shall not be credited back for the original transaction.'"
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash advances earn no points",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Fees, charges and repayments earn no points",
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "tolls-bridge-and-road-fees",
+      "label": "Bridge fees, road fees and tolls earn no EDGE REWARD Points",
+      "when": {
+        "mcc": {
+          "include": [
+            "4784"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Effective 28 August 2026. Axis: \"no rewards shall be earned on spends made on Bridge Fees, Road Fees & Tolls\". MCC 4784 is the tolls and bridge fees code."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver, Rs.400 to Rs.4,000 per transaction, up to Rs.400 per statement cycle",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 400000,
+      "periodCap": {
+        "limitPaise": 40000,
+        "period": "statement-cycle"
+      },
+      "gstApplicable": false
+    },
+    {
+      "id": "rent-transaction-fee",
+      "label": "1% rent transaction fee on MCC 6513, plus GST",
+      "direction": "cost",
+      "when": {
+        "mcc": {
+          "include": [
+            "6513"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "gstApplicable": true
+    }
+  ],
+  "notes": [
+    "Ten points per Rs.200 at Rs.0.20 a point is 1% back, and the 2X retail rate is 2%. Ten points are worth Rs.2, so the headline point count is five times the rupee value.",
+    "The 2X accelerator is worth at most Rs.400 a statement month: Rs.20,000 of retail spend earns 2,000 points instead of 1,000, and the extra 1,000 points are Rs.200. Beyond the ceiling retail spend earns the same 1% as everything else.",
+    "Rounding is floor-by-block on a Rs.200 block, so a Rs.199 purchase earns nothing. The EDGE REWARDS programme T&C states the rule with an example: 'if the transaction value is INR. 259 it will be rounded down to the nearest integer INR. 200'.",
+    "SELECT's fuel surcharge waiver stops at a Rs.4,000 transaction, not the Rs.5,000 that Axis applies to REWARDS and HORIZON. The MITC lists SELECT in the lower band.",
+    "The fuel surcharge waiver does not carry its GST. The product page says 'Service tax charged on fuel surcharge is non-refundable', and the MITC generalises it: 'Taxes levied on fuel surcharge (if any) will not be waived'.",
+    "The annual fee waiver needs Rs.8 lakh of spend in the preceding anniversary year, and since 1 September 2023 that threshold excludes rent, wallet, utilities, government, EMI conversions, cash withdrawals, reversals and fees; insurance, gold and fuel were added to the exclusion list on 20 April 2024. The waiver threshold is recorded as a fee field, but the exclusions applied to it are not modelled.",
+    "The card is complimentary for Burgundy customers. On losing Burgundy status the Rs.3,000 annual fee applies, which is a relationship condition rather than a spend one and is not modelled.",
+    "Rent earns nothing and costs 1% plus GST, so a Rs.20,000 rent payment is a Rs.236 loss.",
+    "Spend on excluded categories still counts toward the anniversary milestone in this version. Axis's revision notice states that from 1 October 2026 such spend \"will no longer be considered towards meeting the anniversary year spend threshold\", which establishes that before that date it is counted. An earlier revision of this file excluded it and understated milestone progress.",
+    "Gift card purchases move from the Wallet spend category to a separate Gift card category on 28 August 2026. They were already excluded from earning and remain so, so the reclassification changes no rupee figure here; wallet-load continues to cover them.",
+    "From 1 October 2026 spend on the excluded merchant categories no longer counts toward the anniversary spend threshold. Axis lists them as insurance, rent, fuel, educational services, utilities and telecom, wallet, gold/jewellery, government services and gift card. Gift card has no member in the category enum and is covered by wallet-load."
+  ]
+}
