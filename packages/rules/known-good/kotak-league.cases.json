@@ -13,13 +13,16 @@
         "channel": "offline",
         "paymentMode": "card-swipe",
         "category": "dining",
-        "merchantId": "a-restaurant"
+        "merchantId": "a-restaurant",
+        "mcc": "5812"
       },
       "expect": {
         "units": 40,
         "rupeeValuePaise": 400,
         "netValuePaise": 400,
-        "appliedRuleIds": ["base"]
+        "appliedRuleIds": [
+          "base"
+        ]
       }
     },
     {
@@ -33,12 +36,15 @@
         "channel": "offline",
         "paymentMode": "card-swipe",
         "category": "departmental-store",
-        "merchantId": "a-department-store"
+        "merchantId": "a-department-store",
+        "mcc": "5311"
       },
       "expect": {
         "units": 80,
         "rupeeValuePaise": 800,
-        "appliedRuleIds": ["special-categories"]
+        "appliedRuleIds": [
+          "special-categories"
+        ]
       }
     },
     {
@@ -57,7 +63,9 @@
       "expect": {
         "units": 528,
         "rupeeValuePaise": 5280,
-        "appliedRuleIds": ["special-categories"]
+        "appliedRuleIds": [
+          "special-categories"
+        ]
       }
     },
     {
@@ -71,7 +79,8 @@
         "channel": "offline",
         "paymentMode": "card-swipe",
         "category": "dining",
-        "merchantId": "a-restaurant"
+        "merchantId": "a-restaurant",
+        "mcc": "5812"
       },
       "expect": {
         "units": 0,
@@ -90,7 +99,8 @@
         "channel": "offline",
         "paymentMode": "card-swipe",
         "category": "dining",
-        "merchantId": "a-restaurant"
+        "merchantId": "a-restaurant",
+        "mcc": "5812"
       },
       "expect": {
         "units": 40,
@@ -114,7 +124,9 @@
         "units": 0,
         "adjustmentNetPaise": -29500,
         "netValuePaise": -29500,
-        "exclusionIds": ["rent"]
+        "exclusionIds": [
+          "rent"
+        ]
       }
     },
     {
@@ -134,7 +146,9 @@
         "units": 0,
         "adjustmentNetPaise": 2360,
         "netValuePaise": 2360,
-        "exclusionIds": ["fuel"]
+        "exclusionIds": [
+          "fuel"
+        ]
       }
     },
     {
@@ -173,7 +187,9 @@
         "units": 0,
         "adjustmentNetPaise": 3186,
         "netValuePaise": 3186,
-        "exclusionIds": ["railways"]
+        "exclusionIds": [
+          "railways"
+        ]
       }
     },
     {
@@ -187,7 +203,8 @@
         "channel": "online",
         "paymentMode": "card-online",
         "category": "utilities",
-        "merchantId": "an-electricity-board"
+        "merchantId": "an-electricity-board",
+        "mcc": "4900"
       },
       "instance": {
         "cardId": "kotak-league",
@@ -196,7 +213,9 @@
       "expect": {
         "units": 80,
         "rupeeValuePaise": 800,
-        "appliedRuleIds": ["utilities-telecom"]
+        "appliedRuleIds": [
+          "utilities-telecom"
+        ]
       }
     },
     {
@@ -210,7 +229,8 @@
         "channel": "online",
         "paymentMode": "card-online",
         "category": "utilities",
-        "merchantId": "an-electricity-board"
+        "merchantId": "an-electricity-board",
+        "mcc": "4900"
       },
       "instance": {
         "cardId": "kotak-league",
@@ -227,8 +247,12 @@
       },
       "expect": {
         "units": 132,
-        "cappedBy": ["utility-cycle-cap"],
-        "appliedRuleIds": ["utilities-telecom"]
+        "cappedBy": [
+          "utility-cycle-cap"
+        ],
+        "appliedRuleIds": [
+          "utilities-telecom"
+        ]
       }
     },
     {
@@ -249,6 +273,44 @@
         "rupeeValuePaise": 2640,
         "adjustmentNetPaise": -41300,
         "netValuePaise": -38660
+      }
+    },
+    {
+      "id": "code-outside-the-issuer-list-earns-base",
+      "description": "A merchant code inside this repository's category but outside the issuer's published list earns the base rate, not the accelerated one.",
+      "basis": "issuer-terms",
+      "source": "Kotak restricts the utility and telecom cap to MCCs 4812, 4814, 4899 and 4900; 4816 is not among them",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "4816",
+        "category": "telecom",
+        "merchantId": "a-merchant"
+      },
+      "expect": {
+        "appliedRuleIds": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "category-without-an-mcc-is-unresolved",
+      "description": "A category alone does not settle whether the issuer's code list applies, so the rule is reported rather than granted.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "telecom",
+        "merchantId": "a-merchant"
+      },
+      "expect": {
+        "appliedRuleIds": [
+          "base"
+        ]
       }
     }
   ]

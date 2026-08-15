@@ -87,11 +87,18 @@
       "id": "grocery-dining",
       "label": "12 Reward Points per Rs.150 on grocery and dining",
       "when": {
-        "categories": {
+        "mcc": {
           "include": [
-            "groceries",
-            "dining",
-            "departmental-store"
+            "5311",
+            "5399",
+            "5411",
+            "5422",
+            "5441",
+            "5451",
+            "5499",
+            "5812",
+            "5813",
+            "5814"
           ]
         }
       },
@@ -404,7 +411,7 @@
     "Neither accelerator survives UPI. Kotak footnotes both the 4% fuel rate and the fuel surcharge waiver with 'this feature is not applicable on UPI transactions', and says every UPI transaction accrues 0.5% whatever the category, so routing an IndianOil fill over UPI costs eight times the reward.",
     "Points accrue only in integer multiples of Rs.150 (MITC clause 4.34). Kotak's value chart divides straight through instead, which is why its Rs.2,400 figure for Rs.10,000 of monthly grocery and dining sits Rs.24 above what this ruleset returns.",
     "Redeeming as cashback costs a fifth of the value: 20 paise against 25 paise in the catalogue, so the '4% back' on fuel is 3.2% if taken as statement credit.",
-    "The grocery and dining rate is restricted to MCCs 5812, 5814, 5813, 5411, 5311, 5399, 5422, 5451, 5499 and 5441. MCC 5399 has no entry in this repository's MCC map, so a miscellaneous general-merchandise transaction will fall to the base rate here when Kotak would pay the accelerated rate.",
-    "Reward points expire two years after they are earned (MITC clause 4.24), which the schema does not model."
+    "Reward points expire two years after they are earned (MITC clause 4.24), which the schema does not model.",
+    "The grocery and dining accelerator matches Kotak's published merchant category codes (5812, 5814, 5813, 5411, 5311, 5399, 5422, 5451, 5499, 5441) rather than this repository's spend categories, which are wider. A transaction carrying only a category now reports the rule unresolved rather than granting it."
   ]
 }

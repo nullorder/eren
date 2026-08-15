@@ -20,7 +20,9 @@
         "rupeeValuePaise": 6000,
         "adjustmentNetPaise": 1770,
         "netValuePaise": 7770,
-        "appliedRuleIds": ["indianoil-fuel"]
+        "appliedRuleIds": [
+          "indianoil-fuel"
+        ]
       }
     },
     {
@@ -41,7 +43,9 @@
         "rupeeValuePaise": 750,
         "adjustmentNetPaise": 0,
         "netValuePaise": 750,
-        "appliedRuleIds": ["base"]
+        "appliedRuleIds": [
+          "base"
+        ]
       }
     },
     {
@@ -62,7 +66,9 @@
         "rupeeValuePaise": 750,
         "adjustmentNetPaise": 0,
         "netValuePaise": 750,
-        "appliedRuleIds": ["upi"]
+        "appliedRuleIds": [
+          "upi"
+        ]
       }
     },
     {
@@ -76,12 +82,15 @@
         "channel": "offline",
         "paymentMode": "card-swipe",
         "category": "groceries",
-        "merchantId": "a-supermarket"
+        "merchantId": "a-supermarket",
+        "mcc": "5411"
       },
       "expect": {
         "units": 120,
         "rupeeValuePaise": 3000,
-        "appliedRuleIds": ["grocery-dining"]
+        "appliedRuleIds": [
+          "grocery-dining"
+        ]
       }
     },
     {
@@ -100,7 +109,9 @@
       "expect": {
         "units": 30,
         "rupeeValuePaise": 750,
-        "appliedRuleIds": ["base"]
+        "appliedRuleIds": [
+          "base"
+        ]
       }
     },
     {
@@ -132,8 +143,12 @@
       "expect": {
         "units": 200,
         "rupeeValuePaise": 5000,
-        "cappedBy": ["indianoil-fuel-cycle-cap"],
-        "appliedRuleIds": ["indianoil-fuel"]
+        "cappedBy": [
+          "indianoil-fuel-cycle-cap"
+        ],
+        "appliedRuleIds": [
+          "indianoil-fuel"
+        ]
       }
     },
     {
@@ -147,7 +162,8 @@
         "channel": "offline",
         "paymentMode": "card-swipe",
         "category": "dining",
-        "merchantId": "a-restaurant"
+        "merchantId": "a-restaurant",
+        "mcc": "5812"
       },
       "instance": {
         "cardId": "kotak-indianoil",
@@ -164,8 +180,12 @@
       },
       "expect": {
         "units": 100,
-        "cappedBy": ["grocery-dining-cycle-cap"],
-        "appliedRuleIds": ["grocery-dining"]
+        "cappedBy": [
+          "grocery-dining-cycle-cap"
+        ],
+        "appliedRuleIds": [
+          "grocery-dining"
+        ]
       }
     },
     {
@@ -179,7 +199,8 @@
         "channel": "online",
         "paymentMode": "card-online",
         "category": "utilities",
-        "merchantId": "an-electricity-board"
+        "merchantId": "an-electricity-board",
+        "mcc": "4900"
       },
       "instance": {
         "cardId": "kotak-indianoil",
@@ -196,8 +217,12 @@
       },
       "expect": {
         "units": 99,
-        "cappedBy": ["utility-cycle-cap"],
-        "appliedRuleIds": ["utilities-telecom"]
+        "cappedBy": [
+          "utility-cycle-cap"
+        ],
+        "appliedRuleIds": [
+          "utilities-telecom"
+        ]
       }
     },
     {
@@ -217,7 +242,9 @@
         "units": 0,
         "adjustmentNetPaise": -29500,
         "netValuePaise": -29500,
-        "exclusionIds": ["rent"]
+        "exclusionIds": [
+          "rent"
+        ]
       }
     },
     {
@@ -274,6 +301,44 @@
         "rupeeValuePaise": 4950,
         "adjustmentNetPaise": -41300,
         "netValuePaise": -36350
+      }
+    },
+    {
+      "id": "code-outside-the-issuer-list-earns-base",
+      "description": "A merchant code inside this repository's category but outside the issuer's published list earns the base rate, not the accelerated one.",
+      "basis": "issuer-terms",
+      "source": "Kotak restricts the grocery and dining rate to MCCs 5812, 5814, 5813, 5411, 5311, 5399, 5422, 5451, 5499 and 5441; 5462 is not among them",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5462",
+        "category": "groceries",
+        "merchantId": "a-merchant"
+      },
+      "expect": {
+        "appliedRuleIds": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "category-without-an-mcc-is-unresolved",
+      "description": "A category alone does not settle whether the issuer's code list applies, so the rule is reported rather than granted.",
+      "basis": "engine-behaviour",
+      "transaction": {
+        "amountPaise": 150000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "groceries",
+        "merchantId": "a-merchant"
+      },
+      "expect": {
+        "appliedRuleIds": [
+          "base"
+        ]
       }
     }
   ]

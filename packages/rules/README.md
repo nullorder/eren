@@ -93,6 +93,14 @@ faults with file paths.
    Keying on `mcc` means a transaction that supplies only a category reports the
    rule as unresolved rather than granting it. That is the right outcome: the
    category genuinely does not settle whether the issuer's rule applies.
+
+   How much this matters depends on how wide the category is. `fuel` covers
+   5541, 5542 and 5983, `rent` covers 6513 alone, and `wallet-load`,
+   `travel-airline` and `travel-hotel` are single codes — for those the category
+   and any issuer's list are the same set. `groceries` spans seven codes,
+   `education` and `government` six or seven, and `telecom`, `insurance` and
+   `departmental-store` four. An accelerator on one of those is where a wider
+   category quietly overpays.
 4. Write `known-good/<card-id>.cases.json`. Each case cites its `basis`:
    `issuer-terms`, `statement`, or `engine-behaviour`. Only the first two are
    evidence.
