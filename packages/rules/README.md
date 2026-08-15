@@ -10,7 +10,7 @@ is strict and the publish gate is code.
 
 ```
 cards/<card-id>/<effective-from>.json   one immutable version of one card
-known-good/<card-id>.cases.json         what that card should pay, case by case
+known-good/<card-id>.cases.json         what one version should pay, case by case
 mcc/mcc-categories.json                 MCC to spend category
 ```
 
@@ -96,6 +96,13 @@ faults with file paths.
 4. Write `known-good/<card-id>.cases.json`. Each case cites its `basis`:
    `issuer-terms`, `statement`, or `engine-behaviour`. Only the first two are
    evidence.
+
+   **Cases belong to a version, not to a card.** The file names the
+   `effectiveFrom` it targets, and the publish gate judges each version against
+   its own cases only. A card with several versions needs a case file each,
+   named `<card-id>-<effective-from>.cases.json` for the extra ones. Tests
+   enforce both halves: every version must have cases, and no two files may
+   claim the same version.
 5. Run `just test` from the repository root. Cases run as tests.
 
 All money is integer **paise**. Field names carry their unit (`limitPaise`,
@@ -113,21 +120,24 @@ was in a hurry.
 
 ## Current state
 
-41 of the 47 cards in `card-set.json` are modelled, each from dated issuer
-documents with sources cited, and **none of them clears the publish gate**.
+All 46 cards in `card-set.json` are modelled across 49 effective-dated
+versions, each from dated issuer documents with sources cited, and **none of
+them clears the publish gate**.
 
 That is the intended outcome rather than a failure. Every ruleset names at
 least one material fact it could not verify, and `openQuestions` blocks
 publication until it is answered. The two recurring blockers are worth knowing
 before building anything on top:
 
-- **Reward-point valuations.** Eight cards rest on an assumed rate because the
-  issuer publishes none. Kotak and ICICI state no conversion anywhere; Amex
-  publishes a range spanning 33 to 58 paise. Rates are findable, valuations
-  usually are not.
-- **GST on fuel surcharge waivers.** Axis states plainly that taxes on the
-  surcharge are not waived. No other issuer says either way, so 26 rulesets
-  carry the assumption that they are, each inflating its fuel saving by 18%.
+- **Reward-point valuations.** 8 cards rest on an assumed rate because the
+  issuer publishes none. ICICI states no conversion anywhere and Amex publishes
+  a range spanning 33 to 58 paise. Kotak and SBI both turned out to publish
+  theirs, but on a sub-page rather than where anyone looked first — so search
+  properly before recording an assumption.
+- **GST on fuel surcharge waivers.** Axis and SBI both state plainly that the
+  tax on the surcharge is not waived, and their cards are corrected. The other
+  issuers say nothing either way, so 25 rulesets still assume it is waived and
+  each inflates its fuel saving by 18%.
 
 Run `just status` for the live picture and `just cards diff` when a card gains
 a new version.

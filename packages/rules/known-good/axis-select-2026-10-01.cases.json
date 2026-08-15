@@ -1,0 +1,74 @@
+{
+  "cardId": "axis-select",
+  "effectiveFrom": "2026-10-01",
+  "cases": [
+    {
+      "id": "excluded-spend-stops-counting-toward-the-milestone",
+      "description": "From 1 October 2026 an insurance premium no longer advances the anniversary spend threshold. The same transaction did advance it under the previous version.",
+      "basis": "issuer-terms",
+      "source": "Revision of SELECT Credit Card Terms and Conditions, effective 01-10-2026: 'spends made on existing excluded merchant categories which do not earn reward points, will no longer be considered towards meeting the anniversary year spend threshold for these benefits. These excluded merchant categories are - Insurance, rent, fuel, educational services, utilities & telecom, wallet, Gold/Jewellery, government services and gift card.'",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-10-15",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "insurance",
+        "merchantId": "an-insurer"
+      },
+      "instance": { "cardId": "axis-select", "openedOn": "2025-06-20" },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "anniversary-spend-bonus",
+            "periodKey": "member:2026-06-20",
+            "spendPaise": 28000000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": { "units": 0, "exclusionIds": ["insurance"] }
+    },
+    {
+      "id": "eligible-spend-still-advances-the-milestone",
+      "description": "Ordinary retail spend continues to count, so the change narrows what qualifies rather than removing the benefit.",
+      "basis": "issuer-terms",
+      "source": "Revision of SELECT Credit Card Terms and Conditions, effective 01-10-2026, which restricts only the listed excluded categories",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-10-15",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5812",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "instance": { "cardId": "axis-select", "openedOn": "2025-06-20" },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "anniversary-spend-bonus",
+            "periodKey": "member:2026-06-20",
+            "spendPaise": 28000000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": { "appliedRuleIds": ["base"] }
+    },
+    {
+      "id": "tolls-still-earn-nothing",
+      "description": "The August exclusion of bridge fees, road fees and tolls carries into this version unchanged.",
+      "basis": "issuer-terms",
+      "source": "Revision of SELECT Credit Card Terms and Conditions, effective 28-08-2026: 'no rewards shall be earned on spends made on Bridge Fees, Road Fees & Tolls'",
+      "transaction": {
+        "amountPaise": 20000,
+        "date": "2026-10-15",
+        "channel": "offline",
+        "paymentMode": "card-tap",
+        "mcc": "4784",
+        "merchantId": "a-toll-plaza"
+      },
+      "expect": { "units": 0, "exclusionIds": ["tolls-bridge-and-road-fees"] }
+    }
+  ]
+}

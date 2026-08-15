@@ -85,6 +85,40 @@ export const zCaseFile = z
 
 export type CaseFile = z.infer<typeof zCaseFile>;
 
+/**
+ * The cases written against one specific version of a card.
+ *
+ * A card with several effective-dated versions has several case files, and
+ * each one names the version it targets. Matching on `cardId` alone would hand
+ * a version someone else's cases — which reads as verified while proving
+ * nothing about the rules actually being evaluated.
+ */
+export function casesForVersion(
+  caseFiles: ReadonlyArray<{ file: CaseFile }>,
+  card: { cardId: string; effectiveFrom: string },
+): VerificationCase[] {
+  return caseFiles
+    .filter((c) => c.file.cardId === card.cardId && c.file.effectiveFrom === card.effectiveFrom)
+    .flatMap((c) => c.file.cases);
+}
+
+/**
+ * Case files that target the same card version as another file. Two files
+ * claiming one version means the gate's view depends on load order.
+ */
+export function duplicateCaseTargets(
+  caseFiles: ReadonlyArray<{ file: CaseFile; path: string }>,
+): Array<{ target: string; paths: string[] }> {
+  const byTarget = new Map<string, string[]>();
+  for (const { file, path } of caseFiles) {
+    const key = `${file.cardId}@${file.effectiveFrom}`;
+    byTarget.set(key, [...(byTarget.get(key) ?? []), path]);
+  }
+  return [...byTarget]
+    .filter(([, paths]) => paths.length > 1)
+    .map(([target, paths]) => ({ target, paths }));
+}
+
 /** Builds a ledger from a case file's declared starting state. */
 export function ledgerFor(spec: VerificationCase["ledger"]): Ledger | undefined {
   if (!spec) return undefined;

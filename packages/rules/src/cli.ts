@@ -19,6 +19,7 @@ import {
   loadMccCategories,
   loadRepository,
 } from "./load.js";
+import { casesForVersion } from "./cases.js";
 import { diffCards, isMaterial } from "./diff.js";
 import { isPublishable, publishIssues } from "./publish.js";
 
@@ -78,7 +79,7 @@ function status(): number {
 
   console.log(`${BOLD}Modelled cards${RESET}`);
   for (const { card } of cards.sort((a, b) => a.card.cardId.localeCompare(b.card.cardId))) {
-    const cardCases = cases.find((c) => c.file.cardId === card.cardId)?.file.cases ?? [];
+    const cardCases = casesForVersion(cases, card);
     const issues = publishIssues(card, cardCases, today);
     const ok = isPublishable(issues);
     if (ok) publishableCount += 1;

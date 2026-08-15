@@ -1,5 +1,6 @@
-import { parseCard } from "@eren/engine";
+import { parseCard, type Card } from "@eren/engine";
 import { describe, expect, it } from "vitest";
+import { casesForVersion, duplicateCaseTargets } from "../src/cases.js";
 import { isPublishable, publishIssues } from "../src/publish.js";
 import {
   loadCardFiles,
@@ -54,21 +55,39 @@ describe("rules repository integrity", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("has a case file for every card", () => {
-    const cardIds = new Set(loadRepository().cardIds);
-    const covered = new Set(loadCaseFiles().map((c) => c.file.cardId));
-    expect([...cardIds].filter((id) => !covered.has(id))).toEqual([]);
+  it("has a case file for every card version, not merely for every card", () => {
+    // A version with no cases of its own has nothing verifying it. Matching on
+    // cardId alone would let a second version inherit the first one's cases and
+    // look checked while proving nothing.
+    const cases = loadCaseFiles();
+    const uncovered = loadCardFiles()
+      .filter(({ card }) => casesForVersion(cases, card).length === 0)
+      .map(({ card }) => `${card.cardId}@${card.effectiveFrom}`);
+    expect(uncovered).toEqual([]);
+  });
+
+  it("has no two case files claiming the same card version", () => {
+    // Two files targeting one version would make the gate's view depend on
+    // load order.
+    expect(duplicateCaseTargets(loadCaseFiles())).toEqual([]);
   });
 });
 
 describe("publish gate", () => {
   const cases = loadCaseFiles();
 
+  /** The gate is evaluated per version, against that version's own cases. */
+  const issuesForVersion = (card: Card) =>
+    publishIssues(card, casesForVersion(cases, card), TODAY);
+
+  /** Convenience for single-version cards; resolves the newest version. */
   const issuesFor = (cardId: string) => {
-    const card = loadCardFiles().find((c) => c.card.cardId === cardId)?.card;
+    const matches = loadCardFiles()
+      .map(({ card }) => card)
+      .filter((card) => card.cardId === cardId);
+    const card = matches[matches.length - 1];
     if (!card) throw new Error(`no card ${cardId}`);
-    const cardCases = cases.find((c) => c.file.cardId === cardId)?.file.cases ?? [];
-    return publishIssues(card, cardCases, TODAY);
+    return issuesForVersion(card);
   };
 
   /**
@@ -88,8 +107,8 @@ describe("publish gate", () => {
     const publishable = [
       ...new Set(
         loadCardFiles()
-          .map(({ card }) => card.cardId)
-          .filter((cardId) => isPublishable(issuesFor(cardId))),
+          .filter(({ card }) => isPublishable(issuesForVersion(card)))
+          .map(({ card }) => card.cardId),
       ),
     ].sort();
     expect(publishable).toEqual([]);
@@ -97,7 +116,7 @@ describe("publish gate", () => {
 
   it("blocks every card for a stated reason rather than by omission", () => {
     for (const { card } of loadCardFiles()) {
-      const issues = issuesFor(card.cardId).filter((i) => i.severity === "blocking");
+      const issues = issuesForVersion(card).filter((i) => i.severity === "blocking");
       expect(issues.length, `${card.cardId} is blocked by nothing`).toBeGreaterThan(0);
       for (const issue of issues) {
         expect(issue.message.length, `${card.cardId}/${issue.code} has no message`).toBeGreaterThan(

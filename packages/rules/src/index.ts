@@ -11,6 +11,8 @@ export {
 } from "./load.js";
 
 export {
+  casesForVersion,
+  duplicateCaseTargets,
   ledgerFor,
   zCase,
   zCaseFile,
