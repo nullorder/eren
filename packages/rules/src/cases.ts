@@ -119,7 +119,6 @@ export function duplicateCaseTargets(
     .map(([target, paths]) => ({ target, paths }));
 }
 
-/** Builds a ledger from a case file's declared starting state. */
 export function ledgerFor(spec: VerificationCase["ledger"]): Ledger | undefined {
   if (!spec) return undefined;
   const caps = new Map<string, number>();

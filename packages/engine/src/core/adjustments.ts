@@ -61,7 +61,10 @@ export function applyAdjustments(
 
     if (amount <= 0) continue;
 
-    // Waiving a surcharge waives the GST on it too, so GST applies both ways.
+    // The flag is symmetric: it grosses a cost up and a saving too. Whether a
+    // waiver actually returns the tax is the issuer's call, not the engine's —
+    // and every Indian issuer that states a position keeps it, so the fuel
+    // waivers in the rules package all set this false.
     const gst = adj.gstApplicable ? Math.floor((amount * gstBps) / BPS) : 0;
     const gross = amount + gst;
 

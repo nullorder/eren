@@ -96,10 +96,12 @@ describe("exclusions", () => {
 });
 
 describe("adjustments", () => {
-  it("adds a surcharge waiver, including the GST that is waived with it", () => {
+  it("grosses a saving up when the adjustment says the tax rides with it", () => {
     const result = evaluate(pointsCard, txn({ category: "fuel", amountPaise: rupees(2000) }));
-    // 40 points at ₹0.25 is ₹10, plus a 1% surcharge waiver of ₹20 and the
-    // 18% GST that would have been charged on that surcharge.
+    // 40 points at ₹0.25 is ₹10, plus a 1% surcharge waiver of ₹20 and the 18%
+    // GST on it. This fixture sets gstApplicable to exercise the gross-up; no
+    // real card in the rules package does, because no Indian issuer that states
+    // a position returns the tax on a waived surcharge.
     expect(result.units).toBe(40);
     expect(result.rupeeValuePaise).toBe(rupees(10));
     const waiver = result.adjustments.find((a) => a.adjustmentId === "fuel-waiver");

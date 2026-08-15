@@ -91,10 +91,6 @@ describe("publish gate", () => {
   };
 
   /**
-   * Asserted as an explicit list rather than derived, so that adding a card
-   * forces a deliberate decision about whether it may ship.
-   */
-  /**
    * Asserted as an explicit list rather than derived, so that a card becoming
    * publishable is a deliberate decision rather than a side effect.
    *

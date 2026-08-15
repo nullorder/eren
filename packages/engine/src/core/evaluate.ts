@@ -18,7 +18,6 @@ import { matches, normalize, type NormalizedTransaction } from "./match.js";
 import { periodKey } from "./period.js";
 import { pickValuation, toApplied, valueOfUnits } from "./valuation.js";
 
-/** Age at which a ruleset is flagged as possibly stale. */
 const DEFAULT_STALENESS_DAYS = 120;
 
 /**

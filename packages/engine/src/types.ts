@@ -8,7 +8,6 @@ import type {
   RewardUnits,
 } from "./schema/primitives.js";
 
-/** A purchase being evaluated. */
 export interface Transaction {
   amountPaise: Paise;
   /** ISO civil date, YYYY-MM-DD. Selects the effective ruleset version. */

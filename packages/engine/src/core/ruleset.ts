@@ -13,7 +13,6 @@ export class CardRepository {
     for (const card of cards) this.add(card);
   }
 
-  /** Validates and indexes a ruleset parsed from JSON. */
   static fromJson(documents: readonly unknown[]): CardRepository {
     return new CardRepository(documents.map(parseCard));
   }
@@ -26,7 +25,6 @@ export class CardRepository {
     this.byCard.set(card.cardId, versions);
   }
 
-  /** The version in force for `cardId` on `isoDate`, if any. */
   resolve(cardId: string, isoDate: string): Card | undefined {
     const versions = this.byCard.get(cardId);
     if (!versions) return undefined;
@@ -35,7 +33,6 @@ export class CardRepository {
     );
   }
 
-  /** Every card with a version in force on `isoDate`. */
   activeOn(isoDate: string): Card[] {
     const out: Card[] = [];
     for (const cardId of this.byCard.keys()) {

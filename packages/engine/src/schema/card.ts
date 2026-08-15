@@ -64,7 +64,6 @@ export const zEarnRule = z
     stacking: z.enum(["replace", "add"]),
     priority: z.number().int(),
     earn: zEarnSpec,
-    /** Ids of caps that constrain this rule. */
     capIds: z.array(zId).default([]),
     countsTowardMilestones: z.boolean().default(true),
   })

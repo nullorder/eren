@@ -25,7 +25,6 @@ export function describeReward(result: EvaluationResult): string {
   return `${units} ${result.unitLabel} (${formatRupees(result.rupeeValuePaise)})`;
 }
 
-/** Reward value plus savings minus costs — the figure to rank and display on. */
 export function describeNetValue(result: EvaluationResult): string {
   return formatRupees(result.netValuePaise);
 }

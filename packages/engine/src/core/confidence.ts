@@ -2,7 +2,6 @@ import type { Confidence, ConfidenceReason } from "../types.js";
 
 export interface ConfidenceSignals {
   verification: "unverified" | "desk-checked" | "statement-verified";
-  /** Age of the ruleset in days, or null when it cannot be computed. */
   ruleAgeDays: number | null;
   stalenessDays: number;
   categorySource: "explicit" | "mcc" | "unknown";

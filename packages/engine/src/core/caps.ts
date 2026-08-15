@@ -31,7 +31,6 @@ export class CapBook {
       const key = periodKey(cap.period, date, instance);
       const limit = cap.basis === "reward-units" ? cap.limitUnits : cap.limitPaise;
 
-      // A per-transaction cap starts empty, so it needs no stored state.
       let consumed: number | null = null;
       if (isSelfContained(cap.period)) {
         consumed = 0;
@@ -115,7 +114,6 @@ export class CapBook {
     }));
   }
 
-  /** True when some cap exists whose consumption is not being tracked. */
   hasUntracked(): boolean {
     for (const rt of this.runtimes.values()) if (!rt.tracked) return true;
     return false;
