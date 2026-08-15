@@ -3,10 +3,13 @@
   "cardId": "axis-myzone",
   "issuer": "Axis Bank",
   "productName": "MY ZONE Credit Card",
-  "networks": ["visa", "mastercard"],
+  "networks": [
+    "visa",
+    "mastercard"
+  ],
   "status": "active",
   "effectiveFrom": "2026-04-01",
-  "effectiveTo": null,
+  "effectiveTo": "2026-08-27",
   "asOf": "2026-08-10",
   "provenance": {
     "sources": [
@@ -76,7 +79,12 @@
       "when": {},
       "stacking": "replace",
       "priority": 0,
-      "earn": { "kind": "per-block", "units": 4, "perPaise": 20000, "rounding": "floor-blocks" }
+      "earn": {
+        "kind": "per-block",
+        "units": 4,
+        "perPaise": 20000,
+        "rounding": "floor-blocks"
+      }
     }
   ],
   "caps": [],
@@ -101,85 +109,188 @@
           ]
         }
       },
-      "threshold": { "kind": "spend", "paise": 15000000 },
-      "reward": { "kind": "reward-units", "units": 1000 }
+      "threshold": {
+        "kind": "spend",
+        "paise": 15000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 1000
+      }
     }
   ],
   "exclusions": [
     {
       "id": "utilities-and-telecom",
       "label": "Utility and telecom spends earn no points",
-      "when": { "categories": { "include": ["utilities", "telecom"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "utilities",
+            "telecom"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "insurance",
       "label": "Insurance earns no points",
-      "when": { "categories": { "include": ["insurance"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "education",
       "label": "Education earns no points",
-      "when": { "categories": { "include": ["education"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "education"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "Listed on the product page but not in the 20 June 2025 revision's category list."
     },
     {
       "id": "government",
       "label": "Government institutions earn no points",
-      "when": { "categories": { "include": ["government"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "wallet-load",
       "label": "Wallet loads earn no points",
-      "when": { "categories": { "include": ["wallet-load"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "rent",
       "label": "Rent earns no points",
-      "when": { "categories": { "include": ["rent"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "jewellery",
       "label": "Gold and jewellery earn no points",
-      "when": { "categories": { "include": ["jewellery"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "jewellery"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "fuel",
       "label": "Fuel earns no points",
-      "when": { "categories": { "include": ["fuel"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "The 1% surcharge waiver still applies and is modelled as an adjustment."
     },
     {
       "id": "movies",
       "label": "Movie transactions earn no points",
-      "when": { "categories": { "include": ["movies"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "movies"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "Product page, under the District buy-one-get-one offer: 'Note: No reward points are earned on movie transactions.' The 20 June 2025 revision's category list does not mention movies."
     },
     {
       "id": "emi",
       "label": "EMI transactions earn no points",
-      "when": { "categories": { "include": ["emi"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "cash-advance",
       "label": "Cash advances earn no points",
-      "when": { "categories": { "include": ["cash-advance"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "fees-and-charges",
       "label": "Repayments, fees and charges earn no points",
-      "when": { "categories": { "include": ["fees-and-charges"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     }
   ],
   "adjustments": [
@@ -187,19 +298,40 @@
       "id": "fuel-surcharge-waiver",
       "label": "1% fuel surcharge waiver, Rs.400 to Rs.4,000 per transaction, up to Rs.400 per statement cycle",
       "direction": "saving",
-      "when": { "categories": { "include": ["fuel"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "minTxnPaise": 40000,
       "maxTxnPaise": 400000,
-      "periodCap": { "limitPaise": 40000, "period": "statement-cycle" },
+      "periodCap": {
+        "limitPaise": 40000,
+        "period": "statement-cycle"
+      },
       "gstApplicable": false
     },
     {
       "id": "rent-transaction-fee",
       "label": "1% rent transaction fee on MCC 6513, plus GST",
       "direction": "cost",
-      "when": { "mcc": { "include": ["6513"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "mcc": {
+          "include": [
+            "6513"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "gstApplicable": true
     }
   ],

@@ -10,7 +10,7 @@
   "status": "active",
   "effectiveFrom": "2025-06-20",
   "effectiveTo": null,
-  "asOf": "2026-08-10",
+  "asOf": "2026-08-15",
   "provenance": {
     "sources": [
       {
@@ -37,6 +37,11 @@
         "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
         "title": "Axis Bank Most Important Terms and Conditions for credit cards (Rs.3,000 joining and annual fee with no spend-based waiver, 3.50% foreign currency fee, fuel surcharge band, 1% rent transaction fee on MCC 6513)",
         "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://campaign.axis.bank.in/generic/terms-and-conditions-generic-all.pdf",
+        "title": "Revision of Axis Bank Credit Card Terms and Conditions, effective 28-08-2026, 01-11-2026 and 15-11-2026 (the all-cards notice)",
+        "retrievedAt": "2026-08-15"
       }
     ],
     "verification": "desk-checked",
@@ -47,7 +52,7 @@
       "The T&C says bookings through travel agents and online travel agencies earn only 2 EDGE Miles per Rs.100 even when they are airline bookings. The engine cannot distinguish an airline booking made through an agent from one made direct if both settle on the same MCC, so an OTA airline booking may be overstated.",
       "The issuer's own worked example is internally inconsistent: a Rs.600 airline reversal is labelled '5 Miles/INR 100' but valued at -12 miles, which is the 2-mile rate. The 903-mile total the example prints depends on that -12. The reversal row is therefore not reproduced as a case, and the correct treatment of reversals at the accelerated rate is unresolved.",
       "Axis levies 1% fees on cumulative statement-cycle spends above thresholds - wallet loads over Rs.10,000, fuel over Rs.50,000, utilities over Rs.25,000 and online skill-based gaming over Rs.10,000. These depend on cumulative rather than per-transaction spend and cannot be expressed as adjustments, so they are omitted.",
-      "The MITC states that the terms of all Axis credit cards will be updated with effect from 28 August 2026. That revision has not been published in full and has not been read.",
+      "The 28 August 2026 revision has now been read and no successor version follows from it. Axis's all-cards notice raises the dynamic currency conversion markup to 3.5%, adds a Rs.1,300 late payment band above Rs.50,000 outstanding, fixes the order in which a payment is appropriated, moves gift cards from the Wallet spend category to a Gift Card category, and stops rewards on bridge fees, road fees and tolls. The first three are outside what the schema expresses, gift cards were already excluded and stay excluded, and tolls were already excluded here under this card's own 'Transportation & Tolls' clause. Nothing the engine computes changes on 28 August 2026, so this version continues past that date rather than being closed and reissued identically.",
       "The welcome benefit of 5,000 EDGE Miles on a first transaction of Rs.1,000 or more within 30 days of issuance, and the 1,500 renewal miles from the second anniversary year, are not modelled: both are conditioned on time since issuance rather than on spend, which the milestone schema cannot express."
     ]
   },

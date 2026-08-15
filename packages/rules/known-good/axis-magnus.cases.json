@@ -206,6 +206,21 @@
         "adjustmentNetPaise": -23600,
         "netValuePaise": -11600
       }
+    },
+    {
+      "id": "tolls-still-earned-before-28-august-2026",
+      "description": "A Rs.200 toll earned 12 EDGE REWARD Points at the base rate under these terms. Axis withdrew that on 28 August 2026, so this pins the version boundary from the earlier side.",
+      "basis": "issuer-terms",
+      "source": "Revision of MAGNUS Credit Card Terms and Conditions, effective 28-08-2026 introduces the exclusion, which establishes that tolls earned before that date; no earlier Axis document for this card excludes them",
+      "transaction": {
+        "amountPaise": 20000,
+        "date": "2026-08-01",
+        "channel": "offline",
+        "paymentMode": "card-tap",
+        "mcc": "4784",
+        "merchantId": "a-toll-plaza"
+      },
+      "expect": { "units": 12, "appliedRuleIds": ["base"] }
     }
   ]
 }

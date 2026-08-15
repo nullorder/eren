@@ -10,7 +10,7 @@
   "status": "active",
   "effectiveFrom": "2025-06-20",
   "effectiveTo": null,
-  "asOf": "2026-08-10",
+  "asOf": "2026-08-15",
   "provenance": {
     "sources": [
       {
@@ -32,6 +32,11 @@
         "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
         "title": "Axis Bank Most Important Terms and Conditions for credit cards (states the Rs.1,000 annual fee waived on spends of Rs.2,00,000, the 3.50% foreign currency fee, the fuel surcharge band and the 1% rent transaction fee on MCC 6513; notes a further update w.e.f. 28 August 2026)",
         "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://campaign.axis.bank.in/generic/terms-and-conditions-generic-all.pdf",
+        "title": "Revision of Axis Bank Credit Card Terms and Conditions, effective 28-08-2026, 01-11-2026 and 15-11-2026 (the all-cards notice)",
+        "retrievedAt": "2026-08-15"
       }
     ],
     "verification": "desk-checked",
@@ -40,7 +45,7 @@
       "The T&C excludes \"Transportation & Tolls\" from earning. The toll half is now modelled on MCC 4784, which Axis confirmed by naming Bridge Fees, Road Fees and Tolls in its 28 August 2026 revision. The transportation half is still unmodelled: Axis publishes no MCC list for it and travel-general cannot be used because online travel agent spend under 4722 must keep earning.",
       "The T&C excludes 'Utility and certain telecom'. Which telecom merchants are the 'certain' ones is not defined anywhere Axis publishes, so this ruleset excludes all telecom, which may understate the card on some telecom spends.",
       "Axis levies 1% fees on cumulative statement-cycle spends above thresholds - wallet loads over Rs.10,000, fuel over Rs.50,000, utilities over Rs.25,000 and online skill-based gaming over Rs.10,000. These depend on cumulative spend within a cycle rather than on the transaction, which the adjustment schema cannot express, so they are omitted and the card is overstated on those categories.",
-      "The MITC states that the terms of all Axis credit cards will be updated with effect from 28 August 2026. That revision has not been published in full and has not been read, so this version may be superseded within weeks.",
+      "The 28 August 2026 revision has now been read and no successor version follows from it. Axis's all-cards notice raises the dynamic currency conversion markup to 3.5%, adds a Rs.1,300 late payment band above Rs.50,000 outstanding, fixes the order in which a payment is appropriated, moves gift cards from the Wallet spend category to a Gift Card category, and stops rewards on bridge fees, road fees and tolls. The first three are outside what the schema expresses, gift cards were already excluded and stay excluded, and tolls were already excluded here under this card's own 'Transportation & Tolls' clause. Nothing the engine computes changes on 28 August 2026, so this version continues past that date rather than being closed and reissued identically.",
       "The card networks are inferred from the T&C's repeated 'as allotted by Mastercard and Visa' phrasing rather than from an explicit statement of which networks the product is issued on."
     ]
   },

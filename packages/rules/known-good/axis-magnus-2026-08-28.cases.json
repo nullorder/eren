@@ -1,0 +1,37 @@
+{
+  "cardId": "axis-magnus",
+  "effectiveFrom": "2026-08-28",
+  "cases": [
+    {
+      "id": "tolls-stop-earning-on-28-august-2026",
+      "description": "A Rs.200 toll on MCC 4784 earns nothing under the terms effective 28 August 2026. The same toll earned 12 EDGE REWARD Points the day before.",
+      "basis": "issuer-terms",
+      "source": "Revision of MAGNUS Credit Card Terms and Conditions, effective 28-08-2026: 'no rewards shall be earned on spends made on Bridge Fees, Road Fees & Tolls'",
+      "transaction": {
+        "amountPaise": 20000,
+        "date": "2026-09-01",
+        "channel": "offline",
+        "paymentMode": "card-tap",
+        "mcc": "4784",
+        "merchantId": "a-toll-plaza"
+      },
+      "expect": { "units": 0, "netValuePaise": 0, "exclusionIds": ["tolls-bridge-and-road-fees"] }
+    },
+    {
+      "id": "ordinary-retail-is-unchanged-by-the-revision",
+      "description": "The revision touches tolls, gift card classification, late fees and the order a payment is appropriated in. Ordinary retail spend earns exactly what it did before.",
+      "basis": "issuer-terms",
+      "source": "Revision of MAGNUS Credit Card Terms and Conditions, effective 28-08-2026, which lists no change to the earn rate",
+      "transaction": {
+        "amountPaise": 100000,
+        "date": "2026-09-01",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5812",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": { "units": 60, "appliedRuleIds": ["base"] }
+    }
+  ]
+}

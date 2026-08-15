@@ -137,7 +137,7 @@ was in a hurry.
 
 ## Current state
 
-All 46 cards in `card-set.json` are modelled across 49 effective-dated
+All 46 cards in `card-set.json` are modelled across 56 effective-dated
 versions, each from dated issuer documents with sources cited, and **none of
 them clears the publish gate**.
 
@@ -166,7 +166,7 @@ before building anything on top:
     similar in effect, publishing a range spanning 33 to 58 paise.
 - **GST on fuel surcharge waivers.** Axis and SBI both state plainly that the
   tax on the surcharge is not waived, and their cards are corrected. The other
-  issuers say nothing either way, so 25 rulesets still assume it is waived and
+  issuers say nothing either way, so 24 rulesets still assume it is waived and
   each inflates its fuel saving by 18%.
 
 Run `just status` for the live picture and `just cards diff` when a card gains

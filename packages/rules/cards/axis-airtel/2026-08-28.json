@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 1,
+  "cardId": "axis-airtel",
+  "issuer": "Axis Bank",
+  "productName": "Airtel Axis Bank Credit Card",
+  "networks": [
+    "visa"
+  ],
+  "status": "active",
+  "effectiveFrom": "2026-08-28",
+  "effectiveTo": null,
+  "asOf": "2026-08-15",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-cashback-for-airtel-axis-bank-credit-card.pdf",
+        "title": "Cashback and Value back Terms & Conditions - Airtel Axis Bank Credit Card (effective from 12-April 2026)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-airtel-cbcc-cvp.pdf",
+        "title": "Revision of AIRTEL AXIS BANK CREDIT CARD Terms and Conditions, effective 12-April-2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/axis-bank-airtel-terms-and-conditions.pdf",
+        "title": "Revision of AIRTEL AXIS BANK CREDIT CARD Terms and Conditions, with effect from 20th April 2024 (the superseded fixed Rs.250 caps, kept for the change history)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+        "title": "Axis Bank Credit Cards Most Important Terms and Conditions (states a forthcoming update w.e.f. 28 August 2026; joining and annual fee table, foreign currency transaction fee, fuel surcharge waiver, rent transaction fee)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+        "title": "Airtel Axis Bank Credit Card product page (fuel surcharge waiver band and cap, fee waiver threshold)",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://campaign.axis.bank.in/generic/terms-and-conditions-generic-all.pdf",
+        "title": "Revision of Axis Bank Credit Card Terms and Conditions, effective 28-08-2026",
+        "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://campaign.axis.bank.in/generic/terms-and-conditions-generic-all.pdf",
+        "title": "Revision of Axis Bank Credit Card Terms and Conditions, effective 28-08-2026, 01-11-2026 and 15-11-2026 (the all-cards notice)",
+        "retrievedAt": "2026-08-15"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Rates, the excluded-category table, the round-down rule and the value-back terms come from Axis Bank's cashback and value back T&C for this card, which carries its own effective date of 12 April 2026 and publishes a worked monthly illustration. Fees and the foreign currency markup come from the MITC; the fuel surcharge waiver band comes from the product page.",
+    "openQuestions": [
+      "BLOCKING AND MATERIAL: the caps on the 25% and 10% Airtel Thanks categories are not fixed amounts. Since 12 April 2026 they are twice, and once, the base 1% cashback earned in the same statement month, so the ceiling moves with the cardholder's other spending. The schema's caps carry a fixed limitUnits or limitPaise and cannot express a limit derived from another rule's earnings, so those two rules are modelled here with no cap at all. This ruleset therefore overstates both accelerated categories without bound - Axis's own illustration credits Rs.500 on a Rs.2,500 Airtel bill where this ruleset computes Rs.625 - and it must not reach a user until the schema can carry a derived cap.",
+      "The card network is not stated in any Axis Bank document found. \"visa\" is recorded here as the most likely value but is not evidenced. The cashback T&C refers to VPA IDs on UPI spends, which in India would require a RuPay variant, so the product may in fact span two networks.",
+      "The T&C says of the 10% value back at Zomato, Blinkit and District Movies that 'Axis Bank cashback shall not be applicable for this category', while also making the value back conditional on the cardholder applying a coupon at checkout and paying by Ecom rather than UPI. It is not clear whether the base 1% cashback is forfeited on every transaction at those merchants or only on the ones that actually earn the value back. This ruleset takes the wider reading and pays nothing at those merchants, which understates a Zomato purchase made without the coupon.",
+      "The dynamic currency conversion markup rises from 1.5% to 3.5% on 28 August 2026. It applies to rupee-billed transactions at an international location or with an India-located merchant registered overseas, which the schema cannot distinguish from an ordinary rupee transaction, so this ruleset does not charge it.",
+      "The late payment fee gains a Rs.1,300 band above Rs.50,000 outstanding on 28 August 2026. The schema carries no late fee schedule, so this ruleset does not charge it."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 50000,
+    "annualPaise": 50000,
+    "annualFeeWaiverSpendPaise": 20000000,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "cashback",
+    "unit": "paise",
+    "displayName": "cashback",
+    "valuations": [
+      {
+        "id": "statement-credit",
+        "label": "Cashback credited to the card account",
+        "paisePerUnit": 1,
+        "basis": "contractual",
+        "note": "T&C: 'Cashback shall mean money awarded in the customer's credit card account under the cashback scheme.' No redemption assumption is involved."
+      }
+    ],
+    "defaultValuationId": "statement-credit"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1% base cashback on all other spends",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 100,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "airtel-utilities-via-thanks",
+      "label": "10% cashback on other utility bill payments through the Airtel Thanks app",
+      "when": {
+        "merchants": {
+          "include": [
+            "airtel-thanks"
+          ]
+        },
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 100,
+        "perPaise": 1000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "airtel-bills-via-thanks",
+      "label": "25% cashback on Airtel mobile, broadband, WiFi and DTH bills through the Airtel Thanks app",
+      "when": {
+        "merchants": {
+          "include": [
+            "airtel-thanks"
+          ]
+        },
+        "categories": {
+          "include": [
+            "telecom"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 100,
+        "perPaise": 400,
+        "rounding": "floor-blocks"
+      }
+    }
+  ],
+  "caps": [],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "utilities-and-telecom-outside-airtel-thanks",
+      "label": "Utility and telecom spends on any platform other than the Airtel Thanks app earn no cashback",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities",
+            "telecom"
+          ]
+        },
+        "merchants": {
+          "exclude": [
+            "airtel-thanks"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "The platform matters more than the biller: the same electricity bill earns 10% through Airtel Thanks and nothing anywhere else."
+    },
+    {
+      "id": "preferred-partner-value-back",
+      "label": "Zomato, Blinkit and District Movies earn value back instead of cashback",
+      "when": {
+        "merchants": {
+          "include": [
+            "zomato",
+            "blinkit",
+            "district-movies"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "T&C: 'Axis Bank cashback shall not be applicable for this category.' The 10% value back is modelled as a saving adjustment because it lands in the partner's wallet, not on the card account."
+    },
+    {
+      "id": "fuel",
+      "label": "Fuel earns no cashback",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "The 1% fuel surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "jewellery",
+      "label": "Jewellery earns no cashback",
+      "when": {
+        "categories": {
+          "include": [
+            "jewellery"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance services earn no cashback",
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "financial-institutions",
+      "label": "Cash advances and financial institutions earn no cashback",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "rent",
+      "label": "Rent payments earn no cashback",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet recharges earn no cashback",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Gift card purchases currently sit in this spend category. Axis has said that from 28 August 2026 they move to a separate 'Gift Card' category, still earning nothing."
+    },
+    {
+      "id": "education",
+      "label": "Education services earn no cashback",
+      "when": {
+        "categories": {
+          "include": [
+            "education"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "government",
+      "label": "Government services earn no cashback",
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "emi",
+      "label": "EMI transactions earn no cashback",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Includes purchases converted to EMI after the fact, where the cashback is reversed in the same billing cycle. Foreclosing or cancelling the EMI does not bring the cashback back."
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Payment of outstanding balances, card fees and other charges earn no cashback",
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "tolls-bridge-and-road-fees",
+      "label": "Bridge fees, road fees and tolls earn no cashback",
+      "when": {
+        "mcc": {
+          "include": [
+            "4784"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Effective 28 August 2026. Axis: \"no rewards/cashback shall be earned on spends made on Bridge Fees, Road Fees, and Tolls\". MCC 4784 is the tolls and bridge fees code."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 40000,
+      "maxTxnPaise": 400000,
+      "periodCap": {
+        "limitPaise": 50000,
+        "period": "statement-cycle"
+      },
+      "gstApplicable": false
+    },
+    {
+      "id": "rent-transaction-fee",
+      "label": "1% rent transaction fee plus GST",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "value-back-zomato",
+      "label": "10% value back at Zomato, into the Zomato wallet",
+      "direction": "saving",
+      "when": {
+        "merchants": {
+          "include": [
+            "zomato"
+          ]
+        },
+        "paymentModes": [
+          "card-online"
+        ]
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 1000
+      },
+      "minTxnPaise": 49900,
+      "periodCap": {
+        "limitPaise": 20000,
+        "period": "calendar-month"
+      },
+      "gstApplicable": false
+    },
+    {
+      "id": "value-back-blinkit",
+      "label": "10% value back at Blinkit, into the Blinkit wallet",
+      "direction": "saving",
+      "when": {
+        "merchants": {
+          "include": [
+            "blinkit"
+          ]
+        },
+        "paymentModes": [
+          "card-online"
+        ]
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 1000
+      },
+      "minTxnPaise": 49900,
+      "periodCap": {
+        "limitPaise": 20000,
+        "period": "calendar-month"
+      },
+      "gstApplicable": false
+    },
+    {
+      "id": "value-back-district-movies",
+      "label": "10% value back at District Movies, into the District wallet",
+      "direction": "saving",
+      "when": {
+        "merchants": {
+          "include": [
+            "district-movies"
+          ]
+        },
+        "paymentModes": [
+          "card-online"
+        ]
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 1000
+      },
+      "periodCap": {
+        "limitPaise": 20000,
+        "period": "calendar-month"
+      },
+      "gstApplicable": false
+    }
+  ],
+  "notes": [
+    "SCHEMA GAP, and the reason this card is blocked: the 25% and 10% categories are capped at twice, and once, the base 1% cashback earned in the same statement month. The cap is a function of the cardholder's other spending in the cycle, and the schema's caps are fixed amounts, so neither cap is modelled. Axis's illustration is the measure of the error: Rs.25,000 of electronics earns Rs.250 of base cashback, which entitles the cardholder to Rs.500 on a Rs.2,500 Airtel bill and Rs.250 on a Rs.4,000 Airtel utility bill, against the Rs.625 and Rs.400 the uncapped rates would give. A cardholder who spends nothing in the base category earns nothing on the Airtel categories at all, which this ruleset also cannot express.",
+    "This dynamic cap replaced flat Rs.250 caps on each of the two categories on 12 April 2026. A snapshot older than that describes a different card, and the earlier caps were fixed and would have been expressible.",
+    "SCHEMA GAP: Axis rounds cashback down to whole rupees per transaction, and its example is 1% of Rs.1,560 crediting Rs.15 rather than Rs.15.60. There is no floor-to-whole-rupee rounding in the schema, so each rate is modelled as a per-block rule paying Re.1 per block of spend: Rs.100 for 1%, Rs.10 for 10%, Rs.4 for 25%. All three are exact for every amount.",
+    "The 10% at Zomato, Blinkit and District Movies is value back into the partner's own wallet rather than cashback on the card, so it is modelled as a saving adjustment rather than as reward units. It is worth Rs.200 per partner per month at most, needs a coupon applied at checkout, needs an Ecom rather than a UPI payment, and needs an order of Rs.499 or more at Zomato and Blinkit. The coupon requirement is not expressible, so this ruleset assumes the cardholder always applies it.",
+    "The value back cap is stated as 'per month' without saying whether that is a calendar month or a statement month, unlike the cashback caps which are explicitly per statement month. It is modelled as calendar-month.",
+    "The 25% rate applies only to recharges and bills for an active Airtel connection; payments for a new or inactive connection, including hardware and installation, earn nothing. That distinction is not expressible.",
+    "Axis levies a 1% surcharge on fuel above Rs.50,000 per statement cycle, on utilities above Rs.25,000, on wallet loads above Rs.10,000 and on online skill-based gaming above Rs.10,000, each measured on cumulative spend in the cycle. Adjustments are per-transaction and cannot be gated on a cumulative threshold, so those four fees are not modelled. The rent fee, which is charged per transaction with no threshold, is modelled.",
+    "GST on the fuel surcharge is not refunded - the product page says so and the MITC repeats it - so the waiver is modelled without a GST gross-up.",
+    "Cashback follows a 60-day credit cycle, so the revised capping first shows up in statements generated on or after 12 June 2026. The figures here are what is earned, not when it lands.",
+    "Axis has published a revision effective 28 August 2026 that reclassifies gift cards into their own spend category and stops rewards on bridge fees, road fees and tolls. It is not yet in force and will need a new version of this file.",
+    "Gift card purchases move from the Wallet spend category to a separate Gift card category on 28 August 2026. They were already excluded from earning and remain so, so the reclassification changes no rupee figure here; wallet-load continues to cover them.",
+    "NOT MODELLED: from 28 August 2026 a payment is appropriated first to fees and charges, then EMIs, interest, purchases and cash advances. That governs how a revolving balance is settled rather than what a transaction earns, and the engine evaluates single transactions."
+  ]
+}
