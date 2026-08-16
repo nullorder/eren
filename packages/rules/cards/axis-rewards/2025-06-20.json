@@ -15,7 +15,7 @@
     "sources": [
       {
         "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-axis-bank-rewards-credit-card.pdf",
-        "title": "Axis Bank REWARDS Credit Card - Terms and Conditions (the version the product page links as effective from 20 June 2025; its most recent internal change is the Swiggy offer effective 01 July 2025)",
+        "title": "Axis Bank REWARDS Credit Card - Terms and Conditions (the version the product page links as effective from 20 June 2025. Its most recent internal change is the Swiggy offer effective 01 July 2025)",
         "retrievedAt": "2026-08-10"
       },
       {
@@ -25,12 +25,12 @@
       },
       {
         "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-edge-rewards.pdf",
-        "title": "EDGE REWARDS - Terms and Conditions (16 pages; states the round-down rule, the programme-wide earn exclusions and the SMS-redemption value grid)",
+        "title": "EDGE REWARDS - Terms and Conditions (16 pages. States the round-down rule, the programme-wide earn exclusions and the SMS-redemption value grid)",
         "retrievedAt": "2026-08-10"
       },
       {
         "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
-        "title": "Axis Bank Most Important Terms and Conditions for credit cards (states the Rs.1,000 annual fee waived on spends of Rs.2,00,000, the 3.50% foreign currency fee, the fuel surcharge band and the 1% rent transaction fee on MCC 6513; notes a further update w.e.f. 28 August 2026)",
+        "title": "Axis Bank Most Important Terms and Conditions for credit cards (states the Rs.1,000 annual fee waived on spends of Rs.2,00,000, the 3.50% foreign currency fee, the fuel surcharge band and the 1% rent transaction fee on MCC 6513. Notes a further update w.e.f. 28 August 2026)",
         "retrievedAt": "2026-08-10"
       },
       {
@@ -65,7 +65,7 @@
         "label": "EDGE REWARDS catalogue and gift vouchers",
         "paisePerUnit": 20,
         "basis": "contractual",
-        "note": "T&C section 5: '2 EDGE REWARD points (1EDGE rewards =INR 0.20)'. The product-page value chart repeats it as 'The Redemption Value of Each EDGE REWARD Point = Rs.0.20' and its own arithmetic uses that rate throughout. Minimum 300 points per redemption; 10,000 points minimum to redeem against the card outstanding."
+        "note": "T&C section 5: '2 EDGE REWARD points (1EDGE rewards =INR 0.20)'. The product-page value chart repeats it as 'The Redemption Value of Each EDGE REWARD Point = Rs.0.20' and its own arithmetic uses that rate throughout. Minimum 300 points per redemption. 10,000 points minimum to redeem against the card outstanding."
       },
       {
         "id": "sms-redemption-floor",
@@ -321,7 +321,7 @@
       "effects": [
         "no-earn"
       ],
-      "note": "Axis, revision effective 28 August 2026: \"no rewards shall be earned on spends made on Bridge Fees, Road Fees & Tolls\". MCC 4784 is the tolls and bridge fees code. This card already excluded Transportation & Tolls under its 20 June 2025 terms; only the toll half is expressible."
+      "note": "Axis, revision effective 28 August 2026: \"no rewards shall be earned on spends made on Bridge Fees, Road Fees & Tolls\". MCC 4784 is the tolls and bridge fees code. This card already excluded Transportation & Tolls under its 20 June 2025 terms. Only the toll half is expressible."
     }
   ],
   "adjustments": [

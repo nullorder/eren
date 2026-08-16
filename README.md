@@ -13,6 +13,7 @@ point of the project.
 |---|---|
 | [`@eren/engine`](packages/engine) | The rules engine. Pure TypeScript, no I/O, no framework. |
 | [`@eren/rules`](packages/rules) | Card rulesets as versioned JSON, plus the accuracy suite and publish gate. |
+| [`@eren/web`](packages/web) | The card explorer. A static site that computes every figure in the browser. |
 
 Every surface built on top — web, app, or API — is a shell around
 `evaluate()`. Nothing else is allowed to produce a number.
@@ -32,6 +33,15 @@ just check
 `just check` typechecks and tests every package, and is the gate before
 committing. `just test`, `just typecheck`, `just build` and `just clean` do the
 narrower things.
+
+```bash
+just web
+```
+
+Runs the card explorer at `http://localhost:5173`. It regenerates the site's
+card data from `packages/rules` first, so what you see is always the current
+rulesets; `just web-data` regenerates that data on its own. See the
+[web README](packages/web/README.md) for the production build and deploy notes.
 
 ## The engine
 
@@ -70,9 +80,10 @@ travels with the result.
 
 ## State of play
 
-The engine is complete and tested. The card data is not: the two seeded cards
-are drafts, are marked unverified, and are correctly blocked by the publish
-gate, so nothing in this repository is ready to be quoted to anyone yet.
-Modelling cards against real issuer terms — with sources cited — is the work in
-front of it. See the [rules README](packages/rules/README.md) for how a card
-gets added and what it has to satisfy before it can ship.
+The engine is complete and tested, and all 46 cards in the target set are
+modelled across 56 effective-dated versions, each from the issuer's own dated
+documents with sources cited. Three rulesets clear the publish gate; the rest
+name at least one material fact the issuer does not publish, and the gate
+blocks them until it is answered rather than letting a guess ship. See the
+[rules README](packages/rules/README.md) for how a card gets added and what it
+has to satisfy.

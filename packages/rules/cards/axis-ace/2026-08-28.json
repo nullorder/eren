@@ -374,7 +374,7 @@
     "The base rate was cut from 2% to 1.5% on 20 April 2024. Any snapshot older than that overstates the card by a quarter on every ordinary purchase.",
     "Accelerated cashback is calculated on merchant IDs shared by the partners, so Axis disclaims liability where a transaction at one of those merchants does not register. That uncertainty is not expressible in the rules.",
     "The GST charged on the fuel surcharge is not waived. Axis states that taxes levied on fuel surcharge will not be waived and must be borne by the cardholder, so only the 1% surcharge itself is saved.",
-    "Gift card purchases move from the Wallet spend category to a separate Gift card category on 28 August 2026. They were already excluded from earning and remain so, so the reclassification changes no rupee figure here; wallet-load continues to cover them.",
+    "Gift card purchases move from the Wallet spend category to a separate Gift card category on 28 August 2026. They were already excluded from earning and remain so, so the reclassification changes no rupee figure here. Wallet-load continues to cover them.",
     "NOT MODELLED: from 28 August 2026 a payment is appropriated first to fees and charges, then EMIs, interest, purchases and cash advances. That governs how a revolving balance is settled rather than what a transaction earns, and the engine evaluates single transactions."
   ]
 }

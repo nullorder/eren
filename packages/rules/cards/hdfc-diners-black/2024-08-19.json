@@ -3,7 +3,9 @@
   "cardId": "hdfc-diners-black",
   "issuer": "HDFC Bank",
   "productName": "Diners Club Black Metal Edition",
-  "networks": ["diners"],
+  "networks": [
+    "diners"
+  ],
   "status": "active",
   "effectiveFrom": "2024-08-19",
   "effectiveTo": null,
@@ -42,10 +44,10 @@
       }
     ],
     "verification": "desk-checked",
-    "notes": "The block size, the category caps, the statement-cycle ceiling and the exclusion list come from the dated Rewards Terms & Conditions of 19 August 2024. The base rate of 5 Reward Points per Rs.150 is not stated as a headline anywhere; it is derived from the weekend dining clause in the 3 July 2024 product T&C, which defines 2X as '10 Reward points per Rs. 150' and splits the award into 5 points at settlement plus 5 more within two days. The Rs.150 block size is confirmed independently by the MITC. Fees, the fee-waiver spend, the 2% forex markup and the absence of a fuel surcharge waiver come from the MITC fee table (Version 4.5, August 2026) and the fees page. SmartBuy multipliers, the 10,000-point monthly ceiling and the 1 RP = Re.1 redemption rate come from HDFC's own SmartBuy accelerated earn rules page.",
+    "notes": "The block size, the category caps, the statement-cycle ceiling and the exclusion list come from the dated Rewards Terms & Conditions of 19 August 2024. The base rate of 5 Reward Points per Rs.150 is not stated as a headline anywhere. It is derived from the weekend dining clause in the 3 July 2024 product T&C, which defines 2X as '10 Reward points per Rs. 150' and splits the award into 5 points at settlement plus 5 more within two days. The Rs.150 block size is confirmed independently by the MITC. Fees, the fee-waiver spend, the 2% forex markup and the absence of a fuel surcharge waiver come from the MITC fee table (Version 4.5, August 2026) and the fees page. SmartBuy multipliers, the 10,000-point monthly ceiling and the 1 RP = Re.1 redemption rate come from HDFC's own SmartBuy accelerated earn rules page.",
     "openQuestions": [
       "Whether the SmartBuy monthly ceiling of 10,000 Reward Points counts only the accelerated points or the whole accelerated award. It is modelled here as the accelerated portion only, because the SmartBuy page calls it the 'maximum benefit that could be earned' and describes the accelerated points as bonus points posted within 90 days, but the page never says so outright. If it in fact counts the total award, this card overstates SmartBuy hotel and flight bookings by roughly a ninth.",
-      "Whether the 2,000-point monthly cap on utility, telecom and grocery transactions is one shared cap or three separate ones. The rewards T&C names all three in a single clause and states a single figure, so it is modelled as one shared cap; HDFC words the equivalent Infinia caps as three separate clauses, which suggests the opposite reading.",
+      "Whether the 2,000-point monthly cap on utility, telecom and grocery transactions is one shared cap or three separate ones. The rewards T&C names all three in a single clause and states a single figure, so it is modelled as one shared cap. HDFC words the equivalent Infinia caps as three separate clauses, which suggests the opposite reading.",
       "Which merchants the education exclusion covers. The rewards T&C excludes 'Education* Select Merchants' but the asterisk has no footnote anywhere in the document, and no merchant list was found. Education is therefore not excluded in this ruleset at all, so education spend through whichever aggregators are meant is overstated.",
       "When the fuel surcharge waiver was withdrawn. The MITC current in August 2026 records 'Fuel Surcharge waiver Not Applicable' for this card while still granting it on the non-metal Diners Black, but gives no effective date, so it is not known whether the waiver was already absent on 19 August 2024 where this version starts.",
       "Whether the SmartBuy multipliers and the 10,000-point cap read from the SmartBuy page in August 2026 applied from 19 August 2024. The page states an expiry of 31 March 2027 but no start date, so the accelerator part of this version may be dated later than the version itself.",
@@ -95,62 +97,135 @@
       "when": {},
       "stacking": "replace",
       "priority": 0,
-      "earn": { "kind": "per-block", "units": 5, "perPaise": 15000, "rounding": "floor-blocks" }
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      }
     },
     {
       "id": "insurance",
       "label": "5 Reward Points per Rs.150 on insurance, capped daily",
-      "when": { "categories": { "include": ["insurance"] } },
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
       "stacking": "replace",
       "priority": 10,
-      "earn": { "kind": "per-block", "units": 5, "perPaise": 15000, "rounding": "floor-blocks" },
-      "capIds": ["insurance-daily"]
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "insurance-daily"
+      ]
     },
     {
       "id": "utility-telecom-grocery",
       "label": "5 Reward Points per Rs.150 on utility, telecom and grocery, capped monthly",
-      "when": { "categories": { "include": ["utilities", "telecom", "groceries"] } },
+      "when": {
+        "categories": {
+          "include": [
+            "utilities",
+            "telecom",
+            "groceries"
+          ]
+        }
+      },
       "stacking": "replace",
       "priority": 10,
-      "earn": { "kind": "per-block", "units": 5, "perPaise": 15000, "rounding": "floor-blocks" },
-      "capIds": ["utg-monthly"]
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 15000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "utg-monthly"
+      ]
     },
     {
       "id": "weekend-dining",
       "label": "2X Reward Points at standalone restaurants on Saturday and Sunday",
       "when": {
-        "mcc": { "include": ["5812", "5813", "5814"] },
-        "daysOfWeek": [0, 6],
-        "amountPaise": { "min": 15000 }
+        "mcc": {
+          "include": [
+            "5812",
+            "5813",
+            "5814"
+          ]
+        },
+        "daysOfWeek": [
+          0,
+          6
+        ],
+        "amountPaise": {
+          "min": 15000
+        }
       },
       "stacking": "replace",
       "priority": 20,
-      "earn": { "kind": "multiple-of-base", "factorBps": 20000 }
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 20000
+      }
     },
     {
       "id": "smartbuy-hotels",
       "label": "10X Reward Points on hotel bookings through SmartBuy",
       "when": {
-        "merchants": { "include": ["smartbuy"] },
-        "categories": { "include": ["travel-hotel"] }
+        "merchants": {
+          "include": [
+            "smartbuy"
+          ]
+        },
+        "categories": {
+          "include": [
+            "travel-hotel"
+          ]
+        }
       },
       "stacking": "add",
       "priority": 30,
-      "earn": { "kind": "multiple-of-base", "factorBps": 90000 },
-      "capIds": ["smartbuy-monthly"],
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 90000
+      },
+      "capIds": [
+        "smartbuy-monthly"
+      ],
       "countsTowardMilestones": true
     },
     {
       "id": "smartbuy-flights",
       "label": "5X Reward Points on flight bookings through SmartBuy",
       "when": {
-        "merchants": { "include": ["smartbuy"] },
-        "categories": { "include": ["travel-airline"] }
+        "merchants": {
+          "include": [
+            "smartbuy"
+          ]
+        },
+        "categories": {
+          "include": [
+            "travel-airline"
+          ]
+        }
       },
       "stacking": "add",
       "priority": 30,
-      "earn": { "kind": "multiple-of-base", "factorBps": 40000 },
-      "capIds": ["smartbuy-monthly"],
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 40000
+      },
+      "capIds": [
+        "smartbuy-monthly"
+      ],
       "countsTowardMilestones": true
     }
   ],
@@ -161,7 +236,10 @@
       "basis": "reward-units",
       "limitUnits": 10000,
       "period": "calendar-month",
-      "appliesTo": ["smartbuy-hotels", "smartbuy-flights"],
+      "appliesTo": [
+        "smartbuy-hotels",
+        "smartbuy-flights"
+      ],
       "overflow": "no-earn"
     },
     {
@@ -170,7 +248,9 @@
       "basis": "reward-units",
       "limitUnits": 5000,
       "period": "daily",
-      "appliesTo": ["insurance"],
+      "appliesTo": [
+        "insurance"
+      ],
       "overflow": "no-earn"
     },
     {
@@ -179,7 +259,9 @@
       "basis": "reward-units",
       "limitUnits": 2000,
       "period": "calendar-month",
-      "appliesTo": ["utility-telecom-grocery"],
+      "appliesTo": [
+        "utility-telecom-grocery"
+      ],
       "overflow": "no-earn"
     },
     {
@@ -199,49 +281,95 @@
       "period": "calendar-quarter",
       "repeatable": false,
       "when": {},
-      "threshold": { "kind": "spend", "paise": 40000000 },
-      "reward": { "kind": "reward-units", "units": 10000 }
+      "threshold": {
+        "kind": "spend",
+        "paise": 40000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 10000
+      }
     }
   ],
   "exclusions": [
     {
       "id": "fuel",
       "label": "Fuel earns no Reward Points",
-      "when": { "categories": { "include": ["fuel"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "Unlike most HDFC cards this one carries no fuel surcharge waiver either: the MITC fee table records 'Fuel Surcharge waiver Not Applicable' for the Metal Edition while still granting it on the non-metal Diners Black."
     },
     {
       "id": "wallet-load",
       "label": "E-wallet loading earns no Reward Points",
-      "when": { "categories": { "include": ["wallet-load"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "emi",
       "label": "EasyEMI and SmartEMI earn no Reward Points",
-      "when": { "categories": { "include": ["emi"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "Points accrued on a retail transaction are reversed if it is later converted to SmartEMI."
     },
     {
       "id": "rent",
       "label": "Rent payments earn no Reward Points",
-      "when": { "categories": { "include": ["rent"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "government",
       "label": "Government transactions earn no Reward Points",
-      "when": { "categories": { "include": ["government"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     }
   ],
   "adjustments": [],
   "notes": [
     "The base rate is nowhere stated as a headline. It is inferred from the weekend dining clause, which defines 2X as 10 Reward Points per Rs.150 and describes the award as 5 points at settlement plus 5 more within two days. That is the only place in HDFC's own documents where the arithmetic is written out, and it is the reason this card can be modelled at all.",
     "The insurance cap is per day, not per month, which is unusual and generous: 5,000 points a day is reached only at Rs.1,50,000 of insurance spend in one day.",
-    "The insurance and utility/telecom/grocery caps are matched on spend categories rather than on codes because that is how HDFC wrote them: 'Rewards Points accrued for Insurance transactions' and 'for Utility, Telecom & Grocery transactions'. The same document set names codes wherever it means codes - weekend dining is 'standalone restaurants (with MCC: 5812, 5813, 5814)' - so the absence of a list here is a choice rather than an omission. Both rules also pay the base rate and only add a cap, so a category wider than HDFC's intent counts spend against a cap early and understates the card; it cannot overpay.",
+    "The insurance and utility/telecom/grocery caps are matched on spend categories rather than on codes because that is how HDFC wrote them: 'Rewards Points accrued for Insurance transactions' and 'for Utility, Telecom & Grocery transactions'. The same document set names codes wherever it means codes - weekend dining is 'standalone restaurants (with MCC: 5812, 5813, 5814)' - so the absence of a list here is a choice rather than an omission. Both rules also pay the base rate and only add a cap, so a category wider than HDFC's intent counts spend against a cap early and understates the card. It cannot overpay.",
     "SmartBuy is modelled only for hotels at 10X and flights at 5X. The SmartBuy earn-rules page also gives this card 10X on IGP.com, Jockey and Pharmeasy, 5X on RedBus, Zoom Car, Nykaa, Myntra and MMT holiday packages, and 3X on ConfirmTicket trains, instant vouchers and Apple Imagine Tresor. Those need a merchant identifier below the SmartBuy platform, which the transaction shape does not carry, so a SmartBuy purchase in any of those categories currently shows only the base rate.",
     "NOT MODELLED: the 1% fee on rent paid through third-party merchants, capped at Rs.3,000 a transaction, which applies only from the second rental transaction of a calendar month. Conditions cannot express transaction ordinality, and rent already earns nothing here, so the fee is the only part lost.",
     "NOT MODELLED: the 1% dynamic and static conversion markup on rupee transactions made at an international location or with an India-located merchant registered overseas. That is distinct from the 2% forex markup and the schema has no way to describe a rupee transaction with a foreign-registered merchant.",

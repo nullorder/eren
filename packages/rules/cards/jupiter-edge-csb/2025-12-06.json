@@ -29,7 +29,7 @@
       "The flat earn rate is stated as 'Flat 2.0% Jewels' on the T&C page, while Jupiter's marketing pages describe 5% Jewels and 50 Jewels per Rs.1,000 spent, which is 5 Jewels per Rs.100. Those differ by a factor of 2.5 and only one can be right. Modelled here as the T&C's 2 Jewels per Rs.100.",
       "Whether the user-selected 10% accelerated category (Travel, Food or Shopping, changeable every three cycles) applies to Edge or only to Edge+. If it applies here it is a cardholder trait and needs a rule keyed on instance.traits.",
       "What happens to spend beyond the 15,000 Jewel per-cycle cap. Modelled as earning nothing, which is the conservative reading.",
-      "Rounding on a part-block spend is unknown; floor-blocks is assumed.",
+      "Rounding on a part-block spend is unknown. Floor-blocks is assumed.",
       "Whether CSB reverses the GST charged on the fuel surcharge when it waives the surcharge. Neither the Jupiter MITC nor the Edge terms and conditions address it: the MITC's only GST clause here qualifies the spend band that earns the waiver, not the waiver itself. Modelled as not reversed, which matches every issuer in this set that does state a position and understates the saving by 18% if CSB in fact reverses it."
     ]
   },
@@ -341,6 +341,6 @@
     "The cap resets on the billing cycle rather than the calendar month, so it cannot be resolved without the cardholder's statement day. Without one the engine reports it untracked instead of assuming a reset date.",
     "The fuel surcharge waiver is capped at Rs.100 per transaction and applies only between Rs.400 and Rs.3,000 of spend, a tighter window than most cards in the set.",
     "The 43 ineligible MCCs are modelled explicitly rather than summarised in prose. An earlier revision of this file listed them as a note only, which left tolls, quasi-cash, brokers, legal services and telecom earning when the T&C excludes them.",
-    "CSB does not say either way, so the tax is treated as not reversed. Every issuer in this set that does address it - HDFC, ICICI, Kotak and Axis - says the tax stays with the cardholder, and the Jupiter MITC's only mention of GST here qualifies the qualifying spend band (\"maximum spend of Rs.3,000/- exclusive of GST and other charges\") rather than the waiver. This is the conservative reading; see the open question."
+    "CSB does not say either way, so the tax is treated as not reversed. Every issuer in this set that does address it - HDFC, ICICI, Kotak and Axis - says the tax stays with the cardholder, and the Jupiter MITC's only mention of GST here qualifies the qualifying spend band (\"maximum spend of Rs.3,000/- exclusive of GST and other charges\") rather than the waiver. This is the conservative reading. See the open question."
   ]
 }

@@ -3,7 +3,10 @@
   "cardId": "scapia-federal",
   "issuer": "Federal Bank",
   "productName": "Scapia Federal Credit Card",
-  "networks": ["visa", "rupay"],
+  "networks": [
+    "visa",
+    "rupay"
+  ],
   "status": "active",
   "effectiveFrom": "2026-08-10",
   "effectiveTo": null,
@@ -22,7 +25,7 @@
       "The list of transaction categories ineligible for Scapia Coins could not be retrieved. Fuel and bills/utilities are widely reported as excluded but are not confirmed from an issuer document, so this ruleset currently earns coins on everything and will overstate those categories.",
       "The date the current terms took effect is unknown, so effectiveFrom is the date the product page was read rather than a stated change. Transactions before that date will correctly report a version mismatch.",
       "Whether the 20% in-app booking tier replaces or stacks with the 10% Visa rate, and whether it applies to the RuPay variant.",
-      "Rounding on a part-block spend is unknown; floor-blocks is assumed."
+      "Rounding on a part-block spend is unknown. Floor-blocks is assumed."
     ]
   },
   "fees": {
@@ -51,29 +54,58 @@
     {
       "id": "visa-everyday",
       "label": "10% Scapia Coins on Visa spends",
-      "when": { "networks": ["visa"] },
+      "when": {
+        "networks": [
+          "visa"
+        ]
+      },
       "stacking": "replace",
       "priority": 0,
-      "earn": { "kind": "per-block", "units": 10, "perPaise": 10000, "rounding": "floor-blocks" }
+      "earn": {
+        "kind": "per-block",
+        "units": 10,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      }
     },
     {
       "id": "rupay-everyday",
       "label": "5% Scapia Coins on RuPay spends of Rs.500 or more",
       "when": {
-        "networks": ["rupay"],
-        "amountPaise": { "min": 50000 }
+        "networks": [
+          "rupay"
+        ],
+        "amountPaise": {
+          "min": 50000
+        }
       },
       "stacking": "replace",
       "priority": 10,
-      "earn": { "kind": "per-block", "units": 5, "perPaise": 10000, "rounding": "floor-blocks" }
+      "earn": {
+        "kind": "per-block",
+        "units": 5,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      }
     },
     {
       "id": "scapia-app-travel",
       "label": "20% Scapia Coins on travel booked in the Scapia app",
-      "when": { "merchants": { "include": ["scapia-app"] } },
+      "when": {
+        "merchants": {
+          "include": [
+            "scapia-app"
+          ]
+        }
+      },
       "stacking": "replace",
       "priority": 20,
-      "earn": { "kind": "per-block", "units": 20, "perPaise": 10000, "rounding": "floor-blocks" }
+      "earn": {
+        "kind": "per-block",
+        "units": 20,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      }
     }
   ],
   "caps": [],

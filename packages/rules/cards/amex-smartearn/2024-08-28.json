@@ -47,10 +47,10 @@
     "notes": "Base rate, the 10X and 5X accelerators, their monthly point caps and the earning exclusions come from footnote 2 of the product page and from the participating merchant list Amex dates 28 August 2024, which restates the same caps. The milestone vouchers come from the dedicated gift-voucher T&C PDF. Fees, the renewal-fee waiver threshold, the 3.5% currency conversion markup and the fuel convenience-fee schedule come from the Credit Card MITC updated 31 March 2026. Not confirmed against a real statement.",
     "openQuestions": [
       "What a Membership Rewards Point is actually worth. The only points-to-rupees table Amex India publishes is the Gold Collection: 18,000 points buys a voucher worth Rs.6,000 to Rs.9,000 and 24,000 points buys one worth Rs.8,000 to Rs.14,000, a range of roughly 33 to 58 paise per point depending on which brand is chosen. Amex publishes no headline rate, so every rupee figure on this card carries that spread. The default here is the conservative end.",
-      "Whether the 500 and 250 point monthly caps count the total accelerated points or only the additional points above the base rate. Footnote 2 defines the 10X category as '9 Membership Rewards points ... over and above the regular ... earn rate', which suggests the cap counts only the additional 9, but the same page's worked figures ('spending INR 2500 in a month on our 10X Partner (Zomato), you will earn 500 Membership Rewards points', 'up to 1,250 ... every month by spending only INR 7,500') only reconcile if the cap counts the full 10X total. Total-cap is modelled here; the additional-only reading would pay up to 55 more points per capped bucket per month.",
+      "Whether the 500 and 250 point monthly caps count the total accelerated points or only the additional points above the base rate. Footnote 2 defines the 10X category as '9 Membership Rewards points ... over and above the regular ... earn rate', which suggests the cap counts only the additional 9, but the same page's worked figures ('spending INR 2500 in a month on our 10X Partner (Zomato), you will earn 500 Membership Rewards points', 'up to 1,250 ... every month by spending only INR 7,500') only reconcile if the cap counts the full 10X total. Total-cap is modelled here. The additional-only reading would pay up to 55 more points per capped bucket per month.",
       "What happens to accelerated spend once a monthly cap is exhausted. Nothing in the terms says, so base-rate overflow is assumed on the grounds that the base rate is described as applying to the whole Card Account. If Amex instead forfeits it, this ruleset overstates a heavy partner spender.",
       "Whether the two 10X buckets (Zomato plus EaseMyTrip, and the eight other partners) really are separate caps rather than one shared 500-point cap. The wording is 'capped at 500 Points per month ... jointly for Flipkart, Uber, BookMyShow, Ajio, Nykaa, PVR, BlinkIt and Myntra put together, and ... capped at 500 points per month ... for both Zomato and EaseMytrip together', which reads as two caps, and the 1,250-point monthly maximum only works if they are separate.",
-      "Whether points accrue on a part-block of Rs.50 or only on completed blocks; floor-blocks is assumed and no issuer example shows a part block.",
+      "Whether points accrue on a part-block of Rs.50 or only on completed blocks. Floor-blocks is assumed and no issuer example shows a part block.",
       "Whether card fees and charges earn points. The terms exclude them from 'eligible spends' for the milestone and the fee waiver but say nothing about earning, so no-earn is assumed as the conservative reading.",
       "effectiveFrom is set to 28 August 2024, the date Amex itself puts on the participating merchant list that states the current accelerator structure. Amex states no effective date for the base rate, the caps or the milestone vouchers, so the true start of these terms may be earlier or later."
     ]
@@ -324,7 +324,7 @@
       "effects": [
         "no-earn"
       ],
-      "note": "Effective 1 February 2020. EMI through American Express SafeKey, and conversions done after the purchase, still earn; nothing in a transaction distinguishes those, so this rule treats all EMI as excluded."
+      "note": "Effective 1 February 2020. EMI through American Express SafeKey, and conversions done after the purchase, still earn. Nothing in a transaction distinguishes those, so this rule treats all EMI as excluded."
     },
     {
       "id": "fees-and-charges",
@@ -340,7 +340,7 @@
         "no-earn",
         "no-milestone-credit"
       ],
-      "note": "The milestone terms exclude fees and charges from eligible spend explicitly. Whether they earn points is not stated; no-earn is the conservative reading and is listed as an open question."
+      "note": "The milestone terms exclude fees and charges from eligible spend explicitly. Whether they earn points is not stated. No-earn is the conservative reading and is listed as an open question."
     }
   ],
   "adjustments": [
@@ -461,7 +461,7 @@
   "notes": [
     "The accelerators are modelled as multiples of the base rule, so the 10X and 5X figures move automatically if Amex ever restates the Rs.50 base block.",
     "The two 10X caps and the 5X cap are separate, which is what makes the advertised maximum of 1,250 points a month on Rs.7,500 of partner spend possible: 500 from Zomato or EaseMyTrip, 500 from the other eight partners, 250 from Amazon.",
-    "Fees are stated exclusive of GST throughout. joiningPaise is the first-year fee and annualPaise the renewal fee, both Rs.495 here; the MITC states there is no separate joining fee.",
+    "Fees are stated exclusive of GST throughout. joiningPaise is the first-year fee and annualPaise the renewal fee, both Rs.495 here. The MITC states there is no separate joining fee.",
     "The renewal fee waiver is all-or-nothing on this card, unlike the Membership Rewards Credit Card which has a 50% band, so a single waiver threshold represents it exactly.",
     "Amex charges its own convenience fee on fuel everywhere except HPCL below Rs.5,000: 1% at HPCL from Rs.5,000, 1% at BPCL and IOCL, and 2.5% at every other pump. All four are modelled. The HPCL sub-Rs.5,000 case is modelled as a 1% saving to match how the rest of this repository treats a surcharge waiver, but Amex's schedule simply states 0%, so a reader who takes the baseline to be 'no fee at all' would call that case zero rather than a saving. Both readings agree that HPCL is the only pump worth using on this card.",
     "NOT MODELLED: the minimum of Rs.10 on the BPCL, IOCL and other-OMC convenience fees and on the IRCTC surcharge. The schema carries a per-transaction ceiling but no floor, so fuel below Rs.1,000 and rail tickets below about Rs.556 are understated by a few rupees.",

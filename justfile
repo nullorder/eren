@@ -32,3 +32,11 @@ status: (cards "status")
 # Remove build output
 clean:
     rm -rf packages/*/dist
+
+# Run the web card explorer against the current rulesets
+web:
+    pnpm --filter @eren/web dev
+
+# Regenerate the web app's card data from packages/rules
+web-data:
+    pnpm --filter @eren/web data

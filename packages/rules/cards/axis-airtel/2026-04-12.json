@@ -29,7 +29,7 @@
       },
       {
         "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
-        "title": "Axis Bank Credit Cards Most Important Terms and Conditions (states a forthcoming update w.e.f. 28 August 2026; joining and annual fee table, foreign currency transaction fee, fuel surcharge waiver, rent transaction fee)",
+        "title": "Axis Bank Credit Cards Most Important Terms and Conditions (states a forthcoming update w.e.f. 28 August 2026. Joining and annual fee table, foreign currency transaction fee, fuel surcharge waiver, rent transaction fee)",
         "retrievedAt": "2026-08-10"
       },
       {
@@ -44,7 +44,7 @@
       }
     ],
     "verification": "desk-checked",
-    "notes": "Rates, the excluded-category table, the round-down rule and the value-back terms come from Axis Bank's cashback and value back T&C for this card, which carries its own effective date of 12 April 2026 and publishes a worked monthly illustration. Fees and the foreign currency markup come from the MITC; the fuel surcharge waiver band comes from the product page.",
+    "notes": "Rates, the excluded-category table, the round-down rule and the value-back terms come from Axis Bank's cashback and value back T&C for this card, which carries its own effective date of 12 April 2026 and publishes a worked monthly illustration. Fees and the foreign currency markup come from the MITC. The fuel surcharge waiver band comes from the product page.",
     "openQuestions": [
       "BLOCKING AND MATERIAL: the caps on the 25% and 10% Airtel Thanks categories are not fixed amounts. Since 12 April 2026 they are twice, and once, the base 1% cashback earned in the same statement month, so the ceiling moves with the cardholder's other spending. The schema's caps carry a fixed limitUnits or limitPaise and cannot express a limit derived from another rule's earnings, so those two rules are modelled here with no cap at all. This ruleset therefore overstates both accelerated categories without bound - Axis's own illustration credits Rs.500 on a Rs.2,500 Airtel bill where this ruleset computes Rs.625 - and it must not reach a user until the schema can carry a derived cap.",
       "The card network is not stated in any Axis Bank document found. \"visa\" is recorded here as the most likely value but is not evidenced. The cashback T&C refers to VPA IDs on UPI spends, which in India would require a RuPay variant, so the product may in fact span two networks.",
@@ -443,7 +443,7 @@
     "SCHEMA GAP: Axis rounds cashback down to whole rupees per transaction, and its example is 1% of Rs.1,560 crediting Rs.15 rather than Rs.15.60. There is no floor-to-whole-rupee rounding in the schema, so each rate is modelled as a per-block rule paying Re.1 per block of spend: Rs.100 for 1%, Rs.10 for 10%, Rs.4 for 25%. All three are exact for every amount.",
     "The 10% at Zomato, Blinkit and District Movies is value back into the partner's own wallet rather than cashback on the card, so it is modelled as a saving adjustment rather than as reward units. It is worth Rs.200 per partner per month at most, needs a coupon applied at checkout, needs an Ecom rather than a UPI payment, and needs an order of Rs.499 or more at Zomato and Blinkit. The coupon requirement is not expressible, so this ruleset assumes the cardholder always applies it.",
     "The value back cap is stated as 'per month' without saying whether that is a calendar month or a statement month, unlike the cashback caps which are explicitly per statement month. It is modelled as calendar-month.",
-    "The 25% rate applies only to recharges and bills for an active Airtel connection; payments for a new or inactive connection, including hardware and installation, earn nothing. That distinction is not expressible.",
+    "The 25% rate applies only to recharges and bills for an active Airtel connection. Payments for a new or inactive connection, including hardware and installation, earn nothing. That distinction is not expressible.",
     "Axis levies a 1% surcharge on fuel above Rs.50,000 per statement cycle, on utilities above Rs.25,000, on wallet loads above Rs.10,000 and on online skill-based gaming above Rs.10,000, each measured on cumulative spend in the cycle. Adjustments are per-transaction and cannot be gated on a cumulative threshold, so those four fees are not modelled. The rent fee, which is charged per transaction with no threshold, is modelled.",
     "GST on the fuel surcharge is not refunded - the product page says so and the MITC repeats it - so the waiver is modelled without a GST gross-up.",
     "Cashback follows a 60-day credit cycle, so the revised capping first shows up in statements generated on or after 12 June 2026. The figures here are what is earned, not when it lands.",

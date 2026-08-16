@@ -53,12 +53,12 @@
     "openQuestions": [
       "The 35 EDGE REWARD Points per Rs.200 accelerator cannot be modelled. It pays on cumulative eligible spend above Rs.1.50 lakhs in a calendar month, capped at the cardholder's assigned credit limit plus Rs.1.50 lakhs, and is credited 45 days after month end. The schema has no construct for a rate that rises once a period threshold is crossed - caps only reduce - and the ceiling depends on an individual credit limit that no card file can hold. This ruleset therefore pays the 12-point base rate on all ordinary spend and understates the card by roughly two thirds for anyone spending over Rs.1.50 lakhs a month. This is the single largest known error in the file and it must be resolved before publication.",
       "The rupee value of an EDGE REWARD Point transferred to an airline or hotel partner is not established. Axis states the ratio (5 EDGE REWARD Points to 2 partner miles, capped at 5 lakh points per calendar year) but not what a partner mile is worth, and partner miles are not cash. Only the contractual Rs.0.20 Pay By Rewards value is modelled, so the card is understated for anyone who transfers.",
-      "Whether the Rs.2,00,000 monthly Travel EDGE ceiling and the Rs.50,000 monthly rent ceiling run on a calendar month is stated for the accelerated programme but not restated in the June 2025 revision; calendar month is modelled throughout.",
+      "Whether the Rs.2,00,000 monthly Travel EDGE ceiling and the Rs.50,000 monthly rent ceiling run on a calendar month is stated for the accelerated programme but not restated in the June 2025 revision. Calendar month is modelled throughout.",
       "The card network is inferred from the Mastercard Offers section of Axis's Magnus product page. No Axis document names the network explicitly.",
       "The 1% Education Transaction Fee applies only to education payments made through third-party apps, which the schema cannot express, so it is not modelled.",
       "The 1% Wallet Load, Fuel and Utility transaction fees are charged on cumulative spend per statement cycle above Rs.10,000, Rs.50,000 and Rs.25,000 respectively. A per-transaction evaluation cannot see the cycle total, so they are not modelled.",
       "Effective 28 August 2026 Axis stops paying rewards on Bridge Fees, Road Fees and Tolls and reclassifies gift card purchases under a new 'Gift Card' spend category. That falls after this version and needs a new version once it lands.",
-      "From 1 July 2026 Axis issues a lifetime-free Magnus to new Burgundy Salary customers, with no joining or annual fee and no welcome benefit. The schema holds one fee per card, so the paid variant's Rs.12,500 is what is recorded here; the LTF variant's fees are overstated.",
+      "From 1 July 2026 Axis issues a lifetime-free Magnus to new Burgundy Salary customers, with no joining or annual fee and no welcome benefit. The schema holds one fee per card, so the paid variant's Rs.12,500 is what is recorded here. The LTF variant's fees are overstated.",
       "The dynamic currency conversion markup rises from 1.5% to 2% on 28 August 2026. It applies to rupee-billed transactions at an international location or with an India-located merchant registered overseas, which the schema cannot distinguish from an ordinary rupee transaction, so this ruleset does not charge it.",
       "The late payment fee gains a Rs.1,300 band above Rs.50,000 outstanding on 28 August 2026. The schema carries no late fee schedule, so this ruleset does not charge it."
     ]
@@ -156,7 +156,7 @@
     },
     {
       "id": "rent-monthly",
-      "label": "Rs.50,000 of rent per calendar month earns points; the rest earns nothing",
+      "label": "Rs.50,000 of rent per calendar month earns points. The rest earns nothing",
       "basis": "spend",
       "limitPaise": 5000000,
       "period": "calendar-month",
@@ -413,7 +413,7 @@
     "Travel EDGE spend is deliberately outside the 35-point accelerator's eligible-spend base as well as being capped at Rs.2,00,000 a month for the 5X. Axis subtracts it from the monthly accelerated calculation, so a cardholder cannot earn both on the same rupee.",
     "Points are awarded on completed Rs.200 blocks. Axis's EDGE REWARDS T&C gives the example directly: a Rs.259 transaction is treated as Rs.200.",
     "Points expire three years after they are earned, and also after 365 days with no earning, redemption or login. Since 1 October 2025 Axis may also forfeit them 30 days after card closure or after 90 days of overdue minimum payment. None of that is expressible in the schema and none of it is reflected in the valuation.",
-    "Gift card purchases move from the Wallet spend category to a separate Gift card category on 28 August 2026. They were already excluded from earning and remain so, so the reclassification changes no rupee figure here; wallet-load continues to cover them.",
+    "Gift card purchases move from the Wallet spend category to a separate Gift card category on 28 August 2026. They were already excluded from earning and remain so, so the reclassification changes no rupee figure here. Wallet-load continues to cover them.",
     "NOT MODELLED: from 28 August 2026 a payment is appropriated first to fees and charges, then EMIs, interest, purchases and cash advances. That governs how a revolving balance is settled rather than what a transaction earns, and the engine evaluates single transactions.",
     "Axis does not reverse the tax. MITC: \"Taxes levied on fuel surcharge (if any) will not be waived\", and the product pages add that \"Service tax charged on fuel surcharge is non-refundable\". The saving is the surcharge alone."
   ]

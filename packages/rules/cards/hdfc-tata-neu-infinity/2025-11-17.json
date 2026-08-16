@@ -31,7 +31,7 @@
     ],
     "verification": "desk-checked",
     "verifiedBy": "eren card-modelling pass, 2026-08-10",
-    "notes": "Rates, caps, the fair usage policy and exclusions read from HDFC's T&C (updated 03-Jan-2026); fees, the 2% foreign-currency markup and the Rs.500 fuel surcharge waiver from the KFS/MITC (Version 4.5, 05 August 2026), which agrees with the card's own T&C and FAQ. Not confirmed against a real statement. A NeuCoin is worth Rs.1 by contract, so the percentages are modelled as NeuCoins per completed block of spend rather than as a rate in basis points of paise.",
+    "notes": "Rates, caps, the fair usage policy and exclusions read from HDFC's T&C (updated 03-Jan-2026). Fees, the 2% foreign-currency markup and the Rs.500 fuel surcharge waiver from the KFS/MITC (Version 4.5, 05 August 2026), which agrees with the card's own T&C and FAQ. Not confirmed against a real statement. A NeuCoin is worth Rs.1 by contract, so the percentages are modelled as NeuCoins per completed block of spend rather than as a rate in basis points of paise.",
     "openQuestions": []
   },
   "fees": {
@@ -805,7 +805,7 @@
       "effects": [
         "base-rate-only"
       ],
-      "note": "T&C: '5% back as NeuCoins (Non-EMI) on partner Tata Brands'. Merchant, aggregator and brand EMI earn 1.5% on the principal; interest, processing fees and GST earn nothing. SmartEMI and Dial an EMI earn nothing at all but cannot be told apart from merchant EMI in a transaction."
+      "note": "T&C: '5% back as NeuCoins (Non-EMI) on partner Tata Brands'. Merchant, aggregator and brand EMI earn 1.5% on the principal. Interest, processing fees and GST earn nothing. SmartEMI and Dial an EMI earn nothing at all but cannot be told apart from merchant EMI in a transaction."
     }
   ],
   "adjustments": [
@@ -874,7 +874,7 @@
     "effectiveFrom is 17 November 2025, the most recent dated change to accrual stated in the T&C: from that date NeuCoins stopped being credited on the monthly billing of EMI principal and are credited on settlement of the purchase instead.",
     "A NeuCoin is worth Rs.1 by contract, so 1.5% is three NeuCoins per Rs.200 and the extra 3.5% is seven per Rs.200. Modelling either as a rate in basis points of paise would overstate the card by 100 times.",
     "The 5% on partner Tata brands is modelled the way the T&C describes it: 1.5% base plus a separate 3.5% additional accrual, each rounded on its own. That also makes the fair usage caps, which bite only on the accelerated part, fall out naturally: past the cap the cardholder keeps the 1.5% base.",
-    "ROUNDING GAP: HDFC rounds each accrual to the nearest whole NeuCoin, rounding halves up. Its worked example gives Rs.21,100 as 317 base NeuCoins (316.5) and 739 additional (738.5), and Rs.7,500 as 113 (112.5). The schema's per-block roundings are floor-blocks, nearest-block and proportional; none rounds the exact unit value half up, so proportional (floor) is used and an award landing on an exact half NeuCoin is reported one NeuCoin low. The error is bounded at one NeuCoin, i.e. Rs.1, per accrual line and is always in the cardholder's disfavour. Only issuer examples that do not land on a half are written as cases.",
+    "ROUNDING GAP: HDFC rounds each accrual to the nearest whole NeuCoin, rounding halves up. Its worked example gives Rs.21,100 as 317 base NeuCoins (316.5) and 739 additional (738.5), and Rs.7,500 as 113 (112.5). The schema's per-block roundings are floor-blocks, nearest-block and proportional. None rounds the exact unit value half up, so proportional (floor) is used and an award landing on an exact half NeuCoin is reported one NeuCoin low. The error is bounded at one NeuCoin, i.e. Rs.1, per accrual line and is always in the cardholder's disfavour. Only issuer examples that do not land on a half are written as cases.",
     "The four capped categories are matched on spend categories because the T&C names them in words - 'the eligible Grocery/Insurance/Utility/Telecom&Cable transactions' - while naming codes wherever it means codes, including online skill-based gaming at 5816 and the education, government and rental codes in the fee table. Each rule also pays the same 1.5% as the base rule and only adds a cap, so a category wider than HDFC's intent consumes a cap early and understates the card rather than overpaying it.",
     "CAP BOUNDARY: HDFC's fourth cap is 'Telecom&Cable', but this repository files cable and pay television (4899) under utilities alongside 4900, so a cable bill consumes the utilities cap here and the telecom cap at HDFC. Both caps are 2,000 NeuCoins a month at the same rate, so no rate or total is affected until a ledger is supplied and one of the two is exhausted. Splitting cable out would need a category of its own, which no other card in the set has asked for.",
     "The T&C states the grocery, insurance, utility, telecom and UPI caps as caps on NeuCoins accrued but does not say what happens past them. They are modelled as no-earn, since the alternative reading -- falling back to the same 1.5% base rate -- would make the caps do nothing at all.",

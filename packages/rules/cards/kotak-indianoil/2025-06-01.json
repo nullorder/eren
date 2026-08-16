@@ -35,7 +35,7 @@
       "Whether the welcome benefit of 1,000 Reward Points, awarded for a single transaction of Rs.500 or more within 30 days of issuance, is worth modelling at all. The schema has no one-off award, so it is omitted and the first year is understated by Rs.250.",
       "Whether railway bookings earn. MITC clause 4.2 withholds points wherever a railway surcharge waiver is given, but neither the product page nor the KFS states a railway waiver for this card, so no railway exclusion is modelled.",
       "The KFS levies 1% plus GST on cumulative wallet loads over Rs.10,000, online gaming over Rs.10,000 and utilities over a threshold per statement cycle. An adjustment cannot be limited to spend past a per-period threshold, so these costs are not modelled and the card is overstated on those categories. The fuel fee explicitly does not apply to this card.",
-      "Whether 'IndianOil outlets', which Kotak identifies by merchant and terminal ID, can be recognised from a transaction at all. Both the accelerated fuel rate and the fuel surcharge waiver are keyed on merchantId 'indianoil'; a fuel transaction that does not carry it falls to the base rate and reports the rules as unresolved rather than guessing."
+      "Whether 'IndianOil outlets', which Kotak identifies by merchant and terminal ID, can be recognised from a transaction at all. Both the accelerated fuel rate and the fuel surcharge waiver are keyed on merchantId 'indianoil'. A fuel transaction that does not carry it falls to the base rate and reports the rules as unresolved rather than guessing."
     ]
   },
   "fees": {

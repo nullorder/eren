@@ -29,7 +29,7 @@
       },
       {
         "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/upcoming-changes-features-and-charges",
-        "title": "Changes to ICICI Bank Credit Card Features and Charges (DCC revision effective 15 January 2026; rent and e-wallet reward withdrawal effective 05 February 2024)",
+        "title": "Changes to ICICI Bank Credit Card Features and Charges (DCC revision effective 15 January 2026. Rent and e-wallet reward withdrawal effective 05 February 2024)",
         "retrievedAt": "2026-08-10"
       }
     ],
@@ -38,11 +38,11 @@
     "openQuestions": [
       "What an ICICI Bank Reward Point is worth on this card. This is a closed search rather than an unfinished one: ICICI publishes no conversion rate on its card pages, its rewards pages, its rewards FAQ, the MITC dated 2 August 2026 or the master credit-card T&C, and the last of those explains why. Clause XXV grants redemption only 'against redemption offers made by ICICI Bank from time to time' and makes ICICI's computation of points 'final, conclusive and binding', so the bank has contracted out of stating a rate rather than merely omitted one. Its rewards portal prices the catalogue but serves nothing without a cardholder login. Two assumed valuations are carried here and they differ by a factor of four, so the card's rupee output is uncertain by that factor and cannot be narrowed from anything ICICI publishes.",
       "Rounding on a part-block spend. Floor-blocks is assumed, so Rs.399 is modelled as earning one block of 6 points rather than two or a proportional share. ICICI does not say.",
-      "What happens to spend past the per-cycle point caps. Modelled as earning nothing; the MITC says only that points 'will be capped'.",
+      "What happens to spend past the per-cycle point caps. Modelled as earning nothing. The MITC says only that points 'will be capped'.",
       "Whether the Rs.20,000 per statement cycle transportation reward cap applies. The MITC's transportation table names 'Rubyx, Sapphiro, Emeralde and Emeralde Private', while the Emeralde Private Metal card has its own cap list elsewhere in the same document that does not mention transportation. Not modelled, which may overstate.",
-      "Whether the EaseMyTrip milestone is worth Rs.6,000. The product page says 'Vouchers worth up to Rs.6,000 ... on annual spends of Rs.8 lakh'; 'up to' is modelled at face value, which may overstate.",
+      "Whether the EaseMyTrip milestone is worth Rs.6,000. The product page says 'Vouchers worth up to Rs.6,000 ... on annual spends of Rs.8 lakh'. 'up to' is modelled at face value, which may overstate.",
       "Whether international spend earns at the same 6 points per Rs.200. The product page states a single retail rate and does not distinguish domestic from international, unlike the Sapphiro and Rubyx pages.",
-      "The minimum transaction size for the fuel surcharge waiver. The product page and FAQ give only the Rs.4,000 ceiling; the Coral and Rubyx pages state a Rs.400 floor for their equivalent benefit and this card's may have one too."
+      "The minimum transaction size for the fuel surcharge waiver. The product page and FAQ give only the Rs.4,000 ceiling. The Coral and Rubyx pages state a Rs.400 floor for their equivalent benefit and this card's may have one too."
     ]
   },
   "fees": {
@@ -681,11 +681,11 @@
     "NOT MODELLED: the Dynamic Currency Conversion fee, charged on transactions billed in rupees at international locations or at India-based merchants registered abroad. It is a distinct charge from the forex markup and no transaction field distinguishes a DCC transaction from a normal domestic one.",
     "NOT MODELLED: the 1% fee on education payments made through third-party apps. The fee turns on how the payment was routed, which a transaction does not carry.",
     "NOT MODELLED: lounge access, BookMyShow and INOX discounts, golf rounds, welcome vouchers, concierge and the insurance covers. None of them is a function of a single transaction.",
-    "Finance charges are 3.75% per month (45% per annum) and late payment charges run from Rs.100 to Rs.1,300 by outstanding balance. Neither is modelled; the schema carries only per-transaction economics.",
+    "Finance charges are 3.75% per month (45% per annum) and late payment charges run from Rs.100 to Rs.1,300 by outstanding balance. Neither is modelled. The schema carries only per-transaction economics.",
     "Effective-from is 15 January 2026, the date the MITC gives for the wallet load fee, the transportation fee, the skill-based gaming fee and the revised dynamic currency conversion fee. Those are the most recent dated changes to anything this ruleset models.",
     "The forex markup is 2%, an exception to the 3.50% general rate, effective 15 November 2024 and stated for the whole Emeralde family.",
     "This card's restricted-category list is its own, and differs from the other variants: government payments, tax payments through any medium and property management earn nothing here, where on Coral, Rubyx and Sapphiro government payments earn at the utility rate.",
-    "The per-cycle caps on this card are stated as reward points, not as rupees of spend, unlike every other ICICI variant. Grocery, utilities and education 1,000 points each; insurance 5,000 points.",
+    "The per-cycle caps on this card are stated as reward points, not as rupees of spend, unlike every other ICICI variant. Grocery, utilities and education 1,000 points each. Insurance 5,000 points.",
     "The fuel surcharge waiver's per-cycle ceiling is stated as 'spends upto Rs.1,00,000 per statement cycle'. At 1% that is exactly Rs.1,000 of waiver, which is how periodCap is expressed.",
     "The card carries no cash advance fee, no over-limit fee and no late payment charge. None of the three is a per-transaction economic and so none is modelled, but they are real and material.",
     "Sold by invitation only and conditional on maintaining a minimum relationship value with ICICI Bank, which the bank may vary. Status is still 'active' because the card is being issued.",

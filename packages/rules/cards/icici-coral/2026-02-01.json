@@ -30,20 +30,20 @@
       },
       {
         "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/upcoming-changes-features-and-charges",
-        "title": "Changes to ICICI Bank Credit Card Features and Charges (DCC revision effective 15 January 2026; rent and e-wallet reward withdrawal effective 05 February 2024)",
+        "title": "Changes to ICICI Bank Credit Card Features and Charges (DCC revision effective 15 January 2026. Rent and e-wallet reward withdrawal effective 05 February 2024)",
         "retrievedAt": "2026-08-10"
       }
     ],
     "verification": "desk-checked",
-    "notes": "Earn rates from the product page; fees, exclusions, per-cycle caps and transaction-level charges from the MITC last updated 2 August 2026. Not confirmed against a statement.",
+    "notes": "Earn rates from the product page. Fees, exclusions, per-cycle caps and transaction-level charges from the MITC last updated 2 August 2026. Not confirmed against a statement.",
     "openQuestions": [
       "What an ICICI Bank Reward Point is worth. This is a closed search rather than an unfinished one. ICICI publishes no conversion rate on its card pages, its rewards pages, its rewards FAQ, the MITC dated 2 August 2026 or the master credit-card T&C - and the last of those explains why: clause XXV grants redemption only 'against redemption offers made by ICICI Bank from time to time' and makes ICICI's computation of points 'final, conclusive and binding', so the bank has contracted out of stating a rate rather than merely omitted one. Its rewards portal prices the catalogue but serves nothing without a cardholder login. The 25 paise used here is the figure commonly quoted for catalogue redemption, not an issuer figure, and every rupee amount this card produces scales linearly with it.",
-      "Rounding on a part-block spend. Floor-blocks is assumed; nothing ICICI publishes says whether a spend that misses a clean block boundary earns the lower whole block or a proportional share.",
+      "Rounding on a part-block spend. Floor-blocks is assumed. Nothing ICICI publishes says whether a spend that misses a clean block boundary earns the lower whole block or a proportional share.",
       "What happens to spend past the per-statement-cycle category caps. Modelled as earning nothing, which is the plain reading of 'Reward Points accrued per statement cycle will be capped', but the MITC does not say so explicitly.",
       "ICICI states two different MCC sets for rent. The MITC dated 2 August 2026 lists the Rent category as 7014, 7407, 5271 and 6513 for reward purposes but levies the 1% rent fee only on 6513, while the Features and Charges FAQ says rent covers 6513 and 7349. The MITC lists are modelled and 7349 is not.",
       "Whether the Coral card pays an accelerated rate on international spend. Its product page lists only 2 points per Rs.100 on retail and 1 on utility and insurance, while the Sapphiro and Rubyx pages both list 4 points per Rs.100 on international spend. Coral is modelled with no international accelerator on the strength of that omission alone.",
       "The milestone tiers beyond the first. Only 'get 2,000 reward points on Rs.2 lakh spend' is modelled. 'and 1,000 for every additional Rs.1 lakh spend (max 10,000 points per Anniversary year)' cannot be expressed as a threshold, so the card is understated above Rs.3 lakh of annual spend.",
-      "Whether the fuel surcharge waiver requires an ICICI Merchant Services terminal. The MITC conditions the HPCL waiver on 'payment ... made by swiping the card on ICICI Merchant Services swipe machines'; the product page says only 'at HPCL pumps'. Modelled without the terminal condition, which may overstate."
+      "Whether the fuel surcharge waiver requires an ICICI Merchant Services terminal. The MITC conditions the HPCL waiver on 'payment ... made by swiping the card on ICICI Merchant Services swipe machines'. The product page says only 'at HPCL pumps'. Modelled without the terminal condition, which may overstate."
     ]
   },
   "fees": {
@@ -634,7 +634,7 @@
     "NOT MODELLED: the Dynamic Currency Conversion fee, charged on transactions billed in rupees at international locations or at India-based merchants registered abroad. It is a distinct charge from the forex markup and no transaction field distinguishes a DCC transaction from a normal domestic one.",
     "NOT MODELLED: the 1% fee on education payments made through third-party apps. The fee turns on how the payment was routed, which a transaction does not carry.",
     "NOT MODELLED: lounge access, BookMyShow and INOX discounts, golf rounds, welcome vouchers, concierge and the insurance covers. None of them is a function of a single transaction.",
-    "Finance charges are 3.75% per month (45% per annum) and late payment charges run from Rs.100 to Rs.1,300 by outstanding balance. Neither is modelled; the schema carries only per-transaction economics.",
+    "Finance charges are 3.75% per month (45% per annum) and late payment charges run from Rs.100 to Rs.1,300 by outstanding balance. Neither is modelled. The schema carries only per-transaction economics.",
     "Effective-from is 1 February 2026, the date the MITC gives for the Rs.10,000 per statement cycle transportation reward cap - the most recent dated change to anything this ruleset models.",
     "Government payments are folded into utility payments from 05 February 2024 and therefore earn 1 point per Rs.100 rather than nothing. They are still excluded from the milestone and annual-fee-waiver spend threshold.",
     "The per-cycle caps are stated by ICICI as rupees of spend, not as points, so they are modelled with basis 'spend'. Utility Rs.40,000, insurance Rs.40,000, grocery and departmental Rs.20,000, transportation Rs.10,000.",

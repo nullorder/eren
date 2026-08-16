@@ -1,0 +1,1086 @@
+/*
+ * Dark glass, lit by the card.
+ *
+ * Two rules hold the design together:
+ *
+ * 1. Glass means you can touch it. The header, the search field, its results and
+ *    the assumption bar are frosted surfaces; static content sits open on the
+ *    page under hairline rules. Frosting everything would turn the page to mush
+ *    and would stop the material meaning anything.
+ *
+ * 2. The card lights the room. A card's colour is derived from its id, and that
+ *    hue becomes the ambient glow behind the page, which the glass then picks
+ *    up. The card is still the only saturated object; now the room agrees with
+ *    it. Nothing here is taken from the real product, which is trademarked.
+ *
+ * Red is reserved for a fact the issuer does not publish, and nothing else.
+ */
+
+:root {
+  color-scheme: dark;
+
+  --card-hue: 220;
+
+  --void: #080a0e;
+  --text: #eef1f5;
+  --text-soft: #9aa4b2;
+  --text-faint: #6b7482;
+  --flag: #ff6f5e;
+
+  --glass: rgb(255 255 255 / 0.045);
+  --glass-strong: rgb(255 255 255 / 0.075);
+  --edge: rgb(255 255 255 / 0.1);
+  --edge-lit: rgb(255 255 255 / 0.22);
+  --rule: rgb(255 255 255 / 0.08);
+  --pocket: rgb(0 0 0 / 0.62);
+
+  --blur: blur(26px) saturate(165%);
+  --r-lg: 22px;
+  --r-md: 14px;
+  --r-pill: 999px;
+
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --gutter: clamp(18px, 4.5vw, 52px);
+  --measure: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--void);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * The room the card lights. Fixed so it never scrolls away, and behind
+ * everything so every glass surface has something to refract.
+ */
+.room {
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    /*
+     * A darker pocket where the card sits, painted over the colour beneath it.
+     * Without it the room is as bright as the card and the card stops reading
+     * as an object — the whole point of it being the only saturated thing.
+     */
+    radial-gradient(34% 26% at 50% 30%, var(--pocket), transparent 72%),
+    radial-gradient(58% 36% at 50% -6%, hsl(var(--card-hue) 74% 54% / 0.34), transparent 70%),
+    radial-gradient(
+      44% 40% at 84% 68%,
+      hsl(calc(var(--card-hue) + 48) 68% 48% / 0.16),
+      transparent 70%
+    ),
+    radial-gradient(
+      38% 36% at 10% 82%,
+      hsl(calc(var(--card-hue) - 40) 62% 44% / 0.13),
+      transparent 72%
+    );
+  filter: blur(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid hsl(var(--card-hue) 80% 72%);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- the glass material ---------- */
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-lg);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow:
+    inset 0 1px 0 var(--edge-lit),
+    inset 0 -1px 0 rgb(0 0 0 / 0.2),
+    0 18px 40px -26px rgb(0 0 0 / 0.9);
+}
+
+/* Where the browser cannot frost, fall back to something solid enough to read. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .search__field {
+    background: rgb(18 22 30 / 0.94);
+  }
+}
+
+/* ---------- type utilities ---------- */
+
+.u-mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.u-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.u-soft {
+  color: var(--text-soft);
+}
+
+.u-flag {
+  color: var(--flag);
+}
+
+/* ---------- frame ---------- */
+
+.frame {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.masthead {
+  position: sticky;
+  top: 10px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  padding: 11px 18px;
+  border-radius: var(--r-pill);
+}
+
+.masthead__mark {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.masthead__stamp {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.footer {
+  border-top: 1px solid var(--rule);
+  margin-top: 80px;
+  padding-block: 26px 56px;
+}
+
+.footer__bar {
+  display: flex;
+  align-items: center;
+  gap: 18px 28px;
+  flex-wrap: wrap;
+}
+
+.footer__mark {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.footer__nav {
+  display: flex;
+  gap: 20px;
+}
+
+.footer__nav a {
+  font-size: 0.84rem;
+  color: var(--text-soft);
+  text-decoration: none;
+}
+
+.footer__nav a:hover {
+  color: var(--text);
+}
+
+.footer__socials {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+.footer__social {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  color: var(--text-soft);
+  border: 1px solid transparent;
+  transition:
+    color 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.footer__social:hover {
+  color: var(--text);
+  background: var(--glass-strong);
+  border-color: var(--edge);
+}
+
+.footer__note {
+  margin: 22px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+@media (max-width: 540px) {
+  .footer__socials {
+    margin-left: 0;
+  }
+}
+
+/* ---------- prose pages ---------- */
+
+.prose {
+  padding-block: 8px 24px;
+}
+
+.prose h1 {
+  font-size: clamp(1.8rem, 4.4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin: 0 0 14px;
+}
+
+.prose h2 {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin: 34px 0 10px;
+}
+
+.prose p {
+  margin: 0 0 14px;
+  color: var(--text-soft);
+}
+
+.prose__lead {
+  font-size: 1.05rem;
+  color: var(--text) !important;
+}
+
+/* ---------- home ---------- */
+
+.opening {
+  min-height: 66vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(44px, 11vh, 110px);
+}
+
+.opening__lead {
+  font-size: clamp(2.1rem, 5.6vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  margin: 0 0 16px;
+}
+
+.opening__sub {
+  color: var(--text-soft);
+  margin: 0 0 36px;
+}
+
+/* ---------- search ---------- */
+
+.search {
+  position: relative;
+  max-width: 620px;
+}
+
+.search__field {
+  width: 100%;
+  padding: 17px 22px;
+  border-radius: var(--r-pill);
+  font-family: var(--sans);
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow:
+    inset 0 1px 0 var(--edge-lit),
+    0 18px 40px -26px rgb(0 0 0 / 0.9);
+  transition:
+    border-color 200ms ease,
+    background 200ms ease;
+}
+
+.search__field::placeholder {
+  color: var(--text-faint);
+  font-weight: 400;
+}
+
+.search__field:focus {
+  outline: none;
+  background: var(--glass-strong);
+  border-color: hsl(var(--card-hue) 70% 66% / 0.55);
+}
+
+.search__hint {
+  margin: 12px 0 0;
+  padding-left: 22px;
+  min-height: 1.2em;
+}
+
+.search__request {
+  margin-left: 12px;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--edge);
+  background: var(--glass);
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.search__request:hover {
+  background: var(--glass-strong);
+  border-color: hsl(var(--card-hue) 70% 66% / 0.55);
+}
+
+.search__results {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 6px;
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  z-index: 30;
+  max-height: 58vh;
+  overflow-y: auto;
+}
+
+.search__option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search__option[aria-selected="true"],
+.search__option:hover {
+  background: var(--glass-strong);
+}
+
+.search__option-name {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.search__option-issuer {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.search__option-value {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+/* ---------- the card ---------- */
+
+.cardface {
+  position: relative;
+  aspect-ratio: 1.586;
+  border-radius: 4.4% / 7%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* The sheen of a physical card catching light from above left. */
+.cardface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      128deg,
+      rgb(255 255 255 / 0.24) 0%,
+      transparent 34%,
+      transparent 62%,
+      rgb(255 255 255 / 0.09) 100%
+    ),
+    radial-gradient(110% 80% at 16% 6%, rgb(255 255 255 / 0.26), transparent 56%);
+  mix-blend-mode: soft-light;
+}
+
+.cardface__chip {
+  position: absolute;
+  left: 8.5%;
+  top: 33%;
+  width: 13%;
+  aspect-ratio: 1.35;
+  border-radius: 14%;
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.4));
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+}
+
+.cardface__issuer,
+.cardface__network {
+  position: absolute;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.92);
+}
+
+.cardface__issuer {
+  left: 8.5%;
+  top: 11%;
+  font-size: 0.62em;
+  letter-spacing: 0.16em;
+}
+
+.cardface__network {
+  right: 8.5%;
+  bottom: 10%;
+  font-size: 0.6em;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+}
+
+.cardface--sm {
+  width: 46px;
+  flex: none;
+}
+
+/* At swatch size the colour is the identifier and lettering is only noise. */
+.cardface--sm .cardface__issuer,
+.cardface--sm .cardface__network {
+  display: none;
+}
+
+.cardface--sm .cardface__chip {
+  top: 30%;
+  width: 16%;
+}
+
+.cardface--hero {
+  width: 100%;
+  font-size: clamp(11px, 2.1vw, 17px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 30px 60px -20px rgb(0 0 0 / 0.75),
+    0 0 90px -30px hsl(var(--card-hue) 80% 60% / 0.7);
+}
+
+/* ---------- eenie meenie ---------- */
+
+.lucky {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+/* Glass, because on this site glass means you can press it. */
+.lucky__button {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  padding: 9px 18px;
+  border-radius: var(--r-pill);
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow:
+    inset 0 1px 0 var(--edge-lit),
+    0 14px 30px -22px rgb(0 0 0 / 0.9);
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.lucky__button:hover {
+  background: var(--glass-strong);
+  border-color: hsl(var(--card-hue) 70% 66% / 0.55);
+  box-shadow:
+    inset 0 1px 0 var(--edge-lit),
+    0 0 30px -6px hsl(var(--card-hue) 90% 62% / 0.4),
+    0 14px 30px -22px rgb(0 0 0 / 0.9);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lucky__button {
+    background: rgb(18 22 30 / 0.94);
+  }
+}
+
+@media (max-width: 540px) {
+  .lucky__hint {
+    display: none;
+  }
+}
+
+/* ---------- the card, with its figures floating over it ---------- */
+
+.float {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1000 / 620;
+  max-height: 80vh;
+  margin-block: clamp(8px, 2vh, 20px) clamp(16px, 3vh, 30px);
+}
+
+/*
+ * Larger than before, and beneath the bubbles: the figures float over the card
+ * as their own layer, and the frosting only reads as glass because there is
+ * something colourful underneath it.
+ */
+.float__card {
+  width: clamp(300px, 38vw, 480px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 1;
+}
+
+.float__caption {
+  text-align: center;
+}
+
+.float__product {
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  margin: 4px 0 0;
+}
+
+/*
+ * Read-only, so lighter glass than the surfaces you can press. Round, because
+ * they collide: the physics treats them as circles and the eye should agree.
+ */
+.floater {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  /* Fixed, not %: percentage padding resolves against the stage's width, which
+     silently ate the whole content box of the smaller circles. */
+  padding: 10px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.055);
+  border: 1px solid var(--edge);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 20px 38px -26px rgb(0 0 0 / 0.9);
+  will-change: transform;
+}
+
+/*
+ * The glow is the category: blue for what the card earns, green for what it
+ * saves you, red for what it will not pay or will not say. Limits keep the
+ * plain glass, so the three colours stay meaningful.
+ */
+.floater--earn {
+  border-color: hsl(212 80% 70% / 0.4);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 0 46px -6px hsl(212 95% 62% / 0.5),
+    0 20px 38px -26px rgb(0 0 0 / 0.9);
+}
+
+.floater--save {
+  border-color: hsl(152 65% 62% / 0.42);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 0 46px -6px hsl(152 70% 50% / 0.5),
+    0 20px 38px -26px rgb(0 0 0 / 0.9);
+}
+
+.floater--flag {
+  border-color: hsl(8 90% 66% / 0.45);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 0 46px -6px hsl(8 95% 60% / 0.5),
+    0 20px 38px -26px rgb(0 0 0 / 0.9);
+}
+
+.floater--flag .floater__figure {
+  color: var(--flag);
+}
+
+.floater__figure {
+  display: block;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.floater__figure.is-flagged {
+  color: var(--flag);
+}
+
+.floater__label {
+  display: block;
+  overflow: hidden;
+  /* Three lines, then clipped. Simpler than line-clamp, which collapsed to
+     zero height as a flex child. */
+  max-height: calc(1.3em * 3);
+  margin-top: 4px;
+  font-size: 0.64rem;
+  line-height: 1.3;
+  color: var(--text-soft);
+  max-width: 94%;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .floater {
+    background: rgb(22 26 36 / 0.94);
+  }
+}
+
+/*
+ * Physics needs room. Below this the bubbles stop floating and become a plain
+ * grid under the card, which is the only honest thing to do on a phone.
+ */
+@media (max-width: 760px) {
+  .float {
+    aspect-ratio: auto;
+    max-height: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 16px;
+    place-items: start;
+    padding-block: 8px 0;
+  }
+
+  .float__card {
+    grid-column: 1 / -1;
+    width: min(340px, 100%);
+    justify-self: center;
+    margin-bottom: 10px;
+  }
+
+  .floater {
+    position: static;
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0;
+    border-radius: 0;
+    text-align: left;
+    align-items: flex-start;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .floater__figure {
+    font-size: 1.15rem !important;
+  }
+
+  .floater__label {
+    overflow: visible;
+    max-height: none;
+    max-width: none;
+  }
+}
+
+/* ---------- assumption bar ---------- */
+
+.assumption {
+  display: flex;
+  align-items: center;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  border-radius: var(--r-pill);
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.assumption__reading {
+  flex: none;
+}
+
+/*
+ * The slider's fill is painted in the card's hue up to the thumb, so the
+ * control itself shows where in the range the assumption sits.
+ */
+.assumption__slider {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 1 1 180px;
+  min-width: 140px;
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(
+    90deg,
+    hsl(var(--card-hue) 70% 60% / 0.8) var(--fill),
+    rgb(255 255 255 / 0.12) var(--fill)
+  );
+  outline-offset: 6px;
+  cursor: pointer;
+}
+
+.assumption__slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.16);
+  border: 1px solid hsl(var(--card-hue) 70% 68% / 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 0 18px -4px hsl(var(--card-hue) 90% 60% / 0.6),
+    0 4px 10px rgb(0 0 0 / 0.5);
+}
+
+.assumption__slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.16);
+  border: 1px solid hsl(var(--card-hue) 70% 68% / 0.7);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 0 18px -4px hsl(var(--card-hue) 90% 60% / 0.6),
+    0 4px 10px rgb(0 0 0 / 0.5);
+}
+
+.assumption__value {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.assumption__actions {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.tick {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--text-soft);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  padding: 4px 11px;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.tick:hover {
+  color: var(--text);
+  background: var(--glass-strong);
+}
+
+.tick[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--glass-strong);
+  border-color: hsl(var(--card-hue) 70% 66% / 0.5);
+}
+
+/* A pill only reads as a pill on one line; wrapped, it becomes a lozenge. */
+@media (max-width: 640px) {
+  .assumption {
+    border-radius: var(--r-lg);
+  }
+
+  .assumption__actions {
+    margin-left: 0;
+  }
+}
+
+.splitter {
+  margin-top: 12px;
+  padding: 16px 20px;
+  border-radius: var(--r-lg);
+}
+
+.caveat {
+  padding: 18px 0 0;
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-soft);
+}
+
+/* ---------- document sections: open, not frosted ---------- */
+
+.clause {
+  padding-block: clamp(28px, 5vh, 46px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.clause__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.clause__title {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin: 0;
+}
+
+.clause--flagged .clause__title {
+  color: var(--flag);
+}
+
+/* ---------- earns nothing, as bubbles ---------- */
+
+.noearn {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 16px;
+}
+
+.noearn__bubble {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 10px;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: var(--text-soft);
+  background: rgb(255 255 255 / 0.045);
+  border: 1px solid hsl(8 90% 66% / 0.4);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 0 38px -8px hsl(8 95% 60% / 0.45),
+    0 16px 30px -24px rgb(0 0 0 / 0.9);
+  animation: bob 9s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .noearn__bubble {
+    background: rgb(24 26 34 / 0.94);
+  }
+}
+
+/* ---------- the app ---------- */
+
+.cta {
+  margin-block: clamp(30px, 6vh, 52px) 0;
+  padding: clamp(24px, 4vh, 36px) clamp(20px, 4vw, 34px);
+}
+
+.cta__lead {
+  font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  margin: 0 0 10px;
+}
+
+.cta__body {
+  margin: 0 0 16px;
+  color: var(--text-soft);
+}
+
+.cta__soon {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ---------- split editor ---------- */
+
+.split {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-top: 14px;
+}
+
+.split th {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  text-align: left;
+  padding: 0 12px 8px 0;
+}
+
+.split td {
+  padding: 5px 12px 5px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.split input {
+  width: 96px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-pill);
+  padding: 5px 11px;
+}
+
+.split input:focus {
+  outline: none;
+  border-color: hsl(var(--card-hue) 70% 66% / 0.55);
+}
+
+/* ---------- misc ---------- */
+
+.backlink {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  text-decoration: none;
+  padding-block: 22px;
+}
+
+.backlink:hover {
+  color: var(--text);
+}
+
+/*
+ * Light is an adaptation rather than a second design: the same glass over a
+ * pale room, with the card still supplying the colour. Dark is the design.
+ */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --void: #eaecf1;
+    --text: #14171c;
+    --text-soft: #565e6a;
+    --text-faint: #838b96;
+    --flag: #b3271a;
+    --glass: rgb(255 255 255 / 0.55);
+    --glass-strong: rgb(255 255 255 / 0.8);
+    --edge: rgb(15 20 28 / 0.1);
+    --edge-lit: rgb(255 255 255 / 0.85);
+    --rule: rgb(15 20 28 / 0.11);
+    /* On a pale ground the card already stands out; the pocket would be a smudge. */
+    --pocket: rgb(0 0 0 / 0);
+  }
+
+  .room {
+    opacity: 0.7;
+  }
+
+  .glass,
+  .search__field {
+    box-shadow:
+      inset 0 1px 0 var(--edge-lit),
+      0 16px 36px -28px rgb(15 20 28 / 0.5);
+  }
+
+  .cardface--hero {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.24),
+      0 26px 54px -24px rgb(15 20 28 / 0.5),
+      0 0 80px -30px hsl(var(--card-hue) 70% 50% / 0.5);
+  }
+}

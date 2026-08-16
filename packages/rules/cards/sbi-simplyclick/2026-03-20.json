@@ -294,7 +294,7 @@
       "effects": [
         "no-earn"
       ],
-      "note": "T&C clause (e) excludes Flexipay; SBI's notice of 20 Nov 2020 reverses Reward Points on any transaction converted to Flexipay or merchant EMI."
+      "note": "T&C clause (e) excludes Flexipay. SBI's notice of 20 Nov 2020 reverses Reward Points on any transaction converted to Flexipay or merchant EMI."
     },
     {
       "id": "wallet-load",
@@ -441,14 +441,14 @@
   ],
   "notes": [
     "A SimplyCLICK Reward Point is worth Rs.0.25, so the headline '10X' is 2.5% back and '5X' is 1.25% back, not 10% and 5%. The base rate is 0.25%.",
-    "The two 10,000-point monthly caps are modelled as separate, so partner spend and other online spend each get their own and the card can pay 20,000 points a month across the two. Only the cap on other online spend is evidenced; see the open question about the partner cap.",
+    "The two 10,000-point monthly caps are modelled as separate, so partner spend and other online spend each get their own and the card can pay 20,000 points a month across the two. Only the cap on other online spend is evidenced. See the open question about the partner cap.",
     "Spend past the 5X cap falls back to 1 Reward Point per Rs.100 rather than earning nothing. The booklet's clause (g) says so - 'Post that, every Rs.100 spent will accrue 1 Reward Point' - and SBI's Reward Accrual Capping Policy of 01 Oct'20 repeats it. Neither document says anything about the partner cap, whose overflow is modelled the same way by analogy.",
-    "The exclusive-partner list is taken from the T&C booklet's table, which is dated per brand and includes Tata CLiQ from 20 March 2026. The product page lists the same eleven brands - Apollo 24x7, BookMyShow, Cleartrip, Dominos, IGP, Myntra, Netmeds, Swiggy, Yatra, Gyftr and Tata Cliq - so the two agree. Amazon, Lenskart and EazyDiner were all demoted from 10X to 5X between 2023 and 2025 and are no longer partners; they earn the ordinary 5X online rate.",
+    "The exclusive-partner list is taken from the T&C booklet's table, which is dated per brand and includes Tata CLiQ from 20 March 2026. The product page lists the same eleven brands - Apollo 24x7, BookMyShow, Cleartrip, Dominos, IGP, Myntra, Netmeds, Swiggy, Yatra, Gyftr and Tata Cliq - so the two agree. Amazon, Lenskart and EazyDiner were all demoted from 10X to 5X between 2023 and 2025 and are no longer partners. They earn the ordinary 5X online rate.",
     "The T&C excludes 'Offline Fuel' specifically, but every other SBI card excludes all petrol-pump MCCs and the Key Fact Statement treats fuel uniformly, so fuel is modelled as earning nothing regardless of channel. This understates the card if online fuel really does earn.",
     "SBI's Key Fact Statement says the fuel surcharge waiver is '1% ... (excluding GST)', so the waiver is modelled without a GST gross-up. The surcharge itself attracts GST that is not waived.",
     "Also on this card but not modelled: a one-time Amazon Pay gift card worth Rs.500 on payment of the first annual fee, since it is not spend-linked.",
     "The 1% fee SBI levies when a billing cycle's utility payments exceed Rs.50,000, and the 1% fee on education payments made through third-party apps, are not modelled: neither can be decided from a single transaction.",
-    "SBI's compare-cards data lists this card as Mastercard, while the booklet describes Visa ATM access and a SimplyCLICK American Express variant. All three are listed here; no rule depends on the network.",
+    "SBI's compare-cards data lists this card as Mastercard, while the booklet describes Visa ATM access and a SimplyCLICK American Express variant. All three are listed here. No rule depends on the network.",
     "The e-voucher milestones are stated only as 'annual online spends'. They are modelled on the membership year, which is how SBI defines the annual period for the fee reversal and for the SBI Card ELITE milestones."
   ]
 }

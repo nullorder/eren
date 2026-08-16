@@ -20,7 +20,7 @@
       },
       {
         "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-select-credit-card.pdf",
-        "title": "Revision of SELECT Credit Card Terms and Conditions, effective 20 June 2025 (exclusions moved to a spend-category basis; District movie offer)",
+        "title": "Revision of SELECT Credit Card Terms and Conditions, effective 20 June 2025 (exclusions moved to a spend-category basis. District movie offer)",
         "retrievedAt": "2026-08-10"
       },
       {
@@ -47,7 +47,7 @@
     "verification": "desk-checked",
     "notes": "SELECT is live on axis.bank.in with an active application flow, at a Rs.3,000 joining fee or free for Burgundy customers. Nothing read here states that it replaced a Citi product, so that lineage is not asserted. The point valuation is the issuer's own, stated on this card's page as a welcome benefit of '10,000 EDGE REWARD Points worth Rs.2000', which is exactly Rs.0.20 a point and matches the rate Axis prints for the sibling REWARDS card. Fees, the annual fee waiver threshold, the fuel band and the rent fee come from the MITC and the product-page fee table.",
     "openQuestions": [
-      "Axis publishes no standalone terms and conditions document for the SELECT earn structure; the only SELECT PDFs are revision notices and a Priority Pass annexe. The earn rates, the 2X accelerator and its ceiling are stated only on the product page.",
+      "Axis publishes no standalone terms and conditions document for the SELECT earn structure. The only SELECT PDFs are revision notices and a Priority Pass annexe. The earn rates, the 2X accelerator and its ceiling are stated only on the product page.",
       "The 2X 'Retail Shopping' category is defined by merchant-type names - 'Dept Stores, Grocery Stores, Clothing and Accessory Stores, Women's Wear Stores, Children's Wear Stores, Family Clothing Stores, Misc Apparel and Accessory Stores' - with no MCC list. This ruleset approximates it with the departmental-store, groceries and apparel categories, which is broader than Axis's wording in places (the apparel category here also covers sporting goods and cosmetics MCCs) and narrower in others. Any 2X figure is therefore approximate until Axis publishes the MCC list.",
       "The Rs.20,000 ceiling on 2X spend is described as 'per month'. Axis's own card terms define 'Month' as the statement month, and the sibling REWARDS card states its equivalent cap 'per statement month', so statement-cycle is used here. If Axis in fact means the calendar month, cap timing will be wrong near a statement boundary.",
       "Whether spend beyond the Rs.20,000 ceiling falls to the base rate or earns nothing is inferred from the product page's phrasing 'For transaction above Rs.20,000 per month earn 10 EDGE REWARD Points', read against the identical construction in the REWARDS T&C where the fallback to base is explicit and demonstrated in a worked example. Axis does not state it for SELECT directly.",
@@ -72,7 +72,7 @@
         "label": "EDGE REWARDS catalogue and gift vouchers",
         "paisePerUnit": 20,
         "basis": "contractual",
-        "note": "Product page, welcome benefit: 'Get 10,000 EDGE REWARD Points worth Rs.2000 on your first card transaction', which fixes a point at Rs.0.20. Axis states the same rate outright for the REWARDS card. Minimum 300 points per redemption; a Rs.99 redemption fee applies on this card."
+        "note": "Product page, welcome benefit: 'Get 10,000 EDGE REWARD Points worth Rs.2000 on your first card transaction', which fixes a point at Rs.0.20. Axis states the same rate outright for the REWARDS card. Minimum 300 points per redemption. A Rs.99 redemption fee applies on this card."
       }
     ],
     "defaultValuationId": "catalogue"
@@ -354,7 +354,7 @@
     "Rounding is floor-by-block on a Rs.200 block, so a Rs.199 purchase earns nothing. The EDGE REWARDS programme T&C states the rule with an example: 'if the transaction value is INR. 259 it will be rounded down to the nearest integer INR. 200'.",
     "SELECT's fuel surcharge waiver stops at a Rs.4,000 transaction, not the Rs.5,000 that Axis applies to REWARDS and HORIZON. The MITC lists SELECT in the lower band.",
     "The fuel surcharge waiver does not carry its GST. The product page says 'Service tax charged on fuel surcharge is non-refundable', and the MITC generalises it: 'Taxes levied on fuel surcharge (if any) will not be waived'.",
-    "The annual fee waiver needs Rs.8 lakh of spend in the preceding anniversary year, and since 1 September 2023 that threshold excludes rent, wallet, utilities, government, EMI conversions, cash withdrawals, reversals and fees; insurance, gold and fuel were added to the exclusion list on 20 April 2024. The waiver threshold is recorded as a fee field, but the exclusions applied to it are not modelled.",
+    "The annual fee waiver needs Rs.8 lakh of spend in the preceding anniversary year, and since 1 September 2023 that threshold excludes rent, wallet, utilities, government, EMI conversions, cash withdrawals, reversals and fees. Insurance, gold and fuel were added to the exclusion list on 20 April 2024. The waiver threshold is recorded as a fee field, but the exclusions applied to it are not modelled.",
     "The card is complimentary for Burgundy customers. On losing Burgundy status the Rs.3,000 annual fee applies, which is a relationship condition rather than a spend one and is not modelled.",
     "Rent earns nothing and costs 1% plus GST, so a Rs.20,000 rent payment is a Rs.236 loss.",
     "Spend on excluded categories still counts toward the anniversary milestone in this version. Axis's revision notice states that from 1 October 2026 such spend \"will no longer be considered towards meeting the anniversary year spend threshold\", which establishes that before that date it is counted. An earlier revision of this file excluded it and understated milestone progress."

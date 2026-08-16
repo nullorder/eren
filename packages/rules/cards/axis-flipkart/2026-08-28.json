@@ -14,7 +14,7 @@
     "sources": [
       {
         "url": "https://www.axis.bank.in/docs/default-source/default-document-library/cashback-tncs---final.pdf",
-        "title": "Cashback Terms & Conditions - FLIPKART AXIS BANK Credit Card (undated; describes the structure introduced 20 June 2025, including the earn illustration and the two capping illustrations reproduced here)",
+        "title": "Cashback Terms & Conditions - FLIPKART AXIS BANK Credit Card (undated. Describes the structure introduced 20 June 2025, including the earn illustration and the two capping illustrations reproduced here)",
         "retrievedAt": "2026-08-10"
       },
       {
@@ -29,7 +29,7 @@
       },
       {
         "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
-        "title": "Axis Bank Credit Cards Most Important Terms and Conditions (states a forthcoming update w.e.f. 28 August 2026; joining and annual fee table, foreign currency transaction fee, rent transaction fee)",
+        "title": "Axis Bank Credit Cards Most Important Terms and Conditions (states a forthcoming update w.e.f. 28 August 2026. Joining and annual fee table, foreign currency transaction fee, rent transaction fee)",
         "retrievedAt": "2026-08-10"
       },
       {
@@ -49,7 +49,7 @@
       }
     ],
     "verification": "desk-checked",
-    "notes": "Rates, the three per-merchant quarterly caps, the excluded-category list, the Rs.100 minimum and the round-down rule all come from Axis Bank's own cashback T&C for this card, which publishes an earn illustration and two capping illustrations; those rows are reproduced as cases. Fees and the foreign currency markup come from the MITC. The fuel surcharge waiver band comes from the product page.",
+    "notes": "Rates, the three per-merchant quarterly caps, the excluded-category list, the Rs.100 minimum and the round-down rule all come from Axis Bank's own cashback T&C for this card, which publishes an earn illustration and two capping illustrations. Those rows are reproduced as cases. Fees and the foreign currency markup come from the MITC. The fuel surcharge waiver band comes from the product page.",
     "openQuestions": [
       "The card network is not stated in any Axis Bank document found. \"visa\" is recorded here as the most likely value but is not evidenced, and it changes nothing in evaluation today because no rule is network-conditional.",
       "Two things the schema cannot express are approximated rather than modelled exactly, and both are described in notes: the caps reset on a statement quarter but are modelled as a calendar quarter, and the 7.5% Myntra rate rounded down to whole rupees is modelled as a per-block rate that can overstate a single transaction by at most Re.1. Neither should reach a user before the schema can carry them.",
@@ -452,16 +452,16 @@
     }
   ],
   "notes": [
-    "Spend past a Rs.4,000 quarterly cap earns nothing at all; it does not fall back to 1%. Axis's own capping illustration settles this: after the Cleartrip cap is exhausted in May, a Rs.6,000 Cleartrip transaction in June is shown earning Rs.0, not Rs.60. The 'unlimited' in the terms describes the uncapped 4% and 1% categories, not overflow from the capped ones.",
+    "Spend past a Rs.4,000 quarterly cap earns nothing at all. It does not fall back to 1%. Axis's own capping illustration settles this: after the Cleartrip cap is exhausted in May, a Rs.6,000 Cleartrip transaction in June is shown earning Rs.0, not Rs.60. The 'unlimited' in the terms describes the uncapped 4% and 1% categories, not overflow from the capped ones.",
     "The three Rs.4,000 caps are separate, one per merchant. Flipkart, Myntra and Cleartrip do not share a budget, and neither do their cashback surpluses.",
     "SCHEMA GAP: the caps reset on a statement quarter anchored to the cardholder's statement date - Axis gives the example of 16 March to 15 June for a statement date of the 15th - and the schema has no statement-quarter period. They are modelled as calendar-quarter, which is the right length but the wrong anchor, so a transaction within about two weeks of a quarter boundary can be attributed to the wrong cap window.",
     "SCHEMA GAP: Axis rounds cashback down to whole rupees per transaction, and its example is 1% of Rs.1,180 crediting Rs.11 rather than Rs.11.80. There is no floor-to-whole-rupee rounding in the schema, so each rate is modelled as a per-block rule paying Re.1 per block of spend: Rs.100 for 1%, Rs.25 for 4%, Rs.20 for 5%. Those three are exact for every amount. Myntra's 7.5% has no exact integer block, so it uses Rs.13.33 per rupee, which reproduces all three of Axis's published Myntra figures but can overstate an individual transaction by at most Re.1.",
     "The 5% rate is stated to exclude Flipkart Health, the 4% rate on Swiggy is stated to cover food delivery only and to exclude Instamart and Genie, and preferred merchants can change without notice. None of that is expressible at merchant-id granularity, so those transactions will be over-rewarded here.",
     "Axis levies a 1% surcharge on fuel above Rs.50,000 per statement cycle, on utilities above Rs.25,000, on wallet loads above Rs.10,000 and on online skill-based gaming above Rs.10,000, each measured on cumulative spend in the cycle. Adjustments are per-transaction and cannot be gated on a cumulative threshold, so those four fees are not modelled and this card understates the cost of heavy spending in those categories. The rent fee, which is charged per transaction with no threshold, is modelled.",
     "GST on the fuel surcharge is not refunded - the product page says so and the MITC repeats it - so the waiver is modelled without a GST gross-up. That differs from cards where the whole charge including tax is waived.",
-    "Cashback is credited three days before the following statement, so the money arrives roughly a cycle after the spend. Returns and EMI conversions in the same cycle net off first, and a surplus above the quarterly cap is held for adjustments and then written off at the end of the next quarter. None of that timing is modelled; the figures here are what is earned, not when it lands.",
+    "Cashback is credited three days before the following statement, so the money arrives roughly a cycle after the spend. Returns and EMI conversions in the same cycle net off first, and a surplus above the quarterly cap is held for adjustments and then written off at the end of the next quarter. None of that timing is modelled. The figures here are what is earned, not when it lands.",
     "Axis has published a revision effective 28 August 2026 that reclassifies gift cards into their own spend category and stops rewards on bridge fees, road fees and tolls. It is not yet in force and will need a new version of this file.",
-    "Gift card purchases move from the Wallet spend category to a separate Gift card category on 28 August 2026. They were already excluded from earning and remain so, so the reclassification changes no rupee figure here; wallet-load continues to cover them.",
+    "Gift card purchases move from the Wallet spend category to a separate Gift card category on 28 August 2026. They were already excluded from earning and remain so, so the reclassification changes no rupee figure here. Wallet-load continues to cover them.",
     "NOT MODELLED: from 28 August 2026 a payment is appropriated first to fees and charges, then EMIs, interest, purchases and cash advances. That governs how a revolving balance is settled rather than what a transaction earns, and the engine evaluates single transactions."
   ]
 }

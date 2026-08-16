@@ -15,7 +15,7 @@
     "sources": [
       {
         "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/indian-oil-hdfc-bank-credit-card/T-and-C-Indian-Oil-Credit-Card.pdf",
-        "title": "Terms & Conditions - Indian Oil HDFC Bank Credit Card (carries no publication date on its face; PDF authored 05 December 2025)",
+        "title": "Terms & Conditions - Indian Oil HDFC Bank Credit Card (carries no publication date on its face. PDF authored 05 December 2025)",
         "retrievedAt": "2026-08-10"
       },
       {
@@ -36,7 +36,7 @@
     ],
     "verification": "desk-checked",
     "verifiedBy": "eren card-modelling pass, 2026-08-10",
-    "notes": "Rates, caps and the Fuel Point conversion read from HDFC's Indian Oil T&C and reproduced against the worked example it publishes; fees, the fuel surcharge waiver and the 3.5% foreign-currency markup from the KFS/MITC Version 4.5 (05 August 2026) and the card's fees page. Not confirmed against a real statement. HDFC's change mailer for 15 May 2026, which moved most of its cards from Rs.150 to Rs.200 blocks, explicitly excludes IOCL, so 1 Fuel Point per Rs.150 is current.",
+    "notes": "Rates, caps and the Fuel Point conversion read from HDFC's Indian Oil T&C and reproduced against the worked example it publishes. Fees, the fuel surcharge waiver and the 3.5% foreign-currency markup from the KFS/MITC Version 4.5 (05 August 2026) and the card's fees page. Not confirmed against a real statement. HDFC's change mailer for 15 May 2026, which moved most of its cards from Rs.150 to Rs.200 blocks, explicitly excludes IOCL, so 1 Fuel Point per Rs.150 is current.",
     "openQuestions": [
       "The T&C contradicts itself about grocery. Table 1.1 grants 5% Fuel Points on MCCs 5411, 5499, 5921 and 5462, and the worked example duly awards 100 Fuel Points on a Rs.2,000 grocery purchase. Section 2.1 then lists Supermarkets (5411), Vending Machine - Miscellaneous foods (5499), Package Stores, beer, wine, liquor (5921) and Bakeries (5462) among the transactions that accrue no Reward Points at all. Every one of the four grocery MCCs appears on both lists. The grocery rule follows Table 1.1 and the worked example, and will overstate the card by the whole 5% if the exclusion list is the operative one.",
       "The T&C PDF carries no publication or revision date anywhere on its face, so there is no way to tell which of its clauses are current. effectiveFrom is set to the date the PDF file was authored, 05 December 2025, which is the only date associated with the document."
@@ -437,10 +437,10 @@
     }
   ],
   "notes": [
-    "A Fuel Point is not a rupee. HDFC states the conversion itself: 1 Fuel Point = 3 XTRAREWARD points, 1 XRP = Rs.0.32, so 1 Fuel Point = Rs.0.96 of free fuel, and '5%' at an IndianOil pump is 5 Fuel Points per Rs.100, i.e. about 4.8% back. Redeemed against the statement instead, the same point is worth Rs.0.20 and the headline 5% is worth 1%. The default valuation is free fuel; callers wanting the cash figure should pass the statement-credit valuation.",
+    "A Fuel Point is not a rupee. HDFC states the conversion itself: 1 Fuel Point = 3 XTRAREWARD points, 1 XRP = Rs.0.32, so 1 Fuel Point = Rs.0.96 of free fuel, and '5%' at an IndianOil pump is 5 Fuel Points per Rs.100, i.e. about 4.8% back. Redeemed against the statement instead, the same point is worth Rs.0.20 and the headline 5% is worth 1%. The default valuation is free fuel. Callers wanting the cash figure should pass the statement-credit valuation.",
     "CAP GAP: the IndianOil fuel cap is 250 Fuel Points a month for the first six months from card issuance and 150 a month thereafter. The schema has no way to express a cap that changes with the age of the card instance, so the standing 150 is modelled. A card in its first six months is understated by up to 100 Fuel Points, about Rs.96, a month.",
     "The grocery and bill payment caps are separate: HDFC's worked example awards 100 Fuel Points on grocery and 100 more on a bill payment in the same month, then nothing on further spend in either.",
-    "Grocery and bill payments each require a minimum transaction of Rs.150; the accelerated rules carry that as an amount condition. The base rate needs no separate minimum because only completed Rs.150 blocks earn.",
+    "Grocery and bill payments each require a minimum transaction of Rs.150. The accelerated rules carry that as an amount condition. The base rate needs no separate minimum because only completed Rs.150 blocks earn.",
     "The 5% at IndianOil requires a swipe on an IOCL authorised POS terminal: 'Fuel points will be accrued on fuel and related products only through card swipe done on IOCL authorised POS machines', and the product page adds that the accelerated rate is for non-UPI transactions only. The rule therefore requires a swipe or tap. UPI spend still earns the base 1 Fuel Point per Rs.150, which HDFC's worked example confirms.",
     "Caps are stated as calendar-month, matching the T&C: points are posted on a calendar month basis, in the first week of the following month.",
     "NOT MODELLED: the Rs.250 activation voucher for transacting within 37 days of issuance, being one-off rather than per-transaction.",

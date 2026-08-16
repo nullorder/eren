@@ -15,7 +15,7 @@
     "sources": [
       {
         "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/BPCLOctanetnc.pdf",
-        "title": "Terms & Conditions BPCL SBI CARD (digital membership kit, BPCL SBI Card OCTANE; clause 11 Reward Point Program; the booklet carries no publication date on its face)",
+        "title": "Terms & Conditions BPCL SBI CARD (digital membership kit, BPCL SBI Card OCTANE. Clause 11 Reward Point Program. The booklet carries no publication date on its face)",
         "retrievedAt": "2026-08-10"
       },
       {
@@ -45,7 +45,7 @@
       },
       {
         "url": "https://www.sbicard.com/en/customer-notices.page",
-        "title": "SBI Card Notices for Cardholders, retrieved 10 August 2026 (1% wallet load fee w.e.f. 1 Nov 2025; 1% education payment fee w.e.f. 1 Nov 2025; statement-credit redemption revisions w.e.f. 1 Apr 2026)",
+        "title": "SBI Card Notices for Cardholders, retrieved 10 August 2026 (1% wallet load fee w.e.f. 1 Nov 2025. 1% education payment fee w.e.f. 1 Nov 2025. Statement-credit redemption revisions w.e.f. 1 Apr 2026)",
         "retrievedAt": "2026-08-10"
       }
     ],
@@ -79,7 +79,7 @@
         "label": "Instant redemption for free fuel at BPCL outlets",
         "paisePerUnit": 25,
         "basis": "contractual",
-        "note": "T&C clause 11.4(a): '1 RP = Rs.0.25' and '4 Reward Point gives you Rs.1 of free fuel. There is No minimum limit of Reward Points required for Instant Redemption'; clause 11.5(d) repeats 'Redemption conversion will be 4 Reward Points for Rs.1'. The product page's welcome gift gives the same arithmetic independently: '6000 bonus reward points worth Rs. 1,500'."
+        "note": "T&C clause 11.4(a): '1 RP = Rs.0.25' and '4 Reward Point gives you Rs.1 of free fuel. There is No minimum limit of Reward Points required for Instant Redemption'. Clause 11.5(d) repeats 'Redemption conversion will be 4 Reward Points for Rs.1'. The product page's welcome gift gives the same arithmetic independently: '6000 bonus reward points worth Rs. 1,500'."
       }
     ],
     "defaultValuationId": "bpcl-free-fuel"
@@ -465,7 +465,7 @@
     "The surcharge waiver has no lower threshold on this card. The T&C says 'No Minimum Threshold', where most SBI cards start at Rs.400 or Rs.500. Its ceiling is Rs.4,000 a transaction and Rs.100 a statement cycle, which the product page prices at 'an annual savings of Rs. 1,200'.",
     "The 25X requires a swipe or tap at the pump. The product page restricts the waiver to 'swiping card at POS machines' and the T&C excludes fuel spends made through UPI on the RuPay variant from both the points and the waiver.",
     "The three caps are independent and use two different periods, as SBI writes them: BPCL fuel 2,500 Reward Points per statement cycle, Bharat Gas 500 Reward Points per billing cycle, and the 10X categories 7,500 Reward Points per calendar month, cumulative across groceries, departmental stores, movies and dining.",
-    "Spend past the BPCL fuel cap earns nothing rather than dropping to the base rate, because the base rate is written as '1 Reward Point on all other retail spends, except fuel'. The 10X cap does drop to base; see the open question about which of the two SBI intends.",
+    "Spend past the BPCL fuel cap earns nothing rather than dropping to the base rate, because the base rate is written as '1 Reward Point on all other retail spends, except fuel'. The 10X cap does drop to base. See the open question about which of the two SBI intends.",
     "NOT MODELLED: the welcome gift of 6,000 Reward Points worth Rs.1,500 on payment of the annual fee, being one-off rather than spend-linked. Its arithmetic is used only to corroborate the 4 points to Rs.1 conversion.",
     "NOT MODELLED: 4 complimentary domestic Visa lounge visits a calendar year, capped at 1 a quarter, and the Rs.1 lakh fraud liability cover. Neither turns on a single transaction.",
     "NOT MODELLED: the 1% fee SBI levies when a billing cycle's utility payments exceed Rs.50,000, and the 1% fee on education payments made through third-party apps. Neither can be decided from one transaction, which follows the decision already made on SimplyCLICK.",

@@ -295,7 +295,7 @@
   ],
   "notes": [
     "Effective-from is 15 January 2026, the most recent dated change in the MITC (wallet load fee, transportation fee and dynamic currency conversion).",
-    "The forex markup is 1.99%, effective 1 October 2025. ICICI's general card markup is 3.50% with per-card exceptions, and this card is one of them. A later MITC dated 2 August 2026 states the exception list plainly; an earlier revision presented the rates in a two-column layout that is easy to misread. The rate itself is not in doubt.",
+    "The forex markup is 1.99%, effective 1 October 2025. ICICI's general card markup is 3.50% with per-card exceptions, and this card is one of them. A later MITC dated 2 August 2026 states the exception list plainly. An earlier revision presented the rates in a two-column layout that is easy to misread. The rate itself is not in doubt.",
     "The Prime and non-Prime rates depend on a cardholder attribute rather than the transaction, so they are keyed off the 'amazon-prime' trait on the card instance. A caller who does not supply traits gets both Amazon rules reported as unresolved rather than a guess.",
     "Amazon Pay partner merchants are represented by the single id 'amazon-pay-partner'. The real list runs past a hundred merchants and belongs in the merchant mapping layer, not in this file.",
     "NOT MODELLED: the 2% tier on digital products, gift cards, e-books, Amazon Pay load, bill payments and recharges, which applies regardless of Prime status. Nothing in a transaction distinguishes a digital Amazon purchase from a physical one.",

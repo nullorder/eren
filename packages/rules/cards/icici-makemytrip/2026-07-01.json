@@ -3,7 +3,10 @@
   "cardId": "icici-makemytrip",
   "issuer": "ICICI Bank",
   "productName": "MakeMyTrip ICICI Bank Credit Card",
-  "networks": ["mastercard", "rupay"],
+  "networks": [
+    "mastercard",
+    "rupay"
+  ],
   "status": "active",
   "effectiveFrom": "2026-07-01",
   "effectiveTo": null,
@@ -62,49 +65,106 @@
       "when": {},
       "stacking": "replace",
       "priority": 0,
-      "earn": { "kind": "per-block", "units": 1, "perPaise": 10000, "rounding": "proportional" }
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 10000,
+        "rounding": "proportional"
+      }
     },
     {
       "id": "mmt-insurance",
       "label": "1 myCash per Rs.100 on insurance, capped at 1,000 myCash an anniversary year",
-      "when": { "categories": { "include": ["insurance"] } },
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
       "stacking": "replace",
       "priority": 10,
-      "earn": { "kind": "per-block", "units": 1, "perPaise": 10000, "rounding": "proportional" },
-      "capIds": ["insurance-anniversary"]
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 10000,
+        "rounding": "proportional"
+      },
+      "capIds": [
+        "insurance-anniversary"
+      ]
     },
     {
       "id": "mmt-flight",
       "label": "3 myCash per Rs.100 on flight bookings on MakeMyTrip",
       "when": {
-        "merchants": { "include": ["makemytrip"] },
-        "categories": { "include": ["travel-airline"] }
+        "merchants": {
+          "include": [
+            "makemytrip"
+          ]
+        },
+        "categories": {
+          "include": [
+            "travel-airline"
+          ]
+        }
       },
       "stacking": "replace",
       "priority": 20,
-      "earn": { "kind": "per-block", "units": 3, "perPaise": 10000, "rounding": "proportional" }
+      "earn": {
+        "kind": "per-block",
+        "units": 3,
+        "perPaise": 10000,
+        "rounding": "proportional"
+      }
     },
     {
       "id": "mmt-travel-other",
       "label": "3 myCash per Rs.100 on holiday package, cab and bus bookings on MakeMyTrip",
       "when": {
-        "merchants": { "include": ["makemytrip"] },
-        "categories": { "include": ["travel-general"] }
+        "merchants": {
+          "include": [
+            "makemytrip"
+          ]
+        },
+        "categories": {
+          "include": [
+            "travel-general"
+          ]
+        }
       },
       "stacking": "replace",
       "priority": 20,
-      "earn": { "kind": "per-block", "units": 3, "perPaise": 10000, "rounding": "proportional" }
+      "earn": {
+        "kind": "per-block",
+        "units": 3,
+        "perPaise": 10000,
+        "rounding": "proportional"
+      }
     },
     {
       "id": "mmt-hotel",
       "label": "6 myCash per Rs.100 on hotel bookings on MakeMyTrip",
       "when": {
-        "merchants": { "include": ["makemytrip"] },
-        "categories": { "include": ["travel-hotel"] }
+        "merchants": {
+          "include": [
+            "makemytrip"
+          ]
+        },
+        "categories": {
+          "include": [
+            "travel-hotel"
+          ]
+        }
       },
       "stacking": "replace",
       "priority": 30,
-      "earn": { "kind": "per-block", "units": 6, "perPaise": 10000, "rounding": "proportional" }
+      "earn": {
+        "kind": "per-block",
+        "units": 6,
+        "perPaise": 10000,
+        "rounding": "proportional"
+      }
     }
   ],
   "caps": [
@@ -114,7 +174,9 @@
       "basis": "reward-units",
       "limitUnits": 1000,
       "period": "membership-year",
-      "appliesTo": ["mmt-insurance"],
+      "appliesTo": [
+        "mmt-insurance"
+      ],
       "overflow": "no-earn"
     }
   ],
@@ -123,35 +185,75 @@
     {
       "id": "rent",
       "label": "Rent earns no myCash",
-      "when": { "categories": { "include": ["rent"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "T&C clause 6 lists 'Rent payment related transactions' as non-qualifying, and the MITC says no reward points are given on the Cash and Rent categories."
     },
     {
       "id": "cash-advance",
       "label": "Cash advances earn no myCash",
-      "when": { "categories": { "include": ["cash-advance"] } },
-      "effects": ["no-earn"]
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
     },
     {
       "id": "wallet-load",
       "label": "Wallet and prepaid loads earn no myCash",
-      "when": { "categories": { "include": ["wallet-load"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "MITC: 'No reward points will be provided for transactions falling under the E-Wallet Reload category.' The stated exception is the Amazon Pay card only."
     },
     {
       "id": "emi",
       "label": "EMI, balance transfer and personal-loan-on-card spend earns no myCash",
-      "when": { "categories": { "include": ["emi"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "T&C clause 6: 'Expenditure in the form of EMI transactions, Balance Transfer (BT) and Personal Loan on Credit Card (PLCC).'"
     },
     {
       "id": "fees-and-charges",
       "label": "Fees, interest and late payment charges earn no myCash",
-      "when": { "categories": { "include": ["fees-and-charges"] } },
-      "effects": ["no-earn"],
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
       "note": "T&C clause 6 excludes late payment charges, any other fees or charges on the card, and the joining and annual fees themselves."
     }
   ],
@@ -160,16 +262,34 @@
       "id": "rent-fee",
       "label": "1% fee on rent payments",
       "direction": "cost",
-      "when": { "categories": { "include": ["rent"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "gstApplicable": true
     },
     {
       "id": "fuel-fee-above-10k",
       "label": "1% fee on fuel transactions above Rs.10,000",
       "direction": "cost",
-      "when": { "categories": { "include": ["fuel"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "minTxnPaise": 1000001,
       "gstApplicable": true
     },
@@ -177,8 +297,17 @@
       "id": "utility-fee-above-50k",
       "label": "1% fee on utility payments above Rs.50,000",
       "direction": "cost",
-      "when": { "categories": { "include": ["utilities"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "minTxnPaise": 5000001,
       "gstApplicable": true
     },
@@ -186,8 +315,17 @@
       "id": "wallet-load-fee",
       "label": "1% fee on wallet loads of Rs.5,000 or more",
       "direction": "cost",
-      "when": { "categories": { "include": ["wallet-load"] } },
-      "calc": { "kind": "percent", "rateBps": 100 },
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
       "minTxnPaise": 500000,
       "gstApplicable": true
     }
@@ -202,7 +340,7 @@
     "SCHEMA GAP, and the one place this ruleset will be wrong: train bookings on MakeMyTrip earn a flat 25 myCash per booking regardless of fare, and the schema's earn kinds are all proportional to spend - per-block, rate and multiple-of-base - so a fixed award per transaction cannot be expressed. A train booking is reported here at the 3% travel rate, which is right at a fare of about Rs.833 and wrong either side of it. Nothing in the transaction distinguishes a train booking from a bus or cab booking either, so it could not be carved out even as an exclusion without inventing an MCC that ICICI does not publish. A 'fixed' earn kind would close this.",
     "NOT MODELLED: the Rs.1,000 MakeMyTrip voucher on paying the joining fee and the Rs.1,000 hotel voucher on paying the annual fee. Both are triggered by paying a fee rather than by reaching a spend threshold, and milestone thresholds are spend or transaction count only.",
     "NOT MODELLED, because none of them turn on a single transaction: the MMTBLACK Gold membership, two domestic and one international lounge access, the BookMyShow and INOX 25%-off offer, three-month no-cost EMI on MakeMyTrip bookings and the RuPay-variant concierge.",
-    "NOT MODELLED: the 1% fee on transportation spend above Rs.50,000, the 1% fee on education payments through third-party apps, the 2% fee on skill-based gaming, and the railway booking surcharge of 1.80% on internet bookings. The first three follow the decision made on the Amazon Pay ICICI ruleset; the railway surcharge is levied by the acquiring bank at actual and its incidence on a MakeMyTrip train booking is not stated.",
+    "NOT MODELLED: the 1% fee on transportation spend above Rs.50,000, the 1% fee on education payments through third-party apps, the 2% fee on skill-based gaming, and the railway booking surcharge of 1.80% on internet bookings. The first three follow the decision made on the Amazon Pay ICICI ruleset. The railway surcharge is levied by the acquiring bank at actual and its incidence on a MakeMyTrip train booking is not stated.",
     "The dynamic currency conversion fee is also 0.99% on this card, matching the forex markup, so a rupee-denominated transaction at an overseas merchant costs the same as a foreign-currency one. Only the forex markup is modelled, since the engine has no signal for dynamic currency conversion."
   ]
 }

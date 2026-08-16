@@ -61,12 +61,12 @@
       }
     ],
     "verification": "desk-checked",
-    "notes": "Rates, the accelerated MCC list, the 5,000-point monthly cap and its fall-back to 1 Reward Point per Rs.150 are read from SBI's own SimplySAVE booklet (PDF dated 5 March 2026) and restated word for word in the Shop-and-Smile Reward Accrual Capping Policy. Fees, the 3.5% forex markup, the rent and wallet-load fees and the 'excluding GST' wording of the fuel surcharge waiver come from the Key Fact Statement dated 30 July 2026. The three exclusion lists are SBI's own dated notices. No revision notice for this card was found on SBI's cardholder-notices page beyond 01 Mar 2022; the CASHBACK-style revision notice has no SimplySAVE counterpart.",
+    "notes": "Rates, the accelerated MCC list, the 5,000-point monthly cap and its fall-back to 1 Reward Point per Rs.150 are read from SBI's own SimplySAVE booklet (PDF dated 5 March 2026) and restated word for word in the Shop-and-Smile Reward Accrual Capping Policy. Fees, the 3.5% forex markup, the rent and wallet-load fees and the 'excluding GST' wording of the fuel surcharge waiver come from the Key Fact Statement dated 30 July 2026. The three exclusion lists are SBI's own dated notices. No revision notice for this card was found on SBI's cardholder-notices page beyond 01 Mar 2022. The CASHBACK-style revision notice has no SimplySAVE counterpart.",
     "openQuestions": [
       "Whether a Reward Point is worth exactly Rs.0.25 in practice. SBI states '4 Reward Points = Rs. 1' for statement credit, but from 1 Apr 2026 statement credit may only be redeemed in multiples of 4,000 points and a Rs.99 + GST redemption fee applies per redemption batch, so small balances are worth less than 25 paise a point and the modelled value is the ceiling.",
       "Whether the 5,000-point monthly cap is the only cap. Neither the booklet nor the capping policy states any cap on base-rate accrual, but the absence of a stated cap is not the same as a confirmed absence.",
       "The welcome offer of 2,000 bonus Reward Points on Rs.2,000 of spend within 60 days of receiving the card is not modelled: the schema has no period anchored to card receipt, so it cannot be expressed as a milestone.",
-      "Whether the government exclusion covers the same MCCs SBI uses. SBI's notice names no codes for this card; this repository's government category covers 9211, 9222, 9223, 9311, 9399 and 9402, which may be wider than SBI's list.",
+      "Whether the government exclusion covers the same MCCs SBI uses. SBI's notice names no codes for this card. This repository's government category covers 9211, 9222, 9223, 9311, 9399 and 9402, which may be wider than SBI's list.",
       "MCC 5172 (petroleum products) is excluded by the booklet but is absent from this repository's MCC map, so a fuel transaction carrying only that code and no category will not be caught by the fuel exclusion."
     ]
   },
@@ -361,7 +361,7 @@
     "SBI's Key Fact Statement says the fuel surcharge waiver is '1% ... (excluding GST)' and the booklet's range is '(exclusive of all applicable taxes)', so no GST gross-up is applied to the waiver. The GST on the surcharge is not waived.",
     "NOT MODELLED: the 1% fee SBI levies when a billing cycle's utility payments exceed Rs.50,000, and the 1% fee on education payments made through third-party apps, since neither can be decided from a single transaction.",
     "NOT MODELLED: the welcome offer of 2,000 bonus Reward Points for Rs.2,000 of spend in the first 60 days, which is anchored to card receipt rather than to any period the schema carries.",
-    "SBI's compare-cards data lists this card as Mastercard while the booklet describes VISA payWave and RuPay contactless; all three are listed here and no rule depends on the network.",
+    "SBI's compare-cards data lists this card as Mastercard while the booklet describes VISA payWave and RuPay contactless. All three are listed here and no rule depends on the network.",
     "The accelerator matches SBI's exact merchant category codes (5311, 5411, 5812, 5813, 5814, 7832) rather than this repository's spend categories, which are wider. Matching on categories paid the accelerated rate on codes SBI excludes, overstating a grocery or department-store spend by up to tenfold. A transaction carrying only a category and no MCC now reports the accelerator as unresolved rather than granting it."
   ]
 }

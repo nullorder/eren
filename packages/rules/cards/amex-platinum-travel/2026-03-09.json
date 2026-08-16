@@ -42,9 +42,9 @@
     "notes": "The three spend milestones and the Taj voucher are read from Amex's own product T&C PDF, which states them under the heading 'Effective 09-03-2026' and gives the superseded pre-2026 structure alongside. The base rate, the earning exclusions and the fee come from the product page and the Credit Card MITC dated 31 March 2026. The 3.5% currency conversion markup and the fuel convenience-fee schedule come from the same MITC. Not confirmed against a real statement.",
     "openQuestions": [
       "What a Membership Rewards Point is actually worth. The only points-to-rupees table Amex India publishes is the Gold Collection: 18,000 points buys a voucher worth Rs.6,000 to Rs.9,000 and 24,000 points buys one worth Rs.8,000 to Rs.14,000, a range of roughly 33 to 58 paise per point. The default here is the conservative end.",
-      "This card's milestone points are not ordinary Membership Rewards Points: all three awards are described as redeemable on the 'Platinum Travel Collection', a catalogue whose contents and prices Amex does not publish. Valuing them at the Gold Collection e-voucher rate is a stand-in, and the milestones are where nearly all of this card's value sits, so the error is not marginal. Amex's own Membership Rewards page still advertises 'Vouchers worth upto Rs. 25,800 on spend of Rs. 4 lacs' for this card, which cannot be reconciled with 17,500 points at any rate in the Gold Collection range; that line appears to be stale collateral for a superseded voucher structure, which is itself a reason not to trust any figure here until the Platinum Travel Collection catalogue is read.",
+      "This card's milestone points are not ordinary Membership Rewards Points: all three awards are described as redeemable on the 'Platinum Travel Collection', a catalogue whose contents and prices Amex does not publish. Valuing them at the Gold Collection e-voucher rate is a stand-in, and the milestones are where nearly all of this card's value sits, so the error is not marginal. Amex's own Membership Rewards page still advertises 'Vouchers worth upto Rs. 25,800 on spend of Rs. 4 lacs' for this card, which cannot be reconciled with 17,500 points at any rate in the Gold Collection range. That line appears to be stale collateral for a superseded voucher structure, which is itself a reason not to trust any figure here until the Platinum Travel Collection catalogue is read.",
       "Whether the annual fee can be waived on spend. Neither the product page nor the MITC states a waiver for this card, while the MITC does state one for the Membership Rewards and SmartEarn cards, so 'no waiver' is inferred from silence rather than read.",
-      "Whether points accrue on a part-block of Rs.50 or only on completed blocks; floor-blocks is assumed and no issuer example shows a part block.",
+      "Whether points accrue on a part-block of Rs.50 or only on completed blocks. Floor-blocks is assumed and no issuer example shows a part block.",
       "Whether card fees and charges earn points. The milestone terms exclude them from eligible spend explicitly, but nothing addresses earning, so no-earn is assumed as the conservative reading."
     ]
   },
@@ -230,7 +230,7 @@
       "effects": [
         "no-earn"
       ],
-      "note": "Effective 15 March 2020. EMI through American Express SafeKey, and conversions done after the purchase, still earn; nothing in a transaction distinguishes those, so this rule treats all EMI as excluded."
+      "note": "Effective 15 March 2020. EMI through American Express SafeKey, and conversions done after the purchase, still earn. Nothing in a transaction distinguishes those, so this rule treats all EMI as excluded."
     },
     {
       "id": "fees-and-charges",
@@ -246,7 +246,7 @@
         "no-earn",
         "no-milestone-credit"
       ],
-      "note": "The product T&C states eligible spend excludes fees. Whether fees earn is not stated; no-earn is the conservative reading and is listed as an open question."
+      "note": "The product T&C states eligible spend excludes fees. Whether fees earn is not stated. No-earn is the conservative reading and is listed as an open question."
     }
   ],
   "adjustments": [
@@ -368,9 +368,9 @@
     "effectiveFrom is the date Amex itself states for the current milestone table: 'Effective 09-03-2026, you will be eligible following spend milestones in a Cardmembership year'. The same PDF still prints the pre-2026 structure above it, in which the Rs.4,00,000 milestone paid 10,000 threshold points plus 15,000 bonus points that had to be claimed by phone.",
     "A Cardmembership year is 12 months from the date of Card issuance or renewal, so evaluating a milestone needs the account's opening date. Without it the milestone is reported as untracked rather than assumed.",
     "The Rs.7,00,000 threshold pays two separate things, so it is modelled as two milestones sharing a threshold: 22,500 points and a Rs.10,000 Taj voucher. Both are once per membership year.",
-    "Milestone spend is net of returns and excludes cash advances, express cash, drafts, balance transfers and fees. Returns are not modelled; the engine evaluates single transactions and has no concept of a refund.",
+    "Milestone spend is net of returns and excludes cash advances, express cash, drafts, balance transfers and fees. Returns are not modelled. The engine evaluates single transactions and has no concept of a refund.",
     "Almost all of this card's value is in the milestones rather than the 2 points per Rs.100 base rate. At the conservative valuation the full Rs.7 lakh ladder pays 40,000 points and a Rs.10,000 voucher, about Rs.23,200, against roughly Rs.4,620 of base earn on the same spend. Any ranking that ignores milestones will understate this card by a factor of about six.",
-    "Fees are stated exclusive of GST. joiningPaise is the first-year fee and annualPaise the renewal fee, both Rs.5,000 here; the MITC states there is no separate joining fee.",
+    "Fees are stated exclusive of GST. joiningPaise is the first-year fee and annualPaise the renewal fee, both Rs.5,000 here. The MITC states there is no separate joining fee.",
     "Amex charges its own convenience fee on fuel everywhere except HPCL below Rs.5,000: 1% at HPCL from Rs.5,000, 1% at BPCL and IOCL, and 2.5% at every other pump. All four are modelled. The HPCL sub-Rs.5,000 case is modelled as a 1% saving to match how the rest of this repository treats a surcharge waiver, but Amex's schedule simply states 0%, so a reader who takes the baseline to be 'no fee at all' would call that case zero rather than a saving.",
     "NOT MODELLED: the minimum of Rs.10 on the BPCL, IOCL and other-OMC convenience fees and on the IRCTC surcharge. The schema carries a per-transaction ceiling but no floor.",
     "NOT MODELLED: the 10,000 point welcome gift on Rs.15,000 of spend in the first 90 days, being one-off rather than per-transaction.",

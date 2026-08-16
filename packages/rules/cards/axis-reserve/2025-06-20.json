@@ -47,7 +47,7 @@
     "notes": "The base rate, the 2X international accelerator, the Rs.1,00,000 monthly rent allowance, the exclusion list, the fees and the 1.5% foreign transaction fee are read from Axis Bank documents. The point valuation is contractual: Axis's EDGE REWARDS T&C prices one Reserve EDGE REWARD Point at 0.20 Rupee under Pay By Rewards. The three earn rows of the issuer's own May 2025 illustration are reproduced here as cases.",
     "openQuestions": [
       "The 2X international rate is capped: Axis pays 30 points per Rs.200 on international spend only 'upto your credit limit per calendar month' and 15 points per Rs.200 thereafter. The ceiling is the individual cardholder's assigned credit limit, which no card file can hold, so the cap is not modelled and international spend above a cardholder's credit limit in a month is overstated by 2X.",
-      "The rupee value of an EDGE REWARD Point transferred to an airline or hotel partner is not established. Reserve's rewards page now says only 'Enjoy dynamic conversion ratios with our Miles Transfer program' and no longer publishes a ratio; the last published figure was 5:2 in the 1 September 2023 revision. Only the contractual Rs.0.20 Pay By Rewards value is modelled, so the card is understated for anyone who transfers.",
+      "The rupee value of an EDGE REWARD Point transferred to an airline or hotel partner is not established. Reserve's rewards page now says only 'Enjoy dynamic conversion ratios with our Miles Transfer program' and no longer publishes a ratio. The last published figure was 5:2 in the 1 September 2023 revision. Only the contractual Rs.0.20 Pay By Rewards value is modelled, so the card is understated for anyone who transfers.",
       "The 2X accelerator is modelled on foreign settlement. Axis writes 'international spends' without defining whether an international transaction billed in rupees through dynamic currency conversion qualifies, so such a transaction may be understated here.",
       "Whether Reserve is open to application at all. Axis's Key Fact Sheet of 17 July 2026 lists it among current Affluent Cards and its terms are still being revised, but the product page offers only a call-back rather than an application, and third-party sources describe it as invitation-only. No Axis document states the position either way.",
       "The 1% Education Transaction Fee applies only to education payments made through third-party apps, which the schema cannot express, so it is not modelled.",
@@ -130,7 +130,7 @@
   "caps": [
     {
       "id": "rent-monthly",
-      "label": "Rs.1,00,000 of rent per calendar month earns points; the rest earns nothing",
+      "label": "Rs.1,00,000 of rent per calendar month earns points. The rest earns nothing",
       "basis": "spend",
       "limitPaise": 10000000,
       "period": "calendar-month",

@@ -37,7 +37,7 @@
     "verification": "desk-checked",
     "notes": "Every cap, exclusion and effective date comes from the dated Rewards Points Program T&C. The base rate, fees, forex markup and fuel waiver window come from HDFC's product and fees pages, which also carry the redemption-value table behind the four priced valuations.",
     "openQuestions": [
-      "What a Reward Point is worth on an airmiles transfer, which is the one redemption route HDFC does not price. The rewards T&C says 2 Reward Points become 1 Loyalty Point for Turkish Miles, Accor and Avianca; the product page's redemption table says 'Airmiles conversion Upto 1 Airmile' per Reward Point. Those are ratios that differ by a factor of two, and neither document values the resulting mile in rupees. The 50 paise carried here follows the T&C ratio. It is not the default valuation, so no headline figure depends on it.",
+      "What a Reward Point is worth on an airmiles transfer, which is the one redemption route HDFC does not price. The rewards T&C says 2 Reward Points become 1 Loyalty Point for Turkish Miles, Accor and Avianca. The product page's redemption table says 'Airmiles conversion Upto 1 Airmile' per Reward Point. Those are ratios that differ by a factor of two, and neither document values the resulting mile in rupees. The 50 paise carried here follows the T&C ratio. It is not the default valuation, so no headline figure depends on it.",
       "The SmartBuy accelerated multiplier. The T&C confirms a 15,000 accelerated-RP monthly cap and a 3,000 sub-cap on brand vouchers, but the multiplier itself lives in the separate SmartBuy programme terms, which were not read. 10x is modelled and unconfirmed.",
       "What happens to SmartBuy spend past the accelerated cap. Modelled as dropping to the base rate, which is the usual shape of an accelerator, but the T&C does not say."
     ]
@@ -86,7 +86,7 @@
         "label": "Airmiles transfer to Turkish, Accor or Avianca",
         "paisePerUnit": 50,
         "basis": "assumed",
-        "note": "The rewards T&C says 2 Reward Points convert to 1 Loyalty Point from 15 January 2024, while the product page's redemption table says 'Airmiles conversion Upto 1 Airmile' per Reward Point. The two cannot both describe the same transfer, and neither states what a Loyalty Point or an Airmile is worth in rupees. 50 paise follows the T&C ratio and assumes a Loyalty Point is worth about Re.1; see the open question."
+        "note": "The rewards T&C says 2 Reward Points convert to 1 Loyalty Point from 15 January 2024, while the product page's redemption table says 'Airmiles conversion Upto 1 Airmile' per Reward Point. The two cannot both describe the same transfer, and neither states what a Loyalty Point or an Airmile is worth in rupees. 50 paise follows the T&C ratio and assumes a Loyalty Point is worth about Re.1. See the open question."
       }
     ],
     "defaultValuationId": "smartbuy-travel"
