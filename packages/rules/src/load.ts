@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CardRepository, parseCard, toMccMap, type Card, type Category } from "@eren/engine";
+import { CardRepository, parseCard, toMccMap, type Card, type Category } from "@nullorder/eren";
 import { zCaseFile, type CaseFile } from "./cases.js";
 
 /**

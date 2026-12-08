@@ -1,4 +1,4 @@
-# @eren/rules
+# @nullorder/eren-rules
 
 Card rulesets, the MCC map, and the accuracy suite.
 
@@ -137,7 +137,7 @@ was in a hurry.
 
 ## Current state
 
-All 46 cards in `card-set.json` are modelled across 56 effective-dated
+All 47 cards in `card-set.json` are modelled across 58 effective-dated
 versions, each from dated issuer documents with sources cited. **Three clear the
 publish gate**: `hdfc-millennia`, `hdfc-tata-neu-infinity` and
 `icici-amazon-pay`.
@@ -150,7 +150,7 @@ material fact it could not verify, and `openQuestions` blocks publication until
 it is answered. The recurring blocker is worth knowing before building anything
 on top:
 
-- **Reward-point valuations.** 6 cards still default to an assumed rate. Where
+- **Reward-point valuations.** 7 cards still default to an assumed rate. Where
   they land depends on how the issuer chooses to publish, and the three patterns
   are worth knowing before valuing a new card:
   - *A rate exists, off the terms page.* HDFC prices Infinia in a redemption
@@ -165,7 +165,7 @@ on top:
   - *No rate by construction.* ICICI's master T&C grants redemption only
     "against redemption offers made by ICICI Bank from time to time" and makes
     its computation "final, conclusive and binding". There is nothing to find,
-    and its catalogue is behind a cardholder login. Five ICICI cards are blocked
+    and its catalogue is behind a cardholder login. Six ICICI cards are blocked
     on this and cannot be unblocked from anything ICICI publishes. Amex is
     similar in effect, publishing a range spanning 33 to 58 paise.
 
@@ -205,3 +205,11 @@ still catch people:
 - Take any worked example the issuer publishes. Millennia's twelve rows caught
   that unit error, and Axis ACE's single example overturned a cap-overflow rule
   and revealed rounding to whole rupees.
+
+## Licence
+
+The rulesets, known-good cases, MCC map and `card-set.json` are under
+[CC BY 4.0](LICENSE-DATA); credit eren when you use them. The code in `src` is
+under the [MIT License](LICENSE). The facts come from each issuer's published
+terms, cited in every ruleset, and are provided as is: check the issuer's
+current terms before relying on a figure.

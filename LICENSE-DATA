@@ -1,0 +1,20 @@
+The card data in this repository is licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Copyright (c) 2026 Kumar Anirudha and the eren contributors
+
+"The card data" means the rulesets under packages/rules/cards, the
+known-good cases under packages/rules/known-good, the MCC map under
+packages/rules/mcc, and packages/rules/card-set.json. The code that reads
+them is under the MIT License in LICENSE.
+
+You may share and adapt the card data for any purpose, including
+commercially, as long as you give appropriate credit, link to the licence,
+and say whether you changed anything. A credit such as "Card data from eren
+(github.com/nullorder/eren), CC BY 4.0" is enough.
+
+The facts in the card data come from each issuer's own published terms,
+which are cited in every ruleset. Issuers change their terms without notice.
+The data is provided as is, without warranty of any kind: check the
+issuer's current terms before relying on a figure.

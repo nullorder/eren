@@ -1,4 +1,4 @@
-import { evaluate } from "@eren/engine";
+import { evaluate } from "@nullorder/eren";
 import { describe, expect, it } from "vitest";
 import { ledgerFor } from "../src/cases.js";
 import { loadCaseFiles, loadMccCategories, loadRepository } from "../src/load.js";

@@ -1,0 +1,33 @@
+name: Card terms changed
+description: A card's rewards, fees, caps or benefits changed, or a figure here looks wrong
+title: "[card] "
+labels: ["card-terms"]
+body:
+  - type: input
+    id: card
+    attributes:
+      label: Card
+      description: The card's name, or its eren id if you know it (e.g. hdfc-infinia).
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Issuer's document
+      description: A link to the issuer's own T&C, MITC, product page or change notice.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: effective
+    attributes:
+      label: Takes effect on
+      description: The date the issuer gives, if it gives one.
+      placeholder: YYYY-MM-DD
+  - type: textarea
+    id: what
+    attributes:
+      label: What changed
+      description: What eren says today, and what the issuer now says. Quote the issuer where you can.
+    validations:
+      required: true

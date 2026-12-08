@@ -1,4 +1,4 @@
-import type { Card } from "@eren/engine";
+import type { Card } from "@nullorder/eren";
 
 /**
  * A semantic difference between two versions of a card's terms.

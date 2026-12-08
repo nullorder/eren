@@ -1,4 +1,4 @@
-import { formatRupees } from "@eren/engine";
+import { formatRupees } from "@nullorder/eren";
 import { RULES_YEAR } from "./lib/asOf.js";
 import { CARDS } from "./generated/cards.js";
 import { annualOutcome } from "./lib/annual.js";

@@ -1,8 +1,8 @@
-# @eren/web
+# @nullorder/eren-web
 
 The card explorer: search a card, see what a year on it is worth, and what the
 app will tell you beyond that. A static site — every figure is computed in the
-browser by `@eren/engine`, and nothing is collected or sent anywhere.
+browser by `@nullorder/eren`, and nothing is collected or sent anywhere.
 
 ## Running it
 
@@ -17,7 +17,7 @@ rulesets. `just web-data` regenerates the data without starting the server.
 ## Building it
 
 ```bash
-pnpm --filter @eren/web build
+pnpm --filter @nullorder/eren-web build
 ```
 
 The build runs five steps in order: regenerate the card data, typecheck, build

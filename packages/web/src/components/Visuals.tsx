@@ -1,4 +1,4 @@
-import type { Card } from "@eren/engine";
+import type { Card } from "@nullorder/eren";
 import type { ReactElement } from "react";
 import { chipLabel } from "../lib/rates.js";
 

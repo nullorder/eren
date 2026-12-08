@@ -1,7 +1,24 @@
 {
-  "name": "@eren/engine",
+  "name": "@nullorder/eren",
   "version": "0.1.0",
-  "private": true,
+  "description": "Rules engine for Indian credit card rewards: what a card pays on a transaction, in rupees, with the reasons",
+  "license": "MIT",
+  "author": "Kumar Anirudha",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nullorder/eren.git",
+    "directory": "packages/engine"
+  },
+  "homepage": "https://github.com/nullorder/eren#readme",
+  "bugs": "https://github.com/nullorder/eren/issues",
+  "keywords": [
+    "credit-card",
+    "rewards",
+    "india",
+    "cashback",
+    "reward-points",
+    "rules-engine"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -11,12 +28,17 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prepack": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "zod": "^3.24.1"
@@ -24,5 +46,9 @@
   "devDependencies": {
     "typescript": "^5.7.2",
     "vitest": "^3.0.5"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

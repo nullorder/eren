@@ -1,4 +1,4 @@
-import type { Category, PaymentMode } from "@eren/engine";
+import type { Category, PaymentMode } from "@nullorder/eren";
 
 /**
  * A month of spending, described well enough to evaluate honestly.

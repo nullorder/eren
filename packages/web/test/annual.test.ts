@@ -1,4 +1,4 @@
-import { evaluate, parseCard, type Card } from "@eren/engine";
+import { evaluate, parseCard, type Card } from "@nullorder/eren";
 import { describe, expect, it } from "vitest";
 import { annualOutcome } from "../src/lib/annual.js";
 import type { SpendProfile } from "../src/lib/profile.js";

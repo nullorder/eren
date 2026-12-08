@@ -1,4 +1,4 @@
-import { formatRupees } from "@eren/engine";
+import { formatRupees } from "@nullorder/eren";
 import { type ReactElement, useId, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { CARD_REQUEST_EMAIL } from "../config.js";

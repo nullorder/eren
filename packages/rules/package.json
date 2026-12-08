@@ -1,7 +1,24 @@
 {
-  "name": "@eren/rules",
+  "name": "@nullorder/eren-rules",
   "version": "0.1.0",
-  "private": true,
+  "description": "Indian credit card rulesets as versioned, cited JSON, with the accuracy suite and publish gate",
+  "license": "(MIT AND CC-BY-4.0)",
+  "author": "Kumar Anirudha",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nullorder/eren.git",
+    "directory": "packages/rules"
+  },
+  "homepage": "https://github.com/nullorder/eren/tree/main/packages/rules#readme",
+  "bugs": "https://github.com/nullorder/eren/issues",
+  "keywords": [
+    "credit-card",
+    "rewards",
+    "india",
+    "cashback",
+    "reward-points",
+    "dataset"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -11,20 +28,36 @@
       "default": "./dist/index.js"
     }
   },
-  "bin": { "eren-cards": "./dist/cli.js" },
-  "files": ["dist", "cards", "mcc", "card-set.json"],
+  "bin": {
+    "eren-cards": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "cards",
+    "known-good",
+    "mcc",
+    "card-set.json",
+    "LICENSE",
+    "LICENSE-DATA",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepack": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@eren/engine": "workspace:*",
+    "@nullorder/eren": "workspace:*",
     "zod": "^3.24.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",
     "typescript": "^5.7.2",
     "vitest": "^3.0.5"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

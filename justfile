@@ -29,14 +29,18 @@ cards *ARGS:
 # Every modelled card, its publish-gate result, and coverage of the target set
 status: (cards "status")
 
+# What `npm publish` would ship for the engine and the rules, without publishing
+publish-dry:
+    pnpm --filter @nullorder/eren --filter @nullorder/eren-rules publish --dry-run --no-git-checks
+
 # Remove build output
 clean:
     rm -rf packages/*/dist
 
 # Run the web card explorer against the current rulesets
 web:
-    pnpm --filter @eren/web dev
+    pnpm --filter @nullorder/eren-web dev
 
 # Regenerate the web app's card data from packages/rules
 web-data:
-    pnpm --filter @eren/web data
+    pnpm --filter @nullorder/eren-web data

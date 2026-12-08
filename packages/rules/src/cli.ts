@@ -9,7 +9,7 @@
  */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { evaluate, type Card, type Category, type Transaction } from "@eren/engine";
+import { evaluate, type Card, type Category, type Transaction } from "@nullorder/eren";
 import {
   CARDS_DIR,
   CASES_DIR,

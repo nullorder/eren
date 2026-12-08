@@ -30,7 +30,7 @@ importers:
 
   packages/rules:
     dependencies:
-      '@eren/engine':
+      '@nullorder/eren':
         specifier: workspace:*
         version: link:../engine
       zod:
@@ -49,7 +49,7 @@ importers:
 
   packages/web:
     dependencies:
-      '@eren/engine':
+      '@nullorder/eren':
         specifier: workspace:*
         version: link:../engine
       react:
@@ -62,7 +62,7 @@ importers:
         specifier: ^7.1.1
         version: 7.18.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
     devDependencies:
-      '@eren/rules':
+      '@nullorder/eren-rules':
         specifier: workspace:*
         version: link:../rules
       '@types/node':

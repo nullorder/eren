@@ -7,16 +7,31 @@ Every number Eren reports is computed from a versioned ruleset, never
 estimated and never generated. Being right, and being able to show why, is the
 point of the project.
 
+> Eren tells you what a card's published rules pay. It is not financial
+> advice, not an offer, and not a substitute for the issuer's own terms.
+> Issuers change their terms without notice; check the issuer's current terms
+> before relying on a figure.
+
 ## Packages
 
 | Package | What it is |
 |---|---|
-| [`@eren/engine`](packages/engine) | The rules engine. Pure TypeScript, no I/O, no framework. |
-| [`@eren/rules`](packages/rules) | Card rulesets as versioned JSON, plus the accuracy suite and publish gate. |
-| [`@eren/web`](packages/web) | The card explorer. A static site that computes every figure in the browser. |
+| [`@nullorder/eren`](packages/engine) | The rules engine. Pure TypeScript, no I/O, no framework. |
+| [`@nullorder/eren-rules`](packages/rules) | Card rulesets as versioned JSON, plus the accuracy suite and publish gate. |
+| [`@nullorder/eren-web`](packages/web) | The card explorer. A static site that computes every figure in the browser. |
 
 Every surface built on top — web, app, or API — is a shell around
 `evaluate()`. Nothing else is allowed to produce a number.
+
+## Installing
+
+```bash
+npm install @nullorder/eren @nullorder/eren-rules
+```
+
+`@nullorder/eren-rules` ships every ruleset with its known-good cases, so
+`publishIssues` can tell you which cards clear the publish gate before you show
+their figures to anyone.
 
 ## Running it
 
@@ -46,7 +61,7 @@ rulesets; `just web-data` regenerates that data on its own. See the
 ## The engine
 
 ```ts
-import { evaluate, rankWallet } from "@eren/engine";
+import { evaluate, rankWallet } from "@nullorder/eren";
 
 const result = evaluate(card, {
   amountPaise: 200_000,        // ₹2,000
@@ -80,10 +95,25 @@ travels with the result.
 
 ## State of play
 
-The engine is complete and tested, and all 46 cards in the target set are
-modelled across 56 effective-dated versions, each from the issuer's own dated
+The engine is complete and tested, and all 47 cards in the target set are
+modelled across 58 effective-dated versions, each from the issuer's own dated
 documents with sources cited. Three rulesets clear the publish gate; the rest
 name at least one material fact the issuer does not publish, and the gate
 blocks them until it is answered rather than letting a guess ship. See the
 [rules README](packages/rules/README.md) for how a card gets added and what it
 has to satisfy.
+
+## Contributing
+
+Card terms change all the time, and a report that one has is the most useful
+thing anyone can send. Open a [card terms changed](https://github.com/nullorder/eren/issues/new?template=card-changed.yml)
+issue with a link to the issuer's document. To change a ruleset yourself, read
+[CONTRIBUTING.md](CONTRIBUTING.md) first: every figure needs a citation, and
+the publish gate is code.
+
+## Licence
+
+The code is under the [MIT License](LICENSE). The card data (rulesets,
+known-good cases, the MCC map and the target set) is under
+[CC BY 4.0](LICENSE-DATA): use it for anything, including commercially, as
+long as you credit eren.

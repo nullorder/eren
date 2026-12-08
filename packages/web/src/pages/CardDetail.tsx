@@ -1,4 +1,4 @@
-import { formatRupees } from "@eren/engine";
+import { formatRupees } from "@nullorder/eren";
 import { type ReactElement, useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { AppCta } from "../components/AppCta.js";

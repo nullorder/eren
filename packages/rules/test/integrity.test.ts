@@ -1,4 +1,4 @@
-import { parseCard, type Card } from "@eren/engine";
+import { parseCard, type Card } from "@nullorder/eren";
 import { describe, expect, it } from "vitest";
 import { casesForVersion, duplicateCaseTargets } from "../src/cases.js";
 import { isPublishable, publishIssues } from "../src/publish.js";

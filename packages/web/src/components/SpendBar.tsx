@@ -1,4 +1,4 @@
-import { formatRupees } from "@eren/engine";
+import { formatRupees } from "@nullorder/eren";
 import { type ReactElement, useState } from "react";
 import { monthlyTotalPaise, scaleProfile, type SpendProfile } from "../lib/profile.js";
 

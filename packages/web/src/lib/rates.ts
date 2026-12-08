@@ -1,4 +1,4 @@
-import { computeEarn, pickValuation, valueOfUnits, type Card, type EarnRule } from "@eren/engine";
+import { computeEarn, pickValuation, valueOfUnits, type Card, type EarnRule } from "@nullorder/eren";
 
 /**
  * What a rule is worth as a percentage of spend.

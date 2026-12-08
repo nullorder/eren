@@ -1,4 +1,4 @@
-import { evaluate, type Card, type CardInstance, type Transaction } from "@eren/engine";
+import { evaluate, type Card, type CardInstance, type Transaction } from "@nullorder/eren";
 import { AccumulatingLedger } from "./ledger.js";
 import type { SpendProfile } from "./profile.js";
 
