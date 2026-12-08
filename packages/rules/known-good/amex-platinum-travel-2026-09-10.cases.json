@@ -1,0 +1,182 @@
+{
+  "cardId": "amex-platinum-travel",
+  "effectiveFrom": "2026-09-10",
+  "cases": [
+    {
+      "id": "base-earn-at-30-paise",
+      "description": "Rs.5,000 of dining earns 100 points, worth Rs.30 at the Air India rate of the Platinum Travel Collection.",
+      "basis": "issuer-terms",
+      "source": "Product page: 'Earn 1 Membership Rewards Point for every Rs. 50 spent'; benefits page: Air India vouchers at 20,000 points for Rs.6,000",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-10-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-restaurant"
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 3000,
+        "netValuePaise": 3000,
+        "appliedRuleIds": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "utilities-still-earn-nothing",
+      "description": "A Rs.5,000 electricity bill earns no points.",
+      "basis": "issuer-terms",
+      "source": "Product page: 'except for spend on Fuel, Insurance, Utilities, Cash Transactions and EMI conversion at Point of Sale'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-10-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0
+      }
+    },
+    {
+      "id": "nothing-at-1-90-lakh-any-more",
+      "description": "Crossing Rs.1,90,000 pays only the base points: the 7,500-point tier was withdrawn on 10 September 2026.",
+      "basis": "issuer-terms",
+      "source": "Platinum Travel FAQ: the Rs.1.9 lakh milestone 'will no longer include the additional 7,500 bonus Membership Rewards points'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-10-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-shop"
+      },
+      "instance": {
+        "cardId": "amex-platinum-travel",
+        "openedOn": "2025-12-01"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "milestone-400k",
+            "periodKey": "member:2025-12-01",
+            "spendPaise": 18900000,
+            "timesAwarded": 0
+          },
+          {
+            "milestoneId": "milestone-700k-taj-voucher",
+            "periodKey": "member:2025-12-01",
+            "spendPaise": 18900000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 3000,
+        "netValuePaise": 3000
+      }
+    },
+    {
+      "id": "milestone-at-4-lakh-pays-10000-points",
+      "description": "Crossing Rs.4,00,000 pays 10,000 points, Rs.3,000, on top of the transaction's own Rs.30.",
+      "basis": "issuer-terms",
+      "source": "Platinum Travel Product Benefit T&C, revised 16 October 2026: 'Effective 10-09-2026, you would be eligible for the following spend milestones in a Card Membership year'",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-10-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-shop"
+      },
+      "instance": {
+        "cardId": "amex-platinum-travel",
+        "openedOn": "2025-12-01"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "milestone-400k",
+            "periodKey": "member:2025-12-01",
+            "spendPaise": 39900000,
+            "timesAwarded": 0
+          },
+          {
+            "milestoneId": "milestone-700k-taj-voucher",
+            "periodKey": "member:2025-12-01",
+            "spendPaise": 39900000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 3000,
+        "netValuePaise": 303000
+      }
+    },
+    {
+      "id": "milestone-at-7-lakh-pays-only-the-voucher",
+      "description": "Crossing Rs.7,00,000 pays a Rs.20,000 Taj Stay voucher and no bonus points.",
+      "basis": "issuer-terms",
+      "source": "Platinum Travel FAQ: 'The additional 22,500 bonus Membership Rewards points currently associated with this milestone will no longer be awarded'; T&C: Taj Stay voucher worth Rs.20,000",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-10-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "apparel",
+        "merchantId": "a-shop"
+      },
+      "instance": {
+        "cardId": "amex-platinum-travel",
+        "openedOn": "2025-12-01"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "milestone-400k",
+            "periodKey": "member:2025-12-01",
+            "spendPaise": 69900000,
+            "timesAwarded": 1
+          },
+          {
+            "milestoneId": "milestone-700k-taj-voucher",
+            "periodKey": "member:2025-12-01",
+            "spendPaise": 69900000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": {
+        "units": 100,
+        "rupeeValuePaise": 3000,
+        "netValuePaise": 2003000
+      }
+    },
+    {
+      "id": "shopwise-voucher-earns-3x",
+      "description": "A Rs.5,000 e-voucher on ShopWise earns 100 base and 200 bonus points.",
+      "basis": "issuer-terms",
+      "source": "ShopWise terms: 1 base plus 2 bonus Membership Rewards points per Rs.50, bonus capped at 25,000 a month",
+      "transaction": {
+        "amountPaise": 500000,
+        "date": "2026-10-12",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "ecommerce",
+        "merchantId": "amex-shopwise"
+      },
+      "expect": {
+        "units": 300,
+        "rupeeValuePaise": 9000,
+        "netValuePaise": 9000
+      }
+    }
+  ]
+}

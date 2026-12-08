@@ -8,7 +8,7 @@
   ],
   "status": "active",
   "effectiveFrom": "2026-03-09",
-  "effectiveTo": null,
+  "effectiveTo": "2026-09-09",
   "asOf": "2026-08-10",
   "provenance": {
     "sources": [
@@ -45,7 +45,9 @@
       "This card's milestone points are not ordinary Membership Rewards Points: all three awards are described as redeemable on the 'Platinum Travel Collection', a catalogue whose contents and prices Amex does not publish. Valuing them at the Gold Collection e-voucher rate is a stand-in, and the milestones are where nearly all of this card's value sits, so the error is not marginal. Amex's own Membership Rewards page still advertises 'Vouchers worth upto Rs. 25,800 on spend of Rs. 4 lacs' for this card, which cannot be reconciled with 17,500 points at any rate in the Gold Collection range. That line appears to be stale collateral for a superseded voucher structure, which is itself a reason not to trust any figure here until the Platinum Travel Collection catalogue is read.",
       "Whether the annual fee can be waived on spend. Neither the product page nor the MITC states a waiver for this card, while the MITC does state one for the Membership Rewards and SmartEarn cards, so 'no waiver' is inferred from silence rather than read.",
       "Whether points accrue on a part-block of Rs.50 or only on completed blocks. Floor-blocks is assumed and no issuer example shows a part block.",
-      "Whether card fees and charges earn points. The milestone terms exclude them from eligible spend explicitly, but nothing addresses earning, so no-earn is assumed as the conservative reading."
+      "Whether card fees and charges earn points. The milestone terms exclude them from eligible spend explicitly, but nothing addresses earning, so no-earn is assumed as the conservative reading.",
+      "The domestic lounge rule before 1 October 2026. This version starts on 9 March 2026, but Amex's current terms state only the spend-based rule from 1 October 2026, so lounge visits between March and September 2026 are not described by the benefit modelled here.",
+      "What Rs.7,00,000 paid between 9 March and 9 September 2026. This version holds 22,500 points and a Rs.10,000 Taj voucher, and Amex's FAQ of August 2026 speaks of '22,500 bonus Membership Rewards points currently associated with this milestone'. But the T&C as revised on 9 September and 16 October 2026 restate that period as a Rs.20,000 Taj voucher with no points. No copy of the T&C from March to August 2026 could be retrieved to settle it."
     ]
   },
   "fees": {
@@ -362,6 +364,53 @@
         "rateBps": 180
       },
       "gstApplicable": true
+    }
+  ],
+  "benefits": [
+    {
+      "id": "domestic-lounge",
+      "kind": "airport-lounge",
+      "label": "2 domestic airport lounge visits a quarter after Rs.1,00,000 of spend the quarter before",
+      "scope": "domestic",
+      "allowance": {
+        "count": 2,
+        "period": "calendar-quarter"
+      },
+      "unlock": {
+        "spendPaise": 10000000,
+        "period": "calendar-quarter",
+        "window": "previous"
+      },
+      "note": "Spend-based rule effective 1 October 2026. For the October to December 2026 quarter only, the unlock is Rs.70,000 of spend in July to September 2026; Rs.1,00,000 applies from the January to March 2027 quarter onward. Net spend posted in the quarter, after merchant refunds, counts. Basic Card Member only, unused visits do not carry forward, a Rs.2 authorisation is taken at the lounge, and Amex proprietary lounges are excluded."
+    },
+    {
+      "id": "priority-pass",
+      "kind": "membership",
+      "label": "Priority Pass membership, annual fee waived",
+      "title": "Priority Pass",
+      "scope": "international",
+      "note": "Membership only: there are no complimentary international lounge visits. Each visit by the Card Member or a guest is charged, currently US$35 per person per visit."
+    },
+    {
+      "id": "dining-discounts",
+      "kind": "dining",
+      "label": "Up to 20% off at select restaurants",
+      "title": "Dining offers",
+      "note": "Amex India dining offers; the participating restaurants and discounts are listed on Amex's dining offers page and change over time."
+    },
+    {
+      "id": "lost-card-liability",
+      "kind": "other",
+      "label": "Zero lost-card liability when fraud is reported within 3 working days",
+      "title": "Lost-card liability",
+      "note": "Per the Credit Card MITC (updated 15 November 2026): nil liability for unauthorised use reported within 3 working days, capped at Rs.1,000 after that, provided the Card Member acted in good faith. This is a liability limit, not an insurance policy."
+    },
+    {
+      "id": "death-waiver",
+      "kind": "insurance",
+      "label": "Outstanding up to Rs.50,000 waived on the Basic Card Member's death",
+      "title": "Outstanding waived on death",
+      "note": "From the Credit Card MITC (updated 15 November 2026). The same MITC lists air accident insurance only for the Platinum Reserve card, so this card has none."
     }
   ],
   "notes": [

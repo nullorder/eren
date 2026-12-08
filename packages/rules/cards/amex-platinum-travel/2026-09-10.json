@@ -1,0 +1,575 @@
+{
+  "schemaVersion": 1,
+  "cardId": "amex-platinum-travel",
+  "issuer": "American Express",
+  "productName": "Platinum Travel Credit Card",
+  "networks": [
+    "amex"
+  ],
+  "status": "active",
+  "effectiveFrom": "2026-09-10",
+  "effectiveTo": null,
+  "asOf": "2026-11-27",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Platinum_Travel_General_Tnc1.pdf",
+        "title": "American Express Platinum Travel Credit Card General and Product Benefit Terms and Conditions, revised 16 October 2026 (milestones effective 10-09-2026)",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+        "title": "American Express Platinum Travel Credit Card product page (base earn rate, exclusions, fees, lounge access)",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.americanexpress.com/content/dam/amex/in/legal/mitc/Lending_MITC_English.pdf",
+        "title": "Most Important Terms and Conditions for American Express Credit Cards, updated as on 15 November 2026",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+        "title": "American Express India Schedule of Fees and Charges, updated as on 15 November 2026",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.americanexpress.com/content/dam/amex/in/benefits/PlatTravel_FAQs.pdf",
+        "title": "Platinum Travel benefit changes FAQ: milestone changes from 10 September 2026 and the lounge spend rule",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.americanexpress.com/in/benefits/platinum-travel-credit-card/",
+        "title": "Platinum Travel Credit Card benefits page: Platinum Travel Collection rates, Priority Pass enrolment, redemption routes",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.americanexpress.com/content/dam/amex/in/benefits/Shopwise_MR_Aug26.pdf",
+        "title": "ShopWise 3X Membership Rewards terms",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.americanexpress.com/en-in/support/digital/consumer-experience-updates/",
+        "title": "Amex India consumer experience updates effective 15 November 2026",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.americanexpress.com/en-in/benefits/amex-offers/offers/platinum-travel-card/",
+        "title": "Amex Offers for the Platinum Travel Credit Card: travel, retail, dining, wellness",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.americanexpress.com/content/dam/amex/in/legal/other-disclosures/Platinum-Travel-Lounge-List.pdf",
+        "title": "Platinum Travel domestic lounge list",
+        "retrievedAt": "2026-11-27"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "The three spend milestones and the Taj voucher are read from Amex's own product T&C PDF, which states them under the heading 'Effective 09-03-2026' and gives the superseded pre-2026 structure alongside. The base rate, the earning exclusions and the fee come from the product page and the Credit Card MITC dated 31 March 2026. The 3.5% currency conversion markup and the fuel convenience-fee schedule come from the same MITC. Not confirmed against a real statement.",
+    "openQuestions": [
+      "What a Membership Rewards Point is worth outside the Platinum Travel Collection. That catalogue is now public at 30, 40 and 50 paise a point and is what the valuations use. Amex publishes no rate for transfers to airline and hotel partners, for paying Card charges with points, or for the Digital Travel Booking platform, any of which may be better or worse.",
+      "Whether spend posted before 10 September 2026 counts toward a milestone crossed after it. Amex's wording is by Card Membership year with no reset mentioned, which implies it does, but it does not say so in terms.",
+      "Whether the annual fee can be waived on spend. Neither the product page nor the MITC states a waiver for this card, while the MITC does state one for the Membership Rewards and SmartEarn cards, so 'no waiver' is inferred from silence rather than read.",
+      "Whether points accrue on a part-block of Rs.50 or only on completed blocks. Floor-blocks is assumed and no issuer example shows a part block.",
+      "When a milestone reward arrives. The T&C say the Taj voucher code is e-mailed within 60 days of reaching the milestone; the notice effective 15 November 2026 says vouchers and bonus points are awarded at the end of the calendar month. Amex has not reconciled the two.",
+      "What the Rs.7,00,000 reward is called and where it works. The T&C and benefits page say 'Taj Stay voucher', the product page and FAQ 'Taj Experiences E-Gift Card'; the brand list is Taj, SeleQtions, Gateway and Vivanta in the T&C, adds Claridges Collection in the voucher's own terms, and drops Gateway on the product page."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 500000,
+    "annualPaise": 500000,
+    "annualFeeWaiverSpendPaise": null,
+    "forexMarkupBps": 350
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "MR Point",
+    "displayName": "Membership Rewards Points",
+    "valuations": [
+      {
+        "id": "travel-collection-air-india",
+        "label": "Air India voucher from the Platinum Travel Collection",
+        "paisePerUnit": 30,
+        "basis": "contractual",
+        "note": "Amex publishes 20,000 points for Rs.6,000 and 40,000 for Rs.12,000 of Air India vouchers on this card's own catalogue, and its benefits calculator values 10,000 points at Rs.3,000. The least generous published pairing, so the default."
+      },
+      {
+        "id": "travel-collection-taj",
+        "label": "Taj voucher from the Platinum Travel Collection",
+        "paisePerUnit": 40,
+        "basis": "contractual",
+        "note": "12,500 points for Rs.5,000, or 25,000 for Rs.10,000, at Taj Hotels and Resorts."
+      },
+      {
+        "id": "travel-collection-postcard",
+        "label": "The Postcard Hotels voucher from the Platinum Travel Collection",
+        "paisePerUnit": 50,
+        "basis": "contractual",
+        "note": "20,000 points for Rs.10,000. One brand only, so a ceiling rather than a general rate."
+      }
+    ],
+    "defaultValuationId": "travel-collection-air-india"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "1 Membership Rewards Point per Rs.50 spent",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 5000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "shopwise-bonus",
+      "label": "2 bonus Membership Rewards Points per Rs.50 on e-vouchers bought on ShopWise (3X in all)",
+      "when": {
+        "merchants": {
+          "include": [
+            "amex-shopwise"
+          ]
+        }
+      },
+      "stacking": "add",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 2,
+        "perPaise": 5000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "shopwise-bonus-cap"
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "id": "shopwise-bonus-cap",
+      "label": "25,000 bonus points a month on ShopWise",
+      "basis": "reward-units",
+      "limitUnits": 25000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "shopwise-bonus"
+      ],
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "milestone-400k",
+      "label": "10,000 Membership Rewards Points on Rs.4,00,000 of eligible spend in a Cardmembership year",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": {
+        "kind": "spend",
+        "paise": 40000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 10000
+      }
+    },
+    {
+      "id": "milestone-700k-taj-voucher",
+      "label": "Taj Stay voucher worth Rs.20,000 on Rs.7,00,000 of eligible spend in a Cardmembership year",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": {
+        "kind": "spend",
+        "paise": 70000000
+      },
+      "reward": {
+        "kind": "voucher",
+        "valuePaise": 2000000,
+        "description": "Taj Stay voucher worth Rs.20,000, for stays in India at Taj, SeleQtions, Gateway and Vivanta hotels. Room, food and beverage, spa and taxes billed to the room only. The code is e-mailed within 60 days and its expiry is stated only in that mail; one-time use, unused balance forfeited, and the booking must be guaranteed on this card with Taj directly, not through an agent. At most Rs.20,000 of these in a membership year."
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel earns no Membership Rewards Points",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Fuel means petrol, diesel and CNG from Oil Marketing Companies. The HPCL convenience-fee waiver is separate and is modelled as an adjustment."
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance earns no Membership Rewards Points",
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "utilities",
+      "label": "Utilities earn no Membership Rewards Points",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Utilities means household electricity, gas and water, including payments to housing societies and apartment associations."
+    },
+    {
+      "id": "cash-advance",
+      "label": "Cash transactions earn no Membership Rewards Points",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "Cash advances and express cash are also excluded from milestone-eligible spend."
+    },
+    {
+      "id": "emi",
+      "label": "EMI selected at a merchant's website or terminal earns no Membership Rewards Points",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Effective 15 March 2020. EMI through American Express SafeKey, and conversions done after the purchase, still earn. Nothing in a transaction distinguishes those, so this rule treats all EMI as excluded."
+    },
+    {
+      "id": "fees-and-charges",
+      "label": "Card fees and charges neither earn points nor count toward the spend milestones",
+      "when": {
+        "categories": {
+          "include": [
+            "fees-and-charges"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "The product T&C states eligible spend excludes fees. Whether fees earn is not stated. No-earn is the conservative reading and is listed as an open question."
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "hpcl-convenience-fee-waiver",
+      "label": "No convenience fee on fuel at HPCL below Rs.5,000",
+      "direction": "saving",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "hpcl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "maxTxnPaise": 499999,
+      "gstApplicable": true
+    },
+    {
+      "id": "hpcl-convenience-fee",
+      "label": "1% convenience fee on fuel at HPCL of Rs.5,000 and above",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "hpcl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 500000,
+      "gstApplicable": true
+    },
+    {
+      "id": "bpcl-iocl-convenience-fee",
+      "label": "1% convenience fee on fuel at BPCL and IOCL stations",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "include": [
+            "bpcl",
+            "iocl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "other-omc-convenience-fee",
+      "label": "2.5% convenience fee on fuel at any other oil marketing company",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        },
+        "merchants": {
+          "exclude": [
+            "bpcl",
+            "hpcl",
+            "iocl"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 250
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "irctc-surcharge",
+      "label": "1.8% surcharge on railway tickets booked on IRCTC",
+      "direction": "cost",
+      "when": {
+        "merchants": {
+          "include": [
+            "irctc"
+          ]
+        },
+        "channels": [
+          "online"
+        ]
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 180
+      },
+      "gstApplicable": true
+    }
+  ],
+  "benefits": [
+    {
+      "id": "domestic-lounge",
+      "kind": "airport-lounge",
+      "label": "2 domestic airport lounge visits a quarter after Rs.1,00,000 of spend the quarter before",
+      "scope": "domestic",
+      "allowance": {
+        "count": 2,
+        "period": "calendar-quarter"
+      },
+      "unlock": {
+        "spendPaise": 10000000,
+        "period": "calendar-quarter",
+        "window": "previous"
+      },
+      "note": "Spend-based rule effective 1 October 2026. For the October to December 2026 quarter only, the unlock is Rs.70,000 of spend in July to September 2026; Rs.1,00,000 applies from the January to March 2027 quarter onward. Net spend posted in the quarter, after merchant refunds, counts. Basic Card Member only, unused visits do not carry forward, a Rs.2 authorisation is taken at the lounge, and Amex proprietary lounges are excluded. Supplementary Card spend is added to the Basic Card's for the Rs.1,00,000 test, and eligibility goes by posting date. Access is only at the lounges on Amex's list; international terminals are not on it."
+    },
+    {
+      "id": "priority-pass",
+      "kind": "membership",
+      "label": "Priority Pass membership, annual fee waived",
+      "title": "Priority Pass",
+      "scope": "international",
+      "note": "Membership only: there are no complimentary international lounge visits. Each visit by the Card Member or a guest is charged, currently US$35 per person per visit.",
+      "action": {
+        "kind": "enrol",
+        "how": "Call the number on the back of the Card to enrol. Membership is digital: sign in to the Priority Pass app with the membership number and the last 4 digits of the Card."
+      }
+    },
+    {
+      "id": "dining-discounts",
+      "kind": "dining",
+      "label": "Up to 25% off at over 400 restaurants",
+      "title": "Dining offers",
+      "note": "Amex's Offers Hub and dining locator say up to 25% at 400+ restaurants; the card's product page still says up to 20%. The restaurants and their discounts are on the locator and change over time.",
+      "action": {
+        "kind": "book-through",
+        "how": "Find the restaurant on Amex's dining offer locator and pay there with the Card."
+      }
+    },
+    {
+      "id": "lost-card-liability",
+      "kind": "other",
+      "label": "Zero lost-card liability when fraud is reported within 3 working days",
+      "title": "Lost-card liability",
+      "note": "Per the Credit Card MITC (updated 15 November 2026): nil liability for unauthorised use reported within 3 working days, capped at Rs.1,000 after that, provided the Card Member acted in good faith. This is a liability limit, not an insurance policy."
+    },
+    {
+      "id": "death-waiver",
+      "kind": "insurance",
+      "label": "Outstanding up to Rs.50,000 waived on the Basic Card Member's death",
+      "title": "Outstanding waived on death",
+      "note": "From the Credit Card MITC (updated 15 November 2026). The same MITC lists air accident insurance only for the Platinum Reserve card, so this card has none."
+    },
+    {
+      "id": "welcome-gift",
+      "kind": "other",
+      "once": true,
+      "valuePaise": 300000,
+      "label": "10,000 Membership Rewards Points as a Welcome Gift on Rs.15,000 of spend in the first 90 days",
+      "title": "Welcome Gift",
+      "unlock": {
+        "spendPaise": 1500000,
+        "period": "lifetime",
+        "window": "current",
+        "withinDaysOfOpening": 90
+      },
+      "note": "First year only, on payment of the annual fee. The Rs.15,000 is net spend and the points are credited within 120 days of Cardmembership. Amex's calculator values the gift at Rs.3,000. New applications are paused at present."
+    },
+    {
+      "id": "shopwise",
+      "kind": "shopping",
+      "label": "3X Membership Rewards Points on e-vouchers bought on ShopWise, the bonus capped at 25,000 points a month",
+      "title": "ShopWise 3X",
+      "action": {
+        "kind": "book-through",
+        "how": "Buy the e-voucher on Amex's ShopWise platform and pay with the Card. No enrolment."
+      },
+      "note": "1 base and 2 bonus points per Rs.50. Amazon Pay gift cards and Amazon Shopping vouchers are each limited to Rs.20,000 a calendar month per Card account, with a 1.5% plus GST convenience fee; ShopWise may add fees on other brands. The bonus posts in 24 to 48 hours, and up to 30 days. ShopWise replaces Reward Multiplier, which closed on 30 September 2026."
+    },
+    {
+      "id": "trident-hotels",
+      "kind": "hotel",
+      "label": "20% off Room Only and Room with Breakfast rates at Trident Hotels",
+      "title": "Trident Hotels",
+      "action": {
+        "kind": "book-through",
+        "how": "Book through Amex's dedicated Trident link or the Oberoi Contact Centre, and pay with the Card."
+      },
+      "note": "For the Platinum Travel, Platinum Reserve and Gold Charge cards only. Bookings and stays from 13 July 2026 to 31 March 2027. At most 3 rooms a transaction, blackout dates by property, not combinable with other offers."
+    },
+    {
+      "id": "travel-offers",
+      "kind": "travel",
+      "label": "Amex Offers on stays and car hire: Bloom Hotels 30%, The Leela 15%, Caravela Beach Resort Goa 15%, Carzonrent 10%, Drivado up to 25%",
+      "title": "Stay and car-hire offers",
+      "action": {
+        "kind": "book-through",
+        "how": "Use the promo code or the dedicated link on the card's Amex Offers page, and pay with the Card. Bloom's code is BLOOMAMEX30 on staybloom.com."
+      },
+      "note": "Open to all Amex consumer cards and fulfilled by the merchant. Bloom: prepaid, book by 31 December 2026 and stay by 31 March 2027. The Leela: 15% on the best available rate, 1 June 2026 to 31 March 2027; the 'up to 25%' headline is the Platinum Card's suite rate. Caravela to 20 December 2026, Carzonrent to 31 December 2026, Drivado to 8 May 2027. Detailed terms were read only for Bloom and The Leela."
+    },
+    {
+      "id": "shopping-offers",
+      "kind": "shopping",
+      "label": "Amex Offers on shopping and wellness, including up to Rs.15,000 instant cashback at Apple and 75% off ClearTax filing plans",
+      "title": "Shopping and wellness offers",
+      "action": {
+        "kind": "book-through",
+        "how": "Use the promo code, the dedicated link, or ask for the Amex offer at the merchant, as each offer on the card's Amex Offers page says. ClearTax's code is CTBAMEX."
+      },
+      "note": "Apple: 18 September to 31 December 2026, applied at checkout, at most two orders in any 90 days, also on EMI. ClearTax to 31 March 2027. Others listed include Benetton 10% on Rs.4,999 or more, IGP and Interflora 20%, William Penn 10%, Kaya up to 30%, and KIMS, Lilavati and PD Hinduja hospitals up to 15 to 20%. Only the Apple and ClearTax terms were read in full; the rest are headlines, and all of them change."
+    },
+    {
+      "id": "travel-collection",
+      "kind": "travel",
+      "label": "Points buy Air India, Taj and The Postcard Hotels vouchers from the Platinum Travel Collection at 30 to 50 paise a point",
+      "title": "Platinum Travel Collection",
+      "action": {
+        "kind": "book-through",
+        "how": "Signed in to the Amex account: Rewards, then Platinum Travel Collection."
+      },
+      "note": "Air India: 20,000 points for Rs.6,000. Taj: 12,500 for Rs.5,000. The Postcard Hotels: 20,000 for Rs.10,000. Points can also pay for flights, hotels and car hire on the Digital Travel Booking platform, buy Insta vouchers, move to airline and hotel partners, or pay Card charges (1,000 points minimum); Amex publishes no rates for those. Points do not expire while the Card is active and in good standing; on cancellation they are forfeited after 30 days."
+    },
+    {
+      "id": "supplementary-cards",
+      "kind": "other",
+      "label": "2 Supplementary Cards at no fee, their spend counting toward your milestones and lounge threshold",
+      "title": "Supplementary Cards",
+      "action": {
+        "kind": "enrol",
+        "how": "Apply for a Supplementary Card from the Amex account."
+      },
+      "note": "Rs.1,500 for each one after the second. Supplementary spend earns at the same rate into the Basic account. New Supplementary applications have been paused since 27 October 2026."
+    },
+    {
+      "id": "pre-march-bonus-claim",
+      "kind": "other",
+      "once": true,
+      "label": "Bonus points for milestones reached before 9 March 2026 are given only when asked for: 7,500 at Rs.1,90,000 and 15,000 at Rs.4,00,000",
+      "title": "Pre-March 2026 bonus points",
+      "action": {
+        "kind": "claim",
+        "how": "Call or chat with Amex and ask for the bonus Membership Rewards points."
+      },
+      "note": "Applies only if a milestone was reached under the structure before 9 March 2026. Amex publishes no deadline to claim."
+    },
+    {
+      "id": "platinum-assist",
+      "kind": "concierge",
+      "label": "24x7 Platinum Assist and Card replacement, anywhere in the world",
+      "title": "Platinum Assist",
+      "note": "Replacement takes 7 to 10 business days, abroad included from 10 November 2026. Amex describes no concierge services beyond this."
+    }
+  ],
+  "notes": [
+    "effectiveFrom is the date Amex states for the current milestone table: 'Effective 10-09-2026, you would be eligible for the following spend milestones in a Card Membership year'. Eligibility goes by the posting date of the transaction that reaches a milestone, so a membership year that straddles the change is paid on the new table from 10 September.",
+    "A Cardmembership year is 12 months from the date of Card issuance or renewal, so evaluating a milestone needs the account's opening date. Without it the milestone is reported as untracked rather than assumed.",
+    "The ladder is now two steps: 10,000 points at Rs.4,00,000 and a Rs.20,000 Taj Stay voucher at Rs.7,00,000. The Rs.1,90,000 tier and the 22,500 points at Rs.7,00,000 were withdrawn. A member who took the Rs.10,000 Taj voucher at Rs.4 lakh on or before 8 March 2026 gets a Rs.10,000 voucher, not Rs.20,000, at Rs.7 lakh; that carve-out is not modelled.",
+    "Milestone spend is net of returns and excludes cash advances, express cash, drafts, balance transfers and fees. Returns are not modelled. The engine evaluates single transactions and has no concept of a refund.",
+    "Almost all of this card's value is in the milestones rather than the 2 points per Rs.100 base rate. At 30 paise a point the full Rs.7 lakh ladder pays 10,000 points and a Rs.20,000 voucher, Rs.23,000, against Rs.4,200 of base earn on the same spend.",
+    "Fees are stated exclusive of GST. joiningPaise is the first-year fee and annualPaise the renewal fee, both Rs.5,000 here. The MITC states there is no separate joining fee.",
+    "Amex charges its own convenience fee on fuel everywhere except HPCL below Rs.5,000: 1% at HPCL from Rs.5,000, 1% at BPCL and IOCL, and 2.5% at every other pump. All four are modelled. The HPCL sub-Rs.5,000 case is modelled as a 1% saving to match how the rest of this repository treats a surcharge waiver, but Amex's schedule simply states 0%, so a reader who takes the baseline to be 'no fee at all' would call that case zero rather than a saving.",
+    "NOT MODELLED: the minimum of Rs.10 on the BPCL, IOCL and other-OMC convenience fees and on the IRCTC surcharge. The schema carries a per-transaction ceiling but no floor.",
+    "The welcome gift, lounge access, Priority Pass, dining and the Amex Offers are listed under benefits. None is a function of a single transaction, so none enters a transaction's value.",
+    "Before 1 October 2026 the card carried 8 domestic lounge visits a calendar year, at most 2 a quarter, with no spend condition. From that date access is by the previous quarter's spend, as the benefit states.",
+    "Reward Multiplier was discontinued on 30 September 2026; ShopWise replaces it and is modelled as a bonus earn rule on its e-vouchers.",
+    "From 15 November 2026: if a payment is still due when the next statement is generated, the Card stops earning and redeeming points from that statement date until it is paid. Points are kept per Card and can no longer be moved between Cards. Milestone rewards are awarded at the end of the calendar month in which the milestone is reached.",
+    "EMI: 1.17% a month on a pre-purchase plan of 3 to 24 months; 1.33% a month (16% a year) to convert a transaction or statement balance of Rs.5,000 or more, with a 2% processing fee; Rs.199 plus taxes on each EMI taken at a merchant. None is modelled. EMI chosen at a merchant earns no points.",
+    "Amex has paused new applications for this card in India. Existing cards are unaffected, so the ruleset stays active."
+  ]
+}
