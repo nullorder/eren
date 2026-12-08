@@ -12,7 +12,7 @@
   "status": "active",
   "effectiveFrom": "2026-02-01",
   "effectiveTo": null,
-  "asOf": "2026-08-10",
+  "asOf": "2026-11-27",
   "provenance": {
     "sources": [
       {
@@ -22,8 +22,8 @@
       },
       {
         "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc_cc.pdf",
-        "title": "ICICI Bank Credit Cards - Most Important Terms and Conditions, last updated Aug 2nd, 2026",
-        "retrievedAt": "2026-08-10"
+        "title": "ICICI Bank Credit Cards - Most Important Terms and Conditions, last updated Nov 19th, 2026",
+        "retrievedAt": "2026-11-27"
       },
       {
         "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card",
@@ -34,6 +34,56 @@
         "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/upcoming-changes-features-and-charges",
         "title": "Changes to ICICI Bank Credit Card Features and Charges (DCC revision effective 15 January 2026. Rent and e-wallet reward withdrawal effective 05 February 2024)",
         "retrievedAt": "2026-08-10"
+      },
+      {
+        "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/experience",
+        "title": "ICICI Bank Credit Card Experience page: domestic and international lounge programme notes, including the dual-variant split for Sapphiro",
+        "retrievedAt": "2026-11-26"
+      },
+      {
+        "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/international-airport-lounge-access",
+        "title": "ICICI Bank international airport lounge access page: Sapphiro gets 2 international lounge visits per year",
+        "retrievedAt": "2026-11-26"
+      },
+      {
+        "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/experience/priority-pass-tnc.html",
+        "title": "ICICI Bank Priority Pass terms and conditions",
+        "retrievedAt": "2026-11-26"
+      },
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/Comprehensive-Insurance-Cover-and-t-and-c.pdf",
+        "title": "ICICI Lombard cover for Rubyx, Sapphiro, Emeralde, Diamant and Times Black cardholders, policy 4049/418250307/00/000, last updated December 2025",
+        "retrievedAt": "2026-11-26"
+      },
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/New_Experience_Golf_Programe_TnC.pdf",
+        "title": "ICICI Bank Experience Golf Programme terms and conditions, last updated September 2026",
+        "retrievedAt": "2026-11-26"
+      },
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/sapphiro-joining-gift-vouchers-terms1.pdf",
+        "title": "Sapphiro joining gift vouchers, terms and conditions (last updated 30 June 2025)",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/pdf/welcome-benefit-working-flow-sapphiro-imobile-and-rib.pdf",
+        "title": "How to claim the Sapphiro welcome benefit in iMobile and Internet Banking",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.icici.bank.in/ishop/faqs",
+        "title": "iShop FAQs: accelerated Reward Points, the Sapphiro flight example, paying with points and its Rs.99 fee",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/pdf/capping.pdf",
+        "title": "iShop monthly and daily Reward Point caps by card, for transactions from 1 October 2025",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/plus-cards",
+        "title": "ICICI Bank Plus (add-on) credit cards",
+        "retrievedAt": "2026-11-27"
       }
     ],
     "verification": "desk-checked",
@@ -43,10 +93,15 @@
       "Rounding on a part-block spend. Floor-blocks is assumed. Nothing ICICI publishes says whether a spend that misses a clean block boundary earns the lower whole block or a proportional share.",
       "What happens to spend past the per-statement-cycle category caps. Modelled as earning nothing, which is the plain reading of 'Reward Points accrued per statement cycle will be capped', but the MITC does not say so explicitly.",
       "ICICI states two different MCC sets for rent. The MITC dated 2 August 2026 lists the Rent category as 7014, 7407, 5271 and 6513 for reward purposes but levies the 1% rent fee only on 6513, while the Features and Charges FAQ says rent covers 6513 and 7349. The MITC lists are modelled and 7349 is not.",
-      "The milestone tiers beyond the first. Only the first threshold is modelled. The repeating 'for every additional Rs.1 lakh spend' tier cannot be expressed as a threshold with an annual ceiling, so the card is understated above that first threshold.",
       "Whether the 4 points per Rs.100 international rate also displaces the 1 point per Rs.100 utility and insurance rate on a foreign-currency utility or insurance payment. Modelled so that international wins. ICICI does not address the overlap.",
       "Whether the fuel surcharge reversal includes GST. The MITC says 'on fuel purchase at Offus terminals and non HPCL outlets, the surcharge reversal will not include Goods and Service tax', so GST is modelled as not waived. At an HPCL outlet on an ICICI terminal it would be, making this an understatement of about 18% of the waiver in that case.",
-      "The minimum transaction size for the fuel surcharge waiver. The Sapphiro page says '1% waiver on fuel transactions of up to Rs.4,000 at all fuel pumps' with no floor, while the Coral and Rubyx pages both state a Rs.400 floor. Modelled with no floor, which may overstate small fills."
+      "The minimum transaction size for the fuel surcharge waiver. The Sapphiro page says '1% waiver on fuel transactions of up to Rs.4,000 at all fuel pumps' with no floor, while the Coral and Rubyx pages both state a Rs.400 floor. Modelled with no floor, which may overstate small fills.",
+      "Whether the cardholder's Sapphiro Mastercard was issued as a dual-network pair with an Amex card. If it was, ICICI splits the 4 domestic lounge visits 2 per variant and gives one BookMyShow offer a month per variant, so the Mastercard alone carries half of what is modelled. ICICI's pages do not say whether a single-network Mastercard Sapphiro exists.",
+      "Whether the 2 international lounge visits reset on 1 January or on the card anniversary. ICICI says only 'per year', so the international lounge benefit has no allowance period.",
+      "Whether iShop's 15,000-a-month and 8,000-a-day caps count all points earned there or only the bonus over the base rate. ICICI's capping sheet does not say; modelled as counting all of them, with spend past the cap earning the base rate.",
+      "The Sapphiro rate on iShop hotels. ICICI advertises 12X on hotels and gives a Sapphiro example only for flights (12 points per Rs.100, which is 6X of the base 2). 24 points per Rs.100 on hotels follows from that but is not stated for this card.",
+      "How many add-on cards a Sapphiro can carry: the Plus Card page says up to 3, the membership kit up to two.",
+      "Whether an 'Account Takeover Cover' exists. A product-page FAQ and the membership kit name one; the ICICI Lombard policy schedule does not, so it is not listed."
     ]
   },
   "fees": {
@@ -222,6 +277,59 @@
         "perPaise": 10000,
         "rounding": "floor-blocks"
       }
+    },
+    {
+      "id": "ishop-flights-buses",
+      "label": "12 Reward Points per Rs.100 on flights and buses booked on iShop (6X)",
+      "when": {
+        "merchants": {
+          "include": [
+            "icici-ishop"
+          ]
+        },
+        "categories": {
+          "include": [
+            "travel-airline",
+            "travel-general"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 30,
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 60000
+      },
+      "capIds": [
+        "ishop-monthly-cap",
+        "ishop-daily-cap"
+      ]
+    },
+    {
+      "id": "ishop-hotels",
+      "label": "24 Reward Points per Rs.100 on hotels booked on iShop (12X)",
+      "when": {
+        "merchants": {
+          "include": [
+            "icici-ishop"
+          ]
+        },
+        "categories": {
+          "include": [
+            "travel-hotel"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 30,
+      "earn": {
+        "kind": "multiple-of-base",
+        "factorBps": 120000
+      },
+      "capIds": [
+        "ishop-monthly-cap",
+        "ishop-daily-cap"
+      ]
     }
   ],
   "caps": [
@@ -268,6 +376,30 @@
         "transportation"
       ],
       "overflow": "no-earn"
+    },
+    {
+      "id": "ishop-monthly-cap",
+      "label": "15,000 Reward Points a month on iShop",
+      "basis": "reward-units",
+      "limitUnits": 15000,
+      "period": "calendar-month",
+      "appliesTo": [
+        "ishop-flights-buses",
+        "ishop-hotels"
+      ],
+      "overflow": "base-rate"
+    },
+    {
+      "id": "ishop-daily-cap",
+      "label": "8,000 Reward Points a day on iShop",
+      "basis": "reward-units",
+      "limitUnits": 8000,
+      "period": "daily",
+      "appliesTo": [
+        "ishop-flights-buses",
+        "ishop-hotels"
+      ],
+      "overflow": "base-rate"
     }
   ],
   "milestones": [
@@ -284,6 +416,126 @@
       "reward": {
         "kind": "reward-units",
         "units": 4000
+      }
+    },
+    {
+      "id": "annual-spend-milestone-5l",
+      "label": "A further 2,000 Reward Points on Rs.5 lakh of anniversary-year spend",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": {
+        "kind": "spend",
+        "paise": 50000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 2000
+      }
+    },
+    {
+      "id": "annual-spend-milestone-6l",
+      "label": "A further 2,000 Reward Points on Rs.6 lakh of anniversary-year spend",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": {
+        "kind": "spend",
+        "paise": 60000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 2000
+      }
+    },
+    {
+      "id": "annual-spend-milestone-7l",
+      "label": "A further 2,000 Reward Points on Rs.7 lakh of anniversary-year spend",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": {
+        "kind": "spend",
+        "paise": 70000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 2000
+      }
+    },
+    {
+      "id": "annual-spend-milestone-8l",
+      "label": "A further 2,000 Reward Points on Rs.8 lakh of anniversary-year spend",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": {
+        "kind": "spend",
+        "paise": 80000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 2000
+      }
+    },
+    {
+      "id": "annual-spend-milestone-9l",
+      "label": "A further 2,000 Reward Points on Rs.9 lakh of anniversary-year spend",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": {
+        "kind": "spend",
+        "paise": 90000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 2000
+      }
+    },
+    {
+      "id": "annual-spend-milestone-10l",
+      "label": "A further 2,000 Reward Points on Rs.10 lakh of anniversary-year spend",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": {
+        "kind": "spend",
+        "paise": 100000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 2000
+      }
+    },
+    {
+      "id": "annual-spend-milestone-11l",
+      "label": "A further 2,000 Reward Points on Rs.11 lakh of anniversary-year spend",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": {
+        "kind": "spend",
+        "paise": 110000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 2000
+      }
+    },
+    {
+      "id": "annual-spend-milestone-12l",
+      "label": "A further 2,000 Reward Points on Rs.12 lakh of anniversary-year spend",
+      "period": "membership-year",
+      "repeatable": false,
+      "when": {},
+      "threshold": {
+        "kind": "spend",
+        "paise": 120000000
+      },
+      "reward": {
+        "kind": "reward-units",
+        "units": 2000
       }
     }
   ],
@@ -475,7 +727,7 @@
     },
     {
       "id": "emi-no-milestone",
-      "label": "EMI transactions do not count toward milestone spend",
+      "label": "EMI transactions earn no reward points and do not count toward milestone spend",
       "when": {
         "categories": {
           "include": [
@@ -484,9 +736,10 @@
         }
       },
       "effects": [
+        "no-earn",
         "no-milestone-credit"
       ],
-      "note": "MITC: 'Spends through EMI transactions on Credit Card are not included in total spends calculation.' The MITC does not say EMI spend stops earning points, so it is not marked no-earn."
+      "note": "MITC (last updated 19 November 2026): 'Spends through EMI transactions on Credit Card are not included in total spends calculation', and section 11(9): 'On availing the EMI Facility, the card holder shall not be eligible for any reward points whatsoever, awarded under the ICICI Bank Reward Program.'"
     }
   ],
   "adjustments": [
@@ -640,17 +893,189 @@
       "gstApplicable": true
     }
   ],
+  "benefits": [
+    {
+      "id": "domestic-lounge",
+      "kind": "airport-lounge",
+      "label": "4 domestic airport lounge visits a quarter after Rs.75,000 of spend the quarter before",
+      "scope": "domestic",
+      "allowance": {
+        "count": 4,
+        "period": "calendar-quarter"
+      },
+      "unlock": {
+        "spendPaise": 7500000,
+        "period": "calendar-quarter",
+        "window": "previous"
+      },
+      "note": "Spend-based rule in force since 1 January 2025. ICICI's illustration counts a 'spends quarter' from the 26th to the 25th (26 Sep to 25 Dec unlocks January to March), so the spend window runs about five days ahead of the calendar quarter it unlocks. Primary cardholder only. On a dual-network pair (Mastercard and Amex) the 4 visits are split 2 per variant, so a Mastercard issued as part of that pair carries 2. Rent, government, education, EMI, fees, interest and reversed or cancelled transactions do not count toward the Rs.75,000. A Rs.2 authorisation is taken at the lounge."
+    },
+    {
+      "id": "international-lounge",
+      "kind": "airport-lounge",
+      "label": "2 international airport lounge visits a year through Priority Pass",
+      "scope": "international",
+      "note": "Complimentary Priority Pass membership for the primary cardholder, valid until the card expires; visits are at lounges outside India. No spend condition is stated. ICICI says 'per year' without saying whether that is a calendar year or a card year, so no allowance period is set. Visits beyond the 2, and guests, are charged to the card within 60 days."
+    },
+    {
+      "id": "golf",
+      "kind": "golf",
+      "label": "Up to 4 golf rounds or lessons a month, one per Rs.50,000 of spend the month before",
+      "allowance": {
+        "count": 4,
+        "period": "calendar-month"
+      },
+      "unlock": {
+        "spendPaise": 5000000,
+        "period": "calendar-month",
+        "window": "previous"
+      },
+      "note": "Each Rs.50,000 of retail spend in the previous calendar month earns one round, up to 4, so the unlock shown is the first round only. Rounds are credited by the 10th and valid for 60 days from the day they are credited. Booked on ICICI's golf platform (teetimes.truztee.com) at domestic and international courses; primary cardholder only. Only one booking can be open at a time; bookings open 15 days before tee-off and close 4 to 6 days before, and cancelling inside 6 days forfeits the round. Caddy and buggy are charged, and most courses ask for a handicap certificate. EMI, fees, interest and markup do not count toward the Rs.50,000."
+    },
+    {
+      "id": "bookmyshow-bogo",
+      "kind": "movies",
+      "label": "Buy one get one on BookMyShow, up to Rs.500 off, twice a month after Rs.25,000 of spend the quarter before",
+      "title": "BookMyShow 1+1",
+      "allowance": {
+        "count": 2,
+        "period": "calendar-month"
+      },
+      "unlock": {
+        "spendPaise": 2500000,
+        "period": "calendar-quarter",
+        "window": "previous"
+      },
+      "note": "Spend condition in force since 1 April 2026; the spends quarter runs 26th to 25th (26 Dec to 25 Mar unlocks April to June). On a dual-network pair (Mastercard and Amex) it is one offer a month per variant. Add-on cards must spend Rs.25,000 on their own. Covers movie and event tickets, first come first served and subject to daily stock."
+    },
+    {
+      "id": "air-accident-cover",
+      "kind": "insurance",
+      "label": "Rs.3 crore air accident cover (death only)",
+      "title": "Air accident cover",
+      "note": "ICICI Lombard group policy; primary cardholder only, and only when the air ticket was bought on the card. The product page adds that it covers international travel only and needs a card transaction in the 60 days before, while the policy terms (last updated December 2025) define an active card by a transaction in the last 90 days. The policy lists Sapphiro without a network split, so it applies to the Mastercard. The Rs.2 lakh personal accident cover on the product page is for the RuPay variant only and is not modelled. Payable once, however many ICICI cards are held."
+    },
+    {
+      "id": "card-liability-cover",
+      "kind": "insurance",
+      "label": "Rs.50,000 card liability cover (lost or stolen card, counterfeit, phishing, online fraud)",
+      "title": "Card liability cover",
+      "note": "ICICI Lombard group policy, primary cardholder only. Covers fraud from 7 days before reporting to 15 days after; the card must be blocked within 7 days of the fraud being notified. A claim must reach the bank within 7 days of the card being blocked."
+    },
+    {
+      "id": "purchase-protection",
+      "kind": "insurance",
+      "label": "Rs.1,40,000 purchase protection",
+      "title": "Purchase protection",
+      "note": "Fire and burglary cover at the cardholder's registered residence for goods bought on the card, for 90 days from purchase. ICICI Lombard group policy, primary cardholder only. Within India only; jewellery, perishables and movable electronics such as mobiles, tablets and laptops are excluded."
+    },
+    {
+      "id": "international-travel-covers",
+      "kind": "insurance",
+      "label": "International travel covers: lost or delayed baggage, lost passport, missed connection, flight delay, hijack",
+      "title": "International travel covers",
+      "scope": "international",
+      "note": "Sums insured: loss of checked baggage Rs.84,000, checked baggage delay over 12 hours Rs.21,000, missed international connection Rs.21,000, international flight delay over 12 hours Rs.17,500, passport and travel documents Rs.35,000, plane hijack Rs.1,00,000. International flights on international airlines only, not inbound to India. ICICI Lombard group policy, primary cardholder only. A missed connection needs a delay of more than 3 hours; hijack pays USD 250 an hour after 12 hours, up to Rs.1,00,000."
+    },
+    {
+      "id": "credit-shield",
+      "kind": "insurance",
+      "label": "Rs.1,00,000 credit shield",
+      "title": "Credit shield",
+      "note": "Listed in the ICICI Lombard policy schedule for Sapphiro; primary cardholder only. It pays the card's outstanding debits on the cardholder's accidental death."
+    },
+    {
+      "id": "rail-road-accident-medical",
+      "kind": "insurance",
+      "label": "Rs.50,000 medical cover for rail or road accident injuries",
+      "title": "Rail and road accident cover",
+      "note": "Hospital and treatment expenses for bodily injury from a rail or road accident. ICICI Lombard group policy, primary cardholder only."
+    },
+    {
+      "id": "concierge",
+      "kind": "concierge",
+      "label": "24/7 i-Assist concierge",
+      "note": "1800 26 70731 (toll free on MTNL/BSNL) or 022 6787 2016. Restaurant and travel bookings, gift deliveries, emergency auto and medical assistance. The RuPay variant uses a different number."
+    },
+    {
+      "id": "domestic-baggage-cover",
+      "kind": "insurance",
+      "label": "Rs.25,000 baggage cover on journeys within India",
+      "title": "Baggage cover in India",
+      "scope": "domestic",
+      "note": "Loss of or damage to baggage 'whilst on journey, anywhere within India'; it sits outside the policy's global covers. Contents valued between Rs.20,000 and Rs.2,00,000, with a police report within 24 hours. ICICI Lombard group policy, primary cardholder only."
+    },
+    {
+      "id": "welcome-vouchers",
+      "kind": "voucher",
+      "once": true,
+      "valuePaise": 1300000,
+      "label": "Welcome vouchers worth over Rs.13,000 on paying the joining fee: Tata CLiQ Rs.3,000, EaseMyTrip Rs.4,000, Da Milano Rs.5,000, Croma Rs.1,500 and 3 months of EazyDiner Prime",
+      "title": "Welcome vouchers",
+      "action": {
+        "kind": "claim",
+        "how": "In iMobile: Cards & Forex, the card, Redeem. Or in Internet Banking: the ICICI Bank Rewards site, 'Sapphiro Welcome Benefit', Add, Claim Now, then the OTP. The codes are e-mailed and listed under Order History."
+      },
+      "note": "Given once, on payment of the Rs.6,500 joining fee plus GST; ICICI does not say whether a card issued without a joining fee gets them. The mail to claim arrives within 45 days of paying the fee (the T&C says 45 business days). ICICI states no deadline to claim, but each voucher's printed validity is never extended. Tata CLiQ is credited as CLiQ Cash for tatacliq.com. EaseMyTrip is 4 vouchers of Rs.1,000 for domestic flights, one per booking. Da Milano is Rs.5,000 off merchandise of Rs.19,999 or more at MRP, not at airport stores, so it is a coupon rather than a voucher. Croma is 3 vouchers of Rs.500, each on a single purchase of Rs.5,000 or more, in stores. EazyDiner Prime is not valid for existing Prime members. T&C last updated 30 June 2025."
+    },
+    {
+      "id": "ishop-accelerated-earn",
+      "kind": "travel",
+      "label": "6X Reward Points on flights and buses and 12X on hotels booked on iShop, up to 15,000 points a month",
+      "title": "iShop 6X and 12X",
+      "action": {
+        "kind": "book-through",
+        "how": "Register once on ishoprewards.com (name, mobile, e-mail, OTP), log in with Net Banking, and pay there with this card."
+      },
+      "note": "The iShop FAQ gives a Sapphiro flight as 12 Reward Points per Rs.100 against 2 elsewhere, so the multiple includes the base rate. Capped at 15,000 points a month and 8,000 a day for transactions from 1 October 2025. Points are credited within 90 days of the transaction or 45 days after travel or stay, whichever is later. 6X also applies to shopping vouchers, with a 2.5% processing fee on Amazon, Flipkart and Swiggy Money vouchers. Offers depend on the promotions running when the booking is made."
+    },
+    {
+      "id": "ishop-redemption",
+      "kind": "other",
+      "label": "Reward Points pay for up to 100% of a flight or bus, 90% of a hotel and 50% of a shopping voucher on iShop, at Rs.99 plus GST each time",
+      "title": "Pay with points on iShop",
+      "action": {
+        "kind": "book-through",
+        "how": "On ishoprewards.com, choose to pay with points at checkout. Air-mile conversion is under Rewards."
+      },
+      "note": "ICICI publishes no rupee value for a point here either: it is 'indicated during the checkout process'. Points also convert to air miles (the membership kit names Air India); no ratio or partner list is published. The Rs.99 fee is charged every time points are used in a transaction (MITC section 11(4))."
+    },
+    {
+      "id": "insurance-nominee",
+      "kind": "insurance",
+      "label": "Name a nominee for the card's insurance covers",
+      "title": "Insurance nominee",
+      "action": {
+        "kind": "enrol",
+        "how": "Use the 'Click here to update your Nominee details' form on ICICI's Sapphiro page. Only one nominee can be given."
+      },
+      "note": "ICICI does not say what happens to a claim made without one."
+    },
+    {
+      "id": "add-on-cards",
+      "kind": "other",
+      "label": "Add-on cards at Rs.199 plus GST a year each, their points pooled into yours",
+      "title": "Add-on cards",
+      "action": {
+        "kind": "enrol",
+        "how": "Apply for a Plus Card from Internet Banking or iMobile."
+      },
+      "note": "The Plus Card page says up to 3, the membership kit up to two. An add-on gets the 1% fuel surcharge waiver, and the BookMyShow offer only if that card itself spends Rs.25,000 in the preceding quarter. Domestic lounge, golf and insurance are for the primary cardholder only. ICICI does not say whether add-on spend counts toward the primary's milestone, fee-waiver and lounge thresholds. Fee per MITC, with effect from 15 November 2024."
+    }
+  ],
   "notes": [
-    "Fees, the transaction-level charges, the reward exclusions and the per-cycle category caps all come from the single MITC that ICICI serves for every credit card, last updated 2 August 2026. The earn rates come from the card's own product page, which is the only place ICICI states them.",
+    "Fees, the transaction-level charges, the reward exclusions and the per-cycle category caps all come from the single MITC that ICICI serves for every credit card, last updated 19 November 2026. The earn rates come from the card's own product page, which is the only place ICICI states them.",
     "The MITC's foreign-currency row reads consistently and no conflict was found: 3.50% is the general markup and the per-card exceptions (Emeralde family 2% w.e.f. Nov 15 2024, Times Black 1.49%, MakeMyTrip 0.99%, Amazon Pay 1.99%) are listed beneath it. The 'Current Charges' / 'With effect from' columns belong to the card-replacement-fee row above, not to the markup.",
     "NOT MODELLED: the Dynamic Currency Conversion fee, charged on transactions billed in rupees at international locations or at India-based merchants registered abroad. It is a distinct charge from the forex markup and no transaction field distinguishes a DCC transaction from a normal domestic one.",
     "NOT MODELLED: the 1% fee on education payments made through third-party apps. The fee turns on how the payment was routed, which a transaction does not carry.",
-    "NOT MODELLED: lounge access, BookMyShow and INOX discounts, golf rounds, welcome vouchers, concierge and the insurance covers. None of them is a function of a single transaction.",
+    "Lounge access, BookMyShow, golf, the welcome vouchers, iShop, concierge and the insurance covers are listed under benefits. None of them is a function of a single transaction, so none enters a transaction's value; the iShop accelerated rates are also earn rules, which do.",
     "Finance charges are 3.75% per month (45% per annum) and late payment charges run from Rs.100 to Rs.1,300 by outstanding balance. Neither is modelled. The schema carries only per-transaction economics.",
     "Effective-from is 1 February 2026, the date the MITC gives for the Rs.20,000 per statement cycle transportation reward cap - the most recent dated change to anything this ruleset models.",
     "Government payments are folded into utility payments from 05 February 2024 and therefore earn 1 point per Rs.100 rather than nothing. They are still excluded from the milestone and annual-fee-waiver spend threshold.",
     "The per-cycle caps are stated by ICICI as rupees of spend, not as points, so they are modelled with basis 'spend'. Utility Rs.80,000, insurance Rs.80,000, grocery and departmental Rs.40,000, transportation Rs.20,000.",
     "The fuel surcharge waiver's per-cycle ceiling is stated as 'spends upto Rs.50,000 per statement cycle'. At 1% that is exactly Rs.500 of waiver, which is how periodCap is expressed.",
-    "NOT MODELLED: welcome vouchers worth over Rs.13,000, up to four complimentary golf rounds a month, international lounge access and the air accident insurance cover."
+    "NOT MODELLED: welcome vouchers worth over Rs.13,000, up to four complimentary golf rounds a month, international lounge access and the air accident insurance cover.",
+    "From 11 December 2026 the MITC raises two charges: a Priority Pass card replacement goes from nil to Rs.300, and a credit card replacement from Rs.200 to Rs.300. Neither is a transaction charge, so neither is modelled.",
+    "The milestone is 4,000 Reward Points at Rs.4 lakh and 2,000 for every further Rs.1 lakh, up to 20,000 points in an anniversary year, so the tiers are written out to the Rs.12 lakh at which that ceiling is reached."
   ]
 }

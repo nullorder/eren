@@ -9,7 +9,7 @@
   "status": "active",
   "effectiveFrom": "2026-01-15",
   "effectiveTo": null,
-  "asOf": "2026-08-09",
+  "asOf": "2026-11-27",
   "provenance": {
     "sources": [
       {
@@ -21,6 +21,26 @@
         "url": "https://www.icicibank.com/revamp/personal-banking/cards/credit-card/amazon-pay-credit-card/faqs",
         "title": "Amazon Pay ICICI Bank Credit Card FAQs",
         "retrievedAt": "2026-08-09"
+      },
+      {
+        "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
+        "title": "Amazon Pay ICICI Bank Credit Card product page - maximum benefits and FAQs (no lounge, insurance, dining, movie or golf benefits listed)",
+        "retrievedAt": "2026-11-26"
+      },
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/tc-for-amazon-pay-credit-card.pdf",
+        "title": "Amazon Pay ICICI Bank Credit Card Terms and Conditions, last updated Oct 12, 2026",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.amazon.in/b?ie=UTF8&node=15430917031",
+        "title": "Amazon.in: Amazon Pay ICICI Bank Credit Card terms and reward table",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.amazon.in/b?ie=UTF8&node=15705826031",
+        "title": "Amazon.in: Amazon Pay ICICI Bank Credit Card FAQs (exclusions, gift-card expiry, Prime voucher)",
+        "retrievedAt": "2026-11-27"
       }
     ],
     "verification": "desk-checked",
@@ -43,7 +63,7 @@
         "label": "Amazon Pay balance",
         "paisePerUnit": 1,
         "basis": "contractual",
-        "note": "Credited as Amazon Pay balance at the end of each billing cycle. No cap and no expiry, but it is spendable only where Amazon Pay is accepted."
+        "note": "Credited as Amazon Pay balance at the end of each billing cycle, with no cap, and spendable only where Amazon Pay is accepted. ICICI calls the rewards non-expiring; Amazon's current terms issue them as Amazon Pay Gift Cards that expire a year after issue, revalidated on request, and they are lost if the Amazon account is closed."
       }
     ],
     "defaultValuationId": "amazon-pay-balance"
@@ -201,6 +221,53 @@
       "effects": [
         "no-earn"
       ]
+    },
+    {
+      "id": "education",
+      "label": "Education payments earn no rewards",
+      "when": {
+        "categories": {
+          "include": [
+            "education"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Amazon Pay ICICI Bank Credit Card T&C, last updated 12 October 2026, clause XXIV.11-12: from 11 October 2025."
+    },
+    {
+      "id": "international",
+      "label": "International transactions earn no rewards",
+      "when": {
+        "settlement": "foreign"
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Amazon Pay ICICI Bank Credit Card T&C, last updated 12 October 2026, clause XXIV.11-12: from 11 October 2025. The 1.99% markup still applies."
+    },
+    {
+      "id": "utilities-outside-amazon",
+      "label": "Utility bills paid outside Amazon earn no rewards",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities"
+          ]
+        },
+        "merchants": {
+          "exclude": [
+            "amazon",
+            "amazon-pay-partner"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Amazon Pay ICICI Bank Credit Card T&C, last updated 12 October 2026, clause XXIV.11-12: from 11 October 2025. Bills paid on Amazon keep the 2% tier."
     }
   ],
   "adjustments": [
@@ -293,6 +360,39 @@
       "gstApplicable": true
     }
   ],
+  "benefits": [
+    {
+      "id": "no-cost-emi-amazon",
+      "kind": "shopping",
+      "label": "3-month No Cost EMI on eligible Amazon.in purchases",
+      "title": "No Cost EMI on Amazon",
+      "action": {
+        "kind": "book-through",
+        "how": "Choose the 3-month No Cost EMI at Amazon.in checkout."
+      },
+      "note": "Merchant EMI only. EMI purchases earn no rewards, and rewards are taken back if a purchase is later converted. The MITC lists a 2.99% processing fee, capped at Rs.299 plus GST, on Instant EMI from 1 September 2025; ICICI does not say whether it applies to Amazon's no-cost EMI."
+    },
+    {
+      "id": "prime-voucher-welcome",
+      "kind": "membership",
+      "once": true,
+      "valuePaise": 50000,
+      "label": "Amazon Prime voucher worth Rs.500 for a new cardholder without Prime",
+      "title": "Prime voucher",
+      "note": "For cards approved after 1 December 2024 whose holder had no Prime membership, trial included, when applying; not for Amazon Business accounts. Usable for a year from issue."
+    },
+    {
+      "id": "amazon-travel",
+      "kind": "travel",
+      "label": "Flights and hotels booked on Amazon.in earn the Amazon rate: 5% with Prime, 3% without",
+      "title": "Flights and hotels on Amazon",
+      "action": {
+        "kind": "book-through",
+        "how": "Book on Amazon.in and pay with the card."
+      },
+      "note": "The ordinary Amazon.in earn rate, by Prime status at the time of purchase. No special fares are published."
+    }
+  ],
   "notes": [
     "Effective-from is 15 January 2026, the most recent dated change in the MITC (wallet load fee, transportation fee and dynamic currency conversion).",
     "The forex markup is 1.99%, effective 1 October 2025. ICICI's general card markup is 3.50% with per-card exceptions, and this card is one of them. A later MITC dated 2 August 2026 states the exception list plainly. An earlier revision presented the rates in a two-column layout that is easy to misread. The rate itself is not in doubt.",
@@ -300,7 +400,12 @@
     "Amazon Pay partner merchants are represented by the single id 'amazon-pay-partner'. The real list runs past a hundred merchants and belongs in the merchant mapping layer, not in this file.",
     "NOT MODELLED: the 2% tier on digital products, gift cards, e-books, Amazon Pay load, bill payments and recharges, which applies regardless of Prime status. Nothing in a transaction distinguishes a digital Amazon purchase from a physical one.",
     "NOT MODELLED: the 1% fee on education payments through third-party apps, the 1% fee on transportation above Rs.50,000, and the 2% fee on skill-based gaming. The first cannot be detected, and the other two need category signals the MCC map does not yet carry.",
-    "Rewards have no cap and no expiry, so this card has no caps at all. That is unusual and worth preserving accurately.",
-    "ICICI does not reverse the tax on the ordinary case. MITC: \"On fuel purchase at Offus terminals and non HPCL outlets, the surcharge reversal will not include Goods and Service tax.\" That carve-out implies the reversal does include GST at an ICICI Merchant Services terminal in an HPCL outlet, which is a narrower case than a transaction can identify, so the saving is modelled as the surcharge alone and never overstates."
+    "Rewards have no cap, so this card has no caps at all. Whether they expire depends on whom you ask: ICICI says non-expiring, Amazon's terms give the gift-card balance a year, revalidated on request.",
+    "ICICI does not reverse the tax on the ordinary case. MITC: \"On fuel purchase at Offus terminals and non HPCL outlets, the surcharge reversal will not include Goods and Service tax.\" That carve-out implies the reversal does include GST at an ICICI Merchant Services terminal in an HPCL outlet, which is a narrower case than a transaction can identify, so the saving is modelled as the surcharge alone and never overstates.",
+    "From 11 October 2025 education, international transactions and utility bills paid outside Amazon earn nothing. If an Amazon cart contains any excluded item, the whole order earns nothing; a single transaction does not show its cart, so that is not modelled. Purchases the bank judges commercial, and Amazon Business orders, earn nothing either.",
+    "The 2% tier needs the payment to go through 'Login and Pay with Amazon' at the partner; the card used directly at the same merchant earns 1%.",
+    "NOT MODELLED: the Dynamic Currency Conversion fee, 1.99% from 15 January 2026 (1% before), on rupee transactions abroad or with merchants registered abroad.",
+    "The T&C exclude 'any Tax-related payments' (MCC 9311, 9313). Other government MCCs appear in ICICI's classification table but in no exclusion clause, so the 'government' exclusion here may be broader than the terms.",
+    "No dining programme applies: ICICI's Culinary Treats code excludes this card by name, and the card's own District and EazyDiner codes ended in November 2025 and March 2026. Welcome coupon bundles and in-store spend offers have run for fixed windows (August and September 2026) and none is live. ICICI's product page says an add-on card can be applied for and its FAQ page says it cannot."
   ]
 }

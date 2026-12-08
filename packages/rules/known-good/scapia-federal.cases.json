@@ -15,13 +15,18 @@
         "category": "dining",
         "merchantId": "a-restaurant"
       },
-      "instance": { "cardId": "scapia-federal", "network": "visa" },
+      "instance": {
+        "cardId": "scapia-federal",
+        "network": "visa"
+      },
       "expect": {
         "units": 100,
         "rupeeValuePaise": 2000,
         "netValuePaise": 2000,
         "effectiveRateBps": 200,
-        "appliedRuleIds": ["visa-everyday"]
+        "appliedRuleIds": [
+          "visa-everyday"
+        ]
       }
     },
     {
@@ -37,12 +42,17 @@
         "category": "groceries",
         "merchantId": "a-kirana"
       },
-      "instance": { "cardId": "scapia-federal", "network": "rupay" },
+      "instance": {
+        "cardId": "scapia-federal",
+        "network": "rupay"
+      },
       "expect": {
         "units": 50,
         "rupeeValuePaise": 1000,
         "effectiveRateBps": 100,
-        "appliedRuleIds": ["rupay-everyday"]
+        "appliedRuleIds": [
+          "rupay-everyday"
+        ]
       }
     },
     {
@@ -58,8 +68,15 @@
         "category": "dining",
         "merchantId": "a-restaurant"
       },
-      "instance": { "cardId": "scapia-federal", "network": "rupay" },
-      "expect": { "units": 0, "netValuePaise": 0, "appliedRuleIds": [] }
+      "instance": {
+        "cardId": "scapia-federal",
+        "network": "rupay"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "appliedRuleIds": []
+      }
     },
     {
       "id": "rupay-exactly-at-minimum-earns",
@@ -74,8 +91,14 @@
         "category": "ecommerce",
         "merchantId": "a-shop"
       },
-      "instance": { "cardId": "scapia-federal", "network": "rupay" },
-      "expect": { "units": 25, "rupeeValuePaise": 500 }
+      "instance": {
+        "cardId": "scapia-federal",
+        "network": "rupay"
+      },
+      "expect": {
+        "units": 25,
+        "rupeeValuePaise": 500
+      }
     },
     {
       "id": "in-app-travel-20pct-coins",
@@ -90,12 +113,17 @@
         "category": "travel-airline",
         "merchantId": "scapia-app"
       },
-      "instance": { "cardId": "scapia-federal", "network": "visa" },
+      "instance": {
+        "cardId": "scapia-federal",
+        "network": "visa"
+      },
       "expect": {
         "units": 2000,
         "rupeeValuePaise": 40000,
         "effectiveRateBps": 400,
-        "appliedRuleIds": ["scapia-app-travel"]
+        "appliedRuleIds": [
+          "scapia-app-travel"
+        ]
       }
     },
     {
@@ -112,7 +140,10 @@
         "category": "travel-hotel",
         "merchantId": "an-overseas-hotel"
       },
-      "instance": { "cardId": "scapia-federal", "network": "visa" },
+      "instance": {
+        "cardId": "scapia-federal",
+        "network": "visa"
+      },
       "expect": {
         "units": 5000,
         "rupeeValuePaise": 100000,
@@ -130,12 +161,114 @@
         "channel": "offline",
         "paymentMode": "card-swipe",
         "category": "dining",
-        "merchantId": "a-restaurant"
+        "merchantId": "a-restaurant",
+        "mcc": "5812"
       },
       "expect": {
         "units": 0,
         "appliedRuleIds": [],
-        "unresolvedIds": ["rupay-everyday", "visa-everyday"]
+        "unresolvedIds": [
+          "rupay-everyday",
+          "visa-everyday"
+        ]
+      }
+    },
+    {
+      "id": "visa-rounds-to-the-nearest-coin",
+      "description": "Rs.48 on Visa earns 5 coins, not none: 10% of the amount, rounded to the nearest coin.",
+      "basis": "issuer-terms",
+      "source": "Cardholder agreement v10, Earn Rewards (d): 'if you spend Rs. 48 on a recharge, 5 rewards will be credited. Similarly if you spend Rs. 52, 5 rewards'",
+      "transaction": {
+        "amountPaise": 4800,
+        "date": "2026-10-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-cafe"
+      },
+      "instance": {
+        "cardId": "scapia-federal",
+        "network": "visa"
+      },
+      "expect": {
+        "units": 5,
+        "rupeeValuePaise": 100,
+        "appliedRuleIds": [
+          "visa-everyday"
+        ]
+      }
+    },
+    {
+      "id": "visa-below-20-rupees-earns-nothing",
+      "description": "A Rs.15 spend on Visa earns nothing.",
+      "basis": "issuer-terms",
+      "source": "Cardholder agreement v10, Earn Rewards (d): 'For purchase amounts below Rs. 20, rewards will not be credited.'",
+      "transaction": {
+        "amountPaise": 1500,
+        "date": "2026-10-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "dining",
+        "merchantId": "a-cafe"
+      },
+      "instance": {
+        "cardId": "scapia-federal",
+        "network": "visa"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "appliedRuleIds": []
+      }
+    },
+    {
+      "id": "fuel-earns-nothing",
+      "description": "Rs.2,000 of fuel earns no coins.",
+      "basis": "issuer-terms",
+      "source": "Cardholder agreement v10, Earn Rewards (b): no rewards on fuel and fuel surcharge",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-10-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "fuel",
+        "merchantId": "a-fuel-station"
+      },
+      "instance": {
+        "cardId": "scapia-federal",
+        "network": "visa"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": [
+          "fuel"
+        ]
+      }
+    },
+    {
+      "id": "rent-earns-nothing-and-costs-a-fee",
+      "description": "Rs.20,000 of rent earns nothing and costs 1% plus GST, Rs.236.",
+      "basis": "issuer-terms",
+      "source": "Cardholder agreement v10, Charges 1.4: rent convenience fee 1% + GST, capped at Rs.3,000 per transaction",
+      "transaction": {
+        "amountPaise": 2000000,
+        "date": "2026-10-12",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "category": "rent",
+        "merchantId": "a-rent-platform"
+      },
+      "instance": {
+        "cardId": "scapia-federal",
+        "network": "visa"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": -23600,
+        "exclusionIds": [
+          "rent"
+        ]
       }
     }
   ]

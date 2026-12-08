@@ -15,8 +15,19 @@
         "category": "ecommerce",
         "merchantId": "amazon"
       },
-      "instance": { "cardId": "icici-amazon-pay", "traits": ["amazon-prime"] },
-      "expect": { "units": 10000, "rupeeValuePaise": 10000, "appliedRuleIds": ["amazon-prime"] }
+      "instance": {
+        "cardId": "icici-amazon-pay",
+        "traits": [
+          "amazon-prime"
+        ]
+      },
+      "expect": {
+        "units": 10000,
+        "rupeeValuePaise": 10000,
+        "appliedRuleIds": [
+          "amazon-prime"
+        ]
+      }
     },
     {
       "id": "amazon-non-prime-3pct",
@@ -31,8 +42,17 @@
         "category": "ecommerce",
         "merchantId": "amazon"
       },
-      "instance": { "cardId": "icici-amazon-pay", "traits": [] },
-      "expect": { "units": 6000, "rupeeValuePaise": 6000, "appliedRuleIds": ["amazon-non-prime"] }
+      "instance": {
+        "cardId": "icici-amazon-pay",
+        "traits": []
+      },
+      "expect": {
+        "units": 6000,
+        "rupeeValuePaise": 6000,
+        "appliedRuleIds": [
+          "amazon-non-prime"
+        ]
+      }
     },
     {
       "id": "amazon-prime-unknown-is-unresolved",
@@ -48,8 +68,13 @@
       },
       "expect": {
         "units": 2000,
-        "appliedRuleIds": ["base"],
-        "unresolvedIds": ["amazon-non-prime", "amazon-prime"]
+        "appliedRuleIds": [
+          "base"
+        ],
+        "unresolvedIds": [
+          "amazon-non-prime",
+          "amazon-prime"
+        ]
       }
     },
     {
@@ -65,8 +90,18 @@
         "category": "ecommerce",
         "merchantId": "amazon-pay-partner"
       },
-      "instance": { "cardId": "icici-amazon-pay", "traits": ["amazon-prime"] },
-      "expect": { "units": 2000, "appliedRuleIds": ["amazon-pay-partners"] }
+      "instance": {
+        "cardId": "icici-amazon-pay",
+        "traits": [
+          "amazon-prime"
+        ]
+      },
+      "expect": {
+        "units": 2000,
+        "appliedRuleIds": [
+          "amazon-pay-partners"
+        ]
+      }
     },
     {
       "id": "everything-else-1pct",
@@ -81,8 +116,18 @@
         "category": "dining",
         "merchantId": "a-restaurant"
       },
-      "instance": { "cardId": "icici-amazon-pay", "traits": ["amazon-prime"] },
-      "expect": { "units": 1000, "appliedRuleIds": ["base"] }
+      "instance": {
+        "cardId": "icici-amazon-pay",
+        "traits": [
+          "amazon-prime"
+        ]
+      },
+      "expect": {
+        "units": 1000,
+        "appliedRuleIds": [
+          "base"
+        ]
+      }
     },
     {
       "id": "rent-earns-nothing-and-costs-a-fee",
@@ -97,8 +142,19 @@
         "category": "rent",
         "merchantId": "a-rent-platform"
       },
-      "instance": { "cardId": "icici-amazon-pay", "traits": ["amazon-prime"] },
-      "expect": { "units": 0, "netValuePaise": -23600, "exclusionIds": ["rent"] }
+      "instance": {
+        "cardId": "icici-amazon-pay",
+        "traits": [
+          "amazon-prime"
+        ]
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": -23600,
+        "exclusionIds": [
+          "rent"
+        ]
+      }
     },
     {
       "id": "fuel-small-waiver-only",
@@ -113,8 +169,19 @@
         "category": "fuel",
         "merchantId": "a-fuel-station"
       },
-      "instance": { "cardId": "icici-amazon-pay", "traits": ["amazon-prime"] },
-      "expect": { "units": 0, "netValuePaise": 2000, "exclusionIds": ["fuel"] }
+      "instance": {
+        "cardId": "icici-amazon-pay",
+        "traits": [
+          "amazon-prime"
+        ]
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 2000,
+        "exclusionIds": [
+          "fuel"
+        ]
+      }
     },
     {
       "id": "fuel-large-waiver-cancelled-by-fee",
@@ -129,14 +196,22 @@
         "category": "fuel",
         "merchantId": "a-fuel-station"
       },
-      "instance": { "cardId": "icici-amazon-pay", "traits": ["amazon-prime"] },
-      "expect": { "units": 0, "netValuePaise": -2160 }
+      "instance": {
+        "cardId": "icici-amazon-pay",
+        "traits": [
+          "amazon-prime"
+        ]
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": -2160
+      }
     },
     {
       "id": "international-markup-1-99",
-      "description": "Rs.10,000 abroad earns 1% and costs the 1.99% markup plus GST.",
+      "description": "Rs.10,000 abroad earns nothing since 11 October 2025 and still costs the 1.99% markup with GST, Rs.234.82.",
       "basis": "issuer-terms",
-      "source": "MITC dated 10 July 2026, foreign currency transactions: 'Mark-up of 1.99%' with effect from Oct 1, 2025",
+      "source": "Amazon Pay ICICI Bank Credit Card T&C, last updated 12 October 2026, clause XXIV.11-12: no rewards on international transactions; MITC: 1.99% markup from 1 October 2025",
       "transaction": {
         "amountPaise": 1000000,
         "date": "2026-08-05",
@@ -146,8 +221,20 @@
         "category": "other",
         "merchantId": "an-overseas-shop"
       },
-      "instance": { "cardId": "icici-amazon-pay", "traits": ["amazon-prime"] },
-      "expect": { "units": 10000, "adjustmentNetPaise": -23482, "netValuePaise": -13482 }
+      "instance": {
+        "cardId": "icici-amazon-pay",
+        "traits": [
+          "amazon-prime"
+        ]
+      },
+      "expect": {
+        "units": 0,
+        "adjustmentNetPaise": -23482,
+        "netValuePaise": -23482,
+        "exclusionIds": [
+          "international"
+        ]
+      }
     },
     {
       "id": "no-cap-on-large-amazon-spend",
@@ -162,8 +249,59 @@
         "category": "ecommerce",
         "merchantId": "amazon"
       },
-      "instance": { "cardId": "icici-amazon-pay", "traits": ["amazon-prime"] },
-      "expect": { "units": 500000, "rupeeValuePaise": 500000, "cappedBy": [] }
+      "instance": {
+        "cardId": "icici-amazon-pay",
+        "traits": [
+          "amazon-prime"
+        ]
+      },
+      "expect": {
+        "units": 500000,
+        "rupeeValuePaise": 500000,
+        "cappedBy": []
+      }
+    },
+    {
+      "id": "utility-bill-outside-amazon-earns-nothing",
+      "description": "A Rs.3,000 electricity bill paid at the board's own site earns nothing.",
+      "basis": "issuer-terms",
+      "source": "Amazon Pay ICICI Bank Credit Card T&C, last updated 12 October 2026, clause XXIV.11-12: no rewards on utility transactions outside Amazon",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-10-12",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "utilities",
+        "merchantId": "an-electricity-board"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": [
+          "utilities-outside-amazon"
+        ]
+      }
+    },
+    {
+      "id": "education-earns-nothing",
+      "description": "Rs.50,000 of school fees earns nothing.",
+      "basis": "issuer-terms",
+      "source": "Amazon Pay ICICI Bank Credit Card T&C, last updated 12 October 2026, clause XXIV.11-12: no rewards on education",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-10-12",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "education",
+        "merchantId": "a-school"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": [
+          "education"
+        ]
+      }
     }
   ]
 }

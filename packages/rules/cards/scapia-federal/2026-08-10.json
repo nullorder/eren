@@ -10,22 +10,49 @@
   "status": "active",
   "effectiveFrom": "2026-08-10",
   "effectiveTo": null,
-  "asOf": "2026-08-10",
+  "asOf": "2026-11-27",
   "provenance": {
     "sources": [
       {
         "url": "https://www.federal.bank.in/scapia",
         "title": "Federal Bank Scapia Credit Card product page",
-        "retrievedAt": "2026-08-10"
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://res.cloudinary.com/scapiacards/raw/upload/v1774342764/spitha_prod_uploads/2026_03/Cardholderagreementv1027_02_26_1774342761664.pdf",
+        "title": "Scapia Federal Credit Card cardholder agreement v10, 27 February 2026: earn rules, exclusions and MCC table, charges, add-on cards, loyalty programme",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.scapia.cards/legal/scapia-platform-terms-of-use",
+        "title": "Scapia platform terms of use, last updated 25 July 2026: airport privileges",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.scapia.cards/product/blog/scapia-s-airport-privileges",
+        "title": "Scapia: airport privileges, domestic and international",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.scapia.cards/product/blog/scapia-coins",
+        "title": "Scapia: how Scapia Coins are earned and where they are not",
+        "retrievedAt": "2026-11-27"
+      },
+      {
+        "url": "https://www.scapia.cards/product/blog/scapia-pay",
+        "title": "Scapia Pay: UPI on the RuPay card",
+        "retrievedAt": "2026-11-27"
       }
     ],
     "verification": "desk-checked",
     "notes": "Earn rates, coin value, fees, forex and lounge terms are taken from Federal Bank's own product page. The Most Important Terms and Conditions (v10, 27 Feb 2026) and the Key Fact Sheet (v4, 21 Apr 2025) both sit behind a bot-detection gate and could not be read, so the exclusion list is unconfirmed.",
     "openQuestions": [
-      "The list of transaction categories ineligible for Scapia Coins could not be retrieved. Fuel and bills/utilities are widely reported as excluded but are not confirmed from an issuer document, so this ruleset currently earns coins on everything and will overstate those categories.",
       "The date the current terms took effect is unknown, so effectiveFrom is the date the product page was read rather than a stated change. Transactions before that date will correctly report a version mismatch.",
-      "Whether the 20% in-app booking tier replaces or stacks with the 10% Visa rate, and whether it applies to the RuPay variant.",
-      "Rounding on a part-block spend is unknown. Floor-blocks is assumed."
+      "Whether the card carries any insurance cover (air accident, lost card liability, travel). Federal Bank's product page lists none, and the MITC and cardholder agreement could not be read.",
+      "Whether spend on the Visa and RuPay variants is pooled for the Rs.20,000 airport unlock. Scapia's homepage and blog say combined; the agreement v10 it hosts says a variant's transactions 'cannot be combined'; a search excerpt of Federal Bank's own copy says aggregated for statements from 27 February 2026. Leaning pooled, not confirmed.",
+      "Whether utility and telecom bills earn nothing at all, or only above Rs.20,000 a month. The agreement excludes them outright and is followed; a later Scapia post states the threshold.",
+      "What the agreement's excluded 'forex transaction' means. It is undefined, and is read as buying currency rather than spending abroad, so foreign spends still earn.",
+      "What changed in Federal Bank's cardholder agreement v11 to v14 and MITC v12, none of which could be read."
     ]
   },
   "fees": {
@@ -53,24 +80,27 @@
   "earnRules": [
     {
       "id": "visa-everyday",
-      "label": "10% Scapia Coins on Visa spends",
+      "label": "10% Scapia Coins on Visa spends of Rs.20 or more",
       "when": {
         "networks": [
           "visa"
-        ]
+        ],
+        "amountPaise": {
+          "min": 2000
+        }
       },
       "stacking": "replace",
       "priority": 0,
       "earn": {
         "kind": "per-block",
-        "units": 10,
-        "perPaise": 10000,
-        "rounding": "floor-blocks"
+        "units": 1,
+        "perPaise": 1000,
+        "rounding": "nearest-block"
       }
     },
     {
       "id": "rupay-everyday",
-      "label": "5% Scapia Coins on RuPay spends of Rs.500 or more",
+      "label": "5% Scapia Coins on RuPay and UPI spends of Rs.500 or more",
       "when": {
         "networks": [
           "rupay"
@@ -83,14 +113,14 @@
       "priority": 10,
       "earn": {
         "kind": "per-block",
-        "units": 5,
-        "perPaise": 10000,
-        "rounding": "floor-blocks"
+        "units": 1,
+        "perPaise": 2000,
+        "rounding": "nearest-block"
       }
     },
     {
       "id": "scapia-app-travel",
-      "label": "20% Scapia Coins on travel booked in the Scapia app",
+      "label": "20% Scapia Coins on flights, hotels, buses, trains, visas, experiences and the Scapia Store, in the Scapia app",
       "when": {
         "merchants": {
           "include": [
@@ -102,21 +132,421 @@
       "priority": 20,
       "earn": {
         "kind": "per-block",
-        "units": 20,
-        "perPaise": 10000,
-        "rounding": "floor-blocks"
+        "units": 1,
+        "perPaise": 500,
+        "rounding": "nearest-block"
       }
     }
   ],
   "caps": [],
   "milestones": [],
-  "exclusions": [],
-  "adjustments": [],
+  "exclusions": [
+    {
+      "id": "fuel",
+      "label": "Fuel earns no Scapia Coins",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "Scapia Federal cardholder agreement v10 (27 February 2026), Earn Rewards (b). MCCs 5541, 5542, 5983, 5172."
+    },
+    {
+      "id": "fuel-by-mcc",
+      "label": "Fuel earns no Scapia Coins",
+      "when": {
+        "mcc": {
+          "include": [
+            "5541",
+            "5542",
+            "5983",
+            "5172"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "rent",
+      "label": "Rent earns no Scapia Coins",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "MCC 6513."
+    },
+    {
+      "id": "rent-by-mcc",
+      "label": "Rent earns no Scapia Coins",
+      "when": {
+        "mcc": {
+          "include": [
+            "6513"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "wallet-load",
+      "label": "Wallet loads earn no Scapia Coins",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "MCC 6540."
+    },
+    {
+      "id": "wallet-load-by-mcc",
+      "label": "Wallet loads earn no Scapia Coins",
+      "when": {
+        "mcc": {
+          "include": [
+            "6540"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education and school fees earn no Scapia Coins",
+      "when": {
+        "categories": {
+          "include": [
+            "education"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "education-by-mcc",
+      "label": "Education and school fees earn no Scapia Coins",
+      "when": {
+        "mcc": {
+          "include": [
+            "8211",
+            "8220",
+            "8241",
+            "8244",
+            "8249",
+            "8299"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "government",
+      "label": "Government payments earn no Scapia Coins",
+      "when": {
+        "categories": {
+          "include": [
+            "government"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "government-by-mcc",
+      "label": "Government payments earn no Scapia Coins",
+      "when": {
+        "mcc": {
+          "include": [
+            "9099-9999"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "utilities",
+      "label": "Utility, telecom and cable bills earn no Scapia Coins",
+      "when": {
+        "categories": {
+          "include": [
+            "utilities",
+            "telecom"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "The agreement and Scapia's coins guide of March 2026 exclude these outright; a Scapia post of 26 May 2026 says only bills above Rs.20,000 a month. The agreement is followed."
+    },
+    {
+      "id": "utilities-by-mcc",
+      "label": "Utility, telecom and cable bills earn no Scapia Coins",
+      "when": {
+        "mcc": {
+          "include": [
+            "4900",
+            "4812",
+            "4814",
+            "4816",
+            "4899"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance earns no Scapia Coins",
+      "when": {
+        "categories": {
+          "include": [
+            "insurance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "insurance-by-mcc",
+      "label": "Insurance earns no Scapia Coins",
+      "when": {
+        "mcc": {
+          "include": [
+            "6300"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "cash",
+      "label": "Cash withdrawals and money transfers earn no Scapia Coins",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "emi",
+      "label": "EMI transactions earn no Scapia Coins",
+      "when": {
+        "categories": {
+          "include": [
+            "emi"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "financial-by-mcc",
+      "label": "Crypto and financial-institution payments earn no Scapia Coins",
+      "when": {
+        "mcc": {
+          "include": [
+            "6051",
+            "6012",
+            "6011"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "business-services-by-mcc",
+      "label": "Business services earn no Scapia Coins",
+      "when": {
+        "mcc": {
+          "include": [
+            "7399",
+            "7311",
+            "7372",
+            "7538",
+            "7392"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "rent-fee",
+      "label": "1% fee on rent payments, up to Rs.3,000 a transaction",
+      "direction": "cost",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "perTxnCapPaise": 300000,
+      "gstApplicable": true
+    }
+  ],
+  "benefits": [
+    {
+      "id": "domestic-airport-privileges",
+      "kind": "airport-lounge",
+      "label": "Unlimited domestic airport lounge visits after Rs.20,000 of spend in the billing cycle before",
+      "scope": "domestic",
+      "unlock": {
+        "spendPaise": 2000000,
+        "period": "statement-cycle",
+        "window": "previous"
+      },
+      "note": "The agreement measures the Rs.20,000 over a billing cycle and switches access on 3 to 5 working days after the billing date. Unlimited in name: one privilege per 24 hours at the same airport and per hour at another, select domestic lounges, cardholder only with guests charged, and a domestic boarding pass at the departure airport. EMI, fees, interest and reversals do not count toward the Rs.20,000. The same unlock gives either the lounge or the dining and shopping privilege on a visit, not both. The rule is the same on Visa and RuPay.",
+      "action": {
+        "kind": "claim",
+        "how": "At the airport, open the Scapia app, allow location, upload the boarding pass and tap Claim Now. Entry is by the QR code the app then shows, not by the card."
+      }
+    },
+    {
+      "id": "airport-dining-shopping",
+      "kind": "dining",
+      "scope": "domestic",
+      "valuePaise": 100000,
+      "label": "Airport dining, shopping or spa instead of the lounge: the bill back as Scapia Coins, up to Rs.1,000 a visit at major airports and Rs.500 at others",
+      "title": "Airport dining and shopping",
+      "unlock": {
+        "spendPaise": 2000000,
+        "period": "statement-cycle",
+        "window": "previous"
+      },
+      "action": {
+        "kind": "claim",
+        "how": "At the airport, open the Scapia app, allow location, upload the boarding pass and tap Claim Now. Claim before paying, then pay with the physical card."
+      },
+      "note": "Up to 5,000 coins at select major airports and 2,500 at all others. Domestic flights only, at the departure or a connecting airport. Online payments do not qualify and nothing is given back if you pay before claiming. One privilege a visit, in place of the lounge. The profile name must match the boarding pass. Scapia platform terms, section viii, last updated 25 July 2026."
+    },
+    {
+      "id": "international-airport-privileges",
+      "kind": "shopping",
+      "scope": "international",
+      "valuePaise": 200000,
+      "label": "Up to Rs.2,000 back in Scapia Coins on duty-free shopping or dining at international terminals in India, with each international flight of Rs.40,000 or more booked in the Scapia app",
+      "title": "International terminal privileges",
+      "action": {
+        "kind": "book-through",
+        "how": "Book the international flight in the Scapia app as a single booking of Rs.40,000 or more, then claim at the terminal in the app."
+      },
+      "note": "Per booking, not a monthly spend; effective 27 February 2026. Scapia's homepage and its post of 18 March 2026 say Rs.40,000; a post of 26 May 2026 says Rs.50,000. Federal Bank's page does not mention it."
+    },
+    {
+      "id": "zero-forex",
+      "kind": "travel",
+      "scope": "international",
+      "label": "Zero forex markup on international transactions",
+      "title": "Zero forex markup",
+      "note": "Federal Bank: 'Zero forex markup on all international transactions'. Scapia's own site carries a footnote that 'Smartforex' is available only with the Visa card and does not explain it, so whether this holds on RuPay abroad is unclear."
+    },
+    {
+      "id": "rupay-upi",
+      "kind": "other",
+      "label": "Pay by UPI from the card's credit line with the RuPay card, earning 5% on spends of Rs.500 or more",
+      "title": "UPI on RuPay",
+      "action": {
+        "kind": "enrol",
+        "how": "Link the RuPay card to a UPI app; Scapia Pay in the Scapia app does it in one tap."
+      },
+      "note": "The first Scapia Pay UPI transaction has carried 100 bonus Scapia Coins (Rs.20); whether that still runs is not confirmed."
+    },
+    {
+      "id": "scapia-app-covers",
+      "kind": "travel",
+      "label": "On bookings made in the Scapia app: Visa Denial Cover, FlexiFly cancellation waiver and the Scapia Promise on stays",
+      "title": "Scapia app covers",
+      "action": {
+        "kind": "book-through",
+        "how": "Book and pay in the Scapia app. Visa Denial Cover needs both the flight (with its badge) and the visa booked there."
+      },
+      "note": "Visa Denial Cover refunds the flight fare if a tourist visa is rejected, when cancelled at least 48 hours before departure. FlexiFly is a paid waiver and its fee is not refunded. The Scapia Promise gives 25% of a villa or home booking back as coins if a problem with the stay goes unresolved. These are features of Scapia's booking platform rather than of the Federal Bank card."
+    },
+    {
+      "id": "no-cost-emi-travel",
+      "kind": "travel",
+      "label": "3-month No Cost EMI on flights and hotels booked in the Scapia app",
+      "title": "No Cost EMI on travel",
+      "action": {
+        "kind": "book-through",
+        "how": "Book in the Scapia app, then convert the booking to a 3-month EMI."
+      },
+      "note": "The interest is charged and then credited back by Scapia; the processing fee still applies, and an EMI transaction earns no coins. Scapia's homepage currently shows no-cost EMI as coming soon with partner logos, so whether it is live on this card today is unclear."
+    },
+    {
+      "id": "add-on-cards",
+      "kind": "other",
+      "label": "Add-on cards for up to 3 family members, with no fee, on both Visa and RuPay",
+      "title": "Add-on cards",
+      "action": {
+        "kind": "enrol",
+        "how": "Invite the family member in the Scapia app; they complete KYC."
+      },
+      "note": "Minimum limit Rs.20,000. Each add-on holder has to spend Rs.20,000 separately to unlock the airport privileges, and the primary holder decides who receives the coins."
+    }
+  ],
   "notes": [
     "A Scapia Coin is worth 20 paise, so the headline percentages are five times the rupee value: 10% coins on Visa is 2% back, 5% on RuPay is 1%, and 20% on in-app travel is 4%. Ranking on netValuePaise handles this correctly, but any surface that shows a headline rate will mislead.",
     "The Visa and RuPay variants are one product on two networks with different rates, so the rules are keyed on network. A caller that does not set instance.network gets both reported as unresolved rather than a guess.",
     "The RuPay variant is usable on UPI, which is why its rule carries a Rs.500 minimum. It is the first card in the set where upi-rupay-cc is the normal path rather than an edge case.",
     "Zero forex markup with zero annual fee makes this the clearest case in the set for ranking on net value: a card paying a higher headline rate still loses to this one abroad once markup and GST are counted.",
-    "Coins redeem only against Scapia app bookings. The valuation is contractual at 20 paise but is not cash, and a cardholder who never books travel in the app realises none of it. The schema cannot express a redemption restriction, so it is recorded here."
+    "Coins redeem only against Scapia app bookings. The valuation is contractual at 20 paise but is not cash, and a cardholder who never books travel in the app realises none of it. The schema cannot express a redemption restriction, so it is recorded here.",
+    "Coins are 10% of the amount rounded to the nearest coin, not per completed Rs.100: the agreement's example is 5 coins on Rs.48 and 5 on Rs.52. Each rate is therefore written as one coin per Rs.10, Rs.20 or Rs.5, rounded to the nearest.",
+    "Coins are valid for 36 months, are all nullified if the card goes unused for more than 365 days, and are forfeited on closure. Scapia may levy a redemption fee at its discretion and can change a coin's value on a month's notice. No monthly cap on earning is stated.",
+    "NOT MODELLED: the 1% fee on utility, telecom and cable spends and on fuel spends once either passes Rs.50,000 in a billing cycle, capped at Rs.3,000 a transaction. The threshold is on the cycle's total, which a single transaction does not carry. Also not modelled: gift cards and money transfers earning nothing, which no transaction field identifies.",
+    "Federal Bank's own current documents (MITC v12 of 12 November 2026, cardholder agreement v14 of 23 October 2026) sit behind a CAPTCHA and were not read. The exclusions, rounding, fees and airport rules here come from agreement v10 of 27 February 2026 as hosted by Scapia, and from Scapia's platform terms; anything changed in v11 to v14 is unverified."
   ]
 }

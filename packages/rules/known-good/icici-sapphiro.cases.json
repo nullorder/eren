@@ -293,6 +293,88 @@
         "adjustmentNetPaise": 300,
         "netValuePaise": 300
       }
+    },
+    {
+      "id": "milestone-pays-2000-more-at-5-lakh",
+      "description": "Crossing Rs.5 lakh in the anniversary year pays a further 2,000 points, Rs.500, on top of the transaction's own 1,000.",
+      "basis": "issuer-terms",
+      "source": "Sapphiro product page: 'Get 4,000 reward points on Rs.4 lakh spend & 2,000 for every additional Rs.1 lakh spend, upto 20,000 RPs in an anniversary year'",
+      "transaction": {
+        "amountPaise": 5000000,
+        "date": "2026-08-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5651",
+        "merchantId": "a-clothing-store"
+      },
+      "instance": {
+        "cardId": "icici-sapphiro",
+        "openedOn": "2025-09-01"
+      },
+      "ledger": {
+        "milestones": [
+          {
+            "milestoneId": "annual-spend-milestone",
+            "periodKey": "member:2025-09-01",
+            "spendPaise": 49500000,
+            "timesAwarded": 1
+          },
+          {
+            "milestoneId": "annual-spend-milestone-5l",
+            "periodKey": "member:2025-09-01",
+            "spendPaise": 49500000,
+            "timesAwarded": 0
+          }
+        ]
+      },
+      "expect": {
+        "units": 1000,
+        "rupeeValuePaise": 25000,
+        "netValuePaise": 75000
+      }
+    },
+    {
+      "id": "ishop-flight-earns-12-per-100",
+      "description": "A Rs.10,000 flight booked on iShop earns 1,200 points, six times the base rate.",
+      "basis": "issuer-terms",
+      "source": "iShop FAQ: a flight booked with a Sapphiro card earns '12 reward points per Rs.100' on iShop",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "travel-airline",
+        "merchantId": "icici-ishop"
+      },
+      "expect": {
+        "units": 1200,
+        "rupeeValuePaise": 30000,
+        "netValuePaise": 30000,
+        "appliedRuleIds": [
+          "ishop-flights-buses"
+        ]
+      }
+    },
+    {
+      "id": "emi-earns-nothing",
+      "description": "A Rs.10,000 purchase taken on EMI earns no points.",
+      "basis": "issuer-terms",
+      "source": "MITC last updated 19 November 2026, section 11(9): 'On availing the EMI Facility, the card holder shall not be eligible for any reward points whatsoever'",
+      "transaction": {
+        "amountPaise": 1000000,
+        "date": "2026-08-05",
+        "channel": "online",
+        "paymentMode": "card-online",
+        "category": "emi",
+        "merchantId": "a-shop"
+      },
+      "expect": {
+        "units": 0,
+        "netValuePaise": 0,
+        "exclusionIds": [
+          "emi-no-milestone"
+        ]
+      }
     }
   ]
 }
