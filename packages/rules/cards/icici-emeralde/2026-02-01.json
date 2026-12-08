@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 1,
+  "cardId": "icici-emeralde",
+  "issuer": "ICICI Bank",
+  "productName": "ICICI Bank Emeralde Credit Card",
+  "networks": [
+    "visa",
+    "mastercard",
+    "amex"
+  ],
+  "status": "active",
+  "effectiveFrom": "2026-02-01",
+  "effectiveTo": null,
+  "asOf": "2026-12-03",
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card",
+        "title": "Emeralde Credit Card product page: Maximum Benefits, Earn and use points, Fees & Charges, FAQs",
+        "retrievedAt": "2026-12-03"
+      },
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc_cc.pdf",
+        "title": "ICICI Bank Credit Cards MITC, last updated 19 November 2026: fees, forex markup, cash advance, per-cycle caps, restricted MCCs, fuel waiver, lounge and BookMyShow spend rules",
+        "retrievedAt": "2026-12-03"
+      },
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/tnc_english.pdf",
+        "title": "ICICI Bank Credit Card Terms and Conditions, updated 28 September 2026, clause XXV on Reward Points",
+        "retrievedAt": "2026-12-03"
+      },
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/Comprehensive-Insurance-Cover-and-t-and-c.pdf",
+        "title": "ICICI Lombard comprehensive insurance cover for Rubyx, Sapphiro, Emeralde, Emeralde Metal, Diamant and Times Black, updated December 2026",
+        "retrievedAt": "2026-12-03"
+      },
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/cancellation-cfar-claim-process.pdf",
+        "title": "Cancellation For Any Reason claim process and T&C for Emeralde Metal, Emeralde and Times Black, updated 29 September 2026",
+        "retrievedAt": "2026-12-03"
+      },
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/pdf/emeralde-t-s-birthday-gift-vouchers-01.pdf",
+        "title": "Emeralde birthday benefit: Postcard Hotels on Mastercard (from 10 October 2026), Tata CLiQ on Amex, updated 8 September 2026",
+        "retrievedAt": "2026-12-03"
+      },
+      {
+        "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/New_Experience_Golf_Programe_TnC.pdf",
+        "title": "ICICI Bank Experience Golf programme T&C, updated September 2026",
+        "retrievedAt": "2026-12-03"
+      }
+    ],
+    "verification": "desk-checked",
+    "notes": "Earn rates, benefits and the fee from the product page; fees, caps, exclusions and charges confirmed against the MITC last updated 19 November 2026, which groups the Emeralde Credit Card with Sapphiro and Rubyx for the per-cycle category caps and restricted categories. Not confirmed against a statement.",
+    "openQuestions": [
+      "What an ICICI Bank Reward Point is worth. This is a closed search rather than an unfinished one. ICICI publishes no conversion rate on its card pages, its rewards pages, its rewards FAQ, the MITC dated 19 November 2026 or the master credit-card T&C - and the last of those explains why: clause XXV grants redemption only 'against redemption offers made by ICICI Bank from time to time' and makes ICICI's computation of points 'final, conclusive and binding', so the bank has contracted out of stating a rate rather than merely omitted one. Its rewards portal prices the catalogue but serves nothing without a cardholder login. The 25 paise used here is the figure commonly quoted for catalogue redemption, not an issuer figure, and every rupee amount this card produces scales linearly with it.",
+      "Rounding on a part-block spend. Floor-blocks is assumed, so Rs.199 earns 4 points rather than 7.",
+      "What happens to spend past the per-statement-cycle category caps. Modelled as earning nothing.",
+      "Whether utility and insurance spend abroad earns 4 points (international) or 1. Modelled so that international wins, as on Sapphiro.",
+      "The period over which Rs.10 lakh waives the annual fee. The page says 'Spend over Rs 10 lakh and get your Annual Fee waived for the next year'; a card year is assumed.",
+      "Whether iShop's accelerated earn applies at a different rate or cap on Emeralde. ICICI's iShop pages give worked examples for other cards only, so iShop is not modelled here.",
+      "The minimum transaction size for the fuel surcharge waiver. Modelled with no floor.",
+      "Whether add-on cardholders get a Priority Pass. A product-page FAQ says 'for both the primary cardholder', while the benefit list says primary cardholders only.",
+      "What the Visa variant gets for a birthday benefit. The product page and the birthday T&C name only Mastercard (Postcard Hotels) and Amex (Tata CLiQ); the Visa card is held, per the cardholder, but ICICI's pages do not mention it."
+    ]
+  },
+  "fees": {
+    "joiningPaise": 1200000,
+    "annualPaise": 1200000,
+    "annualFeeWaiverSpendPaise": 100000000,
+    "forexMarkupBps": 200
+  },
+  "rewardCurrency": {
+    "kind": "points",
+    "unit": "RP",
+    "displayName": "ICICI Bank Reward Points",
+    "valuations": [
+      {
+        "id": "catalogue-redemption",
+        "label": "Redemption on the ICICI Bank Rewards catalogue",
+        "paisePerUnit": 25,
+        "basis": "assumed",
+        "note": "ICICI states no rupee value for a Reward Point anywhere it publishes, and its master credit-card T&C shows this is deliberate: clause XXV lets a Card member redeem points only 'against redemption offers made by ICICI Bank from time to time' and makes ICICI's computation 'final, conclusive and binding'. 25 paise is the rate commonly reported for catalogue redemption and is used only so the card can be evaluated at all. Points expire 36 months after issuance and a Rs.99 redemption handling fee plus GST applies to each catalogue redemption request, so the realisable rate is lower still."
+      }
+    ],
+    "defaultValuationId": "catalogue-redemption"
+  },
+  "baseRuleId": "base",
+  "earnRules": [
+    {
+      "id": "base",
+      "label": "4 Reward Points per Rs.100 on domestic spend",
+      "when": {},
+      "stacking": "replace",
+      "priority": 0,
+      "earn": {
+        "kind": "per-block",
+        "units": 4,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      }
+    },
+    {
+      "id": "grocery",
+      "label": "4 Reward Points per Rs.100 on grocery and departmental stores",
+      "when": {
+        "mcc": {
+          "include": [
+            "3333",
+            "5411",
+            "5412",
+            "5441",
+            "9751",
+            "5311",
+            "5331",
+            "5499"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 5,
+      "earn": {
+        "kind": "per-block",
+        "units": 4,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "grocery-cap"
+      ]
+    },
+    {
+      "id": "transportation",
+      "label": "4 Reward Points per Rs.100 on transportation",
+      "when": {
+        "mcc": {
+          "include": [
+            "4111",
+            "4112",
+            "4784",
+            "4131"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 5,
+      "earn": {
+        "kind": "per-block",
+        "units": 4,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "transportation-cap"
+      ]
+    },
+    {
+      "id": "utility",
+      "label": "1 Reward Point per Rs.100 on utility and government payments",
+      "when": {
+        "mcc": {
+          "include": [
+            "4899",
+            "4900",
+            "4901",
+            "3887",
+            "4897",
+            "5416",
+            "5417",
+            "4812",
+            "4813",
+            "4814",
+            "4815",
+            "4821",
+            "4896",
+            "4902",
+            "3886",
+            "6760",
+            "9222",
+            "9211",
+            "9399",
+            "9402",
+            "9405",
+            "9313",
+            "9311"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "utility-cap"
+      ]
+    },
+    {
+      "id": "insurance",
+      "label": "1 Reward Point per Rs.100 on insurance",
+      "when": {
+        "mcc": {
+          "include": [
+            "5960",
+            "6300",
+            "6381",
+            "6399"
+          ]
+        }
+      },
+      "stacking": "replace",
+      "priority": 10,
+      "earn": {
+        "kind": "per-block",
+        "units": 1,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      },
+      "capIds": [
+        "insurance-cap"
+      ]
+    },
+    {
+      "id": "international",
+      "label": "4 Reward Points per Rs.100 on international spend",
+      "when": {
+        "settlement": "foreign"
+      },
+      "stacking": "replace",
+      "priority": 20,
+      "earn": {
+        "kind": "per-block",
+        "units": 4,
+        "perPaise": 10000,
+        "rounding": "floor-blocks"
+      }
+    }
+  ],
+  "caps": [
+    {
+      "id": "utility-cap",
+      "label": "Rs.80,000 of utility spend earns points per statement cycle",
+      "basis": "spend",
+      "limitPaise": 8000000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "utility"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "insurance-cap",
+      "label": "Rs.80,000 of insurance spend earns points per statement cycle",
+      "basis": "spend",
+      "limitPaise": 8000000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "insurance"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "grocery-cap",
+      "label": "Rs.40,000 of grocery and departmental spend earns points per statement cycle",
+      "basis": "spend",
+      "limitPaise": 4000000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "grocery"
+      ],
+      "overflow": "no-earn"
+    },
+    {
+      "id": "transportation-cap",
+      "label": "Rs.20,000 of transportation spend earns points per statement cycle",
+      "basis": "spend",
+      "limitPaise": 2000000,
+      "period": "statement-cycle",
+      "appliesTo": [
+        "transportation"
+      ],
+      "overflow": "no-earn"
+    }
+  ],
+  "milestones": [],
+  "exclusions": [
+    {
+      "id": "rent",
+      "label": "Rent payments earn no reward points",
+      "when": {
+        "mcc": {
+          "include": [
+            "7014",
+            "7407",
+            "5271",
+            "6513"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "MITC: 'No reward points will be provided for transactions falling under the Cash and Rent categories.' Rent is also excluded from the spend threshold for milestone benefits and annual fee reversal (w.e.f. Nov 15, 2024)."
+    },
+    {
+      "id": "rent-by-category",
+      "label": "Rent payments earn no reward points",
+      "when": {
+        "categories": {
+          "include": [
+            "rent"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn",
+        "no-milestone-credit"
+      ],
+      "note": "Companion to the MCC rule, for callers who supply a category and no MCC."
+    },
+    {
+      "id": "fuel",
+      "label": "Fuel earns no reward points",
+      "when": {
+        "mcc": {
+          "include": [
+            "1361",
+            "3851",
+            "5172",
+            "5541",
+            "5542",
+            "5983",
+            "9752",
+            "5555"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "MITC: 'No reward points will be provided for transactions falling under the Fuel category.' The 1% surcharge waiver still applies and is modelled as an adjustment."
+    },
+    {
+      "id": "fuel-by-category",
+      "label": "Fuel earns no reward points",
+      "when": {
+        "categories": {
+          "include": [
+            "fuel"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "wallet-load",
+      "label": "E-wallet loads earn no reward points",
+      "when": {
+        "mcc": {
+          "include": [
+            "6540"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "MITC: 'No reward points will be provided for transactions falling under the E-Wallet Reload category.' Effective 05 February 2024."
+    },
+    {
+      "id": "wallet-load-by-category",
+      "label": "E-wallet loads earn no reward points",
+      "when": {
+        "categories": {
+          "include": [
+            "wallet-load"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    },
+    {
+      "id": "cash",
+      "label": "Cash advances and cash-like transactions earn no reward points",
+      "when": {
+        "mcc": {
+          "include": [
+            "6011",
+            "6050",
+            "6051",
+            "6529",
+            "6530",
+            "6538",
+            "6666",
+            "7777",
+            "9999",
+            "6010",
+            "3882",
+            "6541",
+            "6542"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ],
+      "note": "MITC reward capping section, 'Cash' category MCC list."
+    },
+    {
+      "id": "cash-by-category",
+      "label": "Cash advances earn no reward points",
+      "when": {
+        "categories": {
+          "include": [
+            "cash-advance"
+          ]
+        }
+      },
+      "effects": [
+        "no-earn"
+      ]
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "fuel-surcharge-waiver",
+      "label": "1% fuel surcharge waiver at all fuel pumps, up to Rs.4,000",
+      "direction": "saving",
+      "when": {
+        "mcc": {
+          "include": [
+            "1361",
+            "3851",
+            "5172",
+            "5541",
+            "5542",
+            "5983",
+            "9752",
+            "5555"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "maxTxnPaise": 400000,
+      "periodCap": {
+        "limitPaise": 50000,
+        "period": "statement-cycle"
+      },
+      "gstApplicable": false
+    },
+    {
+      "id": "rent-fee",
+      "label": "1% fee on rent payments",
+      "direction": "cost",
+      "when": {
+        "mcc": {
+          "include": [
+            "6513"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "gstApplicable": true
+    },
+    {
+      "id": "fuel-fee-above-10k",
+      "label": "1% fee on fuel transactions above Rs.10,000",
+      "direction": "cost",
+      "when": {
+        "mcc": {
+          "include": [
+            "1361",
+            "5172",
+            "5541",
+            "5542",
+            "5983",
+            "9752",
+            "5555",
+            "3851"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 1000001,
+      "gstApplicable": true
+    },
+    {
+      "id": "utility-fee-above-50k",
+      "label": "1% fee on utility payments above Rs.50,000",
+      "direction": "cost",
+      "when": {
+        "mcc": {
+          "include": [
+            "4899",
+            "4900",
+            "4901",
+            "4814",
+            "4821"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 5000001,
+      "gstApplicable": true
+    },
+    {
+      "id": "transportation-fee-above-50k",
+      "label": "1% fee on transportation transactions above Rs.50,000",
+      "direction": "cost",
+      "when": {
+        "mcc": {
+          "include": [
+            "4111",
+            "4112",
+            "4784",
+            "4131"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 5000001,
+      "gstApplicable": true
+    },
+    {
+      "id": "wallet-load-fee",
+      "label": "1% fee on wallet loads of Rs.5,000 or more",
+      "direction": "cost",
+      "when": {
+        "mcc": {
+          "include": [
+            "6540"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 100
+      },
+      "minTxnPaise": 500000,
+      "gstApplicable": true
+    },
+    {
+      "id": "skill-gaming-fee",
+      "label": "2% fee on skill-based gaming transactions",
+      "direction": "cost",
+      "when": {
+        "mcc": {
+          "include": [
+            "5816"
+          ]
+        }
+      },
+      "calc": {
+        "kind": "percent",
+        "rateBps": 200
+      },
+      "gstApplicable": true
+    }
+  ],
+  "benefits": [
+    {
+      "id": "domestic-lounge",
+      "kind": "airport-lounge",
+      "scope": "domestic",
+      "label": "Unlimited domestic airport lounge visits, with no spend condition",
+      "title": "Domestic lounges",
+      "note": "Primary cardholder: swipe the card at the lounge (a Rs.2 authorisation is taken). The MITC names the Emeralde Credit Card among the cards exempt from the Rs.75,000 previous-quarter spend rule that applies to the rest of the ICICI range from 1 January 2025."
+    },
+    {
+      "id": "international-lounge",
+      "kind": "airport-lounge",
+      "scope": "international",
+      "label": "Unlimited international airport lounge visits through Priority Pass",
+      "title": "Priority Pass",
+      "action": {
+        "kind": "enrol",
+        "how": "The complimentary Priority Pass membership comes with the card; present it at the lounge. Lounges are listed on prioritypass.com."
+      },
+      "note": "1,900+ lounges in 145+ countries. Guests are charged. A replacement Priority Pass costs Rs.300 from 11 December 2026 (MITC)."
+    },
+    {
+      "id": "golf",
+      "kind": "golf",
+      "label": "Up to 4 golf rounds or lessons a month, one per Rs.50,000 of spend the month before",
+      "allowance": {
+        "count": 4,
+        "period": "calendar-month"
+      },
+      "unlock": {
+        "spendPaise": 5000000,
+        "period": "calendar-month",
+        "window": "previous"
+      },
+      "action": {
+        "kind": "book-through",
+        "how": "Create a Golftripz account at teetimes.truztee.com with the e-mail registered with ICICI Credit Cards, then book a tee time."
+      },
+      "note": "Each Rs.50,000 of retail spend in the previous calendar month earns one round, up to 4, so the unlock shown is the first round only. Primary cardholder only. Rounds are credited by the 10th and can be played within 2 months. One open booking at a time; bookings open 15 days before tee-off and close about 5 days before; cancelling inside 6 days forfeits the round. Green fee is covered; caddy, buggy and guests are paid by you."
+    },
+    {
+      "id": "bookmyshow-bogo",
+      "kind": "movies",
+      "label": "Buy one get one on BookMyShow, up to Rs.750 off, four times a month after Rs.25,000 of spend the quarter before",
+      "title": "BookMyShow 1+1",
+      "allowance": {
+        "count": 4,
+        "period": "calendar-month"
+      },
+      "unlock": {
+        "spendPaise": 2500000,
+        "period": "calendar-quarter",
+        "window": "previous"
+      },
+      "action": {
+        "kind": "book-through",
+        "how": "Book on BookMyShow, pick the ICICI offer under Apply Offers and pay with this card."
+      },
+      "note": "The MITC names the Emeralde Credit Card in the Rs.25,000 preceding-quarter rule. The spends quarter runs 26th to 25th: spend between 26 September and 25 December unlocks January to March. Add-on cards must spend Rs.25,000 on their own. Extra tickets are at the normal price."
+    },
+    {
+      "id": "birthday-voucher",
+      "kind": "voucher",
+      "valuePaise": 500000,
+      "label": "A Rs.5,000 birthday voucher every year: Postcard Hotels on the Mastercard, Tata CLiQ on the Amex",
+      "title": "Birthday voucher",
+      "allowance": {
+        "count": 1,
+        "period": "calendar-year"
+      },
+      "action": {
+        "kind": "claim",
+        "how": "ICICI sends the code by e-mail or SMS about a month before your birthday. Mastercard: enter it as the promo code when booking on the Postcard Hotels website. Amex: claim it under View Benefits, Birthday benefits, on the ICICI Bank Rewards site in iMobile (Cards & Forex, the card, Redeem) or Internet Banking."
+      },
+      "note": "Primary cardholder only, with an active card when the voucher is issued. The Postcard Hotels voucher replaced the earlier one on the Mastercard from 10 October 2026 and covers stays in India, Sri Lanka and Bhutan, subject to availability and blackout dates; anything above Rs.5,000 must be paid with this card. The Tata CLiQ voucher is added as CLiQ Cash. Use it within the validity in ICICI's message. ICICI's birthday T&C (8 September 2026) names only the Mastercard and Amex variants; what a Visa Emeralde gets, if anything, is not stated."
+    },
+    {
+      "id": "cancellation-cover",
+      "kind": "travel",
+      "valuePaise": 1200000,
+      "label": "Refund of non-refundable charges on the first two cancelled domestic flight, 4 or 5 star hotel or movie bookings, up to Rs.12,000",
+      "title": "Cancellation cover",
+      "action": {
+        "kind": "claim",
+        "how": "Within 60 days of cancelling, call ICICI Lombard on 1800 2666 or e-mail ihealthcare@icicilombard.com quoting policy 4159/455451139/00/000, the date of cancellation and the reason."
+      },
+      "note": "ICICI Lombard cover. Rs.12,000 is the limit per transaction and per card, across the first two cancellations. Bookings must be paid with this card for the primary cardholder and cancelled at least 24 hours before. Only the ticket or room cost is refunded, not convenience charges."
+    },
+    {
+      "id": "air-accident-cover",
+      "kind": "insurance",
+      "label": "Rs.3 crore air accident cover (death only)",
+      "title": "Air accident cover",
+      "note": "ICICI Lombard group policy, primary cardholder only, on tickets bought with this card. The product page adds international travel only and a card transaction in the 60 days before; the policy defines an active card by a transaction in the last 90 days. Payable once, however many ICICI cards are held."
+    },
+    {
+      "id": "international-travel-covers",
+      "kind": "insurance",
+      "scope": "international",
+      "label": "International travel covers: lost or delayed baggage, lost passport, missed connection, flight delay, hijack",
+      "title": "International travel covers",
+      "note": "Sums insured: loss of checked baggage Rs.84,000, plane hijack Rs.1,00,000, loss of passport and travel documents Rs.35,000, delay of checked baggage Rs.21,000, missed international connection Rs.21,000, flight delay Rs.17,500. ICICI Lombard group policy, primary cardholder only."
+    },
+    {
+      "id": "purchase-protection",
+      "kind": "insurance",
+      "label": "Rs.1,40,000 purchase protection",
+      "title": "Purchase protection",
+      "note": "Fire and burglary cover at your registered residence for goods bought on the card. ICICI Lombard group policy, primary cardholder only."
+    },
+    {
+      "id": "credit-shield",
+      "kind": "insurance",
+      "label": "Rs.1,00,000 credit shield",
+      "title": "Credit shield",
+      "note": "Pays the card's outstanding on the cardholder's accidental death. ICICI Lombard group policy, primary cardholder only."
+    },
+    {
+      "id": "card-liability-cover",
+      "kind": "insurance",
+      "label": "Rs.50,000 card liability cover (lost card, counterfeit, skimming, phishing, online fraud)",
+      "title": "Card liability cover",
+      "note": "Covers fraud from 7 days before reporting to 15 days after; block the card within 7 days of the fraud being notified and tell the bank within 7 days of blocking. ICICI Lombard group policy, primary cardholder only."
+    },
+    {
+      "id": "rail-road-accident-medical",
+      "kind": "insurance",
+      "label": "Rs.50,000 medical cover for rail or road accident injuries",
+      "title": "Rail and road accident cover",
+      "note": "ICICI Lombard group policy, primary cardholder only."
+    },
+    {
+      "id": "domestic-baggage-cover",
+      "kind": "insurance",
+      "scope": "domestic",
+      "label": "Rs.25,000 baggage cover",
+      "title": "Baggage cover",
+      "note": "Listed as Baggage Insurance in the ICICI Lombard schedule for Emeralde. ICICI Lombard group policy, primary cardholder only."
+    },
+    {
+      "id": "concierge",
+      "kind": "concierge",
+      "label": "24/7 i-Assist concierge",
+      "note": "1800 26 70731 (toll free on MTNL/BSNL) or 022 6787 2016. Restaurant, hotel and flight bookings, car rental, gifts, emergency auto assistance and medical concierge."
+    },
+    {
+      "id": "no-cash-advance-fee",
+      "kind": "other",
+      "label": "No cash advance fee and no over-limit charge",
+      "title": "No cash or over-limit fee",
+      "note": "MITC: the 2.5% cash advance fee (minimum Rs.500) and the 2.5% over-limit charge both exempt the Emeralde Credit Card. Interest of 3.75% a month still runs on cash from the day it is drawn."
+    },
+    {
+      "id": "insurance-nominee",
+      "kind": "insurance",
+      "label": "Name a nominee for the card's insurance covers",
+      "title": "Insurance nominee",
+      "action": {
+        "kind": "enrol",
+        "how": "Use the nominee details form on ICICI's Emeralde Credit Card page."
+      }
+    }
+  ],
+  "notes": [
+    "Fees, the per-transaction charges, the reward exclusions and the per-cycle category caps come from the single MITC ICICI serves for every credit card, last updated 19 November 2026. It groups the Emeralde Credit Card with Sapphiro and Rubyx for the utility, insurance, grocery and transportation caps, so those are the same as the Sapphiro ruleset's. The earn rates come from the card's own product page.",
+    "No milestone benefits and no welcome or joining vouchers: the product page lists none for this card.",
+    "The forex markup is 2%, an exception to the 3.50% general rate, effective 15 November 2024 for the Emeralde family. The DCC fee is also 2% from 15 January 2026 and is not modelled.",
+    "The card carries no cash advance fee, no over-limit charge and no supplementary card fee. Late payment charges run from Rs.100 to Rs.1,300 and finance charges are 3.75% a month; neither is modelled.",
+    "NOT MODELLED: iShop accelerated earn and pay-with-points, which ICICI documents with worked examples for other cards only.",
+    "Benefits are listed from the product page, the insurance schedule (December 2026), the cancellation T&C (29 September 2026) and the birthday voucher T&C (8 September 2026). They are counted, not valued."
+  ]
+}

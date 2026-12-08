@@ -123,6 +123,12 @@
       "tier": "co-brand"
     },
     {
+      "cardId": "icici-emeralde",
+      "issuer": "ICICI Bank",
+      "productName": "Emeralde",
+      "tier": "super-premium"
+    },
+    {
       "cardId": "icici-emeralde-private",
       "issuer": "ICICI Bank",
       "productName": "Emeralde Private Metal",

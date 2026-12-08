@@ -1,0 +1,50 @@
+{
+  "cardId": "icici-emeralde",
+  "effectiveFrom": "2026-02-01",
+  "cases": [
+    {
+      "id": "domestic-4-points-per-100",
+      "description": "Rs.2,000 at a clothing store earns 4 points per completed Rs.100.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Emeralde Credit Card product page, 'Earn and use points': 4 on domestic spend per Rs.100",
+      "transaction": {
+        "amountPaise": 200000,
+        "date": "2026-11-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "5651",
+        "merchantId": "a-clothing-store"
+      },
+      "expect": {
+        "units": 80,
+        "rupeeValuePaise": 2000,
+        "netValuePaise": 2000,
+        "appliedRuleIds": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "utility-1-point-per-100",
+      "description": "Rs.3,000 on an electricity bill earns 1 point per Rs.100.",
+      "basis": "issuer-terms",
+      "source": "ICICI Bank Emeralde Credit Card product page, 'Earn and use points': 1 on utility and insurance spend per Rs.100",
+      "transaction": {
+        "amountPaise": 300000,
+        "date": "2026-11-05",
+        "channel": "offline",
+        "paymentMode": "card-swipe",
+        "mcc": "4900",
+        "merchantId": "an-electricity-board"
+      },
+      "expect": {
+        "units": 30,
+        "rupeeValuePaise": 750,
+        "netValuePaise": 750,
+        "appliedRuleIds": [
+          "utility"
+        ]
+      }
+    }
+  ]
+}
