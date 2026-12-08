@@ -263,6 +263,7 @@ function cardSkeleton(
     milestones: [],
     exclusions: [],
     adjustments: [],
+    benefits: [],
     notes: ["TODO: record anything the schema cannot express, rather than dropping it."],
   };
 }

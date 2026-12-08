@@ -45,6 +45,7 @@ export function diffCards(before: Card, after: Card): DiffEntry[] {
   compareMembers(entries, "exclusion", before.exclusions, after.exclusions);
   compareMembers(entries, "adjustment", before.adjustments, after.adjustments);
   compareMembers(entries, "milestone", before.milestones, after.milestones);
+  compareMembers(entries, "benefit", before.benefits, after.benefits);
   compareMembers(entries, "valuation", before.rewardCurrency.valuations, after.rewardCurrency.valuations);
 
   return entries;

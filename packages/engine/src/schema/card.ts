@@ -119,6 +119,72 @@ export const zMilestone = z
   .strict();
 export type Milestone = z.infer<typeof zMilestone>;
 
+/**
+ * What holding the card gets you besides rewards. Counted, never valued: a
+ * lounge visit is worth whatever you would otherwise have paid, which the
+ * engine cannot know, so a benefit never enters `netValuePaise`.
+ */
+export const zBenefit = z
+  .object({
+    id: zId,
+    kind: z.enum([
+      "airport-lounge",
+      "railway-lounge",
+      "insurance",
+      "membership",
+      "dining",
+      "movies",
+      "golf",
+      "concierge",
+      "hotel",
+      "travel",
+      "shopping",
+      "fuel",
+      "voucher",
+      "other",
+    ]),
+    label: z.string().min(1),
+    /** A short name for a list or a heading; `label` stays the issuer's full sentence. */
+    title: z.string().min(1).optional(),
+    scope: z.enum(["domestic", "international", "any"]).default("any"),
+    /** Given once, typically on joining, rather than every period it is earned. */
+    once: z.boolean().default(false),
+    /** The issuer's own figure for what it is worth, when it states one. */
+    valuePaise: zNonNegPaise.optional(),
+    /**
+     * What the cardholder must do beyond holding the card and meeting any
+     * spend: `claim` it each time it is earned, `enrol` once (register,
+     * activate, apply for a membership), or `book-through` the issuer's own
+     * portal or app. Absent when it applies by itself.
+     */
+    action: z
+      .object({ kind: z.enum(["claim", "enrol", "book-through"]), how: z.string().min(1) })
+      .strict()
+      .optional(),
+    /** Uses per period. Absent when the issuer sets no count. */
+    allowance: z
+      .object({ count: z.number().int().min(1), period: zPeriod })
+      .strict()
+      .optional(),
+    /**
+     * Spend that earns the benefit. `previous` is the common lounge rule:
+     * this quarter's visits depend on last quarter's spend.
+     */
+    unlock: z
+      .object({
+        spendPaise: zNonNegPaise,
+        period: zPeriod,
+        window: z.enum(["previous", "current"]),
+        /** A welcome offer's clock: the spend must land within this many days of the card being opened. */
+        withinDaysOfOpening: z.number().int().min(1).optional(),
+      })
+      .strict()
+      .optional(),
+    note: z.string().optional(),
+  })
+  .strict();
+export type Benefit = z.infer<typeof zBenefit>;
+
 /** Reported on every result, including when they don't fire. */
 export const zExclusion = z
   .object({
@@ -256,6 +322,7 @@ export const zCard = z
     milestones: z.array(zMilestone).default([]),
     exclusions: z.array(zExclusion).default([]),
     adjustments: z.array(zAdjustment).default([]),
+    benefits: z.array(zBenefit).default([]),
     notes: z.array(z.string()).default([]),
   })
   .strict()
@@ -280,6 +347,7 @@ export const zCard = z
     dupe("milestone", card.milestones.map((m) => m.id), "milestones");
     dupe("exclusion", card.exclusions.map((e) => e.id), "exclusions");
     dupe("adjustment", card.adjustments.map((a) => a.id), "adjustments");
+    dupe("benefit", card.benefits.map((b) => b.id), "benefits");
 
     const ruleIdSet = new Set(ruleIds);
     const capIdSet = new Set(card.caps.map((c) => c.id));

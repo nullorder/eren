@@ -31,6 +31,7 @@ export {
   zExclusion,
   zAdjustment,
   zValuation,
+  zBenefit,
   type Card,
   type Cap,
   type EarnRule,
@@ -39,6 +40,7 @@ export {
   type Exclusion,
   type Adjustment,
   type Valuation,
+  type Benefit,
 } from "./schema/card.js";
 
 export {
