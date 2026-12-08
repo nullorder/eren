@@ -61,7 +61,7 @@
       "Whether iShop's accelerated earn applies at a different rate or cap on Emeralde. ICICI's iShop pages give worked examples for other cards only, so iShop is not modelled here.",
       "The minimum transaction size for the fuel surcharge waiver. Modelled with no floor.",
       "Whether add-on cardholders get a Priority Pass. A product-page FAQ says 'for both the primary cardholder', while the benefit list says primary cardholders only.",
-      "What the Visa variant gets for a birthday benefit. The product page and the birthday T&C name only Mastercard (Postcard Hotels) and Amex (Tata CLiQ); the Visa card is held, per the cardholder, but ICICI's pages do not mention it."
+      "What the Visa variant gets for a birthday benefit. The product page and the birthday T&C name only Mastercard (Postcard Hotels) and Amex (Tata CLiQ); a Visa Emeralde is issued, but ICICI's pages do not mention what it gets."
     ]
   },
   "fees": {
