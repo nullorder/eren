@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="nami-mark" x1="34" y1="34" x2="62" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9dbeff"/>
+      <stop offset="1" stop-color="#2cce99"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="92" height="92" rx="24" fill="#0a1626"/>
+  <rect x="3" y="3" width="90" height="90" rx="23" fill="none" stroke="rgb(255 255 255 / 0.14)" stroke-width="1.5"/>
+  <g transform="translate(48 48) scale(0.86) translate(-48 -48)">
+    <circle cx="48" cy="48" r="15" fill="url(#nami-mark)"/>
+    <circle cx="48" cy="48" r="24" fill="none" stroke="#9dbeff" stroke-width="4.4" opacity="0.9" stroke-dasharray="8.9 3.7" stroke-linecap="round"/>
+    <circle cx="48" cy="48" r="33" fill="none" stroke="#6fc8c4" stroke-width="4" opacity="0.6" stroke-dasharray="12.4 4.9" stroke-linecap="round"/>
+    <circle cx="48" cy="48" r="42" fill="none" stroke="#2cce99" stroke-width="3.6" opacity="0.35" stroke-dasharray="15.6 6.4" stroke-linecap="round"/>
+  </g>
+</svg>
