@@ -17,8 +17,9 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const clientDir = join(root, "dist");
 const serverEntry = join(root, "dist-ssr", "entry-server.js");
 
-const { render, allPaths, headFor } = (await import(serverEntry)) as {
+const { render, allPaths, headFor, BASENAME } = (await import(serverEntry)) as {
   render: (path: string) => string;
+  BASENAME: string;
   allPaths: () => string[];
   headFor: (path: string) => { title: string; description: string };
 };
@@ -31,7 +32,7 @@ const ROOT = '<div id="root"></div>';
 
 function pageFor(path: string): string {
   const head = headFor(path);
-  const canonical = path === "/" ? "/" : `${path}/`;
+  const canonical = BASENAME + (path === "/" ? "/" : `${path}/`);
 
   // A silently unmatched replacement would ship 47 pages sharing one title and
   // one description, which is the exact failure prerendering is meant to fix

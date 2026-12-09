@@ -26,8 +26,13 @@ the client bundle, build the server bundle, and prerender. The output is
 card, privacy, terms), each with its own title, description and canonical tag,
 plus a `404.html`.
 
-Deploying is serving `dist/` from any static host. Two things to configure on
-the host:
+It is live at [nullorder.org/eren](https://nullorder.org/eren/),
+which the `pages` workflow rebuilds on every push to `main`. A host that
+serves the site from a subpath needs `BASE_PATH` set for the build, as the
+workflow does with `BASE_PATH=/eren/`; on its own domain, leave it unset.
+
+Deploying anywhere else is serving `dist/` from a static host. Two things to
+configure on the host:
 
 - serve `404.html` for unknown paths, so client-side routing has a landing
   place
