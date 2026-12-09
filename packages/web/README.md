@@ -22,8 +22,8 @@ pnpm --filter @nullorder/eren-web build
 
 The build runs five steps in order: regenerate the card data, typecheck, build
 the client bundle, build the server bundle, and prerender. The output is
-`dist/` — plain static files, one real HTML page per route (home, one per
-card, privacy, terms), each with its own title, description and canonical tag,
+`dist/` — plain static files, one real HTML page per route (home, docs, one
+per card, privacy, terms), each with its own title, description and canonical tag,
 plus a `404.html`.
 
 It is live at [nullorder.org/eren](https://nullorder.org/eren/),
@@ -40,6 +40,10 @@ configure on the host:
 
 Because the card data is baked in at build time, **a change to the rulesets is
 a rebuild**, which is the point: the site cannot drift from the data.
+
+The docs page shows the versions of `@nullorder/eren` and `@nullorder/eren-rules`
+on npm, looked up when the data is generated. Offline, it says "published" and
+leaves the number out.
 
 ## Configuration
 

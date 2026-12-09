@@ -1,9 +1,10 @@
 import { type ReactElement, useState } from "react";
-import { Link, Route, Routes } from "react-router-dom";
+import { Link, NavLink, Route, Routes } from "react-router-dom";
 import { GENERATED_ON } from "./generated/cards.js";
 import { DEFAULT_PROFILE, type SpendProfile } from "./lib/profile.js";
 import { Footer } from "./components/Footer.js";
 import { CardDetail } from "./pages/CardDetail.js";
+import { Docs } from "./pages/Docs.js";
 import { Privacy, Terms } from "./pages/Legal.js";
 import { Home } from "./pages/Home.js";
 
@@ -22,7 +23,12 @@ export function Shell(): ReactElement {
         <Link className="masthead__mark" to="/">
           eren
         </Link>
-        <span className="masthead__stamp">rules as of {GENERATED_ON}</span>
+        <div className="masthead__end">
+          <nav className="masthead__nav" aria-label="Main">
+            <NavLink to="/docs">Docs</NavLink>
+          </nav>
+          <span className="masthead__stamp">rules as of {GENERATED_ON}</span>
+        </div>
       </header>
 
       <main>
@@ -32,6 +38,7 @@ export function Shell(): ReactElement {
             path="/card/:cardId"
             element={<CardDetail profile={profile} setProfile={setProfile} />}
           />
+          <Route path="/docs" element={<Docs />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
         </Routes>

@@ -10,7 +10,7 @@ import { allPaths, headFor } from "../src/head.js";
 describe("per-page head tags", () => {
   const paths = allPaths();
 
-  const STATIC_PAGES = ["/", "/privacy", "/terms"];
+  const STATIC_PAGES = ["/", "/docs", "/privacy", "/terms"];
 
   it("covers every static page and every card", () => {
     expect(paths).toEqual([...STATIC_PAGES, ...CARDS.map((c) => `/card/${c.card.cardId}`)]);

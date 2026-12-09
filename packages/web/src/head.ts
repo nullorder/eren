@@ -43,6 +43,16 @@ export function headFor(path: string): PageHead {
     }
   }
 
+  if (path === "/docs" || path === "/docs/") {
+    return {
+      path,
+      title: `Docs: use eren in your own project | ${SITE}`,
+      description:
+        `Install @nullorder/eren and @nullorder/eren-rules from npm and get the same answers ` +
+        `this site gives, with the reasons, for ${CARDS.length} Indian credit cards.`,
+    };
+  }
+
   if (path === "/privacy" || path === "/privacy/") {
     return {
       path,
@@ -75,5 +85,5 @@ export function headFor(path: string): PageHead {
 
 /** Every route the prerender pass writes to disk. */
 export function allPaths(): string[] {
-  return ["/", "/privacy", "/terms", ...CARDS.map((c) => `/card/${c.card.cardId}`)];
+  return ["/", "/docs", "/privacy", "/terms", ...CARDS.map((c) => `/card/${c.card.cardId}`)];
 }
