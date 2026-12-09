@@ -1,5 +1,9 @@
 # @nullorder/eren-rules
 
+[![npm](https://img.shields.io/npm/v/@nullorder/eren-rules)](https://www.npmjs.com/package/@nullorder/eren-rules)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE-DATA)
+
 Card rulesets, the MCC map, and the accuracy suite.
 
 The engine computes; this package is what it computes *from*. Modelling a card

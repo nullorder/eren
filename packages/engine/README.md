@@ -1,5 +1,8 @@
 # @nullorder/eren
 
+[![npm](https://img.shields.io/npm/v/@nullorder/eren)](https://www.npmjs.com/package/@nullorder/eren)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 The rules engine behind [eren](https://github.com/nullorder/eren): given a
 credit card's ruleset and a transaction, what the card pays, in rupees, and
 why. Pure TypeScript, no I/O, no framework.

@@ -1,5 +1,9 @@
 # Eren
 
+[![check](https://github.com/nullorder/eren/actions/workflows/check.yml/badge.svg)](https://github.com/nullorder/eren/actions/workflows/check.yml)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE-DATA)
+
 Given a transaction and your wallet, which card should you pay with — ranked by
 rupee value, not by headline rate.
 
@@ -14,11 +18,11 @@ point of the project.
 
 ## Packages
 
-| Package | What it is |
-|---|---|
-| [`@nullorder/eren`](packages/engine) | The rules engine. Pure TypeScript, no I/O, no framework. |
-| [`@nullorder/eren-rules`](packages/rules) | Card rulesets as versioned JSON, plus the accuracy suite and publish gate. |
-| [`@nullorder/eren-web`](packages/web) | The card explorer. A static site that computes every figure in the browser. |
+| Package | What it is | npm |
+|---|---|---|
+| [`@nullorder/eren`](packages/engine) | The rules engine. Pure TypeScript, no I/O, no framework. | [![npm](https://img.shields.io/npm/v/@nullorder/eren)](https://www.npmjs.com/package/@nullorder/eren) |
+| [`@nullorder/eren-rules`](packages/rules) | Card rulesets as versioned JSON, plus the accuracy suite and publish gate. Ships the `eren-cards` CLI. | [![npm](https://img.shields.io/npm/v/@nullorder/eren-rules)](https://www.npmjs.com/package/@nullorder/eren-rules) |
+| [`@nullorder/eren-web`](packages/web) | The card explorer. A static site that computes every figure in the browser. | Not published; live at [nullorder.org/eren](https://nullorder.org/eren/) |
 
 Every surface built on top — web, app, or API — is a shell around
 `evaluate()`. Nothing else is allowed to produce a number.
