@@ -48,7 +48,6 @@
     "vitest": "^3.0.5"
   },
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   }
 }
