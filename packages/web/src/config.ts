@@ -12,7 +12,7 @@ export interface Social {
 }
 
 export const SOCIALS: Social[] = [
-  { id: "github", label: "GitHub", url: "" },
+  { id: "github", label: "GitHub", url: "https://github.com/nullorder/eren" },
   { id: "x", label: "X", url: "" },
   { id: "reddit", label: "Reddit", url: "" },
 ];
