@@ -6,14 +6,15 @@
  * Fill one in and it appears.
  */
 export interface Social {
-  id: "github" | "x" | "reddit";
+  id: "github" | "x" | "discord" | "reddit";
   label: string;
   url: string;
 }
 
 export const SOCIALS: Social[] = [
   { id: "github", label: "GitHub", url: "https://github.com/nullorder/eren" },
-  { id: "x", label: "X", url: "" },
+  { id: "x", label: "X", url: "https://x.com/orderofnull" },
+  { id: "discord", label: "Discord", url: "https://discord.gg/AJMEeFXxXy" },
   { id: "reddit", label: "Reddit", url: "" },
 ];
 
