@@ -701,6 +701,77 @@ body {
   max-width: 94%;
 }
 
+/*
+ * What a figure means, one sentence, on hover, keyboard focus or a tap. A solid
+ * panel rather than glass: it sits inside a bubble that is already frosted, and
+ * a second backdrop filter there only sees the bubble.
+ */
+.floater {
+  cursor: help;
+  outline: none;
+}
+
+.floater:hover,
+.floater:focus {
+  z-index: 6;
+}
+
+.floater:focus-visible {
+  border-color: var(--edge-lit);
+}
+
+.floater__label {
+  text-decoration: underline dotted rgb(255 255 255 / 0.28);
+  text-underline-offset: 3px;
+}
+
+.floater__hint {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  z-index: 1;
+  width: 250px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: rgb(14 17 24 / 0.97);
+  border: 1px solid var(--edge-lit);
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.9);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.45;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease,
+    visibility 0.15s;
+}
+
+.floater--hint-up .floater__hint {
+  top: auto;
+  bottom: calc(100% + 10px);
+  transform: translate(-50%, 4px);
+}
+
+.floater:hover .floater__hint,
+.floater:focus .floater__hint {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floater__hint {
+    transition: none;
+  }
+}
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .floater {
     background: rgb(22 26 36 / 0.94);
@@ -752,6 +823,24 @@ body {
     overflow: visible;
     max-height: none;
     max-width: none;
+    text-decoration: none;
+  }
+
+  /* No hover on a phone, and the grid has room: the sentence sits under the label. */
+  .floater__hint,
+  .floater--hint-up .floater__hint {
+    position: static;
+    width: auto;
+    margin-top: 6px;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    color: var(--text-faint);
+    font-size: 0.72rem;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
   }
 }
 

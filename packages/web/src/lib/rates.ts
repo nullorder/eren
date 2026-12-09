@@ -31,6 +31,10 @@ export function ruleRateBps(card: Card, rule: EarnRule): number {
 export interface RateGroup {
   rateBps: number;
   label: string;
+  /** The first rule's name, before "+N more" is appended. */
+  subject: string;
+  /** Further rules folded into this one because they pay the same rate. */
+  extra: number;
   isBase: boolean;
 }
 
@@ -55,13 +59,15 @@ export function rateGroups(card: Card): RateGroup[] {
     const isBase = rule.id === base;
     const existing = groups.find((g) => g.rateBps === rateBps && g.isBase === isBase);
     if (existing) {
+      existing.extra += 1;
       const already = /\+(\d+) more$/.exec(existing.label);
       existing.label = already
         ? existing.label.replace(/\+\d+ more$/, `+${Number(already[1]) + 1} more`)
         : `${existing.label} +1 more`;
       continue;
     }
-    groups.push({ rateBps, isBase, label: isBase ? "Everything else" : chipLabel(rule.id) });
+    const subject = isBase ? "Everything else" : chipLabel(rule.id);
+    groups.push({ rateBps, isBase, label: subject, subject, extra: 0 });
   }
   return groups;
 }
@@ -133,6 +139,10 @@ export function capSubject(id: string): string {
 export interface CapGroup {
   key: string;
   valuePaise: number | null;
+  subject: string;
+  basis: "spend" | "rewards";
+  /** Further caps folded into this one because they share its figure. */
+  extra: number;
   label: string;
   compactLabel: string;
   period: string;
@@ -149,10 +159,11 @@ export function capGroups(card: Card): CapGroup[] {
   const groups: CapGroup[] = [];
   for (const cap of card.caps) {
     const valuePaise = capValuePaise(card, cap);
-    const basis = cap.basis === "spend" ? "spend" : "rewards";
+    const basis: CapGroup["basis"] = cap.basis === "spend" ? "spend" : "rewards";
     const key = `${valuePaise}|${cap.period}|${basis}`;
     const existing = groups.find((g) => g.key === key);
     if (existing) {
+      existing.extra += 1;
       const more = /\+(\d+) more/.exec(existing.label);
       existing.label = more
         ? existing.label.replace(/\+\d+ more/, `+${Number(more[1]) + 1} more`)
@@ -166,6 +177,9 @@ export function capGroups(card: Card): CapGroup[] {
     groups.push({
       key,
       valuePaise,
+      subject: capSubject(cap.id),
+      basis,
+      extra: 0,
       period: cap.period,
       label: `${capSubject(cap.id)} ${basis}, ${periodWord(cap.period)}`,
       compactLabel: `${capSubject(cap.id)} · ${basis}/${periodShort(cap.period)}`,

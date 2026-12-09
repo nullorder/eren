@@ -7,6 +7,7 @@ import { CardFace, hueOf } from "../components/CardFace.js";
 import { Room } from "../components/Room.js";
 import { ExclusionBubbles } from "../components/Visuals.js";
 import { capGroups, rateGroups } from "../lib/rates.js";
+import { capHint, feeHint, netHint, openHint, rateGroupHint, rateHint } from "../lib/hints.js";
 import { SpendBar } from "../components/SpendBar.js";
 import { CARDS } from "../generated/cards.js";
 import { annualOutcome } from "../lib/annual.js";
@@ -55,14 +56,16 @@ export function CardDetail({
     {
       key: "net",
       figure: formatRupees(outcome.netPaise, { decimals: false }),
-      label: "a year, after the fee",
+      label: "back a year, after the fee",
+      hint: netHint(card, outcome),
       radius: 96,
       tone: "earn" as const,
     },
     {
       key: "rate",
       figure: `${(outcome.effectiveRateBps / 100).toFixed(2)}%`,
-      label: "effective rate",
+      label: "back on all spending",
+      hint: rateHint(outcome),
       radius: 78,
       tone: "earn" as const,
     },
@@ -70,6 +73,7 @@ export function CardDetail({
       key: "fee",
       figure: outcome.feeWaived ? "waived" : formatRupees(outcome.feePaise, { decimals: false }),
       label: "annual fee",
+      hint: feeHint(card, outcome),
       radius: 74,
       // A waived fee is money kept; a payable one is just a fact of the card.
       tone: outcome.feeWaived ? ("save" as const) : ("limit" as const),
@@ -78,6 +82,7 @@ export function CardDetail({
       key: "open",
       figure: queries.length === 0 ? "verified" : String(queries.length),
       label: queries.length === 0 ? "every fact checked" : "facts nobody publishes",
+      hint: openHint(queries.length),
       radius: 74,
       tone: queries.length === 0 ? ("save" as const) : ("flag" as const),
     },
@@ -85,6 +90,7 @@ export function CardDetail({
       key: `rate-${g.label}`,
       figure: `${(g.rateBps / 100).toFixed(2)}%`,
       label: g.label,
+      hint: rateGroupHint(g),
       radius: Math.round(48 + 18 * Math.sqrt(g.rateBps / ratePeak)),
       tone: "earn" as const,
     })),
@@ -94,6 +100,7 @@ export function CardDetail({
       // The long form ("Tata electronics spend, a month") wraps one word per
       // line inside a circle, so bubbles get the compact reading.
       label: g.compactLabel,
+      hint: capHint(g),
       radius: Math.round(50 + 18 * Math.sqrt((g.valuePaise ?? 0) / capPeak)),
       tone: "limit" as const,
     })),

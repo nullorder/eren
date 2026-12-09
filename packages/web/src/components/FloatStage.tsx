@@ -5,6 +5,8 @@ export interface Floater {
   key: string;
   figure: string;
   label: string;
+  /** What the figure means, in a sentence, shown on hover, focus or tap. */
+  hint: string;
   /** Radius in px. Crucial figures get more of it, which is the hierarchy. */
   radius: number;
   /**
@@ -115,6 +117,7 @@ export function FloatStage({
       if (pointer.active) {
         const REACH = 150;
         for (const b of bodies) {
+          if (isHeld(b.node)) continue;
           const dx = b.x - pointer.x;
           const dy = b.y - pointer.y;
           const dist = Math.hypot(dx, dy) || 0.001;
@@ -127,6 +130,12 @@ export function FloatStage({
       }
 
       bodies.forEach((b, i) => {
+        // A bubble being read stays where it is, or its tooltip slides away.
+        if (isHeld(b.node)) {
+          b.vx = 0;
+          b.vy = 0;
+          return;
+        }
         // A slow figure-of-eight wander, out of phase per bubble.
         b.vx += Math.sin(t * (0.35 + (i % 5) * 0.07) + i * 1.9) * 14 * dt;
         b.vy += Math.cos(t * (0.29 + (i % 4) * 0.08) + i * 2.6) * 14 * dt;
@@ -167,11 +176,15 @@ export function FloatStage({
           if (dist < min) {
             const nx = dx / dist;
             const ny = dy / dist;
-            const push = (min - dist) / 2;
-            a.x -= nx * push;
-            a.y -= ny * push;
-            b.x += nx * push;
-            b.y += ny * push;
+            const aHeld = isHeld(a.node);
+            const bHeld = isHeld(b.node);
+            if (aHeld && bHeld) continue;
+            const overlap = min - dist;
+            const aShare = aHeld ? 0 : bHeld ? 1 : 0.5;
+            a.x -= nx * overlap * aShare;
+            a.y -= ny * overlap * aShare;
+            b.x += nx * overlap * (1 - aShare);
+            b.y += ny * overlap * (1 - aShare);
             const approach = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
             if (approach > 0) {
               const impulse = approach * 0.82;
@@ -278,7 +291,9 @@ export function FloatStage({
             ref={(el) => {
               nodesRef.current[i] = el;
             }}
-            className={`floater floater--${item.tone}`}
+            className={`floater floater--${item.tone}${home.y > REF_H * 0.55 ? " floater--hint-up" : ""}`}
+            tabIndex={0}
+            aria-describedby={`floater-hint-${i}`}
             style={{
               left: `${((home.x / REF_W) * 100).toFixed(2)}%`,
               top: `${((home.y / REF_H) * 100).toFixed(2)}%`,
@@ -290,11 +305,19 @@ export function FloatStage({
               {item.figure}
             </span>
             <span className="floater__label">{item.label}</span>
+            <span className="floater__hint" role="tooltip" id={`floater-hint-${i}`}>
+              {item.hint}
+            </span>
           </div>
         );
       })}
     </section>
   );
+}
+
+/** Pointed at or focused: the reader is looking at this one. */
+function isHeld(node: HTMLElement): boolean {
+  return node.matches(":hover, :focus");
 }
 
 const REF_W = 1000;
