@@ -3,6 +3,8 @@
 [![check](https://github.com/nullorder/eren/actions/workflows/check.yml/badge.svg)](https://github.com/nullorder/eren/actions/workflows/check.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE-DATA)
+[![X](https://img.shields.io/badge/X-%40orderofnull-000?logo=x&logoColor=white)](https://x.com/orderofnull)
+[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/AJMEeFXxXy)
 
 Given a transaction and your wallet, which card should you pay with — ranked by
 rupee value, not by headline rate.
@@ -114,6 +116,9 @@ thing anyone can send. Open a [card terms changed](https://github.com/nullorder/
 issue with a link to the issuer's document. To change a ruleset yourself, read
 [CONTRIBUTING.md](CONTRIBUTING.md) first: every figure needs a citation, and
 the publish gate is code.
+
+Questions, ideas, or a card you want added: say hi on
+[Discord](https://discord.gg/AJMEeFXxXy) or [X](https://x.com/orderofnull).
 
 ## Licence
 
